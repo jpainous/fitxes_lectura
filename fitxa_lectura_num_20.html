@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Fitxa de lectura núm. 20 — Alka-Seltzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b636e;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2e7d4f;
+      --positive-tint: #e7f4ec;
+      --warning: #b86e00;
+      --warning-tint: #fdf3e1;
+      --error-tint: #fbeae9;
+      --focus: #0f7c8a;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Authentic Alka-Seltzer packaging visual tokens */
+      --pack-navy: #0c3b75;
+      --pack-blue: #1565c0;
+      --pack-sky: #e6f2fc;
+      --pack-sky-deep: #cce4f9;
+      --pack-foam: #f7fbff;
+      --pack-silver: #cfd9e2;
+      --pack-stamp-bg: #fff8dc;
+      --pack-stamp-border: #d9b650;
+      --pack-stamp-ink: #6a4c00;
+      --scrim: rgba(27, 43, 51, 0.56);
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgba(27, 43, 51, 0.06), 0 6px 16px rgba(27, 43, 51, 0.06);
+      --modal-shadow: 0 16px 40px rgba(27, 43, 51, 0.22);
+
+      /* Type scale (Focused Tool / Worksheet) */
+      --display-size: clamp(1.65rem, 1.35rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Page layout */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header: neutral & adaptable student worksheet banner */
+    .worksheet-header {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .header-title-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    .version-chip {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--positive-tint);
+      color: var(--secondary);
+    }
+
+    .worksheet-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .worksheet-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--subhead-size);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+
+    .btn-subtle {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-subtle:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-danger {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .btn-icon:hover {
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+
+    /* Student identification bar */
+    .student-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .meta-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .meta-display-box {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .meta-display-box.is-empty {
+      color: var(--on-surface-variant);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .textarea-input {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 0;
+      box-shadow: 0 0 0 4px var(--surface-container);
+    }
+
+    /* Full-width Primary Document Card (Reading Material in Spanish) */
+    .document-section {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      overflow: hidden;
+    }
+
+    .document-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .section-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .section-subnote {
+      margin: var(--space-xs) 0 0 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .zoom-segmented {
+      display: inline-flex;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .zoom-step-btn {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: 0;
+      border-radius: calc(var(--rounded) - 2px);
+      background: transparent;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .zoom-step-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .zoom-step-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Container query wrapper for responsive document layout */
+    .doc-wrapper {
+      container-type: inline-size;
+      padding: var(--space-lg);
+      background: var(--background);
+    }
+
+    .doc-scale-frame {
+      transition: transform var(--dur-short) var(--ease-out);
+      transform-origin: top left;
+    }
+    .doc-scale-frame[data-inline-zoom="125"] {
+      font-size: 1.15em;
+    }
+    .doc-scale-frame[data-inline-zoom="150"] {
+      font-size: 1.32em;
+    }
+
+    .doc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (min-width: 820px) {
+      .doc-layout {
+        grid-template-columns: minmax(290px, 0.92fr) minmax(0, 1.48fr);
+      }
+    }
+
+    /* Authentic Packaging Visual (Alka-Seltzer Box) */
+    .package-showcase {
+      background: linear-gradient(180deg, var(--pack-sky) 0%, var(--pack-foam) 100%);
+      border: 2px solid var(--pack-blue);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      color: var(--pack-navy);
+      position: relative;
+    }
+
+    .package-top-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .bayer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+      color: var(--pack-navy);
+    }
+
+    .pvp-sticker {
+      background: var(--pack-stamp-bg);
+      border: 1.5px solid var(--pack-stamp-border);
+      color: var(--pack-stamp-ink);
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .package-face {
+      background: var(--background);
+      border: 2px solid var(--pack-blue);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      box-shadow: var(--card-lift);
+    }
+
+    .package-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .alka-logo {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.6rem, 1.4rem + 0.8vw, 2rem);
+      line-height: 1.02;
+      color: var(--pack-navy);
+      letter-spacing: -0.02em;
+    }
+
+    .alka-subtitle {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--pack-blue);
+      margin-top: 2px;
+    }
+
+    .original-pill {
+      display: inline-block;
+      background: var(--pack-navy);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+
+    .package-english-claims {
+      background: var(--pack-sky);
+      border-left: 4px solid var(--pack-blue);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--pack-navy);
+    }
+
+    .package-bottom-stamps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stamp-box {
+      background: var(--background);
+      border: 1.5px dashed var(--pack-blue);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: grid;
+      gap: 2px;
+    }
+
+    .stamp-label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .stamp-value {
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--pack-navy);
+    }
+
+    .reg-line {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--pack-navy);
+      background: var(--pack-sky-deep);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    /* Leaflet Information Grid (Spanish Original Text) */
+    .leaflet-sheet {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .leaflet-block {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--pack-blue);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .leaflet-block-title {
+      margin: 0 0 var(--space-sm) 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--pack-navy);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .via-tag {
+      background: var(--pack-sky);
+      color: var(--pack-navy);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .indications-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-sm);
+    }
+
+    .indications-list li {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.93em;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .instructions-list {
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.96em;
+    }
+
+    .instruction-item {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--pack-foam);
+      border: 1px solid var(--pack-sky-deep);
+      border-radius: var(--rounded);
+    }
+
+    .instruction-item strong {
+      color: var(--pack-navy);
+    }
+
+    .composition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92em;
+    }
+
+    .comp-table th, .comp-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: left;
+    }
+
+    .comp-table th {
+      font-family: var(--font-label);
+      font-size: 0.78em;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+    }
+
+    .comp-table td.num {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--pack-navy);
+    }
+
+    .dissolved-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.92em;
+    }
+
+    /* Questions Section */
+    .questions-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .questions-header-bar {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .progress-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .progress-pill {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-pill.complete {
+      background: var(--positive-tint);
+      color: var(--secondary);
+      border-color: var(--tertiary);
+    }
+
+    .question-group {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .group-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+    }
+    .group-banner[data-kind="I"] {
+      background: var(--positive-tint);
+      color: var(--secondary);
+      border-left-color: var(--tertiary);
+    }
+
+    .group-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+    }
+
+    .group-count {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .question-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .question-card[data-kind="I"] {
+      border-left-color: var(--tertiary);
+    }
+    .question-card.has-answer {
+      box-shadow: var(--card-lift);
+    }
+
+    .question-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .question-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      flex: 1 1 260px;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .question-card[data-kind="I"] .q-num {
+      background: var(--tertiary);
+    }
+
+    .q-prompt {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.02rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    .q-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .q-badge[data-kind="I"] {
+      background: var(--positive-tint);
+      color: var(--secondary);
+    }
+
+    .symptom-checklist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-xs) 0;
+    }
+
+    .symptom-option {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      user-select: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .symptom-option:hover {
+      background: var(--surface-container);
+    }
+    .symptom-option input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .symptom-option.checked {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .answer-field-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .empty-state-box {
+      background: var(--background);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: left;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Modals (Zoom & Teacher Settings) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--scrim);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      overflow-y: auto;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--modal-shadow);
+      width: 100%;
+      max-width: 980px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-panel.teacher-panel {
+      max-width: 820px;
+    }
+
+    .modal-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+    }
+
+    .modal-body {
+      padding: var(--space-lg);
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .modal-footer {
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Zoom modal internals */
+    .zoom-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .zoom-stage {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      overflow: auto;
+      max-height: 62vh;
+    }
+
+    .zoom-canvas {
+      transform-origin: top left;
+      transition: transform var(--dur-short) var(--ease-out);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Teacher config blocks */
+    .config-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .config-card-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .version-radio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .version-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .version-option.selected {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .version-option input {
+      margin-top: 4px;
+      accent-color: var(--primary);
+    }
+
+    .syntax-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    .syntax-code {
+      font-family: monospace;
+      font-size: 0.85em;
+      background: var(--surface-container-low);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .manual-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .manual-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .manual-item-text {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex: 1 1 240px;
+    }
+
+    .inline-feedback {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .inline-feedback.visible { display: block; }
+    .inline-feedback.ok {
+      background: var(--positive-tint);
+      color: var(--secondary);
+    }
+    .inline-feedback.err {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    .checkbox-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      min-height: 44px;
+      font-weight: 600;
+    }
+    .checkbox-inline input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    /* Footer */
+    .worksheet-footer {
+      padding: var(--space-md) 0 var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .student-meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .package-bottom-stamps {
+        grid-template-columns: 1fr;
+      }
+      .doc-wrapper, .worksheet-header, .question-card {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Print / PDF Stylesheet: hides all teacher controls and UI chrome */
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+      html, body {
+        background: var(--background) !important;
+        color: var(--on-surface) !important;
+        font-size: 10.5pt !important;
+      }
+      .page-shell {
+        border-top: 4px solid var(--primary) !important;
+      }
+      .page-grid {
+        padding: 0 !important;
+        max-width: 100% !important;
+        gap: 10pt !important;
+      }
+      .no-print,
+      .header-actions,
+      .zoom-controls,
+      .modal-backdrop,
+      .progress-summary,
+      #teacher-settings-btn {
+        display: none !important;
+      }
+      .worksheet-header,
+      .document-section,
+      .question-card {
+        box-shadow: none !important;
+        border: 1px solid var(--outline) !important;
+      }
+      .doc-scale-frame {
+        font-size: 10pt !important;
+      }
+      .doc-layout {
+        grid-template-columns: 0.9fr 1.4fr !important;
+        gap: 10pt !important;
+      }
+      .text-input, .textarea-input {
+        border: 1px solid var(--outline) !important;
+        background: var(--background) !important;
+        min-height: 28pt !important;
+      }
+      .textarea-input {
+        min-height: 44pt !important;
+      }
+      .question-card {
+        padding: 8pt 10pt !important;
+      }
+      .symptom-option {
+        min-height: auto !important;
+        padding: 2pt 6pt !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- 1. Adaptable Neutral Student Header -->
+      <header class="worksheet-header">
+        <div class="header-top-row">
+          <div class="header-title-group">
+            <div class="kicker-row">
+              <span class="kicker">Fitxa de lectura núm. 20</span>
+              <span class="version-chip" id="active-version-chip">Versió: Per defecte</span>
+            </div>
+            <h1 class="worksheet-title">Comprensió lectora: envàs i prospecte d'Alka-Seltzer</h1>
+            <p class="worksheet-lede">
+              Observa amb atenció la capsa, les instruccions, la composició química i les dades de caducitat del medicament per respondre les preguntes.
+            </p>
+          </div>
+
+          <div class="header-actions no-print">
+            <button type="button" class="btn btn-outline" id="print-pdf-btn" onclick="printWorksheet()">
+              <i data-lucide="printer" aria-hidden="true"></i>
+              <span>Imprimir / Exportar a PDF</span>
+            </button>
+            <button type="button" class="btn-icon" id="teacher-settings-btn" onclick="openTeacherModal()" aria-label="Configuració docent" title="Configuració docent">
+              <i data-lucide="settings" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="student-meta-grid">
+          <div class="meta-field">
+            <span class="field-label">Nom del centre</span>
+            <div class="meta-display-box" id="display-school-name"></div>
+          </div>
+          <div class="meta-field">
+            <span class="field-label">Curs</span>
+            <div class="meta-display-box" id="display-course-name"></div>
+          </div>
+          <div class="meta-field">
+            <label class="field-label" for="student-name-input">Nom i cognoms de l'alumne/a</label>
+            <input type="text" id="student-name-input" class="text-input" oninput="handleStudentNameInput(this.value)" autocomplete="off">
+          </div>
+        </div>
+      </header>
+
+      <!-- 2. Full-Width Reading Material (Original Spanish Document) -->
+      <section class="document-section" aria-labelledby="doc-section-title">
+        <div class="document-toolbar">
+          <div>
+            <h2 class="section-heading" id="doc-section-title">Document de lectura: envàs i informació del medicament</h2>
+            <p class="section-subnote">Text original del medicament en castellà i detalls de l'envàs per analitzar.</p>
+          </div>
+
+          <div class="zoom-controls no-print">
+            <div class="zoom-segmented" role="group" aria-label="Mida de lectura del document">
+              <button type="button" class="zoom-step-btn active" id="zoom-btn-100" onclick="setInlineZoom(100)">100%</button>
+              <button type="button" class="zoom-step-btn" id="zoom-btn-125" onclick="setInlineZoom(125)">125%</button>
+              <button type="button" class="zoom-step-btn" id="zoom-btn-150" onclick="setInlineZoom(150)">150%</button>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="openZoomModal()">
+              <i data-lucide="zoom-in" aria-hidden="true"></i>
+              <span>Ampliar per veure amb detall</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="doc-wrapper">
+          <div class="doc-scale-frame" id="doc-scale-frame" data-inline-zoom="100">
+            <div class="doc-layout" id="printable-document-content">
+
+              <!-- Left: Authentic Packaging Visual -->
+              <aside class="package-showcase" aria-label="Presentació visual de la capsa d'Alka-Seltzer">
+                <div class="package-top-strip">
+                  <div class="bayer-badge">
+                    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+                      <circle cx="16" cy="16" r="14.5" fill="var(--background)" stroke="var(--pack-navy)" stroke-width="2" />
+                      <text x="16" y="18.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="var(--pack-navy)">BAYER</text>
+                      <line x1="16" y1="3" x2="16" y2="11" stroke="var(--pack-navy)" stroke-width="1.4" />
+                      <line x1="16" y1="21" x2="16" y2="29" stroke="var(--pack-navy)" stroke-width="1.4" />
+                    </svg>
+                    <span>Fabricado en España por: BAYER</span>
+                  </div>
+                  <div class="pvp-sticker">P.V.P. 2,5 € Imp. Incl.</div>
+                </div>
+
+                <div class="package-face">
+                  <div class="package-brand-row">
+                    <div>
+                      <span class="original-pill">ORIGINAL</span>
+                      <h3 class="alka-logo">Alka-Seltzer</h3>
+                      <div class="alka-subtitle">ANTACID &amp; PAIN RELIEF MEDICINE</div>
+                    </div>
+
+                    <!-- Effervescent glass + tablets SVG illustration -->
+                    <svg width="78" height="78" viewBox="0 0 80 80" aria-hidden="true">
+                      <circle cx="24" cy="14" r="7" fill="var(--background)" stroke="var(--pack-blue)" stroke-width="2" />
+                      <circle cx="40" cy="10" r="6" fill="var(--background)" stroke="var(--pack-blue)" stroke-width="2" />
+                      <path d="M22 26 L58 26 L52 72 L28 72 Z" fill="var(--pack-sky)" stroke="var(--pack-navy)" stroke-width="2.2" stroke-linejoin="round" />
+                      <path d="M24 42 Q40 37 56 42 L52 70 L28 70 Z" fill="var(--pack-sky-deep)" />
+                      <circle cx="34" cy="58" r="2.2" fill="var(--pack-blue)" />
+                      <circle cx="44" cy="54" r="2.6" fill="var(--pack-blue)" />
+                      <circle cx="39" cy="48" r="1.8" fill="var(--pack-navy)" />
+                      <circle cx="46" cy="63" r="1.7" fill="var(--pack-blue)" />
+                    </svg>
+                  </div>
+
+                  <div class="package-english-claims">
+                    <strong>FAST RELIEF of:</strong><br>
+                    Acid Indigestion &middot; Upset Stomach &middot; Heartburn &middot; Headache &middot; Body Aches
+                  </div>
+                </div>
+
+                <div class="package-bottom-stamps">
+                  <div class="stamp-box">
+                    <span class="stamp-label">Lote de fabricación</span>
+                    <span class="stamp-value">Lote: V-008/2</span>
+                  </div>
+                  <div class="stamp-box">
+                    <span class="stamp-label">Fecha de caducidad</span>
+                    <span class="stamp-value">Cad.: ENE 2008</span>
+                  </div>
+                </div>
+
+                <div class="reg-line">
+                  <span>Registrado en la DGFM con el nº</span>
+                  <strong>E N 40876</strong>
+                </div>
+              </aside>
+
+              <!-- Right: Complete Original Spanish Text -->
+              <div class="leaflet-sheet">
+                <div class="leaflet-block">
+                  <h3 class="leaflet-block-title">
+                    <span>PARA RÁPIDO ALIVIO DE:</span>
+                    <span class="via-tag">Vía oral</span>
+                  </h3>
+                  <ul class="indications-list">
+                    <li>Trastornos estomacales</li>
+                    <li>Hiperacidez gástrica</li>
+                    <li>Excesos de comida y bebida</li>
+                    <li>Dolores de cabeza</li>
+                    <li>Neuralgias</li>
+                    <li>Fatiga y dolores musculares</li>
+                    <li>Síntomas de resfriado</li>
+                  </ul>
+                </div>
+
+                <div class="leaflet-block">
+                  <h3 class="leaflet-block-title">
+                    <span>INSTRUCCIONES</span>
+                  </h3>
+                  <div class="instructions-list">
+                    <div class="instruction-item">
+                      <strong>ALKA-SELTZER debe tomarse siempre disuelto en agua.</strong>
+                    </div>
+                    <div class="instruction-item">
+                      <strong>ADULTOS:</strong> 1 o 2 comprimidos disueltos en agua hasta un máximo de 10 comprimidos al día.
+                    </div>
+                    <div class="instruction-item">
+                      <strong>NIÑOS:</strong> la mitad de la dosis. Para niños menores de 3 años consultar a su médico.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="leaflet-block">
+                  <h3 class="leaflet-block-title">
+                    <span>COMPOSICIÓN Y TRANSFORMACIÓN EN AGUA</span>
+                  </h3>
+                  <div class="composition-grid">
+                    <div>
+                      <table class="comp-table">
+                        <thead>
+                          <tr>
+                            <th>Cada comprimido contiene</th>
+                            <th style="text-align:right;">Cantidad</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Ácido Acetilsalicílico</td>
+                            <td class="num">0,32 gr.</td>
+                          </tr>
+                          <tr>
+                            <td>Fosfato Monocálcico</td>
+                            <td class="num">0,20 gr.</td>
+                          </tr>
+                          <tr>
+                            <td>Bicarbonato de Sodio</td>
+                            <td class="num">1,90 gr.</td>
+                          </tr>
+                          <tr>
+                            <td>Ácido Cítrico</td>
+                            <td class="num">1,05 gr.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="instruction-item">
+                      <strong>ALKA - SELTZER disuelto en agua se transforma en:</strong>
+                      <ul class="dissolved-list" style="margin-top: var(--space-xs);">
+                        <li>Acetilsalicilato Sódico</li>
+                        <li>Fosfato Sódico Cálcico</li>
+                        <li>Bicarbonato de Sodio</li>
+                        <li>Citrato Sódico</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Comprehension Activities & Questions (in Catalan) -->
+      <section class="questions-section" aria-labelledby="questions-section-title">
+        <div class="questions-header-bar">
+          <div>
+            <h2 class="section-heading" id="questions-section-title">Observo i contesto</h2>
+            <p class="section-subnote" id="questions-mode-note">
+              Respon les preguntes següents consultant les dades de l'envàs i del prospecte.
+            </p>
+          </div>
+          <div class="progress-summary no-print">
+            <span class="progress-pill" id="progress-pill">0 / 14 respostes escrites</span>
+            <button type="button" class="btn btn-subtle" id="clear-answers-btn" onclick="resetStudentAnswers(this)">
+              <i data-lucide="eraser" aria-hidden="true"></i>
+              <span>Netejar respostes</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="questions-container"></div>
+      </section>
+
+      <footer class="worksheet-footer">
+        <span>Fitxa de comprensió lectora núm. 20 &middot; Material didàctic basat en l'envàs d'Alka-Seltzer (Bayer).</span>
+        <span id="footer-school-meta"></span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Zoom / Magnifier Modal -->
+  <div class="modal-backdrop no-print" id="zoom-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="zoom-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="modal-title" id="zoom-modal-title">Ampliació del document i lletra petita</h2>
+        <button type="button" class="btn-icon" onclick="closeZoomModal()" aria-label="Tancar finestra d'ampliació">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="zoom-filter-row">
+          <div class="zoom-segmented" role="group" aria-label="Seccions per inspeccionar">
+            <button type="button" class="zoom-step-btn active" data-zoom-filter="all" onclick="setZoomFocus('all', this)">Tot el document</button>
+            <button type="button" class="zoom-step-btn" data-zoom-filter="smallprint" onclick="setZoomFocus('smallprint', this)">Lletra petita, lot i caducitat</button>
+            <button type="button" class="zoom-step-btn" data-zoom-filter="dosis" onclick="setZoomFocus('dosis', this)">Indicacions i dosis</button>
+            <button type="button" class="zoom-step-btn" data-zoom-filter="chem" onclick="setZoomFocus('chem', this)">Composició química</button>
+          </div>
+
+          <div class="zoom-segmented" role="group" aria-label="Nivell de zoom">
+            <button type="button" class="zoom-step-btn" data-modal-zoom="100" onclick="setModalZoomLevel(100, this)">100%</button>
+            <button type="button" class="zoom-step-btn active" data-modal-zoom="135" onclick="setModalZoomLevel(135, this)">135%</button>
+            <button type="button" class="zoom-step-btn" data-modal-zoom="175" onclick="setModalZoomLevel(175, this)">175%</button>
+          </div>
+        </div>
+
+        <div class="zoom-stage">
+          <div class="zoom-canvas" id="zoom-modal-canvas"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="section-subnote">Pots desplaçar-te per dins del visor quan l'ampliació sigui del 135% o 175%.</span>
+        <button type="button" class="btn btn-primary" onclick="closeZoomModal()">Tornar a la fitxa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Teacher Configuration Modal -->
+  <div class="modal-backdrop no-print" id="teacher-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="teacher-modal-title">
+    <div class="modal-panel teacher-panel">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="teacher-modal-title">Configuració docent de la fitxa</h2>
+          <p class="section-subnote">Personalitza la capçalera, gestiona preguntes i exporta la fitxa per a l'alumnat.</p>
+        </div>
+        <button type="button" class="btn-icon" onclick="closeTeacherModal()" aria-label="Tancar configuració docent">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 1. School & Course Customization -->
+        <div class="config-card">
+          <h3 class="config-card-title">1. Personalització de la capçalera</h3>
+          <div class="form-grid-2">
+            <div class="meta-field">
+              <label class="field-label" for="cfg-school-input">Nom del centre educatiu</label>
+              <input type="text" id="cfg-school-input" class="text-input" oninput="handleTeacherHeaderEdit()" autocomplete="off">
+            </div>
+            <div class="meta-field">
+              <label class="field-label" for="cfg-course-input">Curs o nivell (ex. 5è de Primària, 2n d'ESO)</label>
+              <input type="text" id="cfg-course-input" class="text-input" oninput="handleTeacherHeaderEdit()" autocomplete="off">
+            </div>
+          </div>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="cfg-show-type-badges" onchange="handleShowBadgesChange(this.checked)">
+            <span>Mostra l'etiqueta del tipus de pregunta (Localització directa / Inferència indirecta) a l'alumnat</span>
+          </label>
+        </div>
+
+        <!-- 2. Version Selector -->
+        <div class="config-card">
+          <h3 class="config-card-title">2. Selector de versió de preguntes</h3>
+          <div class="version-radio-grid">
+            <label class="version-option" id="ver-opt-default">
+              <input type="radio" name="version-mode" value="default" onchange="setVersionMode('default')">
+              <div>
+                <strong>Per defecte</strong>
+                <div class="section-subnote">Les 14 preguntes originals (10 L + 4 I).</div>
+              </div>
+            </label>
+            <label class="version-option" id="ver-opt-manual">
+              <input type="radio" name="version-mode" value="manual" onchange="setVersionMode('manual')">
+              <div>
+                <strong>Manual</strong>
+                <div class="section-subnote">Només les preguntes noves creades pel docent.</div>
+              </div>
+            </label>
+            <label class="version-option" id="ver-opt-mix">
+              <input type="radio" name="version-mode" value="mix" onchange="setVersionMode('mix')">
+              <div>
+                <strong>Barreja</strong>
+                <div class="section-subnote">Combina les preguntes per defecte amb les manuals.</div>
+              </div>
+            </label>
+          </div>
+          <div id="mix-shuffle-row" style="display: none;">
+            <button type="button" class="btn btn-subtle" onclick="shuffleMixedQuestions()">
+              <i data-lucide="shuffle" aria-hidden="true"></i>
+              <span>Barrejar l'ordre de les preguntes</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Manual Question Addition -->
+        <div class="config-card">
+          <h3 class="config-card-title">3. Afegir una pregunta nova manualment</h3>
+          <div class="form-grid-2">
+            <div class="meta-field">
+              <label class="field-label" for="new-q-type">Tipus de pregunta</label>
+              <select id="new-q-type" class="select-input">
+                <option value="L">[L] Localització directa</option>
+                <option value="I">[I] Inferència indirecta</option>
+              </select>
+            </div>
+            <div class="meta-field">
+              <label class="field-label" for="new-q-prompt">Enunciat de la pregunta</label>
+              <input type="text" id="new-q-prompt" class="text-input" autocomplete="off">
+            </div>
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary" onclick="addSingleManualQuestion()">
+              <i data-lucide="plus" aria-hidden="true"></i>
+              <span>Afegir pregunta</span>
+            </button>
+          </div>
+          <div class="inline-feedback" id="single-add-feedback"></div>
+        </div>
+
+        <!-- 4. Bulk Syntax Importer -->
+        <div class="config-card">
+          <h3 class="config-card-title">4. Importar preguntes en bloc (sintaxi ràpida)</h3>
+          <div class="syntax-hint">
+            Escriu una pregunta per línia començant amb <span class="syntax-code">[L]</span> per a localització directa o <span class="syntax-code">[I]</span> per a inferència indirecta.<br>
+            Exemple:<br>
+            <span class="syntax-code">[L] Quants grams d'àcid cítric conté un comprimit?</span><br>
+            <span class="syntax-code">[I] Per què creus que la capsa porta el preu imprès a l'etiqueta?</span>
+          </div>
+          <div class="meta-field">
+            <label class="field-label" for="bulk-q-textarea">Llista de preguntes amb [L] o [I]</label>
+            <textarea id="bulk-q-textarea" class="textarea-input" rows="4"></textarea>
+          </div>
+          <div>
+            <button type="button" class="btn btn-outline" onclick="importBulkQuestions()">
+              <i data-lucide="list-plus" aria-hidden="true"></i>
+              <span>Importar preguntes en bloc</span>
+            </button>
+          </div>
+          <div class="inline-feedback" id="bulk-add-feedback"></div>
+        </div>
+
+        <!-- 5. Manual Questions List -->
+        <div class="config-card">
+          <h3 class="config-card-title">5. Preguntes manuals desades (<span id="manual-count-badge">0</span>)</h3>
+          <div class="manual-list" id="manual-questions-list"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+          <button type="button" class="btn btn-danger" id="reset-config-btn" onclick="resetTeacherConfig(this)">
+            Restaurar valors per defecte
+          </button>
+          <span class="inline-feedback" id="save-config-feedback"></span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button type="button" class="btn btn-outline" onclick="printFromTeacherModal()">
+            <i data-lucide="printer" aria-hidden="true"></i>
+            <span>Imprimir / Exportar a PDF</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="saveTeacherConfig()">
+            <i data-lucide="save" aria-hidden="true"></i>
+            <span>Desar configuració</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const SYMPTOM_OPTIONS = [
+      { id: `s1`, label: `Mal de cap (Dolores de cabeza)`, correct: true },
+      { id: `s2`, label: `Mala visió`, correct: false },
+      { id: `s3`, label: `Restrenyiment`, correct: false },
+      { id: `s4`, label: `Anèmia`, correct: false },
+      { id: `s5`, label: `Picor a la pell`, correct: false },
+      { id: `s6`, label: `Diarrea`, correct: false },
+      { id: `s7`, label: `Estat nerviós`, correct: false },
+      { id: `s8`, label: `Hiperacidesa gàstrica`, correct: true },
+      { id: `s9`, label: `Símptomes de refredat`, correct: true }
+    ];
+
+    const DEFAULT_QUESTIONS = [
+      {
+        id: `def-l1`,
+        type: `L`,
+        hasSymptoms: true,
+        prompt: `Segons l'envàs i el prospecte, per a quins d'aquests problemes s'ha de prendre aquest medicament? Marca les opcions correctes i escriu-ne d'altres que apareguin al document.`
+      },
+      {
+        id: `def-l2`,
+        type: `L`,
+        prompt: `Com s'ha de prendre sempre l'Alka-Seltzer i quina és la seva via d'administració?`
+      },
+      {
+        id: `def-l3`,
+        type: `L`,
+        prompt: `Quina dosi s'indica per als adults i quin és el nombre màxim de comprimits que poden prendre al dia?`
+      },
+      {
+        id: `def-l4`,
+        type: `L`,
+        prompt: `Quina indicació dona el prospecte per als infants menors de 3 anys?`
+      },
+      {
+        id: `def-l5`,
+        type: `L`,
+        prompt: `Quin és el preu de venda al públic (P.V.P.) que marca la capsa i què hi ha inclòs?`
+      },
+      {
+        id: `def-l6`,
+        type: `L`,
+        prompt: `Quina és la data de caducitat i quin és el número de lot d'aquest medicament?`
+      },
+      {
+        id: `def-l7`,
+        type: `L`,
+        prompt: `Quina empresa fabrica aquest medicament i a quin país s'elabora?`
+      },
+      {
+        id: `def-l8`,
+        type: `L`,
+        prompt: `Quants grams de bicarbonat de sodi conté cada comprimit?`
+      },
+      {
+        id: `def-l9`,
+        type: `L`,
+        prompt: `Quin ingredient apareix en menor quantitat dins de cada comprimit i quants grams n'hi ha?`
+      },
+      {
+        id: `def-l10`,
+        type: `L`,
+        prompt: `Amb quin número oficial està registrat el medicament a la DGFM?`
+      },
+      {
+        id: `def-i1`,
+        type: `I`,
+        prompt: `Un nen de 9 anys té mal de cap. Quants comprimits pot prendre al dia com a màxim? Explica com ho has calculat a partir de les instruccions.`
+      },
+      {
+        id: `def-i2`,
+        type: `I`,
+        prompt: `El dia 18 de març de 2008 et trobes malament i trobes aquesta capsa a casa. Te la podries prendre? Per què?`
+      },
+      {
+        id: `def-i3`,
+        type: `I`,
+        prompt: `Si sumes els grams dels quatre components que conté un comprimit, quin és el pes total? Per què creus que en dissoldre's en aigua els noms de les substàncies canvien?`
+      },
+      {
+        id: `def-i4`,
+        type: `I`,
+        prompt: `Per què creus que el fabricant destaca en negreta que «ALKA-SELTZER debe tomarse siempre disuelto en agua» i quins dos idiomes apareixen a l'envàs?`
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      schoolName: ``,
+      courseName: ``,
+      studentName: ``,
+      showTypeBadges: true,
+      versionMode: `default`,
+      manualQuestions: [],
+      mixOrder: [],
+      answers: {},
+      checkedSymptoms: []
+    };
+
+    function cloneState(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    let appState = cloneState(DEFAULT_STATE);
+    let modalZoomLevel = 135;
+    let modalZoomFocus = `all`;
+    let persistTimer = null;
+
+    function schedulePersist() {
+      if (persistTimer) clearTimeout(persistTimer);
+      persistTimer = setTimeout(async () => {
+        await persistNow();
+      }, 220);
+    }
+
+    async function persistNow() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(cloneState(appState));
+        }
+      } catch (err) {
+        console.warn(`No s'ha pogut desar l'estat:`, err);
+      }
+    }
+
+    async function loadInitialState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              schoolName: typeof saved.schoolName === `string` ? saved.schoolName : ``,
+              courseName: typeof saved.courseName === `string` ? saved.courseName : ``,
+              studentName: typeof saved.studentName === `string` ? saved.studentName : ``,
+              showTypeBadges: typeof saved.showTypeBadges === `boolean` ? saved.showTypeBadges : true,
+              versionMode: [`default`, `manual`, `mix`].includes(saved.versionMode) ? saved.versionMode : `default`,
+              manualQuestions: Array.isArray(saved.manualQuestions) ? saved.manualQuestions : [],
+              mixOrder: Array.isArray(saved.mixOrder) ? saved.mixOrder : [],
+              answers: saved.answers && typeof saved.answers === `object` ? saved.answers : {},
+              checkedSymptoms: Array.isArray(saved.checkedSymptoms) ? saved.checkedSymptoms : []
+            };
+          }
+        }
+      } catch (err) {
+        console.warn(`No s'ha pogut recuperar l'estat:`, err);
+      }
+    }
+
+    function getActiveQuestions() {
+      if (appState.versionMode === `manual`) {
+        return appState.manualQuestions;
+      }
+      if (appState.versionMode === `mix`) {
+        const combined = [...DEFAULT_QUESTIONS, ...appState.manualQuestions];
+        if (Array.isArray(appState.mixOrder) && appState.mixOrder.length > 0) {
+          const mapById = new Map(combined.map(q => [q.id, q]));
+          const ordered = [];
+          appState.mixOrder.forEach(id => {
+            if (mapById.has(id)) {
+              ordered.push(mapById.get(id));
+              mapById.delete(id);
+            }
+          });
+          mapById.forEach(q => ordered.push(q));
+          return ordered;
+        }
+        return combined;
+      }
+      return DEFAULT_QUESTIONS;
+    }
+
+    function renderHeaderMeta() {
+      const schoolEl = document.getElementById(`display-school-name`);
+      const courseEl = document.getElementById(`display-course-name`);
+      const studentInput = document.getElementById(`student-name-input`);
+      const versionChip = document.getElementById(`active-version-chip`);
+      const footerMeta = document.getElementById(`footer-school-meta`);
+
+      if (schoolEl) {
+        if (appState.schoolName.trim()) {
+          schoolEl.textContent = appState.schoolName.trim();
+          schoolEl.classList.remove(`is-empty`);
+        } else {
+          schoolEl.textContent = `Centre educatiu (configurable a docència)`;
+          schoolEl.classList.add(`is-empty`);
+        }
+      }
+
+      if (courseEl) {
+        if (appState.courseName.trim()) {
+          courseEl.textContent = appState.courseName.trim();
+          courseEl.classList.remove(`is-empty`);
+        } else {
+          courseEl.textContent = `Curs / Grup`;
+          courseEl.classList.add(`is-empty`);
+        }
+      }
+
+      if (studentInput && studentInput.value !== appState.studentName) {
+        studentInput.value = appState.studentName;
+      }
+
+      if (versionChip) {
+        const labels = {
+          default: `Versió: Per defecte`,
+          manual: `Versió: Manual`,
+          mix: `Versió: Barreja`
+        };
+        versionChip.textContent = labels[appState.versionMode] || labels.default;
+      }
+
+      if (footerMeta) {
+        const parts = [];
+        if (appState.schoolName.trim()) parts.push(appState.schoolName.trim());
+        if (appState.courseName.trim()) parts.push(appState.courseName.trim());
+        footerMeta.textContent = parts.join(` · `);
+      }
+    }
+
+    function createQuestionCard(q, indexNum) {
+      const card = document.createElement(`article`);
+      card.className = `question-card`;
+      card.dataset.kind = q.type;
+      const currentAns = appState.answers[q.id] || ``;
+      const hasSymptomAns = q.hasSymptoms && appState.checkedSymptoms.length > 0;
+      if (currentAns.trim().length > 0 || hasSymptomAns) {
+        card.classList.add(`has-answer`);
+      }
+
+      const top = document.createElement(`div`);
+      top.className = `question-top`;
+
+      const titleWrap = document.createElement(`div`);
+      titleWrap.className = `question-title-wrap`;
+
+      const numBadge = document.createElement(`span`);
+      numBadge.className = `q-num`;
+      numBadge.textContent = String(indexNum);
+
+      const promptEl = document.createElement(`p`);
+      promptEl.className = `q-prompt`;
+      promptEl.textContent = q.prompt;
+
+      titleWrap.appendChild(numBadge);
+      titleWrap.appendChild(promptEl);
+      top.appendChild(titleWrap);
+
+      if (appState.showTypeBadges) {
+        const typeBadge = document.createElement(`span`);
+        typeBadge.className = `q-badge`;
+        typeBadge.dataset.kind = q.type;
+        typeBadge.textContent = q.type === `L` ? `Localització directa` : `Inferència indirecta`;
+        top.appendChild(typeBadge);
+      }
+
+      card.appendChild(top);
+
+      if (q.hasSymptoms) {
+        const checklist = document.createElement(`div`);
+        checklist.className = `symptom-checklist`;
+        checklist.setAttribute(`role`, `group`);
+        checklist.setAttribute(`aria-label`, `Opcions de símptomes`);
+
+        SYMPTOM_OPTIONS.forEach(opt => {
+          const isChecked = appState.checkedSymptoms.includes(opt.id);
+          const lbl = document.createElement(`label`);
+          lbl.className = `symptom-option` + (isChecked ? ` checked` : ``);
+
+          const cb = document.createElement(`input`);
+          cb.type = `checkbox`;
+          cb.checked = isChecked;
+          cb.onchange = function () {
+            toggleSymptomOption(opt.id, cb.checked, lbl, card);
+          };
+
+          const span = document.createElement(`span`);
+          span.textContent = opt.label;
+
+          lbl.appendChild(cb);
+          lbl.appendChild(span);
+          checklist.appendChild(lbl);
+        });
+
+        card.appendChild(checklist);
+      }
+
+      const answerWrap = document.createElement(`div`);
+      answerWrap.className = `answer-field-wrap`;
+
+      const ansLabel = document.createElement(`label`);
+      ansLabel.className = `field-label`;
+      const inputId = `ans-${q.id}`;
+      ansLabel.setAttribute(`for`, inputId);
+      ansLabel.textContent = `Resposta`;
+
+      const textarea = document.createElement(`textarea`);
+      textarea.id = inputId;
+      textarea.className = `textarea-input`;
+      textarea.rows = 2;
+      textarea.value = currentAns;
+      textarea.oninput = function () {
+        handleAnswerInput(q.id, textarea.value, card, q.hasSymptoms);
+      };
+
+      answerWrap.appendChild(ansLabel);
+      answerWrap.appendChild(textarea);
+      card.appendChild(answerWrap);
+
+      return card;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      const questions = getActiveQuestions();
+
+      if (questions.length === 0) {
+        const emptyBox = document.createElement(`div`);
+        emptyBox.className = `empty-state-box`;
+
+        const h3 = document.createElement(`h3`);
+        h3.className = `config-card-title`;
+        h3.textContent = `No hi ha preguntes manuals en aquesta versió`;
+
+        const p = document.createElement(`p`);
+        p.className = `section-subnote`;
+        p.textContent = `Has seleccionat la versió Manual, però encara no has afegit cap pregunta pròpia. Obre la configuració docent (icona d'engranatge) per afegir preguntes o torna a la versió Per defecte.`;
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `btn btn-primary no-print`;
+        btn.style.width = `fit-content`;
+        btn.textContent = `Obrir configuració docent`;
+        btn.onclick = function () { openTeacherModal(); };
+
+        emptyBox.appendChild(h3);
+        emptyBox.appendChild(p);
+        emptyBox.appendChild(btn);
+        container.appendChild(emptyBox);
+        updateProgressPill();
+        return;
+      }
+
+      if (appState.versionMode === `mix` && appState.mixOrder.length > 0) {
+        const group = document.createElement(`div`);
+        group.className = `question-group`;
+        questions.forEach((q, idx) => {
+          group.appendChild(createQuestionCard(q, idx + 1));
+        });
+        container.appendChild(group);
+      } else {
+        const locQuestions = questions.filter(q => q.type === `L`);
+        const infQuestions = questions.filter(q => q.type === `I`);
+        let runningIdx = 1;
+
+        if (locQuestions.length > 0) {
+          const groupL = document.createElement(`div`);
+          groupL.className = `question-group`;
+
+          const bannerL = document.createElement(`div`);
+          bannerL.className = `group-banner`;
+          bannerL.dataset.kind = `L`;
+          bannerL.innerHTML = `<h3 class="group-title">Part 1 · Preguntes de localització directa</h3><span class="group-count">${locQuestions.length} preguntes</span>`;
+          groupL.appendChild(bannerL);
+
+          locQuestions.forEach(q => {
+            groupL.appendChild(createQuestionCard(q, runningIdx++));
+          });
+          container.appendChild(groupL);
+        }
+
+        if (infQuestions.length > 0) {
+          const groupI = document.createElement(`div`);
+          groupI.className = `question-group`;
+          groupI.style.marginTop = `var(--space-lg)`;
+
+          const bannerI = document.createElement(`div`);
+          bannerI.className = `group-banner`;
+          bannerI.dataset.kind = `I`;
+          bannerI.innerHTML = `<h3 class="group-title">Part 2 · Preguntes d'inferència indirecta</h3><span class="group-count">${infQuestions.length} preguntes</span>`;
+          groupI.appendChild(bannerI);
+
+          infQuestions.forEach(q => {
+            groupI.appendChild(createQuestionCard(q, runningIdx++));
+          });
+          container.appendChild(groupI);
+        }
+      }
+
+      updateProgressPill();
+    }
+
+    function updateProgressPill() {
+      const pill = document.getElementById(`progress-pill`);
+      if (!pill) return;
+      const questions = getActiveQuestions();
+      const total = questions.length;
+      let answered = 0;
+
+      questions.forEach(q => {
+        const txt = (appState.answers[q.id] || ``).trim();
+        const hasCheck = q.hasSymptoms && appState.checkedSymptoms.length > 0;
+        if (txt.length > 0 || hasCheck) answered++;
+      });
+
+      pill.textContent = `${answered} / ${total} respostes escrites`;
+      if (total > 0 && answered === total) {
+        pill.classList.add(`complete`);
+      } else {
+        pill.classList.remove(`complete`);
+      }
+    }
+
+    /* Student input handlers */
+    function handleStudentNameInput(val) {
+      appState.studentName = val;
+      schedulePersist();
+    }
+
+    function handleAnswerInput(qId, val, cardEl, hasSymptoms) {
+      appState.answers[qId] = val;
+      const hasCheck = hasSymptoms && appState.checkedSymptoms.length > 0;
+      if (cardEl) {
+        if (val.trim().length > 0 || hasCheck) {
+          cardEl.classList.add(`has-answer`);
+        } else {
+          cardEl.classList.remove(`has-answer`);
+        }
+      }
+      updateProgressPill();
+      schedulePersist();
+    }
+
+    function toggleSymptomOption(symId, checked, labelEl, cardEl) {
+      if (checked) {
+        if (!appState.checkedSymptoms.includes(symId)) {
+          appState.checkedSymptoms.push(symId);
+        }
+      } else {
+        appState.checkedSymptoms = appState.checkedSymptoms.filter(id => id !== symId);
+      }
+
+      if (labelEl) {
+        labelEl.classList.toggle(`checked`, checked);
+      }
+
+      if (cardEl) {
+        const txt = (appState.answers[`def-l1`] || ``).trim();
+        if (txt.length > 0 || appState.checkedSymptoms.length > 0) {
+          cardEl.classList.add(`has-answer`);
+        } else {
+          cardEl.classList.remove(`has-answer`);
+        }
+      }
+
+      updateProgressPill();
+      schedulePersist();
+    }
+
+    function resetStudentAnswers(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Clica de nou per confirmar`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `Netejar respostes`;
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Netejar respostes`;
+
+      appState.answers = {};
+      appState.checkedSymptoms = [];
+      renderQuestions();
+      persistNow();
+    }
+
+    /* Inline & Modal Zoom Controls */
+    function setInlineZoom(percent) {
+      const frame = document.getElementById(`doc-scale-frame`);
+      if (frame) {
+        frame.dataset.inlineZoom = String(percent);
+      }
+      [100, 125, 150].forEach(p => {
+        const btn = document.getElementById(`zoom-btn-${p}`);
+        if (btn) btn.classList.toggle(`active`, p === percent);
+      });
+    }
+
+    function buildZoomCanvas() {
+      const canvas = document.getElementById(`zoom-modal-canvas`);
+      if (!canvas) return;
+
+      const sourceDoc = document.getElementById(`printable-document-content`);
+      if (!sourceDoc) return;
+
+      canvas.innerHTML = ``;
+      const clone = sourceDoc.cloneNode(true);
+      clone.removeAttribute(`id`);
+
+      const pkg = clone.querySelector(`.package-showcase`);
+      const blocks = clone.querySelectorAll(`.leaflet-block`);
+
+      if (modalZoomFocus === `smallprint`) {
+        if (blocks[0]) blocks[0].style.display = `none`;
+        if (blocks[1]) blocks[1].style.display = `none`;
+        if (blocks[2]) blocks[2].style.display = `none`;
+      } else if (modalZoomFocus === `dosis`) {
+        if (pkg) pkg.style.display = `none`;
+        if (blocks[2]) blocks[2].style.display = `none`;
+      } else if (modalZoomFocus === `chem`) {
+        if (pkg) pkg.style.display = `none`;
+        if (blocks[0]) blocks[0].style.display = `none`;
+        if (blocks[1]) blocks[1].style.display = `none`;
+      }
+
+      canvas.appendChild(clone);
+      applyZoomScale();
+    }
+
+    function applyZoomScale() {
+      const canvas = document.getElementById(`zoom-modal-canvas`);
+      if (!canvas) return;
+      const factor = modalZoomLevel / 100;
+      canvas.style.transform = `scale(${factor})`;
+      canvas.style.width = `${100 / factor}%`;
+    }
+
+    function openZoomModal() {
+      const backdrop = document.getElementById(`zoom-modal-backdrop`);
+      if (!backdrop) return;
+      buildZoomCanvas();
+      backdrop.classList.add(`open`);
+    }
+
+    function closeZoomModal() {
+      const backdrop = document.getElementById(`zoom-modal-backdrop`);
+      if (backdrop) backdrop.classList.remove(`open`);
+    }
+
+    function setZoomFocus(focusKey, btn) {
+      modalZoomFocus = focusKey;
+      document.querySelectorAll(`[data-zoom-filter]`).forEach(el => {
+        el.classList.toggle(`active`, el === btn);
+      });
+      buildZoomCanvas();
+    }
+
+    function setModalZoomLevel(level, btn) {
+      modalZoomLevel = level;
+      document.querySelectorAll(`[data-modal-zoom]`).forEach(el => {
+        el.classList.toggle(`active`, el === btn);
+      });
+      applyZoomScale();
+    }
+
+    /* Teacher Modal Controls */
+    function openTeacherModal() {
+      const backdrop = document.getElementById(`teacher-modal-backdrop`);
+      if (!backdrop) return;
+      syncTeacherModalFields();
+      backdrop.classList.add(`open`);
+    }
+
+    function closeTeacherModal() {
+      const backdrop = document.getElementById(`teacher-modal-backdrop`);
+      if (backdrop) backdrop.classList.remove(`open`);
+    }
+
+    function syncTeacherModalFields() {
+      const schoolInput = document.getElementById(`cfg-school-input`);
+      const courseInput = document.getElementById(`cfg-course-input`);
+      const showBadgesCb = document.getElementById(`cfg-show-type-badges`);
+
+      if (schoolInput) schoolInput.value = appState.schoolName;
+      if (courseInput) courseInput.value = appState.courseName;
+      if (showBadgesCb) showBadgesCb.checked = appState.showTypeBadges;
+
+      const modes = [`default`, `manual`, `mix`];
+      modes.forEach(m => {
+        const card = document.getElementById(`ver-opt-${m}`);
+        const radio = card ? card.querySelector(`input[type="radio"]`) : null;
+        if (card) card.classList.toggle(`selected`, appState.versionMode === m);
+        if (radio) radio.checked = appState.versionMode === m;
+      });
+
+      const mixRow = document.getElementById(`mix-shuffle-row`);
+      if (mixRow) {
+        mixRow.style.display = appState.versionMode === `mix` ? `block` : `none`;
+      }
+
+      renderManualQuestionsManager();
+    }
+
+    function handleTeacherHeaderEdit() {
+      const schoolInput = document.getElementById(`cfg-school-input`);
+      const courseInput = document.getElementById(`cfg-course-input`);
+      if (schoolInput) appState.schoolName = schoolInput.value;
+      if (courseInput) appState.courseName = courseInput.value;
+      renderHeaderMeta();
+      schedulePersist();
+    }
+
+    function handleShowBadgesChange(checked) {
+      appState.showTypeBadges = Boolean(checked);
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function setVersionMode(mode) {
+      appState.versionMode = mode;
+      syncTeacherModalFields();
+      renderHeaderMeta();
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function shuffleMixedQuestions() {
+      const combinedIds = [...DEFAULT_QUESTIONS, ...appState.manualQuestions].map(q => q.id);
+      for (let i = combinedIds.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = combinedIds[i];
+        combinedIds[i] = combinedIds[j];
+        combinedIds[j] = tmp;
+      }
+      appState.mixOrder = combinedIds;
+      renderQuestions();
+      showInlineFeedback(`save-config-feedback`, `Ordre de la versió barreja actualitzat.`, true);
+      schedulePersist();
+    }
+
+    function showInlineFeedback(elId, message, isOk) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = message;
+      el.className = `inline-feedback visible ` + (isOk ? `ok` : `err`);
+      setTimeout(() => {
+        el.classList.remove(`visible`);
+      }, 4500);
+    }
+
+    function addSingleManualQuestion() {
+      const typeEl = document.getElementById(`new-q-type`);
+      const promptEl = document.getElementById(`new-q-prompt`);
+      if (!typeEl || !promptEl) return;
+
+      const text = promptEl.value.trim();
+      if (text.length < 4) {
+        showInlineFeedback(`single-add-feedback`, `Escriu un enunciat d'almenys 4 caràcters abans d'afegir la pregunta.`, false);
+        return;
+      }
+
+      const newId = `man-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+      appState.manualQuestions.push({
+        id: newId,
+        type: typeEl.value === `I` ? `I` : `L`,
+        prompt: text
+      });
+
+      if (appState.mixOrder.length > 0) {
+        appState.mixOrder.push(newId);
+      }
+
+      promptEl.value = ``;
+      renderManualQuestionsManager();
+      renderQuestions();
+      showInlineFeedback(`single-add-feedback`, `Pregunta afegida correctament.`, true);
+      schedulePersist();
+    }
+
+    function importBulkQuestions() {
+      const area = document.getElementById(`bulk-q-textarea`);
+      if (!area) return;
+
+      const lines = area.value.split(`\n`).map(l => l.trim()).filter(l => l.length > 0);
+      if (lines.length === 0) {
+        showInlineFeedback(`bulk-add-feedback`, `Enganxa almenys una línia amb el prefix [L] o [I].`, false);
+        return;
+      }
+
+      let added = 0;
+      let skipped = 0;
+
+      lines.forEach((line, idx) => {
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (match && match[2].trim().length > 0) {
+          const newId = `man-${Date.now()}-${idx}-${Math.floor(Math.random() * 1000)}`;
+          appState.manualQuestions.push({
+            id: newId,
+            type: match[1].toUpperCase(),
+            prompt: match[2].trim()
+          });
+          if (appState.mixOrder.length > 0) {
+            appState.mixOrder.push(newId);
+          }
+          added++;
+        } else {
+          skipped++;
+        }
+      });
+
+      if (added === 0) {
+        showInlineFeedback(`bulk-add-feedback`, `Cap línia reconeguda. Recorda iniciar cada línia amb [L] o [I] seguit de la pregunta.`, false);
+        return;
+      }
+
+      area.value = ``;
+      renderManualQuestionsManager();
+      renderQuestions();
+
+      const msg = skipped > 0
+        ? `S'han importat ${added} preguntes (${skipped} línies ignorades per manca de prefix [L] o [I]).`
+        : `S'han importat ${added} preguntes correctament.`;
+      showInlineFeedback(`bulk-add-feedback`, msg, true);
+      schedulePersist();
+    }
+
+    function deleteManualQuestion(qId) {
+      appState.manualQuestions = appState.manualQuestions.filter(q => q.id !== qId);
+      appState.mixOrder = appState.mixOrder.filter(id => id !== qId);
+      delete appState.answers[qId];
+      renderManualQuestionsManager();
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function renderManualQuestionsManager() {
+      const listEl = document.getElementById(`manual-questions-list`);
+      const countBadge = document.getElementById(`manual-count-badge`);
+      if (!listEl) return;
+
+      if (countBadge) countBadge.textContent = String(appState.manualQuestions.length);
+      listEl.innerHTML = ``;
+
+      if (appState.manualQuestions.length === 0) {
+        const empty = document.createElement(`p`);
+        empty.className = `section-subnote`;
+        empty.textContent = `Encara no has creat cap pregunta manual. Utilitza els formularis superiors per afegir-ne.`;
+        listEl.appendChild(empty);
+        return;
+      }
+
+      appState.manualQuestions.forEach(q => {
+        const row = document.createElement(`div`);
+        row.className = `manual-item`;
+
+        const textWrap = document.createElement(`div`);
+        textWrap.className = `manual-item-text`;
+
+        const badge = document.createElement(`span`);
+        badge.className = `q-badge`;
+        badge.dataset.kind = q.type;
+        badge.textContent = q.type === `L` ? `[L] Localització` : `[I] Inferència`;
+
+        const p = document.createElement(`span`);
+        p.textContent = q.prompt;
+
+        textWrap.appendChild(badge);
+        textWrap.appendChild(p);
+
+        const delBtn = document.createElement(`button`);
+        delBtn.type = `button`;
+        delBtn.className = `btn btn-subtle`;
+        delBtn.textContent = `Eliminar`;
+        delBtn.onclick = function () {
+          deleteManualQuestion(q.id);
+        };
+
+        row.appendChild(textWrap);
+        row.appendChild(delBtn);
+        listEl.appendChild(row);
+      });
+    }
+
+    async function saveTeacherConfig() {
+      handleTeacherHeaderEdit();
+      await persistNow();
+      showInlineFeedback(`save-config-feedback`, `Configuració desada correctament.`, true);
+    }
+
+    function resetTeacherConfig(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica de nou per restaurar`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Restaurar valors per defecte`;
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `Restaurar valors per defecte`;
+
+      const keptAnswers = appState.answers;
+      const keptSymptoms = appState.checkedSymptoms;
+      const keptStudent = appState.studentName;
+
+      appState = cloneState(DEFAULT_STATE);
+      appState.answers = keptAnswers;
+      appState.checkedSymptoms = keptSymptoms;
+      appState.studentName = keptStudent;
+
+      syncTeacherModalFields();
+      renderHeaderMeta();
+      renderQuestions();
+      persistNow();
+      showInlineFeedback(`save-config-feedback`, `Configuració restaurada als valors per defecte.`, true);
+    }
+
+    function printWorksheet() {
+      window.print();
+    }
+
+    function printFromTeacherModal() {
+      closeTeacherModal();
+      setTimeout(() => {
+        window.print();
+      }, 120);
+    }
+
+    /* Keyboard shortcuts (ESC closes modals) */
+    document.addEventListener(`keydown`, function (e) {
+      if (e.key === `Escape`) {
+        closeZoomModal();
+        closeTeacherModal();
+      }
+    });
+
+    /* Click outside modal panel to close */
+    function bindBackdropClose(backdropId, closeFn) {
+      const el = document.getElementById(backdropId);
+      if (!el) return;
+      el.addEventListener(`click`, function (e) {
+        if (e.target === el) closeFn();
+      });
+    }
+
+    async function initApp() {
+      await loadInitialState();
+      renderHeaderMeta();
+      renderQuestions();
+
+      bindBackdropClose(`zoom-modal-backdrop`, closeZoomModal);
+      bindBackdropClose(`teacher-modal-backdrop`, closeTeacherModal);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>Fitxa de lectura núm. 50 · La Ruta del Duero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta palette and surfaces */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-card: #fcf8f3;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders and rules */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --outline-btn: #c4b29e;
+      --primary-border-warm: #c98a6b;
+      --tertiary-border-cool: #b5d6c9;
+      --error-border: #e5b3b3;
+      --error-container: #fbecec;
+      --on-error-container: #7c1919;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #993c1c;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f5ebd9;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --positive-bg: #e1efe9;
+      --warning: #8f6524;
+      --warning-bg: #f5ebd9;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --backdrop-scrim: rgb(38 27 21 / 0.56);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+      --river-blue: #467887;
+      --river-halo: #d6e4e8;
+
+      /* Type scale (Focused interactive worksheet) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.75vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.025rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+    }
+
+    /* Hero section */
+    .hero {
+      padding-block: var(--space-md) var(--space-lg);
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .hero-deck {
+      margin: var(--space-sm) 0 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+
+    /* Defining treatment 3: Brass diamond rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-lg) var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Defining treatment 1: Riad arch KPI strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-2px);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border-warm);
+    }
+    .arch-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.35rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .arch-caption {
+      display: block;
+      margin-top: var(--space-xs);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Defining treatment 4: Badges */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border-cool);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .badge-type {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .badge-type.is-l {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border-cool);
+    }
+    .badge-type.is-i {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border-warm);
+    }
+
+    /* Main two-column workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .workspace-grid > * { min-width: 0; }
+
+    /* Document panel */
+    .doc-panel {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      margin-bottom: var(--space-md);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--rounded-full);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--outline-btn);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .btn-tertiary {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border-cool);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.8125rem;
+    }
+
+    /* Interactive Duero SVG Map */
+    .map-frame {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+    }
+    .legend-dot.is-featured {
+      background: var(--primary);
+    }
+    .legend-dot.is-stop {
+      background: var(--secondary);
+    }
+    .map-svg-wrap {
+      width: 100%;
+      min-height: 210px;
+    }
+    .map-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .map-node-btn {
+      cursor: pointer;
+    }
+    .map-node-btn:focus-visible circle {
+      stroke: var(--focus);
+      stroke-width: 3px;
+    }
+
+    /* Itinerary strip */
+    .itinerary-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .itinerary-box.is-highlighted,
+    .city-card.is-highlighted {
+      box-shadow: 0 0 0 2.5px var(--primary), var(--soft-shadow-raised);
+      background: var(--primary-container);
+    }
+    .sub-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+    }
+    .itinerary-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .stop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .stop-pill .stop-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .stop-pill.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border-warm);
+      font-weight: 600;
+      color: var(--on-primary-container);
+      cursor: pointer;
+    }
+    .stop-pill.is-endpoint {
+      border-color: var(--tertiary-border-cool);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+
+    /* Historical city text cards */
+    .city-cards {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .city-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .city-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .city-name {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .city-era {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .city-card p {
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+      line-height: 1.65;
+    }
+
+    /* Questions column */
+    .quiz-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .question-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-card {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .q-card.is-correct {
+      border-color: var(--tertiary-border-cool);
+      box-shadow: 0 0 0 1px var(--tertiary-border-cool), var(--soft-shadow);
+    }
+    .q-card.is-wrong {
+      border-color: var(--error-border);
+      box-shadow: 0 0 0 1px var(--error-border), var(--soft-shadow);
+    }
+    .q-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .q-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .q-prompt {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      line-height: 1.5;
+    }
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .opt-label:hover {
+      background: var(--surface-container);
+    }
+    .opt-label input[type="radio"] {
+      margin-top: 0.25rem;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+    }
+    .opt-label.is-selected {
+      background: var(--primary-container);
+      box-shadow: 0 0 0 1.5px var(--primary);
+    }
+    .opt-label.is-answer-right {
+      background: var(--positive-bg);
+      box-shadow: 0 0 0 1.5px var(--positive);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .opt-label.is-answer-wrong {
+      background: var(--error-container);
+      box-shadow: 0 0 0 1.5px var(--error);
+      color: var(--on-error-container);
+    }
+    .opt-letter {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: 0.1rem;
+    }
+    .q-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-feedback.is-ok {
+      background: var(--positive-bg);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border-cool);
+    }
+    .q-feedback.is-err {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border: 1px solid var(--error-border);
+    }
+    .locate-btn {
+      background: transparent;
+      border: 1px solid currentColor;
+      color: inherit;
+      border-radius: var(--rounded-full);
+      padding: 0.35rem 0.85rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .locate-btn:hover {
+      opacity: 0.85;
+    }
+
+    /* Results summary box */
+    .results-summary {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border-warm);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: none;
+    }
+    .results-summary.is-visible {
+      display: block;
+    }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .result-mini {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+    }
+    .result-mini strong {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1.6rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .result-mini span {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-sm);
+    }
+
+    /* Expanded Document Overlay ("Document principal ampliable") */
+    .doc-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .doc-modal-backdrop.is-open {
+      display: flex;
+    }
+    .doc-modal {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      max-width: 1020px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--soft-shadow-raised);
+      overflow: hidden;
+    }
+    .doc-modal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .doc-modal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .doc-modal-body {
+      padding: var(--space-xl) var(--space-lg);
+      overflow-y: auto;
+      font-size: var(--expanded-font-size, 1.05rem);
+    }
+    .btn-secondary.is-active-zoom {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .doc-modal-body.zoom-lg { --expanded-font-size: 1.2rem; }
+    .doc-modal-body.zoom-xl { --expanded-font-size: 1.38rem; }
+    .doc-modal-body .city-card p {
+      font-size: var(--expanded-font-size, 1.05rem);
+      max-width: 70ch;
+    }
+
+    /* Footer & Hidden Teacher Panel */
+    .page-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: var(--warm-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .teacher-trigger {
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      padding: 0.45rem 0.95rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .teacher-trigger:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .teacher-panel {
+      display: none;
+      margin-top: var(--space-lg);
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .teacher-panel.is-open {
+      display: block;
+    }
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .select-input,
+    .syntax-textarea {
+      width: 100%;
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.75rem;
+      font-size: 0.875rem;
+    }
+    .select-input {
+      min-height: 44px;
+      padding-right: 2rem;
+    }
+    .syntax-textarea {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      min-height: 290px;
+      resize: vertical;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+    .syntax-help {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .syntax-help code {
+      font-family: var(--font-mono);
+      background: var(--surface-container-low);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .status-msg {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      margin-top: var(--space-sm);
+      min-height: 1.25rem;
+    }
+    .status-msg.is-ok { color: var(--positive); }
+    .status-msg.is-err { color: var(--error); }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .teacher-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .kpi-grid,
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+      .doc-panel,
+      .q-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="kicker-row">
+        <span class="kicker">Fitxa de lectura núm. 50 · Comprensió lectora</span>
+        <span class="badge-emerald" id="mode-status-badge">10 [L] · 4 [I]</span>
+      </div>
+      <h1 class="title">La <em>Ruta del Duero</em></h1>
+      <p class="hero-deck">
+        Llegeix atentament l'itinerari i les ressenyes històriques de Peñafiel, Toro i San Esteban de Gormaz, i respon les qüestions de localització directa i d'inferència.
+      </p>
+      <div class="ornament-rule" aria-hidden="true">◆ Itinerari i patrimoni històric ◆</div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Resum de la fitxa">
+      <div class="arch-card">
+        <span class="arch-label">Itinerari complet</span>
+        <div class="arch-value">15</div>
+        <span class="arch-caption">De Covaleda a Zamora</span>
+      </div>
+      <div class="arch-card">
+        <span class="arch-label">Textos històrics</span>
+        <div class="arch-value">3</div>
+        <span class="arch-caption">Peñafiel · Toro · San Esteban</span>
+      </div>
+      <div class="arch-card is-featured">
+        <span class="arch-label">Progrés de resposta</span>
+        <div class="arch-value" id="kpi-progress">0 / 14</div>
+        <span class="arch-caption" id="kpi-score-caption">10 [L] · 4 [I] pendents</span>
+      </div>
+    </section>
+
+    <main class="workspace-grid">
+      <!-- DOCUMENT PRINCIPAL -->
+      <section class="doc-panel" aria-labelledby="doc-heading">
+        <div class="panel-header">
+          <div>
+            <span class="sub-kicker" style="margin-bottom: 0.15rem;">Document principal</span>
+            <h2 class="panel-title" id="doc-heading">Ruta del Duero</h2>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-expand-doc" onclick="openDocModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            Amplia el document
+          </button>
+        </div>
+
+        <div id="inline-doc-content">
+          <!-- Vector Route Map of the Duero -->
+          <div class="map-frame">
+            <div class="map-header">
+              <span class="sub-kicker" style="margin: 0;">Mapa esquemàtic del traçat fluvial</span>
+              <div class="map-legend">
+                <span class="legend-item"><span class="legend-dot is-featured"></span> Vila amb text històric</span>
+                <span class="legend-item"><span class="legend-dot is-stop"></span> Etapa de l'itinerari</span>
+              </div>
+            </div>
+            <div class="map-svg-wrap">
+              <svg viewBox="0 0 720 260" role="img" aria-label="Mapa vector de la Ruta del Duero des de Covaleda fins a Zamora amb pas per San Esteban de Gormaz, Peñafiel i Toro">
+                <rect x="0" y="0" width="720" height="260" rx="10" fill="var(--surface-card)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <!-- Subtle grid -->
+                <path d="M 0 65 L 720 65 M 0 130 L 720 130 M 0 195 L 720 195 M 180 0 L 180 260 M 360 0 L 360 260 M 540 0 L 540 260" stroke="var(--outline-variant)" stroke-width="0.6" stroke-dasharray="3 4" opacity="0.7"/>
+                <!-- Duero River Course -->
+                <path d="M 38 190 Q 95 162, 136 146 T 236 138 T 330 124 T 420 128 T 518 148 T 612 96 T 664 134" fill="none" stroke="var(--river-halo)" stroke-width="16" stroke-linecap="round"/>
+                <path d="M 38 190 Q 95 162, 136 146 T 236 138 T 330 124 T 420 128 T 518 148 T 612 96 T 664 134" fill="none" stroke="var(--river-blue)" stroke-width="3.5" stroke-linecap="round"/>
+
+                <!-- Context outer references from Ficha 50 map -->
+                <text x="646" y="42" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)" font-weight="600">Picos de Urbión</text>
+                <text x="20" y="218" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)" font-weight="600">Cap a Porto i Arribes</text>
+                <text x="48" y="156" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" fill="var(--on-surface-variant)">Miranda do Douro</text>
+
+                <!-- 15 Route Stops (east-to-west visual matching Iberia orientation: Covaleda on right/east -> Zamora on left/west) -->
+                <!-- 1 Covaleda -->
+                <g class="map-node-btn" role="button" tabindex="0" aria-label="Inici de la ruta: Covaleda" onclick="focusStop(1)" onkeydown="handleStopKey(event, 1)">
+                  <circle cx="664" cy="134" r="6" fill="var(--tertiary)" stroke="var(--surface-card)" stroke-width="2"/>
+                  <text x="664" y="155" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--tertiary)">1. Covaleda</text>
+                </g>
+                <!-- 2 Vinuesa -->
+                <circle cx="638" cy="112" r="4" fill="var(--secondary)"/>
+                <text x="638" y="100" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">2. Vinuesa</text>
+                <!-- 3 Soria -->
+                <circle cx="608" cy="96" r="4.5" fill="var(--secondary)"/>
+                <text x="608" y="83" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="var(--on-surface)">3. Soria</text>
+                <!-- 4 Almazán -->
+                <circle cx="572" cy="138" r="4" fill="var(--secondary)"/>
+                <text x="572" y="156" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">4. Almazán</text>
+                <!-- 5 El Burgo de Osma -->
+                <circle cx="526" cy="147" r="4" fill="var(--secondary)"/>
+                <text x="526" y="166" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">5. Burgo de Osma</text>
+
+                <!-- 6 San Esteban de Gormaz (FEATURED) -->
+                <g class="map-node-btn" role="button" tabindex="0" aria-label="Selecciona San Esteban de Gormaz" onclick="highlightDocTarget('text-san-esteban')" onkeydown="handleMapKey(event, 'text-san-esteban')">
+                  <circle cx="472" cy="138" r="11" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+                  <circle cx="472" cy="138" r="4.5" fill="var(--primary)"/>
+                  <text x="472" y="118" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--primary)">6. San Esteban de Gormaz</text>
+                </g>
+
+                <!-- 7 Peñaranda -->
+                <circle cx="424" cy="128" r="4" fill="var(--secondary)"/>
+                <text x="424" y="148" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">7. Peñaranda</text>
+                <!-- 8 Aranda -->
+                <circle cx="384" cy="126" r="4.5" fill="var(--secondary)"/>
+                <text x="384" y="109" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="var(--on-surface)">8. Aranda</text>
+                <!-- 9 Roa -->
+                <circle cx="348" cy="125" r="4" fill="var(--secondary)"/>
+                <text x="348" y="144" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">9. Roa</text>
+
+                <!-- 10 Peñafiel (FEATURED) -->
+                <g class="map-node-btn" role="button" tabindex="0" aria-label="Selecciona Peñafiel" onclick="highlightDocTarget('text-penafiel')" onkeydown="handleMapKey(event, 'text-penafiel')">
+                  <circle cx="308" cy="126" r="11" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+                  <circle cx="308" cy="126" r="4.5" fill="var(--primary)"/>
+                  <text x="308" y="104" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--primary)">10. Peñafiel</text>
+                </g>
+
+                <!-- 11 Valladolid -->
+                <circle cx="264" cy="134" r="4.5" fill="var(--secondary)"/>
+                <text x="264" y="155" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="var(--on-surface)">11. Valladolid</text>
+                <!-- 12 Simancas -->
+                <circle cx="230" cy="138" r="4" fill="var(--secondary)"/>
+                <text x="230" y="124" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">12. Simancas</text>
+                <!-- 13 Tordesillas -->
+                <circle cx="196" cy="140" r="4" fill="var(--secondary)"/>
+                <text x="196" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">13. Tordesillas</text>
+
+                <!-- 14 Toro (FEATURED) -->
+                <g class="map-node-btn" role="button" tabindex="0" aria-label="Selecciona Toro" onclick="highlightDocTarget('text-toro')" onkeydown="handleMapKey(event, 'text-toro')">
+                  <circle cx="154" cy="143" r="11" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+                  <circle cx="154" cy="143" r="4.5" fill="var(--primary)"/>
+                  <text x="154" y="121" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--primary)">14. Toro</text>
+                </g>
+
+                <!-- 15 Zamora -->
+                <g class="map-node-btn" role="button" tabindex="0" aria-label="Final de la ruta: Zamora" onclick="focusStop(15)" onkeydown="handleStopKey(event, 15)">
+                  <circle cx="110" cy="154" r="6" fill="var(--tertiary)" stroke="var(--surface-card)" stroke-width="2"/>
+                  <text x="110" y="176" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="var(--tertiary)">15. Zamora</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Itinerary -->
+          <div class="itinerary-box" id="doc-itinerary">
+            <h3 class="sub-kicker">Itinerari complet de la Ruta del Duero</h3>
+            <ol class="itinerary-list">
+              <li class="stop-pill is-endpoint"><span class="stop-num">01</span> Covaleda</li>
+              <li class="stop-pill"><span class="stop-num">02</span> Vinuesa</li>
+              <li class="stop-pill"><span class="stop-num">03</span> Soria</li>
+              <li class="stop-pill"><span class="stop-num">04</span> Almazán</li>
+              <li class="stop-pill"><span class="stop-num">05</span> El Burgo de Osma</li>
+              <li class="stop-pill is-featured" role="button" tabindex="0" onclick="highlightDocTarget('text-san-esteban')" onkeydown="handleMapKey(event, 'text-san-esteban')"><span class="stop-num">06</span> San Esteban de Gormaz</li>
+              <li class="stop-pill"><span class="stop-num">07</span> Peñaranda de Duero</li>
+              <li class="stop-pill"><span class="stop-num">08</span> Aranda de Duero</li>
+              <li class="stop-pill"><span class="stop-num">09</span> Roa de Duero</li>
+              <li class="stop-pill is-featured" role="button" tabindex="0" onclick="highlightDocTarget('text-penafiel')" onkeydown="handleMapKey(event, 'text-penafiel')"><span class="stop-num">10</span> Peñafiel</li>
+              <li class="stop-pill"><span class="stop-num">11</span> Valladolid</li>
+              <li class="stop-pill"><span class="stop-num">12</span> Simancas</li>
+              <li class="stop-pill"><span class="stop-num">13</span> Tordesillas</li>
+              <li class="stop-pill is-featured" role="button" tabindex="0" onclick="highlightDocTarget('text-toro')" onkeydown="handleMapKey(event, 'text-toro')"><span class="stop-num">14</span> Toro</li>
+              <li class="stop-pill is-endpoint"><span class="stop-num">15</span> Zamora</li>
+            </ol>
+          </div>
+
+          <!-- Historical Texts -->
+          <div class="city-cards">
+            <article class="city-card" id="text-penafiel">
+              <div class="city-card-head">
+                <h3 class="city-name">Peñafiel</h3>
+                <span class="city-era">Segles X – XVII</span>
+              </div>
+              <p>
+                La vila de Peñafiel s'estén a l'empara d'aquest castell de planta allargada i estreta, que sembla un vaixell airosament enlairat. Fundat al segle X per Ruy Laínez, fill del comte castellà Laín Calvo, el castell va caure després en poder d'Almansor. Va ser conquerit el 1013 pel comte Sancho García, que el va reconstruir i el va qualificar de «peña fiel» (penya fidel). Al segle XVII, el rei Felip III el va cedir al duc d'Osuna concedint-li alhora el títol de marquès de Peñafiel.
+              </p>
+            </article>
+
+            <article class="city-card" id="text-toro">
+              <div class="city-card-head">
+                <h3 class="city-name">Toro</h3>
+                <span class="city-era">Època preromana · s. IX – XVI</span>
+              </div>
+              <p>
+                Com passa en moltes altres localitats zamoranes, els orígens de Toro es remunten a l'època preromana. Repoblada per l'infant D. García, fill d'Alfons III, a finals del segle IX, la ciutat va destacar sobremanera durant els segles XII al XVI. Va ser seu reial, lloc de reunió de Corts i bressol de reis.
+              </p>
+            </article>
+
+            <article class="city-card" id="text-san-esteban">
+              <div class="city-card-head">
+                <h3 class="city-name">San Esteban de Gormaz</h3>
+                <span class="city-era">915 – Segle XV</span>
+              </div>
+              <p>
+                A l'època medieval, amb la Reconquesta, comença la seva rellevància històrica. La seva situació de plaça forta fronterera a la línia defensiva del Duero va fer que fos conquerida alternativament per musulmans i cristians. Cal destacar la repoblació de Fernán González el 915 i la conquesta definitiva al segle XI. Tanmateix, la prosperitat de la vila de San Esteban de Gormaz començarà després de la conquesta de Toledo el 1085.
+              </p>
+              <p>
+                Esmentada al <em>Cantar de Mío Cid</em>, arriba a la seva màxima esplendor al segle XIII. Serà al XV quan comenci una lenta però progressiva decadència.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- QÜESTIONARI -->
+      <section class="quiz-panel" aria-labelledby="quiz-heading">
+        <div class="quiz-toolbar">
+          <div style="flex: 1; min-width: 200px;">
+            <span class="sub-kicker" style="margin-bottom: 0.15rem;">Activitat de comprensió</span>
+            <h2 class="panel-title" id="quiz-heading" style="font-size: 1.4rem;">Preguntes sobre la fitxa</h2>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+          <div id="quiz-filter-indicator" class="badge-emerald">14 preguntes</div>
+        </div>
+
+        <div class="results-summary" id="results-summary" aria-live="polite">
+          <h3 class="panel-title" style="font-size: 1.35rem;">Resultat de la fitxa</h3>
+          <p id="results-verdict" style="margin: 0.35rem 0 0; color: var(--on-primary-container);"></p>
+          <div class="results-grid">
+            <div class="result-mini">
+              <strong id="res-total">0 / 14</strong>
+              <span>Puntuació total</span>
+            </div>
+            <div class="result-mini">
+              <strong id="res-l">0 / 10</strong>
+              <span>Localització [L]</span>
+            </div>
+            <div class="result-mini">
+              <strong id="res-i">0 / 4</strong>
+              <span>Inferència [I]</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-list" id="question-list"></div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary" id="btn-grade" onclick="gradeQuiz()">
+            Comprova les respostes
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-reset" onclick="handleResetClick(this)">
+            Reinicia la fitxa
+          </button>
+          <button type="button" class="btn btn-tertiary" id="btn-export" onclick="exportSummary()">
+            Descarrega resum (.txt)
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Adaptació interactiva en català · Fitxa de lectura núm. 50 (Ruta del Duero).</span>
+      <button type="button" class="teacher-trigger" id="btn-toggle-teacher" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Configuració docent [L] / [I]
+      </button>
+    </footer>
+
+    <!-- PANELL DE CONFIGURACIÓ DOCENT AMAGAT -->
+    <section class="teacher-panel" id="teacher-panel" aria-labelledby="teacher-heading">
+      <div class="panel-header" style="margin-bottom: var(--space-sm);">
+        <div>
+          <span class="sub-kicker" style="margin-bottom: 0.15rem;">Àrea reservada al professorat</span>
+          <h2 class="panel-title" id="teacher-heading" style="font-size: 1.45rem;">Panell de configuració docent · Sintaxi [L] / [I]</h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleTeacherPanel()">Amaga el panell</button>
+      </div>
+
+      <div class="teacher-grid">
+        <div>
+          <div class="field-group">
+            <label class="checkbox-row" for="cfg-show-tags">
+              <input type="checkbox" id="cfg-show-tags" checked onchange="updateTeacherConfig()">
+              Mostra les etiquetes [L] i [I] a l'alumnat
+            </label>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="cfg-correction-mode">Mode de correcció</label>
+            <select id="cfg-correction-mode" class="select-input" onchange="updateTeacherConfig()">
+              <option value="submit">Correcció final en prémer «Comprova»</option>
+              <option value="instant">Correcció immediata en seleccionar opció</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="cfg-filter-type">Bloc de preguntes actiu</label>
+            <select id="cfg-filter-type" class="select-input" onchange="updateTeacherConfig()">
+              <option value="ALL">Totes les preguntes (10 [L] + 4 [I])</option>
+              <option value="L">Només localització directa [L]</option>
+              <option value="I">Només inferència indirecta [I]</option>
+            </select>
+          </div>
+
+          <div class="syntax-help">
+            <strong>Guia de la sintaxi [L] / [I]:</strong><br>
+            Cada pregunta comença amb <code>[L]</code> (localització directa) o <code>[I]</code> (inferència indirecta).<br>
+            Escriu les opcions a sota: marca la correcta amb <code>*</code> i les altres amb <code>-</code>.<br>
+            Opcionalment, afegeix una línia amb <code>&gt;</code> per a la retroacció i <code>@clau</code> (<code>@itinerari</code>, <code>@penafiel</code>, <code>@toro</code>, <code>@sanesteban</code>) per vincular el document.
+          </div>
+
+          <div id="parser-live-summary" class="badge-emerald">10 [L] · 4 [I] detectades</div>
+        </div>
+
+        <div>
+          <div class="field-group">
+            <label class="field-label" for="teacher-syntax-editor">Banc de preguntes en sintaxi [L] / [I]</label>
+            <textarea id="teacher-syntax-editor" class="syntax-textarea" oninput="previewSyntaxCount()"></textarea>
+          </div>
+          <div class="quiz-actions" style="padding-top: 0;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="applySyntaxEditor()">Aplica els canvis a la fitxa</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="restoreDefaultQuestions(this)">Restaura 10 [L] + 4 [I] originals</button>
+          </div>
+          <div class="status-msg" id="teacher-status-msg" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL / VISTA AMPLIADA DEL DOCUMENT PRINCIPAL -->
+  <div class="doc-modal-backdrop" id="doc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-doc-title">
+    <div class="doc-modal">
+      <div class="doc-modal-bar">
+        <div>
+          <span class="sub-kicker" style="margin-bottom: 0.1rem;">Lectura ampliada</span>
+          <h2 class="panel-title" id="modal-doc-title" style="font-size: 1.4rem;">Ruta del Duero — Document complet</h2>
+        </div>
+        <div class="doc-modal-controls">
+          <button type="button" class="btn btn-secondary btn-sm is-active-zoom" id="zoom-btn-normal" onclick="setModalZoom('normal')">Text normal</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="zoom-btn-lg" onclick="setModalZoom('lg')">Text gran</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="zoom-btn-xl" onclick="setModalZoom('xl')">Text molt gran</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-close-modal" onclick="closeDocModal()">Tanca la vista ampliada</button>
+        </div>
+      </div>
+      <div class="doc-modal-body" id="doc-modal-body"></div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DEFAULT_SYNTAX_SOURCE = `[L] Com s'anomena la ruta i quines dues localitats en marquen l'inici i el final?
+* Ruta del Duero; comença a Covaleda i acaba a Zamora.
+- Ruta de Castella; comença a Soria i acaba a Valladolid.
+- Ruta del Duero; comença a Miranda do Douro i acaba a Porto.
+- Ruta de l'Ebre; comença a Vinuesa i acaba a Tordesillas.
+> L'itinerari encapçalat per «Ruta del Duero» comença a Covaleda (etapa 1) i acaba a Zamora (etapa 15).
+@itinerari
+
+[L] Quines són les tres poblacions de les quals el document ofereix un text històric detallat?
+- Soria, Valladolid i Zamora.
+* Peñafiel, Toro i San Esteban de Gormaz.
+- Aranda de Duero, Tordesillas i Almazán.
+- El Burgo de Osma, Simancas i Peñaranda de Duero.
+> Els tres apartats històrics del document corresponen a Peñafiel, Toro i San Esteban de Gormaz.
+@penafiel
+
+[L] Quina ciutat va destacar especialment durant els segles XII al XVI i va ser seu reial, lloc de reunió de Corts i bressol de reis?
+- Peñafiel.
+- San Esteban de Gormaz.
+* Toro.
+- Zamora.
+> El text sobre Toro indica literalment que va destacar sobremanera durant els segles XII al XVI i que va ser seu reial, lloc de reunió de Corts i bressol de reis.
+@toro
+
+[L] Amb quin mitjà de transport compara el text la planta allargada i estreta del castell de Peñafiel?
+- Amb un pont de pedra sobre el riu.
+* Amb un vaixell airosament enlairat.
+- Amb una torre de guaita fronterera.
+- Amb una caravana medieval.
+> La primera frase sobre Peñafiel descriu la planta allargada i estreta del castell tot dient que «sembla un vaixell airosament enlairat».
+@penafiel
+
+[L] Qui va fundar el castell de Peñafiel al segle X i qui el va conquerir i reconstruir l'any 1013?
+- El va fundar Almansor i el va reconstruir Felip III.
+* El va fundar Ruy Laínez, fill de Laín Calvo, i el va conquerir i reconstruir el comte Sancho García.
+- El va fundar Laín Calvo i el va conquerir Fernán González.
+- El va fundar l'infant D. García i el va reconstruir el duc d'Osuna.
+> El text assenyala que Ruy Laínez va fundar el castell al segle X i que el comte Sancho García el va conquerir i reconstruir el 1013.
+@penafiel
+
+[L] Quin títol va concedir el rei Felip III al duc d'Osuna quan li va cedir el castell de Peñafiel al segle XVII?
+- Comte de Peñafiel.
+- Senyor del Duero.
+* Marquès de Peñafiel.
+- Baró de Gormaz.
+> Al segle XVII, Felip III va cedir el castell al duc d'Osuna concedint-li alhora el títol de marquès de Peñafiel.
+@penafiel
+
+[L] A quina època es remunten els orígens de Toro i qui la va repoblar a finals del segle IX?
+- A l'època romana, repoblada pel comte Sancho García.
+* A l'època preromana, repoblada per l'infant D. García, fill d'Alfons III.
+- A l'època medieval, repoblada per Fernán González.
+- A l'època visigoda, repoblada per Ruy Laínez.
+> El text sobre Toro situa els seus orígens a l'època preromana i n'atribueix la repoblació a l'infant D. García, fill d'Alfons III, a finals del segle IX.
+@toro
+
+[L] En quin any va ser repoblada San Esteban de Gormaz per Fernán González i arran de quin fet va començar la seva prosperitat?
+- El 1013, després de la reconstrucció de Peñafiel.
+* El 915, i la seva prosperitat va començar després de la conquesta de Toledo el 1085.
+- El 1085, i la seva prosperitat va començar al segle XV.
+- Al segle IX, i la seva prosperitat va començar amb la repoblació de Toro.
+> El text destaca la repoblació de Fernán González el 915 i precisa que la prosperitat començarà després de la conquesta de Toledo el 1085.
+@sanesteban
+
+[L] En quina obra literària medieval apareix esmentada San Esteban de Gormaz?
+- Al Llibre de bon amor.
+* Al Cantar de Mío Cid.
+- A les Coples de Jorge Manrique.
+- A la Crònica General d'Alfons X.
+> El darrer paràgraf de San Esteban de Gormaz indica que la vila és «esmentada al Cantar de Mío Cid».
+@sanesteban
+
+[L] En quin segle va arribar a la màxima esplendor San Esteban de Gormaz i en quin segle va començar la seva decadència?
+- Màxima esplendor al segle XI i decadència al segle XIII.
+* Màxima esplendor al segle XIII i decadència al segle XV.
+- Màxima esplendor al segle XII i decadència al segle XVI.
+- Màxima esplendor al segle XV i decadència al segle XVII.
+> El text afirma que arriba a la seva màxima esplendor al segle XIII i que serà al XV quan comenci una lenta però progressiva decadència.
+@sanesteban
+
+[I] Si un viatger segueix l'itinerari del document en l'ordre exacte en què apareix escrit, en quin ordre visitarà les tres localitats històriques descrites?
+- Primer Peñafiel, després Toro i finalment San Esteban de Gormaz.
+* Primer San Esteban de Gormaz, després Peñafiel i finalment Toro.
+- Primer Toro, després San Esteban de Gormaz i finalment Peñafiel.
+- Primer Peñafiel, després San Esteban de Gormaz i finalment Toro.
+> A la llista de l'itinerari, San Esteban de Gormaz ocupa la 6a posició, Peñafiel la 10a i Toro la 14a.
+@itinerari
+
+[I] Per què es dedueix que San Esteban de Gormaz va ser conquerida «alternativament per musulmans i cristians» durant la Reconquesta?
+- Perquè no tenia muralles ni defenses naturals per resistir cap setge.
+* Perquè la seva posició de plaça forta fronterera a la línia defensiva del Duero la situava just al límit en disputa entre tots dos bàndols.
+- Perquè els seus habitants canviaven voluntàriament de bàndol cada hivern.
+- Perquè el rei Felip III la va cedir temporalment al duc d'Osuna.
+> El text connecta aquests canvis de domini amb la seva condició de «plaça forta fronterera a la línia defensiva del Duero» en plena Reconquesta.
+@sanesteban
+
+[I] Comparant els textos de Toro i San Esteban de Gormaz, quin contrast històric es produeix durant el segle XV?
+- Totes dues ciutats van començar al segle XV un període de decadència simultània.
+* Mentre San Esteban de Gormaz iniciava la seva decadència al segle XV, Toro encara es trobava en ple període de màxim protagonisme (segles XII al XVI).
+- Cap de les dues ciutats havia estat encara repoblada al segle XV.
+- Al segle XV, Toro va perdre la condició de seu reial en favor de San Esteban de Gormaz.
+> Toro va destacar especialment dels segles XII al XVI, de manera que al segle XV vivia una etapa d'auge, just quan San Esteban de Gormaz començava a decaure.
+@toro
+
+[I] Quin sentit té el nom de «peña fiel» (penya fidel) que el comte Sancho García va donar a Peñafiel després de reconquerir-la i reconstruir-la?
+- Indica que el penyal estava situat en una plana sense valor militar.
+* Ressalta la fortalesa i la lleialtat defensiva d'un turó fortificat que, un cop recuperat a Almansor, havia de mantenir-se fidel i inexpugnable.
+- Fa referència a una promesa comercial entre pescadors de Zamora i Soria.
+- Expressa que el castell va ser construït únicament amb fusta de pi.
+> En un context bèl·lic de reconquesta i reconstrucció d'un castell pres a Almansor, qualificar la roca de «penya fidel» en destaca el valor defensiu i la lleialtat al nou domini cristià.
+@penafiel`;
+
+    let appState = {
+      syntaxSource: DEFAULT_SYNTAX_SOURCE,
+      questions: [],
+      answers: {},
+      graded: false,
+      teacherOpen: false,
+      config: {
+        showTags: true,
+        correctionMode: `submit`,
+        filterType: `ALL`
+      }
+    };
+
+    const TARGET_MAP = {
+      itinerari: `doc-itinerary`,
+      penafiel: `text-penafiel`,
+      toro: `text-toro`,
+      sanesteban: `text-san-esteban`
+    };
+
+    function parseSyntaxQuestions(rawText) {
+      const blocks = String(rawText || ``)
+        .trim()
+        .split(/\n\s*\n+/)
+        .map(function (b) { return b.trim(); })
+        .filter(Boolean);
+
+      const parsed = [];
+      const errors = [];
+
+      blocks.forEach(function (block, idx) {
+        const lines = block.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        if (lines.length === 0) return;
+
+        const header = lines[0];
+        const match = header.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) {
+          errors.push(`Bloc ${idx + 1}: falta l'etiqueta inicial [L] o [I].`);
+          return;
+        }
+
+        const type = match[1].toUpperCase();
+        const prompt = match[2].trim();
+        const options = [];
+        let correctIndex = -1;
+        let explanation = ``;
+        let targetKey = `itinerari`;
+
+        for (let i = 1; i < lines.length; i++) {
+          const line = lines[i];
+          if (line.startsWith(`*`)) {
+            if (correctIndex === -1) correctIndex = options.length;
+            options.push(line.slice(1).trim());
+          } else if (line.startsWith(`-`)) {
+            options.push(line.slice(1).trim());
+          } else if (line.startsWith(`>`)) {
+            explanation = line.slice(1).trim();
+          } else if (line.startsWith(`@`)) {
+            const key = line.slice(1).trim().toLowerCase();
+            if (TARGET_MAP[key]) targetKey = key;
+          }
+        }
+
+        if (options.length < 2) {
+          errors.push(`Pregunta ${idx + 1}: calen almenys 2 opcions (* o -).`);
+          return;
+        }
+        if (correctIndex === -1) {
+          errors.push(`Pregunta ${idx + 1}: falta marcar la resposta correcta amb *.`);
+          return;
+        }
+
+        parsed.push({
+          id: `q_${idx + 1}`,
+          num: idx + 1,
+          type: type,
+          prompt: prompt,
+          options: options,
+          correctIndex: correctIndex,
+          explanation: explanation || `Consulta el document principal per verificar aquesta resposta.`,
+          targetKey: targetKey
+        });
+      });
+
+      return { questions: parsed, errors: errors };
+    }
+
+    function getVisibleQuestions() {
+      const filter = appState.config.filterType || `ALL`;
+      if (filter === `ALL`) return appState.questions;
+      return appState.questions.filter(function (q) { return q.type === filter; });
+    }
+
+    function renderQuestions() {
+      const listEl = document.getElementById(`question-list`);
+      if (!listEl) return;
+
+      const visible = getVisibleQuestions();
+      const showTags = Boolean(appState.config.showTags);
+      const isInstant = appState.config.correctionMode === `instant`;
+
+      const filterBadge = document.getElementById(`quiz-filter-indicator`);
+      if (filterBadge) {
+        const lCount = visible.filter(function (q) { return q.type === `L`; }).length;
+        const iCount = visible.filter(function (q) { return q.type === `I`; }).length;
+        if (showTags) {
+          filterBadge.textContent = `${visible.length} preguntes (${lCount} [L] · ${iCount} [I])`;
+        } else {
+          filterBadge.textContent = `${visible.length} preguntes`;
+        }
+      }
+
+      const modeBadge = document.getElementById(`mode-status-badge`);
+      if (modeBadge) {
+        const allL = appState.questions.filter(function (q) { return q.type === `L`; }).length;
+        const allI = appState.questions.filter(function (q) { return q.type === `I`; }).length;
+        modeBadge.textContent = showTags ? `${allL} [L] · ${allI} [I]` : `${appState.questions.length} preguntes`;
+      }
+
+      if (visible.length === 0) {
+        listEl.innerHTML = `<div class="q-card"><p class="q-prompt">No hi ha preguntes disponibles amb el filtre actual. Obre la configuració docent per ajustar el filtre o el banc de preguntes.</p></div>`;
+        updateProgressUI();
+        return;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`, `E`, `F`];
+      let html = ``;
+
+      visible.forEach(function (q, vIdx) {
+        const chosen = appState.answers[q.id];
+        const hasChosen = typeof chosen === `number`;
+        const showEval = appState.graded || (isInstant && hasChosen);
+        const isCorrect = hasChosen && chosen === q.correctIndex;
+
+        let cardCls = `q-card`;
+        if (showEval && hasChosen) {
+          cardCls += isCorrect ? ` is-correct` : ` is-wrong`;
+        } else if (showEval && !hasChosen) {
+          cardCls += ` is-wrong`;
+        }
+
+        let badgeHtml = ``;
+        if (showTags) {
+          const badgeCls = q.type === `L` ? `badge-type is-l` : `badge-type is-i`;
+          const badgeLabel = q.type === `L` ? `[L] Localització directa` : `[I] Inferència indirecta`;
+          badgeHtml = `<span class="${badgeCls}">${badgeLabel}</span>`;
+        }
+
+        let optionsHtml = ``;
+        q.options.forEach(function (optText, optIdx) {
+          const isSelected = chosen === optIdx;
+          let optCls = `opt-label`;
+          if (showEval) {
+            if (optIdx === q.correctIndex) {
+              optCls += ` is-answer-right`;
+            } else if (isSelected && optIdx !== q.correctIndex) {
+              optCls += ` is-answer-wrong`;
+            }
+          } else if (isSelected) {
+            optCls += ` is-selected`;
+          }
+
+          const checkedAttr = isSelected ? `checked` : ``;
+          const radioId = `${q.id}_opt_${optIdx}`;
+
+          optionsHtml += `
+            <label class="${optCls}" for="${radioId}">
+              <input type="radio" id="${radioId}" name="${q.id}" value="${optIdx}" ${checkedAttr} onchange="selectAnswer('${q.id}', ${optIdx})">
+              <span class="opt-letter">${letters[optIdx] || optIdx + 1}.</span>
+              <span>${escapeHtml(optText)}</span>
+            </label>
+          `;
+        });
+
+        let feedbackHtml = ``;
+        if (showEval) {
+          const fbCls = isCorrect ? `q-feedback is-ok` : `q-feedback is-err`;
+          const leadText = !hasChosen
+            ? `Sense resposta. ${escapeHtml(q.explanation)}`
+            : isCorrect
+              ? `Correcte! ${escapeHtml(q.explanation)}`
+              : `Revisa-ho. ${escapeHtml(q.explanation)}`;
+
+          feedbackHtml = `
+            <div class="${fbCls}">
+              <span>${leadText}</span>
+              <button type="button" class="locate-btn" onclick="highlightDocTarget('${TARGET_MAP[q.targetKey] || `doc-itinerary`}')">
+                Localitza al text
+              </button>
+            </div>
+          `;
+        }
+
+        const displayNum = String(vIdx + 1).padStart(2, `0`);
+        html += `
+          <article class="${cardCls}" id="card_${q.id}">
+            <div class="q-top">
+              <span class="q-num">Pregunta ${displayNum}</span>
+              ${badgeHtml}
+            </div>
+            <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+            <div class="options-grid" role="radiogroup" aria-label="Opcions per a la pregunta ${displayNum}">
+              ${optionsHtml}
+            </div>
+            ${feedbackHtml}
+          </article>
+        `;
+      });
+
+      listEl.innerHTML = html;
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const visible = getVisibleQuestions();
+      const total = visible.length;
+      let answeredCount = 0;
+      let correctTotal = 0;
+      let lTotal = 0;
+      let lCorrect = 0;
+      let iTotal = 0;
+      let iCorrect = 0;
+
+      visible.forEach(function (q) {
+        if (q.type === `L`) lTotal++;
+        if (q.type === `I`) iTotal++;
+
+        const chosen = appState.answers[q.id];
+        if (typeof chosen === `number`) {
+          answeredCount++;
+          if (chosen === q.correctIndex) {
+            correctTotal++;
+            if (q.type === `L`) lCorrect++;
+            if (q.type === `I`) iCorrect++;
+          }
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      const fillEl = document.getElementById(`progress-fill`);
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      const kpiProg = document.getElementById(`kpi-progress`);
+      const kpiCap = document.getElementById(`kpi-score-caption`);
+      if (kpiProg) kpiProg.textContent = `${answeredCount} / ${total}`;
+
+      const showBreakdown = appState.graded || (appState.config.correctionMode === `instant` && answeredCount > 0);
+      if (kpiCap) {
+        if (showBreakdown) {
+          kpiCap.textContent = `Encerts: ${correctTotal} / ${total} (${lCorrect}/${lTotal} [L] · ${iCorrect}/${iTotal} [I])`;
+        } else {
+          kpiCap.textContent = `${lTotal} [L] · ${iTotal} [I] en curs`;
+        }
+      }
+
+      const summaryEl = document.getElementById(`results-summary`);
+      if (summaryEl) {
+        if (appState.graded) {
+          summaryEl.classList.add(`is-visible`);
+          const resTotal = document.getElementById(`res-total`);
+          const resL = document.getElementById(`res-l`);
+          const resI = document.getElementById(`res-i`);
+          const verdict = document.getElementById(`results-verdict`);
+
+          if (resTotal) resTotal.textContent = `${correctTotal} / ${total}`;
+          if (resL) resL.textContent = `${lCorrect} / ${lTotal}`;
+          if (resI) resI.textContent = `${iCorrect} / ${iTotal}`;
+
+          if (verdict) {
+            const ratio = total > 0 ? correctTotal / total : 0;
+            if (ratio >= 0.85) {
+              verdict.textContent = `Excel·lent comprensió lectora tant en la localització de dades com en les inferències històriques.`;
+            } else if (ratio >= 0.6) {
+              verdict.textContent = `Bon resultat general. Pots prémer «Localitza al text» en les preguntes fallades per repassar-ne el fragment.`;
+            } else {
+              verdict.textContent = `Convé rellegir amb calma l'itinerari i els tres textos històrics en la vista ampliada del document.`;
+            }
+          }
+        } else {
+          summaryEl.classList.remove(`is-visible`);
+        }
+      }
+    }
+
+    async function selectAnswer(qId, optIdx) {
+      appState.answers[qId] = Number(optIdx);
+      renderQuestions();
+      await persistState();
+    }
+
+    async function gradeQuiz() {
+      appState.graded = true;
+      renderQuestions();
+      const summaryEl = document.getElementById(`results-summary`);
+      if (summaryEl) {
+        summaryEl.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+      await persistState();
+    }
+
+    async function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma el reinici`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reinicia la fitxa`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reinicia la fitxa`;
+      appState.answers = {};
+      appState.graded = false;
+      renderQuestions();
+      await persistState();
+    }
+
+    function highlightDocTarget(elementId) {
+      const backdrop = document.getElementById(`doc-modal-backdrop`);
+      const modalOpen = backdrop && backdrop.classList.contains(`is-open`);
+      const ids = [`doc-itinerary`, `text-penafiel`, `text-toro`, `text-san-esteban`];
+
+      ids.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove(`is-highlighted`);
+        const modalEl = document.getElementById(`modal_${id}`);
+        if (modalEl) modalEl.classList.remove(`is-highlighted`);
+      });
+
+      const targetId = modalOpen ? `modal_${elementId}` : elementId;
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.classList.add(`is-highlighted`);
+        target.scrollIntoView({ behavior: `smooth`, block: `center` });
+        setTimeout(function () {
+          target.classList.remove(`is-highlighted`);
+        }, 3000);
+      }
+    }
+
+    function focusStop(num) {
+      if (num === 1 || num === 15) {
+        highlightDocTarget(`doc-itinerary`);
+      }
+    }
+
+    function handleStopKey(event, num) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        focusStop(num);
+      }
+    }
+
+    function handleMapKey(event, targetId) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        highlightDocTarget(targetId);
+      }
+    }
+
+    function openDocModal() {
+      const backdrop = document.getElementById(`doc-modal-backdrop`);
+      const modalBody = document.getElementById(`doc-modal-body`);
+      const sourceContent = document.getElementById(`inline-doc-content`);
+      if (!backdrop || !modalBody || !sourceContent) return;
+
+      const clone = sourceContent.cloneNode(true);
+      clone.querySelectorAll(`[id]`).forEach(function (node) {
+        node.id = `modal_${node.id}`;
+      });
+      modalBody.innerHTML = ``;
+      while (clone.firstChild) {
+        modalBody.appendChild(clone.firstChild);
+      }
+
+      backdrop.classList.add(`is-open`);
+      const closeBtn = document.getElementById(`btn-close-modal`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeDocModal() {
+      const backdrop = document.getElementById(`doc-modal-backdrop`);
+      const modalBody = document.getElementById(`doc-modal-body`);
+      if (backdrop) backdrop.classList.remove(`is-open`);
+      if (modalBody) modalBody.innerHTML = ``;
+      const expandBtn = document.getElementById(`btn-expand-doc`);
+      if (expandBtn) expandBtn.focus();
+    }
+
+    function setModalZoom(size) {
+      const modalBody = document.getElementById(`doc-modal-body`);
+      if (!modalBody) return;
+      modalBody.classList.remove(`zoom-lg`, `zoom-xl`);
+      if (size === `lg`) modalBody.classList.add(`zoom-lg`);
+      if (size === `xl`) modalBody.classList.add(`zoom-xl`);
+
+      [`normal`, `lg`, `xl`].forEach(function (key) {
+        const btn = document.getElementById(`zoom-btn-${key}`);
+        if (btn) {
+          btn.classList.toggle(`is-active-zoom`, key === size);
+        }
+      });
+    }
+
+    async function toggleTeacherPanel() {
+      appState.teacherOpen = !appState.teacherOpen;
+      syncTeacherPanelUI();
+      await persistState();
+    }
+
+    function syncTeacherPanelUI() {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (panel) {
+        if (appState.teacherOpen) {
+          panel.classList.add(`is-open`);
+        } else {
+          panel.classList.remove(`is-open`);
+        }
+      }
+      if (btn) {
+        btn.setAttribute(`aria-expanded`, appState.teacherOpen ? `true` : `false`);
+      }
+    }
+
+    function previewSyntaxCount() {
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      const badge = document.getElementById(`parser-live-summary`);
+      if (!editor || !badge) return;
+      const result = parseSyntaxQuestions(editor.value);
+      const lCount = result.questions.filter(function (q) { return q.type === `L`; }).length;
+      const iCount = result.questions.filter(function (q) { return q.type === `I`; }).length;
+      if (result.errors.length > 0) {
+        badge.textContent = `${lCount} [L] · ${iCount} [I] · ${result.errors.length} avís(os)`;
+      } else {
+        badge.textContent = `${lCount} [L] · ${iCount} [I] detectades`;
+      }
+    }
+
+    async function updateTeacherConfig() {
+      const showTagsEl = document.getElementById(`cfg-show-tags`);
+      const corrEl = document.getElementById(`cfg-correction-mode`);
+      const filterEl = document.getElementById(`cfg-filter-type`);
+
+      if (showTagsEl) appState.config.showTags = showTagsEl.checked;
+      if (corrEl) appState.config.correctionMode = corrEl.value;
+      if (filterEl) appState.config.filterType = filterEl.value;
+
+      renderQuestions();
+      await persistState();
+    }
+
+    async function applySyntaxEditor() {
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      const msgEl = document.getElementById(`teacher-status-msg`);
+      if (!editor || !msgEl) return;
+
+      const parsed = parseSyntaxQuestions(editor.value);
+      if (parsed.errors.length > 0) {
+        msgEl.className = `status-msg is-err`;
+        msgEl.textContent = parsed.errors[0];
+        return;
+      }
+      if (parsed.questions.length === 0) {
+        msgEl.className = `status-msg is-err`;
+        msgEl.textContent = `No s'ha detectat cap pregunta vàlida. Revisa la sintaxi [L] / [I].`;
+        return;
+      }
+
+      appState.syntaxSource = editor.value;
+      appState.questions = parsed.questions;
+      appState.answers = {};
+      appState.graded = false;
+      renderQuestions();
+      previewSyntaxCount();
+
+      const lCount = parsed.questions.filter(function (q) { return q.type === `L`; }).length;
+      const iCount = parsed.questions.filter(function (q) { return q.type === `I`; }).length;
+      msgEl.className = `status-msg is-ok`;
+      msgEl.textContent = `Fitxa actualitzada correctament: ${lCount} [L] i ${iCount} [I].`;
+      await persistState();
+    }
+
+    async function restoreDefaultQuestions(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma restauració`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Restaura 10 [L] + 4 [I] originals`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Restaura 10 [L] + 4 [I] originals`;
+
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      const msgEl = document.getElementById(`teacher-status-msg`);
+      appState.syntaxSource = DEFAULT_SYNTAX_SOURCE;
+      appState.questions = parseSyntaxQuestions(DEFAULT_SYNTAX_SOURCE).questions;
+      appState.answers = {};
+      appState.graded = false;
+
+      if (editor) editor.value = DEFAULT_SYNTAX_SOURCE;
+      previewSyntaxCount();
+      renderQuestions();
+
+      if (msgEl) {
+        msgEl.className = `status-msg is-ok`;
+        msgEl.textContent = `S'han restaurat les 14 preguntes originals (10 [L] + 4 [I]).`;
+      }
+      await persistState();
+    }
+
+    function exportSummary() {
+      const visible = getVisibleQuestions();
+      let correct = 0;
+      let lOk = 0;
+      let lTot = 0;
+      let iOk = 0;
+      let iTot = 0;
+
+      const lines = [
+        `FITXA DE LECTURA NÚM. 50 — LA RUTA DEL DUERO`,
+        `==============================================`,
+        ``
+      ];
+
+      visible.forEach(function (q, idx) {
+        const chosen = appState.answers[q.id];
+        const hasChosen = typeof chosen === `number`;
+        const isOk = hasChosen && chosen === q.correctIndex;
+        if (q.type === `L`) { lTot++; if (isOk) lOk++; }
+        if (q.type === `I`) { iTot++; if (isOk) iOk++; }
+        if (isOk) correct++;
+
+        const statusLabel = !hasChosen ? `SENSE RESPOSTA` : isOk ? `CORRECTA` : `INCORRECTA`;
+        const chosenText = hasChosen ? q.options[chosen] : `(cap)`;
+        lines.push(`${idx + 1}. [${q.type}] ${q.prompt}`);
+        lines.push(`   Resposta marcada: ${chosenText} — ${statusLabel}`);
+        lines.push(``);
+      });
+
+      lines.unshift(`Puntuació: ${correct}/${visible.length} | Localització [L]: ${lOk}/${lTot} | Inferència [I]: ${iOk}/${iTot}`);
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fitxa-50-ruta-duero-resum.txt`
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        await window.notebookAppApi.setAppState({
+          syntaxSource: appState.syntaxSource,
+          answers: appState.answers,
+          graded: appState.graded,
+          teacherOpen: appState.teacherOpen,
+          config: appState.config
+        });
+      }
+    }
+
+    function restoreFromSaved(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.syntaxSource === `string` && saved.syntaxSource.trim()) {
+        const parsed = parseSyntaxQuestions(saved.syntaxSource);
+        if (parsed.questions.length > 0) {
+          appState.syntaxSource = saved.syntaxSource;
+          appState.questions = parsed.questions;
+        }
+      }
+      if (saved.answers && typeof saved.answers === `object`) {
+        appState.answers = saved.answers;
+      }
+      if (typeof saved.graded === `boolean`) {
+        appState.graded = saved.graded;
+      }
+      if (typeof saved.teacherOpen === `boolean`) {
+        appState.teacherOpen = saved.teacherOpen;
+      }
+      if (saved.config && typeof saved.config === `object`) {
+        appState.config = {
+          showTags: saved.config.showTags !== false,
+          correctionMode: saved.config.correctionMode === `instant` ? `instant` : `submit`,
+          filterType: [`ALL`, `L`, `I`].indexOf(saved.config.filterType) !== -1 ? saved.config.filterType : `ALL`
+        };
+      }
+    }
+
+    async function initApp() {
+      appState.questions = parseSyntaxQuestions(DEFAULT_SYNTAX_SOURCE).questions;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved) {
+          restoreFromSaved(saved);
+        }
+      }
+
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      if (editor) editor.value = appState.syntaxSource;
+
+      const showTagsEl = document.getElementById(`cfg-show-tags`);
+      if (showTagsEl) showTagsEl.checked = appState.config.showTags;
+
+      const corrEl = document.getElementById(`cfg-correction-mode`);
+      if (corrEl) corrEl.value = appState.config.correctionMode;
+
+      const filterEl = document.getElementById(`cfg-filter-type`);
+      if (filterEl) filterEl.value = appState.config.filterType;
+
+      syncTeacherPanelUI();
+      previewSyntaxCount();
+      renderQuestions();
+
+      document.addEventListener(`keydown`, function (e) {
+        if (e.key === `Escape`) {
+          const backdrop = document.getElementById(`doc-modal-backdrop`);
+          if (backdrop && backdrop.classList.contains(`is-open`)) {
+            closeDocModal();
+          }
+        }
+        if (e.altKey && (e.key === `d` || e.key === `D`)) {
+          e.preventDefault();
+          toggleTeacherPanel();
+        }
+      });
+
+      const backdrop = document.getElementById(`doc-modal-backdrop`);
+      if (backdrop) {
+        backdrop.addEventListener(`click`, function (e) {
+          if (e.target === backdrop) {
+            closeDocModal();
+          }
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

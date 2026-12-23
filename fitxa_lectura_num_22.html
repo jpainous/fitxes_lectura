@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>Fitxa de lectura núm. 22 — Tomates rellenos de arroz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Haven) */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      /* Ink */
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      /* Rules */
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      /* Accents */
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-hover: #2f495a;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+      --error-container: #f9ecea;
+
+      /* Semantic */
+      --positive: #3b6b45;
+      --positive-container: #e4efe5;
+      --warning: #8a5a22;
+      --warning-container: #f7efe2;
+
+      /* Focus */
+      --focus: #3c5a6e;
+
+      /* Fonts */
+      --font-headline: 'Outfit', sans-serif;
+      --font-body: 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Type scale (Focused Tool / Worksheet) */
+      --display-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.96875rem, 0.93rem + 0.15vw, 1.03125rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+
+    /* Typography helpers */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline strong { font-weight: 600; }
+
+    .label-quiet {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Header */
+    .sheet-header {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .header-title-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .sheet-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      border-radius: var(--rounded-full);
+    }
+    .sheet-title {
+      font-size: var(--display-size);
+    }
+
+    /* Discreet teacher gear button */
+    .gear-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-sm);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      opacity: 0.65;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+      flex-shrink: 0;
+    }
+    .gear-btn:hover,
+    .gear-btn:focus-visible,
+    .gear-btn[aria-expanded="true"] {
+      opacity: 1;
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+    .gear-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Student metadata grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .meta-field {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .meta-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .meta-static-value {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .meta-static-value.is-placeholder {
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    /* Inputs */
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      line-height: 1.5;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+    .field-textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-quiet {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-color: transparent;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 36px;
+      font-size: var(--label-size);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-danger-quiet {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--outline);
+    }
+    .btn-danger-quiet:hover:not(:disabled) {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+
+    /* Teacher Panel (Hidden by default) */
+    .teacher-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .teacher-panel[hidden] {
+      display: none;
+    }
+    .teacher-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .teacher-section {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .teacher-section:first-of-type {
+      padding-top: 0;
+      border-top: none;
+    }
+    .teacher-section-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .teacher-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .teacher-add-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 230px) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .form-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .form-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .form-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Mode selector */
+    .mode-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .mode-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      background: var(--surface-container-low);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .mode-option:hover {
+      background: var(--background);
+    }
+    .mode-option.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .mode-option input {
+      margin-top: 4px;
+      accent-color: var(--primary);
+    }
+    .mode-option-title {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--body-size);
+    }
+    .mode-option-desc {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Custom questions list inside teacher panel */
+    .custom-q-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .custom-q-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .custom-q-main {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex: 1;
+    }
+    .custom-q-actions {
+      display: flex;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .teacher-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .teacher-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .inline-status {
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .inline-status.is-success {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .inline-status.is-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .inline-status[hidden] {
+      display: none;
+    }
+
+    /* Main Document (Recipe) */
+    .document-panel {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .document-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .document-title-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-heading {
+      font-size: var(--headline-size);
+    }
+
+    .recipe-sheet {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .recipe-masthead {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .recipe-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+    }
+    .recipe-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Standard full recipe view */
+    .recipe-standard {
+      display: grid;
+      grid-template-columns: minmax(220px, 32%) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .recipe-subblock-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .ingredients-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .ingredients-list li {
+      padding: var(--space-xs) 0;
+      border-bottom: var(--hairline);
+    }
+    .ingredients-list li:last-child {
+      border-bottom: none;
+    }
+
+    .elaboration-paragraphs {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .elaboration-paragraphs p {
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    .recipe-meta-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .recipe-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--secondary);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    /* Detailed breakdown view */
+    .recipe-detailed {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .recipe-detailed[hidden],
+    .recipe-standard[hidden] {
+      display: none;
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .breakdown-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .breakdown-card-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0;
+    }
+    .breakdown-list {
+      margin: 0;
+      padding-left: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .steps-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 64px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .step-content {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .step-text {
+      margin: 0;
+    }
+    .step-focus-note {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Questions Section */
+    .activities-panel {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .activities-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .activities-progress {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .progress-pill {
+      padding: var(--space-xs) var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .question-group {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-group + .question-group {
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .group-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .group-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .type-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .type-tag.is-L {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .type-tag.is-I {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .questions-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-card {
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .question-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .question-label {
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    .question-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--primary);
+      margin-right: var(--space-xs);
+    }
+
+    .empty-questions {
+      padding: var(--space-lg);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Print-only answer mirror */
+    .print-answer-mirror {
+      display: none;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 720px) {
+      .meta-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .recipe-standard {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+      .teacher-two-col,
+      .mode-options,
+      .teacher-add-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+      .step-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print / PDF Export */
+    @media print {
+      @page {
+        margin: 14mm;
+      }
+      html, body {
+        background: var(--surface-container-low) !important;
+        font-size: 10.5pt;
+      }
+      .no-print,
+      .teacher-panel {
+        display: none !important;
+      }
+      .page-grid {
+        max-width: 100%;
+        padding: 0;
+        gap: var(--space-md);
+      }
+      .panel {
+        border: var(--hairline-control);
+        padding: var(--space-md);
+        break-inside: avoid-page;
+      }
+      .document-panel {
+        break-inside: auto;
+      }
+      .meta-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      }
+      .meta-static-value,
+      .field-input {
+        border: none;
+        border-bottom: 1px solid var(--outline);
+        border-radius: 0;
+        padding: var(--space-xs) 0;
+        min-height: 28px;
+        background: transparent;
+      }
+      .recipe-standard {
+        grid-template-columns: 32% 1fr !important;
+        gap: var(--space-lg);
+      }
+      .question-card {
+        break-inside: avoid;
+        background: var(--surface-container-low);
+      }
+      .field-textarea {
+        display: none !important;
+      }
+      .print-answer-mirror {
+        display: block !important;
+        min-height: 52px;
+        border: 1px solid var(--outline);
+        border-radius: var(--rounded);
+        padding: var(--space-sm);
+        white-space: pre-wrap;
+        color: var(--on-surface);
+        font-size: 10pt;
+      }
+      .print-answer-mirror.is-empty {
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 23px,
+          var(--outline-variant) 23px,
+          var(--outline-variant) 24px
+        );
+        min-height: 72px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- 1. CAPÇALERA NEUTRA I ADAPTABLE -->
+    <header class="panel sheet-header">
+      <div class="header-top-row">
+        <div class="header-title-block">
+          <span class="sheet-badge" id="display-sheet-badge">Fitxa de lectura núm. 22</span>
+          <h1 class="headline sheet-title">Comprensió lectora: <strong>la recepta de cuina</strong></h1>
+          <p class="caption-sage">Llegeix el document amb atenció i respon les preguntes a continuació.</p>
+        </div>
+
+        <button
+          type="button"
+          id="btn-toggle-teacher"
+          class="gear-btn no-print"
+          aria-label="Obre la configuració docent"
+          aria-expanded="false"
+          aria-controls="teacher-panel"
+          title="Configuració docent"
+          onclick="toggleTeacherPanel()"
+        >
+          <i data-lucide="settings" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-field">
+          <span class="meta-label">Centre educatiu</span>
+          <div id="display-school" class="meta-static-value is-placeholder">Espai per al nom del centre</div>
+        </div>
+        <div class="meta-field">
+          <span class="meta-label">Curs</span>
+          <div id="display-grade" class="meta-static-value is-placeholder">Curs / Nivell</div>
+        </div>
+        <div class="meta-field">
+          <label for="input-student-name" class="meta-label">Nom i cognoms de l'alumne/a</label>
+          <input
+            type="text"
+            id="input-student-name"
+            class="field-input"
+            placeholder="Escriu el teu nom..."
+            oninput="handleStudentNameInput(this.value)"
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. PANELL AMAGAT DE CONFIGURACIÓ DOCENT -->
+    <section id="teacher-panel" class="teacher-panel no-print" aria-label="Configuració docent" hidden>
+      <div class="teacher-panel-head">
+        <div>
+          <h2 class="headline" style="font-size: var(--headline-size);">Configuració <strong>docent</strong></h2>
+          <p class="label-quiet" style="margin: var(--space-xs) 0 0 0;">Personalitza la fitxa, gestiona les preguntes i prepara el document per imprimir o exportar a PDF.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="toggleTeacherPanel(false)">
+          <i data-lucide="x" aria-hidden="true"></i>
+          <span>Tanca</span>
+        </button>
+      </div>
+
+      <!-- Personalització capçalera -->
+      <div class="teacher-section">
+        <h3 class="teacher-section-title">1. Dades del centre i del curs</h3>
+        <div class="teacher-two-col">
+          <div class="form-group">
+            <label for="cfg-school" class="form-label">Nom del centre educatiu</label>
+            <input type="text" id="cfg-school" class="field-input" placeholder="Ex.: Escola Puig i Cadafalch" oninput="syncHeaderDraft()">
+          </div>
+          <div class="form-group">
+            <label for="cfg-grade" class="form-label">Curs o grup</label>
+            <input type="text" id="cfg-grade" class="field-input" placeholder="Ex.: 4t de Primària / 1r d'ESO" oninput="syncHeaderDraft()">
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode de preguntes -->
+      <div class="teacher-section">
+        <h3 class="teacher-section-title">2. Selecció de preguntes actives</h3>
+        <div class="mode-options" role="radiogroup" aria-label="Mode de preguntes">
+          <label class="mode-option" id="mode-card-default">
+            <input type="radio" name="question-mode" value="default" onchange="setQuestionMode('default')">
+            <div>
+              <span class="mode-option-title">Per defecte</span>
+              <span class="mode-option-desc">Només les 14 preguntes base (10 [L] + 4 [I]).</span>
+            </div>
+          </label>
+          <label class="mode-option" id="mode-card-manual">
+            <input type="radio" name="question-mode" value="manual" onchange="setQuestionMode('manual')">
+            <div>
+              <span class="mode-option-title">Manual</span>
+              <span class="mode-option-desc">Només les preguntes afegides pel docent.</span>
+            </div>
+          </label>
+          <label class="mode-option" id="mode-card-mixed">
+            <input type="radio" name="question-mode" value="mixed" onchange="setQuestionMode('mixed')">
+            <div>
+              <span class="mode-option-title">Barreja</span>
+              <span class="mode-option-desc">Les 14 preguntes base més les afegides.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Afegir manualment -->
+      <div class="teacher-section">
+        <h3 class="teacher-section-title">3. Afegeix una pregunta manualment</h3>
+        <div class="teacher-add-row">
+          <div class="form-group">
+            <label for="manual-q-type" class="form-label">Tipus de pregunta</label>
+            <select id="manual-q-type" class="field-select">
+              <option value="L">[L] Localització directa</option>
+              <option value="I">[I] Inferència indirecta</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="manual-q-text" class="form-label">Enunciat de la pregunta</label>
+            <input type="text" id="manual-q-text" class="field-input" placeholder="Escriu la pregunta en català...">
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="addManualQuestion()">
+            <i data-lucide="plus" aria-hidden="true"></i>
+            <span>Afegeix</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Afegir en bloc -->
+      <div class="teacher-section">
+        <h3 class="teacher-section-title">4. Afegeix preguntes en bloc</h3>
+        <div class="form-group">
+          <label for="bulk-q-input" class="form-label">Llista de preguntes (una per línia amb prefix [L] o [I])</label>
+          <p class="form-hint">Exemple: <code>[L] Quantes cullerades d'oli es fan servir per a la beixamel?</code> o <code>[I] Per què creus que s'enfarina la ceba?</code></p>
+          <textarea
+            id="bulk-q-input"
+            class="field-textarea"
+            placeholder="[L] Quants grans d'all apareixen als ingredients?&#10;[I] Quin pas de la recepta requereix més precaució i per què?"
+          ></textarea>
+        </div>
+        <div class="teacher-btn-group">
+          <button type="button" class="btn btn-secondary" onclick="importBulkQuestions()">
+            <i data-lucide="list-plus" aria-hidden="true"></i>
+            <span>Importa el bloc de preguntes</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Llista de preguntes personalitzades -->
+      <div class="teacher-section">
+        <div class="group-header">
+          <h3 class="teacher-section-title">Preguntes personalitzades desades (<span id="custom-count-label">0</span>)</h3>
+          <button type="button" id="btn-clear-custom" class="btn btn-quiet" onclick="clearCustomQuestions(this)">
+            Buida totes les personalitzades
+          </button>
+        </div>
+        <ul id="custom-questions-list" class="custom-q-list"></ul>
+      </div>
+
+      <!-- Accions docents finals -->
+      <div class="teacher-footer-actions">
+        <div class="teacher-btn-group">
+          <button type="button" class="btn btn-primary" onclick="saveTeacherConfig()">
+            <i data-lucide="save" aria-hidden="true"></i>
+            <span>Desa la configuració</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="printWorksheet()">
+            <i data-lucide="printer" aria-hidden="true"></i>
+            <span>Imprimir o exportar a PDF</span>
+          </button>
+        </div>
+        <div id="teacher-status-msg" class="inline-status" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <!-- 3. DOCUMENT PRINCIPAL (LA RECEPTA A TOTA L'AMPLADA) -->
+    <main class="panel document-panel" aria-labelledby="doc-heading">
+      <div class="document-header">
+        <div class="document-title-group">
+          <h2 id="doc-heading" class="headline section-heading">Document de lectura: <strong>la recepta original</strong></h2>
+          <p class="label-quiet" style="margin: 0;">Text original en castellà. Pots consultar la recepta completa o ampliar-ne el desglossament per parts.</p>
+        </div>
+
+        <button
+          type="button"
+          id="btn-toggle-recipe-detail"
+          class="btn btn-secondary no-print"
+          aria-expanded="false"
+          onclick="toggleRecipeDetail()"
+        >
+          <i data-lucide="layers" aria-hidden="true"></i>
+          <span id="btn-toggle-recipe-label">Desglossa les parts amb detall</span>
+        </button>
+      </div>
+
+      <article class="recipe-sheet" lang="es">
+        <div class="recipe-masthead">
+          <span class="recipe-source">Karlosnet.com — La Cocina barata, sana y divertida en Internet</span>
+          <h3 class="recipe-title">Tomates rellenos de arroz</h3>
+        </div>
+
+        <!-- Vista completa estàndard -->
+        <div id="recipe-standard-view" class="recipe-standard">
+          <section aria-labelledby="ing-title-std">
+            <h4 id="ing-title-std" class="recipe-subblock-title">Ingredientes:</h4>
+            <ul class="ingredients-list">
+              <li>4 tomates</li>
+              <li>200 g de atún en aceite</li>
+              <li>4 cucharadas de arroz cocido</li>
+              <li>3 dientes de ajo</li>
+              <li>4 cebolletas</li>
+              <li>1 cebolla</li>
+              <li>1 vaso de leche</li>
+              <li>1 cucharada de harina</li>
+              <li>Pimienta negra</li>
+              <li>Aceite</li>
+              <li>Sal</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="elab-title-std">
+            <h4 id="elab-title-std" class="recipe-subblock-title">Elaboración:</h4>
+            <div class="elaboration-paragraphs">
+              <p>Corta los tomates por la parte superior, vacíalos, pica la carne y reserva.</p>
+              <p>Pica las cebolletas y los dientes de ajo y saltéalos en una sartén. Agrega la carne del tomate, el atún desmigado, el arroz y sala.</p>
+              <p>Para hacer la bechamel pon 3 cucharadas de aceite en una cazuela, añade la harina removiendo y por último echa la leche poco a poco mezclando bien. Agrega pimienta negra y sal.</p>
+              <p>Rellena los tomates vacíos con lo que tenemos en la sartén. Cubre con la bechamel y mete al horno que está a 180 grados durante 10-15 minutos.</p>
+              <p>Corta la cebolla en aros, pasa por harina y fríelos.</p>
+              <p>En una fuente grande coloca los tomates acompañados con los aros de cebolla.</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Vista ampliada i desglossada -->
+        <div id="recipe-detailed-view" class="recipe-detailed" hidden>
+          <section aria-labelledby="detail-ing-heading">
+            <h4 id="detail-ing-heading" class="recipe-subblock-title" lang="ca">1. Desglossament dels ingredients (text original)</h4>
+            <div class="breakdown-grid">
+              <div class="breakdown-card">
+                <h5 class="breakdown-card-title" lang="ca">Verdures i base principal</h5>
+                <ul class="breakdown-list">
+                  <li><strong>4</strong> tomates</li>
+                  <li><strong>4</strong> cebolletas</li>
+                  <li><strong>3</strong> dientes de ajo</li>
+                  <li><strong>1</strong> cebolla</li>
+                </ul>
+              </div>
+              <div class="breakdown-card">
+                <h5 class="breakdown-card-title" lang="ca">Farciment de proteïna i cereal</h5>
+                <ul class="breakdown-list">
+                  <li><strong>200 g</strong> de atún en aceite</li>
+                  <li><strong>4 cucharadas</strong> de arroz cocido</li>
+                </ul>
+              </div>
+              <div class="breakdown-card">
+                <h5 class="breakdown-card-title" lang="ca">Beixamel, fregit i condiments</h5>
+                <ul class="breakdown-list">
+                  <li><strong>1 vaso</strong> de leche</li>
+                  <li><strong>1 cucharada</strong> de harina (i més per passar la ceba)</li>
+                  <li>Aceite (3 cucharadas per a la beixamel, més per saltar i fregir)</li>
+                  <li>Pimienta negra y sal</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="detail-steps-heading">
+            <h4 id="detail-steps-heading" class="recipe-subblock-title" lang="ca">2. Passos d'elaboració numerats</h4>
+            <div class="steps-grid">
+              <div class="step-row">
+                <span class="step-num" lang="ca">Pas 1</span>
+                <div class="step-content">
+                  <p class="step-text">Corta los tomates por la parte superior, vacíalos, pica la carne y reserva.</p>
+                  <span class="step-focus-note" lang="ca">Acció clau: preparar els tomàquets buits i guardar-ne la polpa.</span>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-num" lang="ca">Pas 2</span>
+                <div class="step-content">
+                  <p class="step-text">Pica las cebolletas y los dientes de ajo y saltéalos en una sartén. Agrega la carne del tomate, el atún desmigado, el arroz y sala.</p>
+                  <span class="step-focus-note" lang="ca">Estri: paella (sartén). Aquí es prepara tot el farciment.</span>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-num" lang="ca">Pas 3</span>
+                <div class="step-content">
+                  <p class="step-text">Para hacer la bechamel pon 3 cucharadas de aceite en una cazuela, añade la harina removiendo y por último echa la leche poco a poco mezclando bien. Agrega pimienta negra y sal.</p>
+                  <span class="step-focus-note" lang="ca">Estri: cassola (cazuela). Ordre: oli → farina → llet a poc a poc → pebre i sal.</span>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-num" lang="ca">Pas 4</span>
+                <div class="step-content">
+                  <p class="step-text">Rellena los tomates vacíos con lo que tenemos en la sartén. Cubre con la bechamel y mete al horno que está a 180 grados durante 10-15 minutos.</p>
+                  <span class="step-focus-note" lang="ca">Forn: 180 grados · Temps: 10-15 minutos.</span>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-num" lang="ca">Pas 5</span>
+                <div class="step-content">
+                  <p class="step-text">Corta la cebolla en aros, pasa por harina y fríelos.</p>
+                  <span class="step-focus-note" lang="ca">Guarnició cruixent: cèrcols de ceba enfarinats i fregits.</span>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-num" lang="ca">Pas 6</span>
+                <div class="step-content">
+                  <p class="step-text">En una fuente grande coloca los tomates acompañados con los aros de cebolla.</p>
+                  <span class="step-focus-note" lang="ca">Emplatat final en una font gran.</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="detail-rec-heading">
+            <h4 id="detail-rec-heading" class="recipe-subblock-title" lang="ca">3. Recomanacions del receptari</h4>
+            <div class="breakdown-grid">
+              <div class="breakdown-card">
+                <h5 class="breakdown-card-title" lang="ca">Temporada recomanada</h5>
+                <p style="margin: 0;">Temporada: <strong>Otoño</strong></p>
+              </div>
+              <div class="breakdown-card">
+                <h5 class="breakdown-card-title" lang="ca">Beguda suggerida</h5>
+                <p style="margin: 0;">Bebida: <strong>Rosado</strong></p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="recipe-meta-footer">
+          <span class="recipe-meta-pill">Temporada: Otoño</span>
+          <span class="recipe-meta-pill">Bebida: Rosado</span>
+        </div>
+      </article>
+    </main>
+
+    <!-- 4. ACTIVITATS I PREGUNTES (10 LOCALITZACIÓ + 4 INFERÈNCIA) -->
+    <section class="panel activities-panel" aria-labelledby="activities-heading">
+      <div class="activities-header">
+        <div>
+          <h2 id="activities-heading" class="headline section-heading">Activitats de <strong>comprensió lectora</strong></h2>
+          <p class="label-quiet" style="margin: var(--space-xs) 0 0 0;">Respon cada pregunta a l'espai corresponent fixant-te en la recepta.</p>
+        </div>
+
+        <div class="activities-progress no-print">
+          <span id="answers-progress-pill" class="progress-pill">0 / 14 respostes escrites</span>
+          <button type="button" id="btn-reset-answers" class="btn btn-quiet" onclick="resetStudentAnswers(this)">
+            Esborra les respostes
+          </button>
+        </div>
+      </div>
+
+      <div id="questions-container"></div>
+    </section>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const DEFAULT_QUESTIONS = [
+      // 10 preguntes de localització directa [L]
+      {
+        id: `def-l-1`,
+        type: `L`,
+        text: `Quin és el títol de la recepta i quin lloc web la publica?`
+      },
+      {
+        id: `def-l-2`,
+        type: `L`,
+        text: `Quines quantitats exactes d'atún en aceite i d'arroz cocido indica la llista d'ingredients?`
+      },
+      {
+        id: `def-l-3`,
+        type: `L`,
+        text: `Per quina part s'han de tallar els tomàquets i què hem de fer amb la seva carn després de buidar-los?`
+      },
+      {
+        id: `def-l-4`,
+        type: `L`,
+        text: `Quins dos ingredients s'han de picar i saltar en una paella al segon pas de l'elaboració?`
+      },
+      {
+        id: `def-l-5`,
+        type: `L`,
+        text: `Per a què s'utilitza la llet en aquesta recepta i com s'ha d'abocar a la cassola?`
+      },
+      {
+        id: `def-l-6`,
+        type: `L`,
+        text: `A quina temperatura ha d'estar el forn i quanta estona s'hi han de coure els tomàquets?`
+      },
+      {
+        id: `def-l-7`,
+        type: `L`,
+        text: `Com s'ha de tallar la ceba del cinquè pas i per quin ingredient s'ha de passar abans de fregir-la?`
+      },
+      {
+        id: `def-l-8`,
+        type: `L`,
+        text: `On i amb quin acompanyament s'han de col·locar els tomàquets quan ja estan cuits?`
+      },
+      {
+        id: `def-l-9`,
+        type: `L`,
+        text: `Quina temporada de l'any recomana l'autor per gaudir d'aquest plat?`
+      },
+      {
+        id: `def-l-10`,
+        type: `L`,
+        text: `Quina beguda se suggereix al final de la fitxa per acompanyar els tomàquets farcits?`
+      },
+      // 4 preguntes d'inferència indirecta [I]
+      {
+        id: `def-i-1`,
+        type: `I`,
+        text: `A primera vista, quins dos ingredients són els més importants d'aquesta recepta? Explica com ho has deduït.`
+      },
+      {
+        id: `def-i-2`,
+        type: `I`,
+        text: `Aquest plat se serveix fred o calent? En quines parts de l'elaboració et bases per assegurar-ho?`
+      },
+      {
+        id: `def-i-3`,
+        type: `I`,
+        text: `Per què creus que al primer pas s'indica reservar la carn del tomàquet en lloc de llençar-la?`
+      },
+      {
+        id: `def-i-4`,
+        type: `I`,
+        text: `Quins estris o aparells de cuina necessitarà tenir preparats una persona abans de començar a cuinar aquesta recepta?`
+      }
+    ];
+
+    let appState = {
+      schoolName: ``,
+      gradeName: ``,
+      studentName: ``,
+      questionMode: `default`, // 'default' | 'manual' | 'mixed'
+      customQuestions: [],
+      answers: {},
+      detailView: false
+    };
+
+    let saveTimer = null;
+
+    function safeNotifyReady() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    async function loadSavedState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) {
+        return;
+      }
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === `object`) {
+          appState = {
+            schoolName: typeof saved.schoolName === `string` ? saved.schoolName : ``,
+            gradeName: typeof saved.gradeName === `string` ? saved.gradeName : ``,
+            studentName: typeof saved.studentName === `string` ? saved.studentName : ``,
+            questionMode: [`default`, `manual`, `mixed`].includes(saved.questionMode) ? saved.questionMode : `default`,
+            customQuestions: Array.isArray(saved.customQuestions) ? saved.customQuestions.filter(isValidQuestion) : [],
+            answers: saved.answers && typeof saved.answers === `object` ? saved.answers : {},
+            detailView: Boolean(saved.detailView)
+          };
+        }
+      } catch (err) {
+        // Si no hi ha estat previ, continuem amb la configuració per defecte
+      }
+    }
+
+    function isValidQuestion(item) {
+      return item && typeof item.id === `string` && (item.type === `L` || item.type === `I`) && typeof item.text === `string` && item.text.trim().length > 0;
+    }
+
+    async function persistStateNow() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) {
+        return;
+      }
+      try {
+        await window.notebookAppApi.setAppState(appState);
+      } catch (err) {
+        // Silenciós si l'entorn no admet persistència
+      }
+    }
+
+    function schedulePersist() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        persistStateNow();
+      }, 250);
+    }
+
+    function getActiveQuestions() {
+      if (appState.questionMode === `manual`) {
+        return appState.customQuestions.slice();
+      }
+      if (appState.questionMode === `mixed`) {
+        return DEFAULT_QUESTIONS.concat(appState.customQuestions);
+      }
+      return DEFAULT_QUESTIONS.slice();
+    }
+
+    function renderHeaderMetadata() {
+      const displaySchool = document.getElementById(`display-school`);
+      const displayGrade = document.getElementById(`display-grade`);
+      const studentInput = document.getElementById(`input-student-name`);
+      const cfgSchool = document.getElementById(`cfg-school`);
+      const cfgGrade = document.getElementById(`cfg-grade`);
+
+      if (displaySchool) {
+        const hasSchool = appState.schoolName.trim().length > 0;
+        displaySchool.textContent = hasSchool ? appState.schoolName.trim() : `Espai per al nom del centre`;
+        displaySchool.classList.toggle(`is-placeholder`, !hasSchool);
+      }
+      if (displayGrade) {
+        const hasGrade = appState.gradeName.trim().length > 0;
+        displayGrade.textContent = hasGrade ? appState.gradeName.trim() : `Curs / Nivell`;
+        displayGrade.classList.toggle(`is-placeholder`, !hasGrade);
+      }
+      if (studentInput && studentInput.value !== appState.studentName) {
+        studentInput.value = appState.studentName;
+      }
+      if (cfgSchool && cfgSchool.value !== appState.schoolName) {
+        cfgSchool.value = appState.schoolName;
+      }
+      if (cfgGrade && cfgGrade.value !== appState.gradeName) {
+        cfgGrade.value = appState.gradeName;
+      }
+    }
+
+    function renderRecipeView() {
+      const stdView = document.getElementById(`recipe-standard-view`);
+      const detView = document.getElementById(`recipe-detailed-view`);
+      const btn = document.getElementById(`btn-toggle-recipe-detail`);
+      const lbl = document.getElementById(`btn-toggle-recipe-label`);
+      if (!stdView || !detView || !btn || !lbl) return;
+
+      stdView.hidden = appState.detailView;
+      detView.hidden = !appState.detailView;
+      btn.setAttribute(`aria-expanded`, appState.detailView ? `true` : `false`);
+      lbl.textContent = appState.detailView ? `Torna a la vista compacta` : `Desglossa les parts amb detall`;
+    }
+
+    function renderModeSelector() {
+      const modes = [`default`, `manual`, `mixed`];
+      modes.forEach((mode) => {
+        const card = document.getElementById(`mode-card-` + mode);
+        if (!card) return;
+        const radio = card.querySelector(`input[type="radio"]`);
+        const isCurrent = appState.questionMode === mode;
+        card.classList.toggle(`is-selected`, isCurrent);
+        if (radio) radio.checked = isCurrent;
+      });
+    }
+
+    function renderCustomQuestionsList() {
+      const listEl = document.getElementById(`custom-questions-list`);
+      const countEl = document.getElementById(`custom-count-label`);
+      const clearBtn = document.getElementById(`btn-clear-custom`);
+      if (!listEl || !countEl) return;
+
+      countEl.textContent = String(appState.customQuestions.length);
+      if (clearBtn) {
+        clearBtn.disabled = appState.customQuestions.length === 0;
+        clearBtn.dataset.armed = `false`;
+        clearBtn.textContent = `Buida totes les personalitzades`;
+      }
+
+      listEl.innerHTML = ``;
+      if (appState.customQuestions.length === 0) {
+        const emptyLi = document.createElement(`li`);
+        emptyLi.className = `label-quiet`;
+        emptyLi.textContent = `Encara no s'ha afegit cap pregunta personalitzada.`;
+        listEl.appendChild(emptyLi);
+        return;
+      }
+
+      appState.customQuestions.forEach((q, idx) => {
+        const li = document.createElement(`li`);
+        li.className = `custom-q-item`;
+
+        const main = document.createElement(`div`);
+        main.className = `custom-q-main`;
+
+        const badge = document.createElement(`span`);
+        badge.className = `type-tag ` + (q.type === `L` ? `is-L` : `is-I`);
+        badge.textContent = `[` + q.type + `]`;
+
+        const textSpan = document.createElement(`span`);
+        textSpan.textContent = q.text;
+
+        main.appendChild(badge);
+        main.appendChild(textSpan);
+
+        const actions = document.createElement(`div`);
+        actions.className = `custom-q-actions`;
+
+        const delBtn = document.createElement(`button`);
+        delBtn.type = `button`;
+        delBtn.className = `btn btn-quiet`;
+        delBtn.textContent = `Suprimeix`;
+        delBtn.setAttribute(`aria-label`, `Suprimeix la pregunta personalitzada ` + (idx + 1));
+        delBtn.onclick = function() {
+          deleteCustomQuestion(q.id);
+        };
+
+        actions.appendChild(delBtn);
+        li.appendChild(main);
+        li.appendChild(actions);
+        listEl.appendChild(li);
+      });
+    }
+
+    function updateProgressIndicator() {
+      const pill = document.getElementById(`answers-progress-pill`);
+      if (!pill) return;
+      const active = getActiveQuestions();
+      let answered = 0;
+      active.forEach((q) => {
+        const val = appState.answers[q.id];
+        if (typeof val === `string` && val.trim().length > 0) {
+          answered += 1;
+        }
+      });
+      pill.textContent = answered + ` / ` + active.length + ` respostes escrites`;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      const active = getActiveQuestions();
+      container.innerHTML = ``;
+
+      if (active.length === 0) {
+        const emptyBox = document.createElement(`div`);
+        emptyBox.className = `empty-questions`;
+
+        const p1 = document.createElement(`p`);
+        p1.style.margin = `0`;
+        p1.style.fontWeight = `500`;
+        p1.textContent = `No hi ha preguntes actives en el mode manual.`;
+
+        const p2 = document.createElement(`p`);
+        p2.style.margin = `0`;
+        p2.textContent = `Obre la configuració docent (icona d'engranatge) per afegir preguntes noves o canviar al mode "Per defecte" o "Barreja".`;
+
+        emptyBox.appendChild(p1);
+        emptyBox.appendChild(p2);
+        container.appendChild(emptyBox);
+        updateProgressIndicator();
+        return;
+      }
+
+      const locQuestions = active.filter((q) => q.type === `L`);
+      const infQuestions = active.filter((q) => q.type === `I`);
+
+      let runningNumber = 1;
+
+      if (locQuestions.length > 0) {
+        const groupL = buildQuestionGroup(
+          `Bloc A · Preguntes de localització directa`,
+          `Localització directa`,
+          `is-L`,
+          locQuestions,
+          runningNumber
+        );
+        container.appendChild(groupL);
+        runningNumber += locQuestions.length;
+      }
+
+      if (infQuestions.length > 0) {
+        const groupI = buildQuestionGroup(
+          `Bloc B · Preguntes d'inferència indirecta`,
+          `Inferència indirecta`,
+          `is-I`,
+          infQuestions,
+          runningNumber
+        );
+        container.appendChild(groupI);
+      }
+
+      updateProgressIndicator();
+    }
+
+    function buildQuestionGroup(titleText, tagLabel, tagClass, questions, startNum) {
+      const group = document.createElement(`div`);
+      group.className = `question-group`;
+
+      const header = document.createElement(`div`);
+      header.className = `group-header`;
+
+      const h3 = document.createElement(`h3`);
+      h3.className = `group-title`;
+      h3.textContent = titleText;
+
+      const countBadge = document.createElement(`span`);
+      countBadge.className = `type-tag ` + tagClass;
+      countBadge.textContent = questions.length + (questions.length === 1 ? ` pregunta` : ` preguntes`);
+
+      header.appendChild(h3);
+      header.appendChild(countBadge);
+      group.appendChild(header);
+
+      const list = document.createElement(`div`);
+      list.className = `questions-list`;
+
+      questions.forEach((q, i) => {
+        const qNum = startNum + i;
+        const card = document.createElement(`div`);
+        card.className = `question-card`;
+
+        const top = document.createElement(`div`);
+        top.className = `question-top`;
+
+        const label = document.createElement(`label`);
+        label.className = `question-label`;
+        label.setAttribute(`for`, `ans-` + q.id);
+
+        const numSpan = document.createElement(`span`);
+        numSpan.className = `question-num`;
+        numSpan.textContent = qNum + `.`;
+
+        label.appendChild(numSpan);
+        label.appendChild(document.createTextNode(q.text));
+
+        const tag = document.createElement(`span`);
+        tag.className = `type-tag ` + tagClass;
+        tag.textContent = `[` + q.type + `] ` + tagLabel;
+
+        top.appendChild(label);
+        top.appendChild(tag);
+
+        const textarea = document.createElement(`textarea`);
+        textarea.id = `ans-` + q.id;
+        textarea.className = `field-textarea`;
+        textarea.placeholder = `Escriu la teva resposta aquí...`;
+        const currentAnswer = typeof appState.answers[q.id] === `string` ? appState.answers[q.id] : ``;
+        textarea.value = currentAnswer;
+
+        const mirror = document.createElement(`div`);
+        mirror.id = `mirror-` + q.id;
+        mirror.className = `print-answer-mirror` + (currentAnswer.trim().length === 0 ? ` is-empty` : ``);
+        mirror.textContent = currentAnswer.trim().length > 0 ? currentAnswer : ``;
+
+        textarea.oninput = function() {
+          handleAnswerInput(q.id, textarea.value);
+        };
+
+        card.appendChild(top);
+        card.appendChild(textarea);
+        card.appendChild(mirror);
+        list.appendChild(card);
+      });
+
+      group.appendChild(list);
+      return group;
+    }
+
+    function showTeacherMessage(text, isError) {
+      const box = document.getElementById(`teacher-status-msg`);
+      if (!box) return;
+      box.textContent = text;
+      box.className = `inline-status ` + (isError ? `is-error` : `is-success`);
+      box.hidden = false;
+    }
+
+    function hideTeacherMessage() {
+      const box = document.getElementById(`teacher-status-msg`);
+      if (box) box.hidden = true;
+    }
+
+    // Hoisted global handlers for inline onclick/oninput/onchange
+    function toggleTeacherPanel(forceState) {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (!panel || !btn) return;
+
+      const shouldOpen = typeof forceState === `boolean` ? forceState : panel.hidden;
+      panel.hidden = !shouldOpen;
+      btn.setAttribute(`aria-expanded`, shouldOpen ? `true` : `false`);
+      if (shouldOpen) {
+        hideTeacherMessage();
+        const cfgSchool = document.getElementById(`cfg-school`);
+        if (cfgSchool) cfgSchool.focus();
+      }
+    }
+
+    function handleStudentNameInput(value) {
+      appState.studentName = value;
+      schedulePersist();
+    }
+
+    function handleAnswerInput(qId, value) {
+      appState.answers[qId] = value;
+      const mirror = document.getElementById(`mirror-` + qId);
+      if (mirror) {
+        const hasText = value.trim().length > 0;
+        mirror.textContent = hasText ? value : ``;
+        mirror.classList.toggle(`is-empty`, !hasText);
+      }
+      updateProgressIndicator();
+      schedulePersist();
+    }
+
+    function toggleRecipeDetail() {
+      appState.detailView = !appState.detailView;
+      renderRecipeView();
+      schedulePersist();
+    }
+
+    function syncHeaderDraft() {
+      const cfgSchool = document.getElementById(`cfg-school`);
+      const cfgGrade = document.getElementById(`cfg-grade`);
+      if (cfgSchool) appState.schoolName = cfgSchool.value;
+      if (cfgGrade) appState.gradeName = cfgGrade.value;
+      renderHeaderMetadata();
+      hideTeacherMessage();
+    }
+
+    function setQuestionMode(mode) {
+      if (![`default`, `manual`, `mixed`].includes(mode)) return;
+      appState.questionMode = mode;
+      renderModeSelector();
+      renderQuestions();
+      hideTeacherMessage();
+      schedulePersist();
+    }
+
+    function addManualQuestion() {
+      const typeEl = document.getElementById(`manual-q-type`);
+      const textEl = document.getElementById(`manual-q-text`);
+      if (!typeEl || !textEl) return;
+
+      const text = textEl.value.trim();
+      if (!text) {
+        showTeacherMessage(`Escriu l'enunciat de la pregunta abans d'afegir-la.`, true);
+        textEl.focus();
+        return;
+      }
+
+      const type = typeEl.value === `I` ? `I` : `L`;
+      appState.customQuestions.push({
+        id: `custom-` + Date.now() + `-` + Math.random().toString(36).slice(2, 6),
+        type: type,
+        text: text
+      });
+
+      textEl.value = ``;
+      if (appState.questionMode === `default`) {
+        appState.questionMode = `mixed`;
+        renderModeSelector();
+      }
+      renderCustomQuestionsList();
+      renderQuestions();
+      schedulePersist();
+      showTeacherMessage(`Pregunta [` + type + `] afegida correctament.`, false);
+    }
+
+    function importBulkQuestions() {
+      const bulkEl = document.getElementById(`bulk-q-input`);
+      if (!bulkEl) return;
+
+      const raw = bulkEl.value.trim();
+      if (!raw) {
+        showTeacherMessage(`Enganxa o escriu almenys una línia amb el format [L] o [I].`, true);
+        bulkEl.focus();
+        return;
+      }
+
+      const lines = raw.split(/\r?\n/).map((line) => line.trim()).filter((line) => line.length > 0);
+      const parsed = [];
+      const invalidLines = [];
+
+      lines.forEach((line, idx) => {
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (match && match[2].trim().length > 0) {
+          parsed.push({
+            id: `bulk-` + Date.now() + `-` + idx + `-` + Math.random().toString(36).slice(2, 5),
+            type: match[1].toUpperCase(),
+            text: match[2].trim()
+          });
+        } else {
+          invalidLines.push(idx + 1);
+        }
+      });
+
+      if (parsed.length === 0) {
+        showTeacherMessage(`Cap línia reconeguda. Comença cada línia amb [L] o [I] seguit de la pregunta.`, true);
+        return;
+      }
+
+      appState.customQuestions = appState.customQuestions.concat(parsed);
+      bulkEl.value = ``;
+
+      if (appState.questionMode === `default`) {
+        appState.questionMode = `mixed`;
+        renderModeSelector();
+      }
+
+      renderCustomQuestionsList();
+      renderQuestions();
+      schedulePersist();
+
+      if (invalidLines.length > 0) {
+        showTeacherMessage(
+          `S'han importat ` + parsed.length + ` preguntes. S'han omès les línies sense [L]/[I]: ` + invalidLines.join(`, `) + `.`,
+          false
+        );
+      } else {
+        showTeacherMessage(`S'han importat ` + parsed.length + ` preguntes correctament.`, false);
+      }
+    }
+
+    function deleteCustomQuestion(id) {
+      appState.customQuestions = appState.customQuestions.filter((q) => q.id !== id);
+      renderCustomQuestionsList();
+      renderQuestions();
+      schedulePersist();
+      showTeacherMessage(`Pregunta suprimida.`, false);
+    }
+
+    function clearCustomQuestions(btn) {
+      if (!btn || appState.customQuestions.length === 0) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica de nou per confirmar`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Buida totes les personalitzades`;
+      appState.customQuestions = [];
+      renderCustomQuestionsList();
+      renderQuestions();
+      schedulePersist();
+      showTeacherMessage(`S'han esborrat totes les preguntes personalitzades.`, false);
+    }
+
+    function resetStudentAnswers(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica de nou per esborrar-les`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Esborra les respostes`;
+      appState.answers = {};
+      renderQuestions();
+      persistStateNow();
+    }
+
+    async function saveTeacherConfig() {
+      syncHeaderDraft();
+      await persistStateNow();
+      showTeacherMessage(`Configuració desada correctament.`, false);
+    }
+
+    function printWorksheet() {
+      syncHeaderDraft();
+      persistStateNow();
+      toggleTeacherPanel(false);
+      setTimeout(() => {
+        window.print();
+      }, 60);
+    }
+
+    async function initApp() {
+      await loadSavedState();
+      renderHeaderMetadata();
+      renderRecipeView();
+      renderModeSelector();
+      renderCustomQuestionsList();
+      renderQuestions();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      safeNotifyReady();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

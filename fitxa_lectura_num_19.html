@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>Fitxa de lectura núm. 19 — Programació de televisió</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Haven) */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      /* Ink */
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      /* Rules */
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      /* Accents */
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      /* Fonts */
+      --font-headline: 'Outfit', sans-serif;
+      --font-body: 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Semantic & focus */
+      --positive: #3d6b47;
+      --positive-container: #e3ebe2;
+      --warning: #8f6224;
+      --warning-container: #f4ece0;
+      --error-container: #f7e9e7;
+      --focus: #3c5a6e;
+      --focus-ring: 0 0 0 2px var(--surface-container-low), 0 0 0 4px var(--focus);
+
+      /* TV Guide specific tokens */
+      --tv-paper: #fcfcfb;
+      --tv-highlight-bg: #eef2f5;
+      --tv-channel-bg: #23272a;
+      --tv-channel-ink: #ffffff;
+      --modal-backdrop: rgba(35, 39, 42, 0.58);
+      --tv-scale: 1;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Haven Typography & Core Treatments */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline strong { font-weight: 600; }
+
+    .display-title {
+      font-size: var(--display-size);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      font-size: var(--body-size);
+    }
+
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+
+    /* Focus rings */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+      border-color: var(--primary);
+    }
+
+    /* Header */
+    .worksheet-header {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .header-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .fitxa-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-sm);
+      background: transparent;
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      flex-shrink: 0;
+    }
+    .icon-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .icon-btn[aria-expanded="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .student-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      align-items: end;
+    }
+    .meta-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .meta-display {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .meta-display.is-empty {
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    .text-input,
+    .select-input,
+    .textarea-input {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .text-input,
+    .select-input {
+      min-height: 44px;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .textarea-input {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--body-size);
+      cursor: pointer;
+      border: var(--hairline-control);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-danger {
+      color: var(--error);
+      border-color: var(--outline);
+    }
+    .btn-danger:hover,
+    .btn-danger[data-armed="true"] {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Teacher Panel */
+    .teacher-panel {
+      border-color: var(--primary);
+      display: grid;
+      gap: var(--space-lg);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .teacher-panel[hidden] {
+      display: none;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .teacher-block {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .teacher-block:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+    .teacher-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .checkbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      padding-top: var(--space-xs);
+    }
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: var(--body-size);
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .segmented-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .manual-add-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 230px auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .manual-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .manual-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .manual-item-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .status-banner[hidden] { display: none; }
+    .status-banner.is-success {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .status-banner.is-warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .status-banner.is-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .teacher-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Section divide */
+    .section + .section {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+    }
+
+    /* TV Guide Document Section */
+    .section-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .zoom-btn {
+      min-height: 44px;
+      min-width: 56px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .zoom-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .zoom-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Authentic TV Schedule Layout */
+    .tv-guide-scroll {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--tv-paper);
+      padding: var(--space-md);
+    }
+    .tv-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(240px, 1fr));
+      gap: var(--space-lg);
+      font-size: calc(0.875rem * var(--tv-scale));
+      line-height: 1.45;
+      transition: font-size var(--dur-micro) var(--ease-out);
+    }
+    .tv-channel-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-right: var(--space-md);
+      border-right: var(--hairline);
+    }
+    .tv-channel-col:last-child {
+      padding-right: 0;
+      border-right: none;
+    }
+    .tv-channel-header {
+      background: var(--tv-channel-bg);
+      color: var(--tv-channel-ink);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05em;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tv-highlight {
+      background: var(--tv-highlight-bg);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm);
+      font-size: 0.92em;
+      color: var(--on-surface);
+    }
+    .tv-highlight-time {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .tv-highlight-title {
+      font-weight: 700;
+    }
+    .tv-program-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.35em;
+    }
+    .tv-program-item {
+      padding-bottom: 0.25em;
+      border-bottom: 1px dotted var(--outline-variant);
+    }
+    .tv-program-item:last-child {
+      border-bottom: none;
+    }
+    .tv-program-line {
+      display: flex;
+      gap: 0.5em;
+      align-items: baseline;
+    }
+    .tv-time {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+    .tv-title {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .tv-genre {
+      font-weight: 400;
+      color: var(--on-surface-variant);
+    }
+    .tv-synopsis {
+      margin: 0.2em 0 0.15em 0;
+      padding-left: 0.6em;
+      border-left: 2px solid var(--outline-variant);
+      font-size: 0.9em;
+      color: var(--on-surface-variant);
+      line-height: 1.42;
+    }
+    .tv-tag {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8em;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+      margin-right: 0.35em;
+    }
+
+    /* Fullscreen Lightbox for TV Guide */
+    .tv-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: var(--modal-backdrop);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .tv-modal[hidden] {
+      display: none;
+    }
+    .tv-modal-dialog {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      width: min(1240px, 100%);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .tv-modal-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--hairline);
+      background: var(--background);
+    }
+    .tv-modal-body {
+      overflow: auto;
+      padding: var(--space-lg);
+      background: var(--tv-paper);
+    }
+
+    /* Questions Section */
+    .questions-header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-pill[hidden] { display: none; }
+
+    .question-group {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .question-group:first-of-type {
+      margin-top: 0;
+    }
+    .group-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .group-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .question-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .question-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .question-label {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .question-num {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .type-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+    .type-tag.is-loc {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .type-tag.is-inf {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    .empty-state {
+      text-align: left;
+      padding: var(--space-xl);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .worksheet-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .tv-guide-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .tv-channel-col {
+        padding-right: 0;
+        padding-bottom: var(--space-md);
+        border-right: none;
+        border-bottom: var(--hairline);
+      }
+      .tv-channel-col:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+      .manual-add-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+      .question-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print / PDF export rules */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      html, body {
+        background: var(--surface-container-low);
+        font-size: 10pt;
+      }
+      .no-print,
+      .teacher-panel,
+      .tv-modal {
+        display: none !important;
+      }
+      .page-grid {
+        padding: 0;
+        max-width: 100%;
+        gap: 12pt;
+      }
+      .panel,
+      .question-card,
+      .tv-guide-scroll {
+        border-color: var(--outline);
+        padding: 10pt;
+      }
+      .tv-guide-scroll {
+        overflow: visible;
+      }
+      .tv-guide-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10pt;
+        font-size: 7.4pt;
+        line-height: 1.32;
+      }
+      .tv-channel-col {
+        padding-right: 8pt;
+        border-right: 1px solid var(--outline-variant);
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .tv-channel-col:last-child {
+        padding-right: 0;
+        border-right: none;
+      }
+      .section + .section {
+        padding-top: 12pt;
+      }
+      .question-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .textarea-input {
+        min-height: 44pt;
+        border: var(--hairline-control);
+      }
+      .text-input {
+        border: var(--hairline-control);
+        min-height: 24pt;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid" id="app-root">
+    <!-- Neutral & Adaptable Header -->
+    <header class="panel worksheet-header">
+      <div class="header-top">
+        <div>
+          <div class="header-kicker-row">
+            <span class="fitxa-pill">Fitxa de lectura núm. 19</span>
+            <span class="label" id="header-version-label">Comprensió lectora · Text discontinu</span>
+          </div>
+          <h1 class="headline display-title">Programació de <strong>televisió</strong></h1>
+          <p class="caption-sage">Observa la graella de programació i contesta les preguntes en català.</p>
+        </div>
+        <button
+          type="button"
+          id="btn-teacher-toggle"
+          class="icon-btn no-print"
+          aria-expanded="false"
+          aria-controls="teacher-panel"
+          aria-label="Obre la configuració docent"
+          title="Configuració docent"
+          onclick="toggleTeacherPanel()"
+        >
+          <i data-lucide="settings" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="student-meta-grid">
+        <div class="meta-field">
+          <span class="label">Nom del centre</span>
+          <div class="meta-display is-empty" id="display-center">Sense especificar</div>
+        </div>
+        <div class="meta-field">
+          <span class="label">Curs</span>
+          <div class="meta-display is-empty" id="display-course">Sense especificar</div>
+        </div>
+        <div class="meta-field">
+          <label class="label" for="input-student-name">Nom i cognoms de l’alumne/a</label>
+          <input
+            type="text"
+            id="input-student-name"
+            class="text-input"
+            placeholder="Escriu el teu nom complet"
+            oninput="handleStudentNameChange(this.value)"
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Hidden Teacher Configuration Panel -->
+    <section class="panel teacher-panel no-print" id="teacher-panel" hidden aria-label="Configuració docent">
+      <div class="teacher-block">
+        <div class="header-top">
+          <div>
+            <span class="label">Àrea docent</span>
+            <h2 class="headline section-title">Configuració de la <strong>fitxa</strong></h2>
+          </div>
+        </div>
+
+        <div class="teacher-grid-2">
+          <div class="meta-field">
+            <label class="label" for="cfg-center">Nom del centre educatiu</label>
+            <input
+              type="text"
+              id="cfg-center"
+              class="text-input"
+              placeholder="Ex.: Escola Pau Casals"
+              oninput="handleConfigFieldChange()"
+            >
+          </div>
+          <div class="meta-field">
+            <label class="label" for="cfg-course">Curs o grup</label>
+            <input
+              type="text"
+              id="cfg-course"
+              class="text-input"
+              placeholder="Ex.: 5è de Primària · Grup B"
+              oninput="handleConfigFieldChange()"
+            >
+          </div>
+        </div>
+
+        <div class="checkbox-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="cfg-show-types" checked onchange="handleConfigFieldChange()">
+            <span>Mostra les etiquetes [L] i [I] a l’alumnat</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="cfg-show-progress" checked onchange="handleConfigFieldChange()">
+            <span>Mostra el comptador de respostes completades</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="teacher-block">
+        <div>
+          <span class="label">Selecció d’activitats</span>
+          <h3 class="group-title">Versió del qüestionari</h3>
+        </div>
+        <div class="segmented-group" role="group" aria-label="Selector de versió de les preguntes">
+          <button type="button" class="seg-btn" id="ver-default" aria-pressed="true" onclick="setVersionMode('default')">
+            Per defecte (14 preguntes)
+          </button>
+          <button type="button" class="seg-btn" id="ver-manual" aria-pressed="false" onclick="setVersionMode('manual')">
+            Manual (només afegides)
+          </button>
+          <button type="button" class="seg-btn" id="ver-mix" aria-pressed="false" onclick="setVersionMode('mix')">
+            Barreja (defecte + manuals)
+          </button>
+        </div>
+      </div>
+
+      <div class="teacher-block">
+        <div>
+          <span class="label">Gestor de preguntes</span>
+          <h3 class="group-title">Afegeix preguntes manualment</h3>
+        </div>
+
+        <div class="manual-add-row">
+          <div class="meta-field">
+            <label class="label" for="manual-q-text">Enunciat de la pregunta (en català)</label>
+            <input
+              type="text"
+              id="manual-q-text"
+              class="text-input"
+              placeholder="Escriu una pregunta sobre la graella televisiva…"
+            >
+          </div>
+          <div class="meta-field">
+            <label class="label" for="manual-q-type">Tipus de comprensió</label>
+            <select id="manual-q-type" class="select-input">
+              <option value="L">[L] Localització directa</option>
+              <option value="I">[I] Inferència indirecta</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="addSingleManualQuestion()">
+            <i data-lucide="plus" aria-hidden="true"></i>
+            <span>Afegeix</span>
+          </button>
+        </div>
+
+        <div class="meta-field">
+          <label class="label" for="bulk-q-text">Importació en bloc amb sintaxi [L] i [I] (una pregunta per línia)</label>
+          <textarea
+            id="bulk-q-text"
+            class="textarea-input"
+            placeholder="[L] A quina hora s'emet «El diario de Patricia» a Antena 3?&#10;[I] Quin programa de La 2 té una durada total de 120 minuts?"
+          ></textarea>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-sm" onclick="importBulkQuestions()">
+            <i data-lucide="list-plus" aria-hidden="true"></i>
+            <span>Importa en bloc</span>
+          </button>
+          <button type="button" class="btn btn-sm" onclick="loadBulkSyntaxExample()">
+            Carrega exemple de sintaxi
+          </button>
+        </div>
+
+        <div id="teacher-feedback" class="status-banner" hidden role="status" aria-live="polite"></div>
+
+        <div class="meta-field">
+          <div class="question-top">
+            <span class="label" id="manual-count-label">Preguntes manuals afegides (0)</span>
+            <button
+              type="button"
+              id="btn-clear-manual"
+              class="btn btn-sm btn-danger"
+              hidden
+              onclick="clearAllManualQuestions(this)"
+            >
+              Elimina totes les manuals
+            </button>
+          </div>
+          <div class="manual-list" id="manual-questions-list"></div>
+        </div>
+      </div>
+
+      <div class="teacher-actions-bar">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" onclick="saveTeacherConfiguration()">
+            <i data-lucide="save" aria-hidden="true"></i>
+            <span>Desa la configuració</span>
+          </button>
+          <button type="button" class="btn" onclick="printWorksheet()">
+            <i data-lucide="printer" aria-hidden="true"></i>
+            <span>Imprimeix / Exporta a PDF</span>
+          </button>
+        </div>
+        <button type="button" class="btn" onclick="toggleTeacherPanel()">
+          Tanca el panell
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Document: TV Schedule Grid -->
+    <section class="section" aria-labelledby="tv-section-heading">
+      <div class="section-toolbar">
+        <div>
+          <span class="label">Document de consulta · Text original de la graella</span>
+          <h2 class="headline section-title" id="tv-section-heading">Graella de <strong>programació televisiva</strong></h2>
+        </div>
+
+        <div class="zoom-controls no-print" role="group" aria-label="Controls d'ampliació del document">
+          <span class="label">Ampliació:</span>
+          <button type="button" class="zoom-btn" id="zoom-100" aria-pressed="true" onclick="setTvScale(1, 'zoom-100')">100%</button>
+          <button type="button" class="zoom-btn" id="zoom-125" aria-pressed="false" onclick="setTvScale(1.22, 'zoom-125')">125%</button>
+          <button type="button" class="zoom-btn" id="zoom-150" aria-pressed="false" onclick="setTvScale(1.45, 'zoom-150')">150%</button>
+          <button type="button" class="btn btn-sm" onclick="openTvModal()">
+            <i data-lucide="maximize-2" aria-hidden="true"></i>
+            <span>Amplia pantalla</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="tv-guide-scroll" id="tv-guide-inline">
+        <!-- Rendered by JS from exact Ficha 19 source data -->
+      </div>
+    </section>
+
+    <!-- Student Comprehension Activities -->
+    <section class="section" aria-labelledby="activities-heading">
+      <div class="section-toolbar">
+        <div>
+          <span class="label" id="activities-kicker">Activitats d’avaluació · Comprensió lectora</span>
+          <h2 class="headline section-title" id="activities-heading">Observo i <strong>contesto</strong></h2>
+        </div>
+        <div class="questions-header-meta no-print">
+          <span class="progress-pill" id="student-progress-pill">Respostes: 0 / 14</span>
+          <button type="button" class="btn btn-sm btn-danger" id="btn-reset-answers" onclick="resetStudentAnswers(this)">
+            Esborra respostes
+          </button>
+        </div>
+      </div>
+
+      <div id="questions-container"></div>
+    </section>
+
+    <footer class="worksheet-footer">
+      <span class="label">Fitxa de lectura núm. 19 · Comprensió lectora en català</span>
+      <span class="label" id="footer-mode-note">Versió: Per defecte</span>
+    </footer>
+  </main>
+
+  <!-- Fullscreen Zoom Modal for TV Guide -->
+  <div class="tv-modal no-print" id="tv-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tv-modal-title">
+    <div class="tv-modal-dialog">
+      <div class="tv-modal-header">
+        <div>
+          <span class="label">Vista ampliada de consulta</span>
+          <h2 class="headline section-title" id="tv-modal-title">Programació televisiva (<strong>LA 1 · LA 2 · ANTENA 3</strong>)</h2>
+        </div>
+        <div class="zoom-controls">
+          <button type="button" class="zoom-btn" id="modal-zoom-100" aria-pressed="false" onclick="setModalScale(1.05, 'modal-zoom-100')">105%</button>
+          <button type="button" class="zoom-btn" id="modal-zoom-125" aria-pressed="true" onclick="setModalScale(1.28, 'modal-zoom-125')">128%</button>
+          <button type="button" class="zoom-btn" id="modal-zoom-150" aria-pressed="false" onclick="setModalScale(1.5, 'modal-zoom-150')">150%</button>
+          <button type="button" class="btn btn-sm" id="btn-close-modal" onclick="closeTvModal()">
+            <i data-lucide="x" aria-hidden="true"></i>
+            <span>Tanca</span>
+          </button>
+        </div>
+      </div>
+      <div class="tv-modal-body" id="tv-guide-modal-body"></div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const TV_CHANNELS = [
+      {
+        id: `la1`,
+        name: `LA 1`,
+        highlight: {
+          time: `22.00`,
+          title: `LA SEÑORA.`,
+          genre: `Serie.`,
+          note: `Ángel pide ayuda a Victoria.`
+        },
+        programs: [
+          { time: `06.00`, title: `Noticias 24 horas`, genre: `` },
+          { time: `07.00`, title: `Telediario matinal`, genre: `` },
+          { time: `09.00`, title: `Los desayunos de TVE`, genre: `` },
+          { time: `10.15`, title: `Saber vivir.`, genre: `Divulgativo.` },
+          { time: `11.30`, title: `Esta mañana.`, genre: `Magazine.` },
+          { time: `13.00`, title: `La lista.`, genre: `Concurso.` },
+          { time: `14.00`, title: `Informativo territorial`, genre: `` },
+          { time: `14.30`, title: `Corazón de invierno`, genre: `` },
+          { time: `15.00`, title: `Telediario 1.`, genre: `Informativo.` },
+          { time: `15.55`, title: `El tiempo.`, genre: `Informativo.` },
+          {
+            time: `16.00`,
+            title: `Amar en tiempos revueltos`,
+            genre: ``,
+            synopses: [
+              {
+                tag: `NOVELA`,
+                text: `Camilo pide disculpas a Sole por haber adaptado para la radio la historia del asesino de mujeres. La fotógrafa se asusta al quedarse sola por la noche, pensando que anda suelto un criminal.`
+              }
+            ]
+          },
+          {
+            time: `17.20`,
+            title: `Marina`,
+            genre: ``,
+            synopses: [
+              {
+                tag: `NOVELA`,
+                text: `Laura llega al piso de Verónica para vivir con ella. Las dos mujeres se sinceran y deciden que cada una peleará por el amor de Ricardo. Pero éste, después de hablar con Marina, la besa apasionadamente.`
+              }
+            ]
+          },
+          { time: `18.25`, title: `España directo`, genre: `` },
+          { time: `20.00`, title: `Gente.`, genre: `Magazine.` },
+          { time: `21.00`, title: `Telediario 2.`, genre: `Informativo.` },
+          { time: `21.55`, title: `El tiempo.`, genre: `Informativo.` },
+          {
+            time: `22.00`,
+            title: `La señora`,
+            genre: ``,
+            synopses: [
+              {
+                tag: `SERIE`,
+                text: `Intérpretes: Adriana Ugarte, Rodolfo Sancho, Carmen Conesa, Anna Turpin. Salvador está en la cárcel. Ángel pide ayuda a Victoria, que no duda en recurrir a la dueña del burdel para que medie.`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `la2`,
+        name: `LA 2`,
+        highlight: {
+          time: `20.35`,
+          title: `SMALLVILLE.`,
+          genre: `Serie.`,
+          note: `Kristin Kreun da vida a Lana Lang.`
+        },
+        programs: [
+          { time: `06.00`, title: `Teledeporte.`, genre: `Deporte.` },
+          { time: `06.30`, title: `That's English.`, genre: `Divulgativo. Curso de inglés.` },
+          { time: `07.00`, title: `Leonart.`, genre: `Divulgativo.` },
+          {
+            time: `07.30`,
+            title: `Los Lunnis.`,
+            genre: `Infantil.`,
+            synopses: [
+              {
+                tag: ``,
+                text: `Incluye las series de dibujos animados: Los Lunnis, la serie, Clifford el gran perro rojo, Caillou, Pocoyó y Alex y Alexis.`
+              }
+            ]
+          },
+          { time: `09.30`, title: `Aquí hay trabajo.`, genre: `Magazine.` },
+          { time: `10.00`, title: `La aventura del saber`, genre: `` },
+          { time: `11.15`, title: `Un país en la mochila`, genre: `` },
+          { time: `12.30`, title: `Teledeporte 2.`, genre: `Deportivo.` },
+          { time: `13.30`, title: `Comecaminos.`, genre: `Infantil.` },
+          {
+            time: `15.30`,
+            title: `Saber y ganar.`,
+            genre: `Concurso.`,
+            synopses: [{ tag: ``, text: `Presenta: Jordi Hurtado.` }]
+          },
+          { time: `16.00`, title: `Grandes documentales`, genre: `` },
+          { time: `18.00`, title: `Gomaespuminglish.`, genre: `Humor.` },
+          { time: `18.05`, title: `Las chicas Gilmore.`, genre: `Serie.` },
+          { time: `19.00`, title: `Gomaespuminglish.`, genre: `Humor.` },
+          {
+            time: `19.05`,
+            title: `One Tree Hill`,
+            genre: ``,
+            synopses: [
+              {
+                tag: `SERIE`,
+                text: `Después de sufrir un infarto, Lucas tiene un sueño en el cual el espíritu de Keith le visita y le muestra cómo una sola vida puede afectar a las demás.`
+              }
+            ]
+          },
+          {
+            time: `19.55`,
+            title: `La 2 Noticias Exprés`,
+            genre: ``,
+            synopses: [{ tag: ``, text: `Avance informativo.` }]
+          },
+          {
+            time: `20.00`,
+            title: `La guerra en casa`,
+            genre: ``,
+            synopses: [
+              {
+                tag: `SERIE`,
+                text: `Toda la familia intenta adaptarse al nuevo ritmo de vida de Vicky.`
+              }
+            ]
+          },
+          {
+            time: `20.35`,
+            title: `Smallville`,
+            genre: ``,
+            synopses: [{ tag: `SERIE`, text: `Intérprete: Tom Welling.` }]
+          },
+          { time: `21.30`, title: `Sorteo Lotería Primitiva y Lotería Nacional`, genre: `` }
+        ]
+      },
+      {
+        id: `antena3`,
+        name: `ANTENA 3`,
+        highlight: {
+          time: `20.30`,
+          title: `BAYERN DE MÚNICH-GETAFE C.F.`,
+          genre: `Copa de la UEFA.`,
+          note: ``
+        },
+        programs: [
+          { time: `06.00`, title: `Las noticias de la mañana.`, genre: `Informativo.` },
+          { time: `09.00`, title: `Espejo público.`, genre: `Magazine.` },
+          { time: `12.30`, title: `La ruleta de la suerte`, genre: `` },
+          {
+            time: `14.00`,
+            title: `Los Simpson.`,
+            genre: `Dibujos.`,
+            synopses: [
+              {
+                tag: ``,
+                text: `Jacques, el rompecorazones. Es el cumpleaños de Marge y Homer le regala una bola de bolos a pesar de que ella nunca ha jugado a ese deporte. Enfadada con el regalo, decide aprender y para ello cuenta con la ayuda de Jacques, un seductor francés.`
+              },
+              {
+                tag: ``,
+                text: `Homer se va de juerga. Usando su recién adquirida cámara espía, Bart toma una instantánea de la danza de Homer con una sensual bailarina.`
+              }
+            ]
+          },
+          { time: `15.00`, title: `Noticias.`, genre: `Informativo.` },
+          {
+            time: `16.00`,
+            title: `Las tontas no van al cielo`,
+            genre: ``,
+            synopses: [
+              {
+                tag: `NOVELA`,
+                text: `A pesar de los intentos de Patricio de convencer a Alicia para que tengan un hijo, ésta se muestra esquiva en el tema. Mientras, Marissa recibe muy sensual a Santiago.`
+              }
+            ]
+          },
+          {
+            time: `17.00`,
+            title: `Pura sangre`,
+            genre: ``,
+            synopses: [
+              {
+                tag: `NOVELA`,
+                text: `Después de enterarse de la infertilidad de su esposo, Susana decide no contárselo y tener un hijo con otra persona.`
+              }
+            ]
+          },
+          { time: `18.30`, title: `¿Quién quiere ser millonario?`, genre: `Concurso.` },
+          { time: `19.15`, title: `El diario de Patricia`, genre: `` },
+          { time: `20.30`, title: `Bayern de Múnich-Getafe.`, genre: `Fútbol.` }
+        ]
+      }
+    ];
+
+    const DEFAULT_QUESTIONS = [
+      { id: `def-l1`, type: `L`, text: `Si vull veure el partit Bayern de Múnich - Getafe, a quina hora el podré veure i en quina cadena?` },
+      { id: `def-l2`, type: `L`, text: `Si poso la televisió a les 18.25 per La 1, quin programa veuré?` },
+      { id: `def-l3`, type: `L`, text: `Qui presenta el concurs «Saber y ganar»?` },
+      { id: `def-l4`, type: `L`, text: `Quants minuts dura el programa «Grandes documentales»?` },
+      { id: `def-l5`, type: `L`, text: `Quin concurs apareix indicat a la graella d’Antena 3?` },
+      { id: `def-l6`, type: `L`, text: `A quina hora comença la sèrie «La señora» i quins quatre intèrprets hi apareixen?` },
+      { id: `def-l7`, type: `L`, text: `Quines cinc sèries de dibuixos animats inclou el programa infantil «Los Lunnis» a La 2?` },
+      { id: `def-l8`, type: `L`, text: `Com es titulen els dos episodis de «Los Simpson» que s’emeten a les 14.00 a Antena 3?` },
+      { id: `def-l9`, type: `L`, text: `Quin programa d’humor s’emet dues vegades a la tarda a La 2 i a quines hores comença?` },
+      { id: `def-l10`, type: `L`, text: `Quin actor surt esmentat a la programació de les 20.35 de «Smallville» i quina actriu dona vida a Lana Lang?` },
+      { id: `def-i1`, type: `I`, text: `Si una persona vol veure sencer el concurs «¿Quién quiere ser millonario?» i després vol mirar el segon espai de «Gomaespuminglish» a La 2, podrà veure’ls tots dos sencers? Raona la resposta comparant els horaris.` },
+      { id: `def-i2`, type: `I`, text: `A quina hora exacta coincideixen alhora dos espais informatius a La 1 i a Antena 3? A més, quina cadena ofereix l’informatiu del vespre o de la nit més aviat?` },
+      { id: `def-i3`, type: `I`, text: `Calcula la durada de la sèrie «One Tree Hill» (La 2) i de la novel·la «Marina» (La 1) tenint en compte l’hora d’inici del programa següent. Quin dels dos espais dura més i quants minuts de diferència hi ha?` },
+      { id: `def-i4`, type: `I`, text: `Si una família només pot encendre el televisor entre les 15.30 i les 18.00 i no vol veure cap novel·la, quines opcions de programes té disponibles consultant les tres cadenes?` }
+    ];
+
+    const appState = {
+      centerName: ``,
+      courseName: ``,
+      studentName: ``,
+      showTypeTags: true,
+      showProgress: true,
+      versionMode: `default`,
+      manualQuestions: [],
+      answers: {},
+      tvScale: 1,
+      modalScale: 1.28
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function buildTvGuideHtml(scale) {
+      const colsHtml = TV_CHANNELS.map(function(ch) {
+        const highlightHtml = `
+          <div class="tv-highlight">
+            <span class="tv-highlight-time">${escapeHtml(ch.highlight.time)}</span>
+            <span class="tv-highlight-title">${escapeHtml(ch.highlight.title)}</span>
+            <span>${escapeHtml(ch.highlight.genre)}</span>
+            ${ch.highlight.note ? `<div>${escapeHtml(ch.highlight.note)}</div>` : ``}
+          </div>
+        `;
+
+        const itemsHtml = ch.programs.map(function(prog) {
+          const synopsesHtml = (prog.synopses || []).map(function(syn) {
+            return `
+              <p class="tv-synopsis">
+                ${syn.tag ? `<span class="tv-tag">${escapeHtml(syn.tag)}</span>` : ``}${escapeHtml(syn.text)}
+              </p>
+            `;
+          }).join(``);
+
+          return `
+            <li class="tv-program-item">
+              <div class="tv-program-line">
+                <span class="tv-time">${escapeHtml(prog.time)}</span>
+                <div>
+                  <span class="tv-title">${escapeHtml(prog.title)}</span>
+                  ${prog.genre ? `<span class="tv-genre"> ${escapeHtml(prog.genre)}</span>` : ``}
+                </div>
+              </div>
+              ${synopsesHtml}
+            </li>
+          `;
+        }).join(``);
+
+        return `
+          <article class="tv-channel-col" aria-label="Programació de ${escapeHtml(ch.name)}">
+            <div class="tv-channel-header">
+              <span>${escapeHtml(ch.name)}</span>
+            </div>
+            ${highlightHtml}
+            <ul class="tv-program-list">
+              ${itemsHtml}
+            </ul>
+          </article>
+        `;
+      }).join(``);
+
+      return `<div class="tv-guide-grid" lang="es" style="--tv-scale: ${scale};">${colsHtml}</div>`;
+    }
+
+    function renderTvGuide() {
+      const inlineEl = document.getElementById(`tv-guide-inline`);
+      if (inlineEl) {
+        inlineEl.innerHTML = buildTvGuideHtml(appState.tvScale);
+      }
+      const modalBody = document.getElementById(`tv-guide-modal-body`);
+      if (modalBody) {
+        modalBody.innerHTML = buildTvGuideHtml(appState.modalScale);
+      }
+    }
+
+    function getActiveQuestions() {
+      if (appState.versionMode === `manual`) {
+        return appState.manualQuestions.slice();
+      }
+      if (appState.versionMode === `mix`) {
+        return DEFAULT_QUESTIONS.concat(appState.manualQuestions);
+      }
+      return DEFAULT_QUESTIONS.slice();
+    }
+
+    function renderHeaderMeta() {
+      const centerEl = document.getElementById(`display-center`);
+      const courseEl = document.getElementById(`display-course`);
+      const studentInput = document.getElementById(`input-student-name`);
+
+      if (centerEl) {
+        const val = appState.centerName.trim();
+        centerEl.textContent = val || `Sense especificar`;
+        centerEl.classList.toggle(`is-empty`, !val);
+      }
+      if (courseEl) {
+        const val = appState.courseName.trim();
+        courseEl.textContent = val || `Sense especificar`;
+        courseEl.classList.toggle(`is-empty`, !val);
+      }
+      if (studentInput && studentInput.value !== appState.studentName) {
+        studentInput.value = appState.studentName;
+      }
+
+      const modeNames = {
+        default: `Per defecte`,
+        manual: `Manual`,
+        mix: `Barreja`
+      };
+      const footerNote = document.getElementById(`footer-mode-note`);
+      if (footerNote) {
+        footerNote.textContent = `Versió: ${modeNames[appState.versionMode] || `Per defecte`}`;
+      }
+    }
+
+    function updateProgressPill() {
+      const pill = document.getElementById(`student-progress-pill`);
+      if (!pill) return;
+      pill.hidden = !appState.showProgress;
+      const active = getActiveQuestions();
+      const total = active.length;
+      let answered = 0;
+      active.forEach(function(q) {
+        const val = (appState.answers[q.id] || ``).trim();
+        if (val.length > 0) answered += 1;
+      });
+      pill.textContent = `Respostes: ${answered} / ${total}`;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      const active = getActiveQuestions();
+      if (active.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3 class="group-title">No hi ha cap pregunta activa en aquesta versió</h3>
+            <p>Has seleccionat la versió <strong>Manual</strong>, però encara no hi ha preguntes afegides. Obre la configuració docent amb la icona d’engranatge per afegir preguntes o canviar de versió.</p>
+            <div>
+              <button type="button" class="btn btn-primary no-print" onclick="openTeacherFromEmpty()">
+                Obre configuració docent
+              </button>
+            </div>
+          </div>
+        `;
+        updateProgressPill();
+        return;
+      }
+
+      const locList = active.filter(function(q) { return q.type === `L`; });
+      const infList = active.filter(function(q) { return q.type === `I`; });
+
+      let runningNumber = 0;
+
+      function renderGroup(title, subtitle, list) {
+        if (list.length === 0) return ``;
+        const cardsHtml = list.map(function(q) {
+          runningNumber += 1;
+          const ansId = `ans-${q.id}`;
+          const savedVal = appState.answers[q.id] || ``;
+          const tagHtml = appState.showTypeTags
+            ? `<span class="type-tag ${q.type === `L` ? `is-loc` : `is-inf`}">${q.type === `L` ? `[L] Localització directa` : `[I] Inferència indirecta`}</span>`
+            : ``;
+
+          return `
+            <article class="question-card">
+              <div class="question-top">
+                <label class="question-label" for="${escapeHtml(ansId)}">
+                  <span class="question-num">${runningNumber}.</span>
+                  <span>${escapeHtml(q.text)}</span>
+                </label>
+                ${tagHtml}
+              </div>
+              <textarea
+                id="${escapeHtml(ansId)}"
+                class="textarea-input"
+                placeholder="Escriu la teva resposta…"
+                oninput="handleAnswerInput('${escapeHtml(q.id)}', this.value)"
+              >${escapeHtml(savedVal)}</textarea>
+            </article>
+          `;
+        }).join(``);
+
+        return `
+          <div class="question-group">
+            <div class="group-heading">
+              <h3 class="group-title">${escapeHtml(title)}</h3>
+              <span class="label">${escapeHtml(subtitle)}</span>
+            </div>
+            <div class="question-list">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      const html =
+        renderGroup(`Preguntes de localització directa`, `${locList.length} ${locList.length === 1 ? `pregunta` : `preguntes`}`, locList) +
+        renderGroup(`Preguntes d’inferència indirecta`, `${infList.length} ${infList.length === 1 ? `pregunta` : `preguntes`}`, infList);
+
+      container.innerHTML = html;
+      updateProgressPill();
+    }
+
+    function renderManualQuestionsList() {
+      const listEl = document.getElementById(`manual-questions-list`);
+      const countLabel = document.getElementById(`manual-count-label`);
+      const clearBtn = document.getElementById(`btn-clear-manual`);
+
+      if (countLabel) {
+        countLabel.textContent = `Preguntes manuals afegides (${appState.manualQuestions.length})`;
+      }
+      if (clearBtn) {
+        clearBtn.hidden = appState.manualQuestions.length === 0;
+        clearBtn.dataset.armed = `false`;
+        clearBtn.textContent = `Elimina totes les manuals`;
+      }
+      if (!listEl) return;
+
+      if (appState.manualQuestions.length === 0) {
+        listEl.innerHTML = `<p class="label">Encara no s’ha afegit cap pregunta manual.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = appState.manualQuestions.map(function(q, idx) {
+        return `
+          <div class="manual-item">
+            <div class="manual-item-content">
+              <span class="type-tag ${q.type === `L` ? `is-loc` : `is-inf`}">[${q.type}]</span>
+              <span>${idx + 1}. ${escapeHtml(q.text)}</span>
+            </div>
+            <button
+              type="button"
+              class="btn btn-sm btn-danger"
+              aria-label="Elimina la pregunta manual ${idx + 1}"
+              onclick="deleteManualQuestion('${escapeHtml(q.id)}')"
+            >
+              Elimina
+            </button>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function syncTeacherInputsFromState() {
+      const cfgCenter = document.getElementById(`cfg-center`);
+      const cfgCourse = document.getElementById(`cfg-course`);
+      const cfgShowTypes = document.getElementById(`cfg-show-types`);
+      const cfgShowProgress = document.getElementById(`cfg-show-progress`);
+
+      if (cfgCenter) cfgCenter.value = appState.centerName;
+      if (cfgCourse) cfgCourse.value = appState.courseName;
+      if (cfgShowTypes) cfgShowTypes.checked = appState.showTypeTags;
+      if (cfgShowProgress) cfgShowProgress.checked = appState.showProgress;
+
+      updateVersionButtons();
+      renderManualQuestionsList();
+    }
+
+    function updateVersionButtons() {
+      const map = {
+        default: `ver-default`,
+        manual: `ver-manual`,
+        mix: `ver-mix`
+      };
+      Object.keys(map).forEach(function(mode) {
+        const btn = document.getElementById(map[mode]);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, appState.versionMode === mode ? `true` : `false`);
+        }
+      });
+    }
+
+    function showTeacherFeedback(msg, tone) {
+      const banner = document.getElementById(`teacher-feedback`);
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.className = `status-banner is-${tone || `success`}`;
+      banner.hidden = false;
+    }
+
+    function clearTeacherFeedback() {
+      const banner = document.getElementById(`teacher-feedback`);
+      if (banner) {
+        banner.hidden = true;
+        banner.textContent = ``;
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            centerName: appState.centerName,
+            courseName: appState.courseName,
+            studentName: appState.studentName,
+            showTypeTags: appState.showTypeTags,
+            showProgress: appState.showProgress,
+            versionMode: appState.versionMode,
+            manualQuestions: appState.manualQuestions,
+            answers: appState.answers,
+            tvScale: appState.tvScale
+          });
+        } catch (err) {
+          /* Ignore transient host save errors */
+        }
+      }
+    }
+
+    function toggleTeacherPanel() {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-teacher-toggle`);
+      if (!panel || !btn) return;
+      const isHidden = panel.hidden;
+      panel.hidden = !isHidden;
+      btn.setAttribute(`aria-expanded`, isHidden ? `true` : `false`);
+      if (isHidden) {
+        clearTeacherFeedback();
+        syncTeacherInputsFromState();
+      }
+    }
+
+    function openTeacherFromEmpty() {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-teacher-toggle`);
+      if (panel && btn && panel.hidden) {
+        panel.hidden = false;
+        btn.setAttribute(`aria-expanded`, `true`);
+        syncTeacherInputsFromState();
+        panel.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function handleStudentNameChange(val) {
+      appState.studentName = val;
+      persistState();
+    }
+
+    function handleConfigFieldChange() {
+      const cfgCenter = document.getElementById(`cfg-center`);
+      const cfgCourse = document.getElementById(`cfg-course`);
+      const cfgShowTypes = document.getElementById(`cfg-show-types`);
+      const cfgShowProgress = document.getElementById(`cfg-show-progress`);
+
+      if (cfgCenter) appState.centerName = cfgCenter.value;
+      if (cfgCourse) appState.courseName = cfgCourse.value;
+      if (cfgShowTypes) appState.showTypeTags = cfgShowTypes.checked;
+      if (cfgShowProgress) appState.showProgress = cfgShowProgress.checked;
+
+      renderHeaderMeta();
+      renderQuestions();
+      persistState();
+    }
+
+    function setVersionMode(mode) {
+      appState.versionMode = mode;
+      updateVersionButtons();
+      renderHeaderMeta();
+      renderQuestions();
+      persistState();
+    }
+
+    function addSingleManualQuestion() {
+      const input = document.getElementById(`manual-q-text`);
+      const typeSelect = document.getElementById(`manual-q-type`);
+      if (!input || !typeSelect) return;
+
+      const text = input.value.trim();
+      if (!text) {
+        showTeacherFeedback(`Escriu l’enunciat de la pregunta abans d’afegir-la.`, `error`);
+        input.focus();
+        return;
+      }
+
+      const type = typeSelect.value === `I` ? `I` : `L`;
+      appState.manualQuestions.push({
+        id: `man-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        type: type,
+        text: text
+      });
+
+      input.value = ``;
+      renderManualQuestionsList();
+      renderQuestions();
+      persistState();
+      showTeacherFeedback(`Pregunta [${type}] afegida correctament.`, `success`);
+    }
+
+    function importBulkQuestions() {
+      const bulkEl = document.getElementById(`bulk-q-text`);
+      if (!bulkEl) return;
+
+      const rawLines = bulkEl.value.split(`\n`);
+      const nonEmpty = rawLines.map(function(l) { return l.trim(); }).filter(function(l) { return l.length > 0; });
+
+      if (nonEmpty.length === 0) {
+        showTeacherFeedback(`El camp d’importació en bloc és buit. Escriu com a mínim una línia amb [L] o [I].`, `error`);
+        bulkEl.focus();
+        return;
+      }
+
+      let addedLoc = 0;
+      let addedInf = 0;
+      const invalidLines = [];
+
+      nonEmpty.forEach(function(line, index) {
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (match && match[2].trim().length > 0) {
+          const type = match[1].toUpperCase();
+          const text = match[2].trim();
+          appState.manualQuestions.push({
+            id: `man-${Date.now()}-${index}-${Math.floor(Math.random() * 1000)}`,
+            type: type,
+            text: text
+          });
+          if (type === `L`) addedLoc += 1;
+          else addedInf += 1;
+        } else {
+          invalidLines.push(index + 1);
+        }
+      });
+
+      renderManualQuestionsList();
+      renderQuestions();
+      persistState();
+
+      if (addedLoc + addedInf === 0) {
+        showTeacherFeedback(`Cap línia vàlida. Cada línia ha de començar per [L] o [I] seguit de la pregunta.`, `error`);
+        return;
+      }
+
+      bulkEl.value = ``;
+      if (invalidLines.length > 0) {
+        showTeacherFeedback(
+          `S’han importat ${addedLoc + addedInf} preguntes (${addedLoc} [L] i ${addedInf} [I]). Línies omeses per format incorrecte: ${invalidLines.join(`, `)}.`,
+          `warning`
+        );
+      } else {
+        showTeacherFeedback(
+          `Importació completada: ${addedLoc} de localització directa [L] i ${addedInf} d’inferència indirecta [I].`,
+          `success`
+        );
+      }
+    }
+
+    function loadBulkSyntaxExample() {
+      const bulkEl = document.getElementById(`bulk-q-text`);
+      if (!bulkEl) return;
+      bulkEl.value = `[L] A quina hora comença «Espejo público» a Antena 3?\n[L] Quin canal emet el sorteig de la Loteria Primitiva?\n[I] Si vull aprendre anglès a primera hora del matí, quin programa hauria de triar i en quina cadena?`;
+      clearTeacherFeedback();
+    }
+
+    function deleteManualQuestion(id) {
+      appState.manualQuestions = appState.manualQuestions.filter(function(q) { return q.id !== id; });
+      delete appState.answers[id];
+      renderManualQuestionsList();
+      renderQuestions();
+      persistState();
+    }
+
+    function clearAllManualQuestions(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Torna a clicar per confirmar`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Elimina totes les manuals`;
+      appState.manualQuestions = [];
+      renderManualQuestionsList();
+      renderQuestions();
+      persistState();
+      showTeacherFeedback(`S’han eliminat totes les preguntes manuals.`, `success`);
+    }
+
+    async function saveTeacherConfiguration() {
+      handleConfigFieldChange();
+      await persistState();
+      showTeacherFeedback(`Configuració desada correctament.`, `success`);
+    }
+
+    function handleAnswerInput(qId, value) {
+      appState.answers[qId] = value;
+      updateProgressPill();
+      persistState();
+    }
+
+    function resetStudentAnswers(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma l’esborrat`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Esborra respostes`;
+      appState.answers = {};
+      renderQuestions();
+      persistState();
+    }
+
+    function setTvScale(scale, activeBtnId) {
+      appState.tvScale = scale;
+      [`zoom-100`, `zoom-125`, `zoom-150`].forEach(function(id) {
+        const b = document.getElementById(id);
+        if (b) b.setAttribute(`aria-pressed`, id === activeBtnId ? `true` : `false`);
+      });
+      renderTvGuide();
+      persistState();
+    }
+
+    function setModalScale(scale, activeBtnId) {
+      appState.modalScale = scale;
+      [`modal-zoom-100`, `modal-zoom-125`, `modal-zoom-150`].forEach(function(id) {
+        const b = document.getElementById(id);
+        if (b) b.setAttribute(`aria-pressed`, id === activeBtnId ? `true` : `false`);
+      });
+      renderTvGuide();
+    }
+
+    function openTvModal() {
+      const modal = document.getElementById(`tv-modal`);
+      if (!modal) return;
+      renderTvGuide();
+      modal.hidden = false;
+      const closeBtn = document.getElementById(`btn-close-modal`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeTvModal() {
+      const modal = document.getElementById(`tv-modal`);
+      if (!modal) return;
+      modal.hidden = true;
+    }
+
+    function printWorksheet() {
+      window.print();
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.centerName === `string`) appState.centerName = saved.centerName;
+      if (typeof saved.courseName === `string`) appState.courseName = saved.courseName;
+      if (typeof saved.studentName === `string`) appState.studentName = saved.studentName;
+      if (typeof saved.showTypeTags === `boolean`) appState.showTypeTags = saved.showTypeTags;
+      if (typeof saved.showProgress === `boolean`) appState.showProgress = saved.showProgress;
+      if ([`default`, `manual`, `mix`].indexOf(saved.versionMode) !== -1) {
+        appState.versionMode = saved.versionMode;
+      }
+      if (Array.isArray(saved.manualQuestions)) {
+        appState.manualQuestions = saved.manualQuestions.filter(function(q) {
+          return q && typeof q.text === `string` && (q.type === `L` || q.type === `I`);
+        });
+      }
+      if (saved.answers && typeof saved.answers === `object`) {
+        appState.answers = saved.answers;
+      }
+      if (typeof saved.tvScale === `number` && saved.tvScale >= 0.8 && saved.tvScale <= 2) {
+        appState.tvScale = saved.tvScale;
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        } catch (err) {
+          /* Start with clean default state */
+        }
+      }
+
+      const scaleBtnMap = {
+        1: `zoom-100`,
+        1.22: `zoom-125`,
+        1.45: `zoom-150`
+      };
+      const matchedBtn = scaleBtnMap[appState.tvScale] || `zoom-100`;
+      [`zoom-100`, `zoom-125`, `zoom-150`].forEach(function(id) {
+        const b = document.getElementById(id);
+        if (b) b.setAttribute(`aria-pressed`, id === matchedBtn ? `true` : `false`);
+      });
+
+      renderHeaderMeta();
+      renderTvGuide();
+      renderQuestions();
+      syncTeacherInputsFromState();
+
+      document.addEventListener(`keydown`, function(evt) {
+        if (evt.key === `Escape`) {
+          const modal = document.getElementById(`tv-modal`);
+          if (modal && !modal.hidden) {
+            closeTvModal();
+          }
+        }
+      });
+
+      const modal = document.getElementById(`tv-modal`);
+      if (modal) {
+        modal.addEventListener(`click`, function(evt) {
+          if (evt.target === modal) {
+            closeTvModal();
+          }
+        });
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

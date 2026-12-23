@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Fitxa de lectura núm. 15 — XVII Festival Flamenco de Huétor-Vega</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+      --font-poster-serif: 'Source Serif 4', Georgia, serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Poster facsimile palette */
+      --poster-paper: #fbf7ee;
+      --poster-paper-warm: #f3ead8;
+      --poster-border: #2a211b;
+      --poster-ink: #1f1915;
+      --poster-muted: #574b42;
+      --poster-crimson: #9e2a2b;
+      --poster-ochre: #b5651d;
+      --poster-gold: #c99738;
+      --poster-teal: #28585a;
+      --poster-shadow: rgba(11, 12, 12, 0.14);
+      --backdrop-scrim: rgba(11, 12, 12, 0.72);
+
+      /* Shared semantic & focus tokens */
+      --positive: #00703c;
+      --positive-bg: #e6f4ec;
+      --warning: #b55309;
+      --warning-bg: #fef3e8;
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top index bar */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .index-title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .index-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+    }
+    .index-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons (Handbook grounded style) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      font: 600 0.9375rem/1.2 var(--font-label);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .button:hover:not(:disabled) {
+      background: var(--tertiary);
+    }
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .button--danger {
+      background: var(--error);
+      color: var(--on-error);
+      box-shadow: var(--button-ground);
+    }
+    .button--danger:hover:not(:disabled) {
+      background: var(--poster-crimson);
+    }
+    .button--icon {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      box-shadow: none;
+    }
+    .button--icon:hover:not(:disabled) {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .button--active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--button-ground);
+    }
+
+    /* Yellow focus treatment */
+    .button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    button:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Worksheet header & metadata */
+    .worksheet-header {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .worksheet-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .worksheet-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--subhead-size);
+    }
+    .student-meta-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr) minmax(0, 1.5fr);
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .field-input,
+    .field-textarea,
+    .field-select {
+      width: 100%;
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .field-input {
+      min-height: 44px;
+    }
+    .field-select {
+      min-height: 44px;
+      padding-right: var(--space-xl);
+    }
+    .field-textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+    .field-input[readonly] {
+      background: var(--background);
+      border-color: var(--outline-variant);
+      font-weight: 600;
+    }
+
+    /* Inset callout */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .inset p {
+      margin: 0;
+      max-width: 70ch;
+    }
+    .inset p + p {
+      margin-top: var(--space-xs);
+    }
+
+    /* Poster document section */
+    .document-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .document-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .section-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+    .toolbar-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Full-width poster frame */
+    .poster-viewport {
+      width: 100%;
+      overflow-x: auto;
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .poster-sheet {
+      width: 100%;
+      background: var(--poster-paper);
+      color: var(--poster-ink);
+      border: 3px solid var(--poster-border);
+      box-shadow: 0 4px 14px var(--poster-shadow);
+      padding: var(--space-xl);
+      font-family: var(--font-poster-serif);
+      transition: transform var(--dur-short) var(--ease-out);
+      transform-origin: top left;
+    }
+    .poster-viewport.is-zoomed .poster-sheet {
+      font-size: 1.24rem;
+      padding: var(--space-2xl);
+    }
+    .poster-inner-frame {
+      border: 1px solid var(--poster-ochre);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .poster-kicker {
+      font-family: var(--font-label);
+      font-size: 0.78em;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--poster-teal);
+      margin: 0;
+    }
+    .poster-main-title {
+      margin: 0;
+      font-family: var(--font-poster-serif);
+      font-size: clamp(1.65rem, 1.2rem + 2vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--poster-crimson);
+      text-transform: uppercase;
+      border-bottom: 3px solid var(--poster-border);
+      padding-bottom: var(--space-sm);
+    }
+    .poster-datetime-band {
+      background: var(--poster-border);
+      color: var(--poster-paper);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95em;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .poster-tribute-band {
+      background: var(--poster-paper-warm);
+      border-left: 5px solid var(--poster-crimson);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      font-size: 1.05em;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--poster-ink);
+    }
+    .poster-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: center;
+      padding: var(--space-sm) 0;
+    }
+    .poster-premiere-box {
+      border: 2px solid var(--poster-crimson);
+      background: var(--background);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .poster-suite-title {
+      margin: 0;
+      font-size: 1.55em;
+      font-weight: 800;
+      color: var(--poster-crimson);
+      letter-spacing: 0.04em;
+    }
+    .poster-suite-desc {
+      margin: 0;
+      font-size: 0.92em;
+      line-height: 1.4;
+      color: var(--poster-ink);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .poster-composer-name {
+      margin: var(--space-xs) 0 0 0;
+      font-size: 1.22em;
+      font-weight: 800;
+      color: var(--poster-teal);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .poster-art-card {
+      background: var(--poster-paper-warm);
+      border: 1px solid var(--poster-gold);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      text-align: center;
+    }
+    .poster-art-caption {
+      font-family: var(--font-label);
+      font-size: 0.72em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--poster-muted);
+      margin: 0;
+    }
+    .poster-guests-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-top: 1px solid var(--poster-ochre);
+      border-bottom: 1px solid var(--poster-ochre);
+      padding: var(--space-md) 0;
+    }
+    .poster-guest-card {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--poster-paper-warm);
+      border-left: 4px solid var(--poster-teal);
+    }
+    .poster-guest-name {
+      margin: 0;
+      font-size: 1.15em;
+      font-weight: 800;
+      color: var(--poster-ink);
+      text-transform: uppercase;
+    }
+    .poster-guest-role {
+      margin: var(--space-xs) 0 0 0;
+      font-family: var(--font-label);
+      font-size: 0.8em;
+      font-weight: 700;
+      color: var(--poster-crimson);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .poster-lineup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .poster-discipline {
+      border: 1px solid var(--poster-ochre);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .poster-discipline-title {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-label);
+      font-size: 0.82em;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--poster-crimson);
+      border-bottom: 1px solid var(--poster-paper-warm);
+      padding-bottom: var(--space-xs);
+    }
+    .poster-artist-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+      font-weight: 700;
+      font-size: 1em;
+      text-transform: uppercase;
+      color: var(--poster-ink);
+    }
+    .poster-footer-fineprint {
+      border-top: 2px solid var(--poster-border);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.78em;
+      line-height: 1.45;
+      color: var(--poster-muted);
+    }
+    .poster-footer-fineprint strong {
+      color: var(--poster-ink);
+      text-transform: uppercase;
+    }
+
+    /* Progress & mode bar */
+    .activity-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+    }
+    .status-meta-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .status-tag--manual {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .status-tag--mix {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .progress-counter {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Question blocks */
+    .questions-section {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .question-block {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .block-header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: var(--space-xs);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .block-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .block-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+    .block-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+    .question-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .question-card {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .question-prompt-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .step-badge {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .step-badge--inference {
+      background: var(--tertiary);
+    }
+    .question-text-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1;
+    }
+    .question-label {
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .question-origin-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      padding: 2px var(--space-sm);
+      border: 1px solid var(--outline-variant);
+    }
+    .answer-wrapper {
+      padding-left: calc(28px + var(--space-sm));
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .answer-sublabel {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Empty state */
+    .empty-state {
+      border: 2px dashed var(--outline-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: start;
+    }
+    .empty-state h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+    }
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+
+    /* Zoom Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+    .modal-dialog {
+      background: var(--background);
+      border: 3px solid var(--outline);
+      width: min(1160px, 100%);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: 2px solid var(--outline);
+    }
+    .modal-title {
+      margin: 0;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .modal-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      min-width: 56px;
+      text-align: center;
+    }
+    .modal-body {
+      overflow: auto;
+      padding: var(--space-lg);
+      background: var(--surface-container);
+      flex: 1;
+    }
+    .modal-poster-scaler {
+      transform-origin: top left;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    /* Teacher Config Drawer */
+    .teacher-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      z-index: 1100;
+      display: none;
+      justify-content: flex-end;
+    }
+    .teacher-backdrop.is-open {
+      display: flex;
+    }
+    .teacher-drawer {
+      background: var(--background);
+      border-left: 4px solid var(--primary);
+      width: min(640px, 100%);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .teacher-header {
+      padding: var(--space-md) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .teacher-title {
+      margin: 0;
+      font-size: 1.1875rem;
+      font-weight: 800;
+    }
+    .teacher-close-btn {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--on-surface);
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .teacher-body {
+      padding: var(--space-lg);
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-xl);
+      flex: 1;
+    }
+    .teacher-section {
+      display: grid;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-lg);
+    }
+    .teacher-section:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .teacher-section-title {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .teacher-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .mode-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .mode-option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      cursor: pointer;
+    }
+    .mode-option-label.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+    .mode-option-label input[type="radio"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .mode-option-text strong {
+      display: block;
+      font-weight: 700;
+    }
+    .mode-option-text span {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .base-toggle-list {
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 260px;
+      overflow-y: auto;
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+    }
+    .base-toggle-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-xs);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .base-toggle-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .type-chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      background: var(--primary);
+      color: var(--on-primary);
+      flex-shrink: 0;
+    }
+    .type-chip--inf {
+      background: var(--tertiary);
+    }
+    .manual-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .manual-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+    }
+    .manual-item-content {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      flex: 1;
+      font-size: 0.9375rem;
+    }
+    .inline-row-end {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .feedback-msg {
+      margin: 0;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-left: 4px solid var(--positive);
+      background: var(--positive-bg);
+      color: var(--positive);
+      display: none;
+    }
+    .feedback-msg.is-visible {
+      display: block;
+    }
+    .feedback-msg.is-error {
+      border-left-color: var(--error);
+      background: var(--background);
+      color: var(--error);
+      border-top: 1px solid var(--error);
+      border-right: 1px solid var(--error);
+      border-bottom: 1px solid var(--error);
+    }
+    .teacher-footer {
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-top: 2px solid var(--outline);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: space-between;
+      align-items: center;
+    }
+    .syntax-example {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .student-meta-grid,
+      .poster-hero-grid,
+      .poster-guests-row,
+      .poster-lineup-grid,
+      .teacher-two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .answer-wrapper {
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .poster-sheet {
+        padding: var(--space-md);
+      }
+      .poster-inner-frame {
+        padding: var(--space-sm);
+      }
+    }
+
+    /* Print / PDF export rules */
+    @media print {
+      .no-print,
+      .teacher-backdrop,
+      .modal-backdrop {
+        display: none !important;
+      }
+      body {
+        background: var(--background);
+        color: var(--on-surface);
+      }
+      .page-grid {
+        max-width: 100%;
+        padding: 0;
+        gap: var(--space-md);
+      }
+      .poster-viewport {
+        border: 1px solid var(--outline);
+        padding: 0;
+        overflow: visible;
+      }
+      .poster-sheet {
+        box-shadow: none;
+        padding: var(--space-md);
+        font-size: 0.92rem !important;
+      }
+      .poster-inner-frame {
+        padding: var(--space-md);
+      }
+      .field-input,
+      .field-textarea {
+        border: 1px solid var(--outline);
+        background: var(--background);
+      }
+      .field-textarea {
+        min-height: 62px;
+      }
+      .question-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .poster-viewport {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top neutral index bar -->
+    <div class="index-header">
+      <div class="index-title-group">
+        <span class="index-pill">Fitxa de lectura núm. 15</span>
+        <span>Comprensió lectora</span>
+      </div>
+      <div class="index-actions no-print">
+        <button type="button" class="button button--secondary" onclick="printWorksheet()">
+          <i data-lucide="printer" aria-hidden="true"></i>
+          <span>Imprimeix / PDF</span>
+        </button>
+        <button type="button"
+                id="btn-teacher-toggle"
+                class="button button--icon"
+                aria-label="Configuració docent"
+                title="Configuració docent"
+                onclick="openTeacherPanel()">
+          <i data-lucide="settings" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Neutral & adaptable student/school header -->
+    <header class="worksheet-header">
+      <div>
+        <h1 class="worksheet-title">XVII Festival Flamenco de Huétor-Vega</h1>
+        <p class="worksheet-subtitle">Observa amb atenció el cartell del festival i respon les preguntes en català.</p>
+      </div>
+
+      <div class="student-meta-grid">
+        <div class="field-group">
+          <label class="field-label" for="student-center">Centre educatiu</label>
+          <input type="text"
+                 id="student-center"
+                 class="field-input"
+                 placeholder="Escriu el nom del centre"
+                 oninput="handleStudentMetaInput()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="student-course">Curs</label>
+          <input type="text"
+                 id="student-course"
+                 class="field-input"
+                 placeholder="Ex. 5è A / 1r ESO"
+                 oninput="handleStudentMetaInput()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="student-name">Nom i cognoms de l'alumne/a</label>
+          <input type="text"
+                 id="student-name"
+                 class="field-input"
+                 placeholder="Escriu el teu nom i cognoms"
+                 oninput="handleStudentMetaInput()">
+        </div>
+      </div>
+
+      <div class="inset no-print">
+        <p><strong>Com s'ha de fer la fitxa:</strong> Llegeix tota la informació del cartell abans de respondre, inclosa la lletra petita de la part inferior. Si vols veure els detalls més grans, fes servir les opcions d'ampliació del cartell.</p>
+      </div>
+    </header>
+
+    <!-- Full-width original document presentation -->
+    <section class="document-section" aria-labelledby="doc-heading">
+      <div class="document-toolbar">
+        <h2 id="doc-heading" class="section-heading">Cartell del festival (document original)</h2>
+        <div class="toolbar-buttons no-print">
+          <button type="button"
+                  id="btn-zoom-normal"
+                  class="button button--secondary button--active"
+                  aria-pressed="true"
+                  onclick="setInlineZoom(false)">
+            Vista normal
+          </button>
+          <button type="button"
+                  id="btn-zoom-large"
+                  class="button button--secondary"
+                  aria-pressed="false"
+                  onclick="setInlineZoom(true)">
+            <i data-lucide="zoom-in" aria-hidden="true"></i>
+            <span>Amplia el text</span>
+          </button>
+          <button type="button"
+                  class="button"
+                  onclick="openPosterModal()">
+            <i data-lucide="maximize-2" aria-hidden="true"></i>
+            <span>Pantalla completa</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="poster-viewport" class="poster-viewport">
+        <article id="poster-sheet-source" class="poster-sheet" lang="es" aria-label="Cartell del XVII Festival Flamenco de Huétor-Vega">
+          <div class="poster-inner-frame">
+            <p class="poster-kicker">Edición XVII · Cultura y Tradición Flamenca</p>
+            <h3 class="poster-main-title">XVII Festival Flamenco de Huétor-Vega</h3>
+
+            <div class="poster-datetime-band">
+              Viernes, 2 de julio de 2004, a las 22,30 horas · Jardines de Huerta Cercada
+            </div>
+
+            <div class="poster-tribute-band">
+              Homenaje al artista-pintor David Zaafra
+            </div>
+
+            <div class="poster-hero-grid">
+              <div class="poster-premiere-box">
+                <p class="poster-suite-title">«SUITE ZAAFRA»</p>
+                <p class="poster-suite-desc">
+                  Presentación en España de la obra musical flamenca del compositor y guitarrista chileno
+                </p>
+                <p class="poster-composer-name">Carlos Ledermann</p>
+              </div>
+
+              <div class="poster-art-card">
+                <svg viewBox="0 0 240 165" width="210" height="145" aria-hidden="true">
+                  <rect x="6" y="6" width="228" height="153" fill="none" stroke="var(--poster-ochre)" stroke-width="2" />
+                  <circle cx="176" cy="48" r="24" fill="var(--poster-gold)" opacity="0.85" />
+                  <path d="M22 145 Q60 112 96 145 T170 145 T220 145" fill="none" stroke="var(--poster-teal)" stroke-width="3" />
+                  <path d="M88 30 L96 86 C76 92 70 112 82 128 C94 142 118 140 128 124 C136 110 128 92 112 86 L104 30 Z" fill="var(--poster-crimson)" opacity="0.92" />
+                  <circle cx="101" cy="108" r="10" fill="var(--poster-paper)" />
+                  <line x1="94" y1="30" x2="98" y2="122" stroke="var(--poster-paper)" stroke-width="1.4" />
+                  <line x1="100" y1="30" x2="103" y2="122" stroke="var(--poster-paper)" stroke-width="1.4" />
+                  <path d="M40 140 L48 82 L56 140 Z" fill="var(--poster-teal)" opacity="0.8" />
+                  <path d="M56 140 L63 98 L70 140 Z" fill="var(--poster-ochre)" opacity="0.75" />
+                </svg>
+                <p class="poster-art-caption">Autor del cartel: David Zaafra</p>
+              </div>
+            </div>
+
+            <div class="poster-guests-row">
+              <div class="poster-guest-card">
+                <p class="poster-guest-name">Félix Grande</p>
+                <p class="poster-guest-role">(Pregonero del festival)</p>
+              </div>
+              <div class="poster-guest-card">
+                <p class="poster-guest-name">Carmen Linares</p>
+                <p class="poster-guest-role">(Cantaora de flamenco)</p>
+              </div>
+            </div>
+
+            <div class="poster-lineup-grid">
+              <div class="poster-discipline">
+                <h4 class="poster-discipline-title">Cante</h4>
+                <ul class="poster-artist-list">
+                  <li>«El Zahoreño»</li>
+                  <li>Manolo Osuna</li>
+                </ul>
+              </div>
+              <div class="poster-discipline">
+                <h4 class="poster-discipline-title">Guitarra</h4>
+                <ul class="poster-artist-list">
+                  <li>Carlos Ledermann</li>
+                  <li>Paco Cortés</li>
+                  <li>Ramón del Paso</li>
+                </ul>
+              </div>
+              <div class="poster-discipline">
+                <h4 class="poster-discipline-title">Baile</h4>
+                <ul class="poster-artist-list">
+                  <li>Conchi Maya y su grupo de baile</li>
+                </ul>
+              </div>
+              <div class="poster-discipline">
+                <h4 class="poster-discipline-title">Presenta</h4>
+                <ul class="poster-artist-list">
+                  <li>Carlos Arbelos</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="poster-footer-fineprint">
+              <div><strong>Patrocina:</strong> Excma. Diputación de Granada, Área de Cultura · Excmo. Ayuntamiento de Huétor-Vega.</div>
+              <div><strong>Organiza:</strong> Peña La Parra Flamenca · <strong>Colaboran:</strong> PIAVILLAR</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Activity progress strip -->
+    <div class="activity-status-bar no-print" aria-live="polite">
+      <div class="status-meta-group">
+        <span id="active-mode-badge" class="status-tag">Mode: Per defecte</span>
+        <span id="active-counts-text" class="progress-counter">10 de localització · 4 d'inferència</span>
+        <span id="answered-progress" class="progress-counter">· 0 de 14 respostes</span>
+      </div>
+      <button type="button"
+              id="btn-clear-answers"
+              class="button button--secondary"
+              onclick="handleClearAnswers(this)">
+        Esborra les respostes
+      </button>
+    </div>
+
+    <!-- Comprehension Questions Container -->
+    <main id="questions-root" class="questions-section" aria-label="Activitats de comprensió lectora">
+      <!-- Populated dynamically by JavaScript -->
+    </main>
+  </div>
+
+  <!-- Full-screen Poster Enlargement Modal -->
+  <div id="poster-modal"
+       class="modal-backdrop no-print"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="poster-modal-title"
+       onclick="handlePosterModalBackdrop(event)">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="poster-modal-title" class="modal-title">Vista ampliada del cartell</h2>
+        <div class="modal-controls">
+          <button type="button" class="button button--secondary" onclick="adjustModalZoom(-0.15)" aria-label="Redueix el zoom">Zoom −</button>
+          <span id="modal-zoom-readout" class="zoom-readout">125%</span>
+          <button type="button" class="button button--secondary" onclick="adjustModalZoom(0.15)" aria-label="Augmenta el zoom">Zoom +</button>
+          <button type="button" class="button button--secondary" onclick="resetModalZoom()">Restableix</button>
+          <button type="button" id="btn-close-poster-modal" class="button" onclick="closePosterModal()">Tanca (Esc)</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="modal-poster-container" class="modal-poster-scaler"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Teacher Configuration Drawer -->
+  <div id="teacher-panel"
+       class="teacher-backdrop no-print"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="teacher-panel-title"
+       onclick="handleTeacherBackdrop(event)">
+    <aside class="teacher-drawer">
+      <div class="teacher-header">
+        <h2 id="teacher-panel-title" class="teacher-title">Configuració docent de la fitxa</h2>
+        <button type="button"
+                id="btn-close-teacher"
+                class="teacher-close-btn"
+                aria-label="Tanca el panell docent"
+                onclick="closeTeacherPanel()">
+          Tanca
+        </button>
+      </div>
+
+      <div class="teacher-body">
+        <!-- 1. School & Course customization -->
+        <section class="teacher-section" aria-labelledby="cfg-sec-header">
+          <h3 id="cfg-sec-header" class="teacher-section-title">1. Capçalera del centre i curs</h3>
+          <div class="teacher-two-col">
+            <div class="field-group">
+              <label class="field-label" for="cfg-school">Nom del centre educatiu</label>
+              <input type="text"
+                     id="cfg-school"
+                     class="field-input"
+                     placeholder="Ex. Escola / Institut…"
+                     oninput="syncTeacherHeaderInputs()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cfg-course">Curs</label>
+              <input type="text"
+                     id="cfg-course"
+                     class="field-input"
+                     placeholder="Ex. 4t de Primària / 2n ESO"
+                     oninput="syncTeacherHeaderInputs()">
+            </div>
+          </div>
+          <p class="field-hint">Aquests camps apareixen automàticament a la capçalera de l'alumne.</p>
+        </section>
+
+        <!-- 2. Version mode -->
+        <section class="teacher-section" aria-labelledby="cfg-sec-mode">
+          <h3 id="cfg-sec-mode" class="teacher-section-title">2. Mode de versió de les preguntes</h3>
+          <div class="mode-options" role="radiogroup" aria-labelledby="cfg-sec-mode">
+            <label class="mode-option-label" id="mode-card-default">
+              <input type="radio" name="cfg-mode" value="default" onchange="setQuestionMode('default')">
+              <div class="mode-option-text">
+                <strong>Per defecte</strong>
+                <span>Mostra les 14 preguntes base (10 de localització i 4 d'inferència).</span>
+              </div>
+            </label>
+            <label class="mode-option-label" id="mode-card-manual">
+              <input type="radio" name="cfg-mode" value="manual" onchange="setQuestionMode('manual')">
+              <div class="mode-option-text">
+                <strong>Manual</strong>
+                <span>Mostra únicament les preguntes afegides pel docent.</span>
+              </div>
+            </label>
+            <label class="mode-option-label" id="mode-card-mix">
+              <input type="radio" name="cfg-mode" value="mix" onchange="setQuestionMode('mix')">
+              <div class="mode-option-text">
+                <strong>Barreja</strong>
+                <span>Combina les preguntes base activades amb totes les preguntes manuals.</span>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- 3. Base questions toggle (active in Barreja) -->
+        <section class="teacher-section" aria-labelledby="cfg-sec-base">
+          <div class="inline-row-end" style="justify-content: space-between;">
+            <h3 id="cfg-sec-base" class="teacher-section-title">3. Preguntes base (per al mode Barreja)</h3>
+            <div class="toolbar-buttons">
+              <button type="button" class="button button--secondary" onclick="toggleAllBaseQuestions(true)">Activa totes</button>
+              <button type="button" class="button button--secondary" onclick="toggleAllBaseQuestions(false)">Desactiva totes</button>
+            </div>
+          </div>
+          <p id="base-mode-note" class="field-hint">Marca o desmarca les preguntes base que vulguis incloure en el mode Barreja.</p>
+          <div id="base-toggle-list" class="base-toggle-list"></div>
+        </section>
+
+        <!-- 4. Add manual questions -->
+        <section class="teacher-section" aria-labelledby="cfg-sec-manual">
+          <h3 id="cfg-sec-manual" class="teacher-section-title">4. Afegeix preguntes manuals</h3>
+
+          <!-- Single add -->
+          <div class="field-group">
+            <label class="field-label" for="manual-type">Tipus de pregunta (una per una)</label>
+            <select id="manual-type" class="field-select">
+              <option value="L">[L] Localització directa</option>
+              <option value="I">[I] Inferència indirecta</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="manual-text">Enunciat de la pregunta</label>
+            <textarea id="manual-text" class="field-textarea" placeholder="Escriu la pregunta en català…"></textarea>
+          </div>
+          <div class="inline-row-end">
+            <button type="button" class="button" onclick="addSingleManualQuestion()">Afegeix la pregunta</button>
+          </div>
+          <p id="single-feedback" class="feedback-msg" role="status"></p>
+
+          <!-- Bulk add -->
+          <div class="field-group" style="margin-top: var(--space-sm);">
+            <label class="field-label" for="bulk-text">Importació en bloc (una línia per pregunta)</label>
+            <p class="syntax-example">Sintaxi: comença cada línia amb [L] o [I]
+[L] Quantes persones formen part de l'apartat de guitarra?
+[I] Per què creus que el festival destaca la «Presentación en España»?</p>
+            <textarea id="bulk-text" class="field-textarea" style="min-height: 110px;" placeholder="[L] …&#10;[I] …"></textarea>
+          </div>
+          <div class="inline-row-end">
+            <button type="button" class="button button--secondary" onclick="importBulkQuestions()">Importa el bloc de preguntes</button>
+          </div>
+          <p id="bulk-feedback" class="feedback-msg" role="status"></p>
+
+          <!-- Manual questions list -->
+          <div class="field-group" style="margin-top: var(--space-sm);">
+            <div class="inline-row-end" style="justify-content: space-between;">
+              <span class="field-label">Preguntes manuals actuals (<span id="manual-count-badge">0</span>)</span>
+              <button type="button"
+                      id="btn-clear-manual"
+                      class="button button--secondary"
+                      onclick="handleClearManualQuestions(this)">
+                Elimina les manuals
+              </button>
+            </div>
+            <div id="manual-list" class="manual-list"></div>
+          </div>
+        </section>
+
+        <!-- 5. Reset & persistence info -->
+        <section class="teacher-section" aria-labelledby="cfg-sec-reset">
+          <h3 id="cfg-sec-reset" class="teacher-section-title">5. Gestió i impressió</h3>
+          <p class="field-hint">En imprimir o exportar a PDF, aquesta icona d'engranatge, el panell docent i els botons d'ampliació s'amaguen automàticament.</p>
+          <div class="inline-row-end">
+            <button type="button"
+                    id="btn-reset-config"
+                    class="button button--danger"
+                    onclick="handleResetConfig(this)">
+              Restableix configuració original
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <div class="teacher-footer">
+        <span id="teacher-save-status" class="feedback-msg" role="status"></span>
+        <div class="toolbar-buttons">
+          <button type="button" class="button button--secondary" onclick="printWorksheet()">Imprimeix / PDF</button>
+          <button type="button" class="button" onclick="saveTeacherConfig()">Desa al navegador</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const BASE_QUESTIONS = [
+      {
+        id: `base_L1`,
+        type: `L`,
+        text: `En quina localitat se celebra el festival flamenc?`
+      },
+      {
+        id: `base_L2`,
+        type: `L`,
+        text: `Quin dia, mes, any i hora té lloc el festival?`
+      },
+      {
+        id: `base_L3`,
+        type: `L`,
+        text: `A quin espai o recinte concret se celebra l'esdeveniment?`
+      },
+      {
+        id: `base_L4`,
+        type: `L`,
+        text: `A quin artista-pintor se li ret homenatge en aquesta edició?`
+      },
+      {
+        id: `base_L5`,
+        type: `L`,
+        text: `Quin és el títol de l'obra musical flamenca que es presenta a Espanya i qui n'és el compositor?`
+      },
+      {
+        id: `base_L6`,
+        type: `L`,
+        text: `Quins tres guitarristes actuen a l'apartat de «GUITARRA»?`
+      },
+      {
+        id: `base_L7`,
+        type: `L`,
+        text: `Quina disciplina artística farà Conchi Maya amb el seu grup?`
+      },
+      {
+        id: `base_L8`,
+        type: `L`,
+        text: `Quins dos artistes figuren a l'apartat de «CANTE», a més de la cantaora convidada Carmen Linares?`
+      },
+      {
+        id: `base_L9`,
+        type: `L`,
+        text: `Qui presenta el festival i qui en fa el pregó?`
+      },
+      {
+        id: `base_L10`,
+        type: `L`,
+        text: `Quina entitat organitza el festival i quines dues institucions el patrocinen?`
+      },
+      {
+        id: `base_I1`,
+        type: `I`,
+        text: `Fixa't en el títol «XVII Festival Flamenco». Quantes edicions anteriors s'havien celebrat abans d'aquesta de l'any 2004? Com ho saps?`
+      },
+      {
+        id: `base_I2`,
+        type: `I`,
+        text: `Per què creus que el festival es programa a les 22.30 hores i en uns jardins a l'aire lliure durant el mes de juliol?`
+      },
+      {
+        id: `base_I3`,
+        type: `I`,
+        text: `Quina doble funció té Carlos Ledermann en aquest festival i quin país d'origen té?`
+      },
+      {
+        id: `base_I4`,
+        type: `I`,
+        text: `Quina diferència hi ha entre la funció de la Peña La Parra Flamenca («Organiza») i la de la Diputació de Granada i l'Ajuntament («Patrocina»)?`
+      }
+    ];
+
+    function createDefaultState() {
+      const baseEnabled = {};
+      for (let i = 0; i < BASE_QUESTIONS.length; i++) {
+        baseEnabled[BASE_QUESTIONS[i].id] = true;
+      }
+      return {
+        schoolName: ``,
+        courseName: ``,
+        studentName: ``,
+        mode: `default`,
+        baseEnabled: baseEnabled,
+        manualQuestions: [],
+        answers: {},
+        inlineZoom: false
+      };
+    }
+
+    let appState = createDefaultState();
+    let modalZoom = 1.25;
+    let saveTimer = null;
+
+    function clonePosterToModal() {
+      const src = document.getElementById(`poster-sheet-source`);
+      const target = document.getElementById(`modal-poster-container`);
+      if (!src || !target) return;
+      target.innerHTML = ``;
+      const cloned = src.cloneNode(true);
+      cloned.removeAttribute(`id`);
+      target.appendChild(cloned);
+      applyModalZoomStyles();
+    }
+
+    function applyModalZoomStyles() {
+      const scaler = document.getElementById(`modal-poster-container`);
+      const readout = document.getElementById(`modal-zoom-readout`);
+      if (scaler) {
+        scaler.style.transform = `scale(${modalZoom})`;
+        scaler.style.width = `${100 / modalZoom}%`;
+      }
+      if (readout) {
+        readout.textContent = `${Math.round(modalZoom * 100)}%`;
+      }
+    }
+
+    function setInlineZoom(zoomed) {
+      appState.inlineZoom = Boolean(zoomed);
+      const viewport = document.getElementById(`poster-viewport`);
+      const btnNormal = document.getElementById(`btn-zoom-normal`);
+      const btnLarge = document.getElementById(`btn-zoom-large`);
+      if (viewport) {
+        viewport.classList.toggle(`is-zoomed`, appState.inlineZoom);
+      }
+      if (btnNormal) {
+        btnNormal.classList.toggle(`button--active`, !appState.inlineZoom);
+        btnNormal.setAttribute(`aria-pressed`, String(!appState.inlineZoom));
+      }
+      if (btnLarge) {
+        btnLarge.classList.toggle(`button--active`, appState.inlineZoom);
+        btnLarge.setAttribute(`aria-pressed`, String(appState.inlineZoom));
+      }
+      schedulePersist();
+    }
+
+    function openPosterModal() {
+      clonePosterToModal();
+      const modal = document.getElementById(`poster-modal`);
+      if (modal) {
+        modal.classList.add(`is-open`);
+      }
+      const closeBtn = document.getElementById(`btn-close-poster-modal`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closePosterModal() {
+      const modal = document.getElementById(`poster-modal`);
+      if (modal) {
+        modal.classList.remove(`is-open`);
+      }
+    }
+
+    function handlePosterModalBackdrop(event) {
+      const modal = document.getElementById(`poster-modal`);
+      if (event && event.target === modal) {
+        closePosterModal();
+      }
+    }
+
+    function adjustModalZoom(delta) {
+      modalZoom = Math.min(1.85, Math.max(0.85, Number((modalZoom + delta).toFixed(2))));
+      applyModalZoomStyles();
+    }
+
+    function resetModalZoom() {
+      modalZoom = 1.25;
+      applyModalZoomStyles();
+    }
+
+    function openTeacherPanel() {
+      syncTeacherControlsFromState();
+      const panel = document.getElementById(`teacher-panel`);
+      if (panel) {
+        panel.classList.add(`is-open`);
+      }
+      const closeBtn = document.getElementById(`btn-close-teacher`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeTeacherPanel() {
+      const panel = document.getElementById(`teacher-panel`);
+      if (panel) {
+        panel.classList.remove(`is-open`);
+      }
+      const gearBtn = document.getElementById(`btn-teacher-toggle`);
+      if (gearBtn) gearBtn.focus();
+    }
+
+    function handleTeacherBackdrop(event) {
+      const panel = document.getElementById(`teacher-panel`);
+      if (event && event.target === panel) {
+        closeTeacherPanel();
+      }
+    }
+
+    function handleStudentMetaInput() {
+      const centerInput = document.getElementById(`student-center`);
+      const courseInput = document.getElementById(`student-course`);
+      const nameInput = document.getElementById(`student-name`);
+
+      if (centerInput) appState.schoolName = centerInput.value;
+      if (courseInput) appState.courseName = courseInput.value;
+      if (nameInput) appState.studentName = nameInput.value;
+
+      const cfgSchool = document.getElementById(`cfg-school`);
+      const cfgCourse = document.getElementById(`cfg-course`);
+      if (cfgSchool && cfgSchool.value !== appState.schoolName) cfgSchool.value = appState.schoolName;
+      if (cfgCourse && cfgCourse.value !== appState.courseName) cfgCourse.value = appState.courseName;
+
+      schedulePersist();
+    }
+
+    function syncTeacherHeaderInputs() {
+      const cfgSchool = document.getElementById(`cfg-school`);
+      const cfgCourse = document.getElementById(`cfg-course`);
+      if (cfgSchool) appState.schoolName = cfgSchool.value;
+      if (cfgCourse) appState.courseName = cfgCourse.value;
+
+      const studentCenter = document.getElementById(`student-center`);
+      const studentCourse = document.getElementById(`student-course`);
+      if (studentCenter) studentCenter.value = appState.schoolName;
+      if (studentCourse) studentCourse.value = appState.courseName;
+
+      schedulePersist();
+    }
+
+    function setQuestionMode(mode) {
+      if (mode !== `default` && mode !== `manual` && mode !== `mix`) return;
+      appState.mode = mode;
+      updateModeCardsUI();
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function updateModeCardsUI() {
+      const modes = [`default`, `manual`, `mix`];
+      for (let i = 0; i < modes.length; i++) {
+        const m = modes[i];
+        const card = document.getElementById(`mode-card-${m}`);
+        if (card) {
+          card.classList.toggle(`is-selected`, appState.mode === m);
+          const radio = card.querySelector(`input[type="radio"]`);
+          if (radio) radio.checked = (appState.mode === m);
+        }
+      }
+      const note = document.getElementById(`base-mode-note`);
+      if (note) {
+        if (appState.mode === `mix`) {
+          note.textContent = `Mode Barreja actiu: només les preguntes marcades s'afegiran a les manuals.`;
+        } else if (appState.mode === `manual`) {
+          note.textContent = `Actualment ets en mode Manual (les preguntes base estan ocultes).`;
+        } else {
+          note.textContent = `En mode Per defecte es mostren totes les preguntes base. Marca aquí les que vulguis combinar quan triïs Barreja.`;
+        }
+      }
+    }
+
+    function toggleBaseQuestion(qId, checked) {
+      appState.baseEnabled[qId] = Boolean(checked);
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function toggleAllBaseQuestions(enabled) {
+      for (let i = 0; i < BASE_QUESTIONS.length; i++) {
+        appState.baseEnabled[BASE_QUESTIONS[i].id] = Boolean(enabled);
+      }
+      renderBaseToggleList();
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function showFeedback(elementId, message, isError) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add(`is-visible`);
+      el.classList.toggle(`is-error`, Boolean(isError));
+    }
+
+    function clearFeedback(elementId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.textContent = ``;
+      el.classList.remove(`is-visible`, `is-error`);
+    }
+
+    function addSingleManualQuestion() {
+      const typeSelect = document.getElementById(`manual-type`);
+      const textArea = document.getElementById(`manual-text`);
+      if (!typeSelect || !textArea) return;
+
+      const text = textArea.value.trim();
+      if (!text) {
+        showFeedback(`single-feedback`, `Escriu l'enunciat de la pregunta abans d'afegir-la.`, true);
+        return;
+      }
+
+      const qType = typeSelect.value === `I` ? `I` : `L`;
+      appState.manualQuestions.push({
+        id: `man_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
+        type: qType,
+        text: text
+      });
+      textArea.value = ``;
+      showFeedback(`single-feedback`, `Pregunta afegida correctament (${qType === `L` ? `Localització` : `Inferència`}).`, false);
+      renderManualList();
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function importBulkQuestions() {
+      const bulkArea = document.getElementById(`bulk-text`);
+      if (!bulkArea) return;
+      const raw = bulkArea.value;
+      const lines = raw.split(`\n`);
+
+      let addedL = 0;
+      let addedI = 0;
+      let ignoredLines = 0;
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) {
+          ignoredLines++;
+          continue;
+        }
+        const tag = match[1].toUpperCase();
+        const text = match[2].trim();
+        if (!text) {
+          ignoredLines++;
+          continue;
+        }
+        appState.manualQuestions.push({
+          id: `man_${Date.now()}_${i}_${Math.floor(Math.random() * 10000)}`,
+          type: tag,
+          text: text
+        });
+        if (tag === `L`) addedL++;
+        else addedI++;
+      }
+
+      const totalAdded = addedL + addedI;
+      if (totalAdded === 0) {
+        showFeedback(
+          `bulk-feedback`,
+          `No s'ha pogut importar cap pregunta. Recorda començar cada línia amb [L] o [I] seguit del text.`,
+          true
+        );
+        return;
+      }
+
+      bulkArea.value = ``;
+      let msg = `S'han importat ${totalAdded} preguntes (${addedL} de localització, ${addedI} d'inferència).`;
+      if (ignoredLines > 0) {
+        msg += ` S'han omès ${ignoredLines} línies sense la sintaxi [L] o [I].`;
+      }
+      showFeedback(`bulk-feedback`, msg, false);
+      renderManualList();
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function removeManualQuestion(id) {
+      appState.manualQuestions = appState.manualQuestions.filter(function(q) {
+        return q.id !== id;
+      });
+      renderManualList();
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function handleClearManualQuestions(btn) {
+      if (!btn) return;
+      if (appState.manualQuestions.length === 0) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica de nou per confirmar`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Elimina les manuals`;
+      appState.manualQuestions = [];
+      renderManualList();
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function handleClearAnswers(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma que vols esborrar`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Esborra les respostes`;
+      appState.answers = {};
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function handleResetConfig(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica de nou per restablir`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Restableix configuració original`;
+
+      const keptAnswers = appState.answers || {};
+      const keptStudentName = appState.studentName || ``;
+      appState = createDefaultState();
+      appState.answers = keptAnswers;
+      appState.studentName = keptStudentName;
+
+      syncStudentHeaderFromState();
+      syncTeacherControlsFromState();
+      renderQuestions();
+      showFeedback(`teacher-save-status`, `Configuració restablerta als valors originals.`, false);
+      persistStateNow();
+    }
+
+    function getActiveQuestions() {
+      const result = [];
+      if (appState.mode === `default`) {
+        for (let i = 0; i < BASE_QUESTIONS.length; i++) {
+          result.push({
+            id: BASE_QUESTIONS[i].id,
+            type: BASE_QUESTIONS[i].type,
+            text: BASE_QUESTIONS[i].text,
+            origin: `base`
+          });
+        }
+      } else if (appState.mode === `manual`) {
+        for (let i = 0; i < appState.manualQuestions.length; i++) {
+          result.push({
+            id: appState.manualQuestions[i].id,
+            type: appState.manualQuestions[i].type,
+            text: appState.manualQuestions[i].text,
+            origin: `manual`
+          });
+        }
+      } else {
+        for (let i = 0; i < BASE_QUESTIONS.length; i++) {
+          const bq = BASE_QUESTIONS[i];
+          if (appState.baseEnabled[bq.id] !== false) {
+            result.push({
+              id: bq.id,
+              type: bq.type,
+              text: bq.text,
+              origin: `base`
+            });
+          }
+        }
+        for (let j = 0; j < appState.manualQuestions.length; j++) {
+          const mq = appState.manualQuestions[j];
+          result.push({
+            id: mq.id,
+            type: mq.type,
+            text: mq.text,
+            origin: `manual`
+          });
+        }
+      }
+      return result;
+    }
+
+    function updateProgressBar() {
+      const active = getActiveQuestions();
+      let locCount = 0;
+      let infCount = 0;
+      let answeredCount = 0;
+
+      for (let i = 0; i < active.length; i++) {
+        if (active[i].type === `L`) locCount++;
+        else infCount++;
+        const ans = appState.answers[active[i].id];
+        if (ans && ans.trim().length > 0) answeredCount++;
+      }
+
+      const modeBadge = document.getElementById(`active-mode-badge`);
+      if (modeBadge) {
+        modeBadge.classList.remove(`status-tag--manual`, `status-tag--mix`);
+        if (appState.mode === `manual`) {
+          modeBadge.textContent = `Mode: Manual`;
+          modeBadge.classList.add(`status-tag--manual`);
+        } else if (appState.mode === `mix`) {
+          modeBadge.textContent = `Mode: Barreja`;
+          modeBadge.classList.add(`status-tag--mix`);
+        } else {
+          modeBadge.textContent = `Mode: Per defecte`;
+        }
+      }
+
+      const countsText = document.getElementById(`active-counts-text`);
+      if (countsText) {
+        countsText.textContent = `${locCount} de localització · ${infCount} d'inferència`;
+      }
+
+      const progressEl = document.getElementById(`answered-progress`);
+      if (progressEl) {
+        progressEl.textContent = `· ${answeredCount} de ${active.length} respostes`;
+      }
+    }
+
+    function handleAnswerInput(qId, value) {
+      appState.answers[qId] = value;
+      updateProgressBar();
+      schedulePersist();
+    }
+
+    function renderQuestionBlock(title, description, questions, isInference) {
+      const section = document.createElement(`section`);
+      section.className = `question-block`;
+
+      const header = document.createElement(`div`);
+      header.className = `block-header`;
+
+      const h2 = document.createElement(`h2`);
+      h2.className = `block-title`;
+      h2.textContent = title;
+
+      const countSpan = document.createElement(`span`);
+      countSpan.className = `block-count`;
+      countSpan.textContent = `${questions.length} ${questions.length === 1 ? `pregunta` : `preguntes`}`;
+
+      header.appendChild(h2);
+      header.appendChild(countSpan);
+      section.appendChild(header);
+
+      const desc = document.createElement(`p`);
+      desc.className = `block-desc`;
+      desc.textContent = description;
+      section.appendChild(desc);
+
+      const list = document.createElement(`div`);
+      list.className = `question-list`;
+
+      for (let i = 0; i < questions.length; i++) {
+        const q = questions[i];
+        const card = document.createElement(`article`);
+        card.className = `question-card`;
+
+        const promptRow = document.createElement(`div`);
+        promptRow.className = `question-prompt-row`;
+
+        const badge = document.createElement(`span`);
+        badge.className = `step-badge${isInference ? ` step-badge--inference` : ``}`;
+        badge.textContent = String(i + 1);
+        badge.setAttribute(`aria-hidden`, `true`);
+
+        const textWrap = document.createElement(`div`);
+        textWrap.className = `question-text-wrap`;
+
+        const label = document.createElement(`label`);
+        label.className = `question-label`;
+        label.setAttribute(`for`, `ans-${q.id}`);
+        label.textContent = q.text;
+        textWrap.appendChild(label);
+
+        if (appState.mode === `mix` && q.origin === `manual`) {
+          const originTag = document.createElement(`span`);
+          originTag.className = `question-origin-tag no-print`;
+          originTag.textContent = `Afegida pel docent`;
+          textWrap.appendChild(originTag);
+        }
+
+        promptRow.appendChild(badge);
+        promptRow.appendChild(textWrap);
+        card.appendChild(promptRow);
+
+        const answerWrap = document.createElement(`div`);
+        answerWrap.className = `answer-wrapper`;
+
+        const sublabel = document.createElement(`span`);
+        sublabel.className = `answer-sublabel`;
+        sublabel.textContent = `Resposta`;
+
+        const textarea = document.createElement(`textarea`);
+        textarea.id = `ans-${q.id}`;
+        textarea.className = `field-textarea`;
+        textarea.rows = 2;
+        textarea.placeholder = `Escriu aquí la teva resposta…`;
+        textarea.value = appState.answers[q.id] || ``;
+        textarea.addEventListener(`input`, function() {
+          handleAnswerInput(q.id, textarea.value);
+        });
+
+        answerWrap.appendChild(sublabel);
+        answerWrap.appendChild(textarea);
+        card.appendChild(answerWrap);
+
+        list.appendChild(card);
+      }
+
+      section.appendChild(list);
+      return section;
+    }
+
+    function renderQuestions() {
+      const root = document.getElementById(`questions-root`);
+      if (!root) return;
+      root.innerHTML = ``;
+
+      const active = getActiveQuestions();
+      const locList = [];
+      const infList = [];
+
+      for (let i = 0; i < active.length; i++) {
+        if (active[i].type === `L`) locList.push(active[i]);
+        else infList.push(active[i]);
+      }
+
+      if (active.length === 0) {
+        const empty = document.createElement(`div`);
+        empty.className = `empty-state`;
+
+        const h3 = document.createElement(`h3`);
+        h3.textContent = `No hi ha preguntes actives en aquesta versió`;
+
+        const p = document.createElement(`p`);
+        if (appState.mode === `manual`) {
+          p.textContent = `Has seleccionat el mode Manual, però encara no hi ha preguntes afegides. Obre la configuració docent per crear-ne una o enganxar un bloc amb [L] i [I].`;
+        } else {
+          p.textContent = `Has desactivat totes les preguntes base i no n'hi ha cap de manual. Activa almenys una pregunta des de la configuració docent.`;
+        }
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `button no-print`;
+        btn.textContent = `Obre la configuració docent`;
+        btn.addEventListener(`click`, openTeacherPanel);
+
+        empty.appendChild(h3);
+        empty.appendChild(p);
+        empty.appendChild(btn);
+        root.appendChild(empty);
+        updateProgressBar();
+        return;
+      }
+
+      if (locList.length > 0) {
+        root.appendChild(
+          renderQuestionBlock(
+            `Bloc A · Preguntes de localització directa`,
+            `Cerca la resposta observant directament la informació escrita al cartell.`,
+            locList,
+            false
+          )
+        );
+      }
+
+      if (infList.length > 0) {
+        root.appendChild(
+          renderQuestionBlock(
+            `Bloc B · Preguntes d'inferència indirecta`,
+            `Relaciona les pistes del cartell i raona la resposta amb les teves paraules.`,
+            infList,
+            true
+          )
+        );
+      }
+
+      updateProgressBar();
+    }
+
+    function renderBaseToggleList() {
+      const container = document.getElementById(`base-toggle-list`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      for (let i = 0; i < BASE_QUESTIONS.length; i++) {
+        const bq = BASE_QUESTIONS[i];
+        const label = document.createElement(`label`);
+        label.className = `base-toggle-item`;
+
+        const cb = document.createElement(`input`);
+        cb.type = `checkbox`;
+        cb.checked = appState.baseEnabled[bq.id] !== false;
+        cb.addEventListener(`change`, function() {
+          toggleBaseQuestion(bq.id, cb.checked);
+        });
+
+        const chip = document.createElement(`span`);
+        chip.className = `type-chip${bq.type === `I` ? ` type-chip--inf` : ``}`;
+        chip.textContent = `[${bq.type}]`;
+
+        const textSpan = document.createElement(`span`);
+        textSpan.textContent = bq.text;
+
+        label.appendChild(cb);
+        label.appendChild(chip);
+        label.appendChild(textSpan);
+        container.appendChild(label);
+      }
+    }
+
+    function renderManualList() {
+      const listEl = document.getElementById(`manual-list`);
+      const badgeEl = document.getElementById(`manual-count-badge`);
+      if (badgeEl) {
+        badgeEl.textContent = String(appState.manualQuestions.length);
+      }
+      if (!listEl) return;
+      listEl.innerHTML = ``;
+
+      if (appState.manualQuestions.length === 0) {
+        const hint = document.createElement(`p`);
+        hint.className = `field-hint`;
+        hint.textContent = `Encara no s'ha afegit cap pregunta manual.`;
+        listEl.appendChild(hint);
+        return;
+      }
+
+      for (let i = 0; i < appState.manualQuestions.length; i++) {
+        const mq = appState.manualQuestions[i];
+        const item = document.createElement(`div`);
+        item.className = `manual-item`;
+
+        const content = document.createElement(`div`);
+        content.className = `manual-item-content`;
+
+        const chip = document.createElement(`span`);
+        chip.className = `type-chip${mq.type === `I` ? ` type-chip--inf` : ``}`;
+        chip.textContent = `[${mq.type}]`;
+
+        const textSpan = document.createElement(`span`);
+        textSpan.textContent = mq.text;
+
+        content.appendChild(chip);
+        content.appendChild(textSpan);
+
+        const delBtn = document.createElement(`button`);
+        delBtn.type = `button`;
+        delBtn.className = `button button--secondary`;
+        delBtn.textContent = `Elimina`;
+        delBtn.addEventListener(`click`, function() {
+          removeManualQuestion(mq.id);
+        });
+
+        item.appendChild(content);
+        item.appendChild(delBtn);
+        listEl.appendChild(item);
+      }
+    }
+
+    function syncStudentHeaderFromState() {
+      const centerInput = document.getElementById(`student-center`);
+      const courseInput = document.getElementById(`student-course`);
+      const nameInput = document.getElementById(`student-name`);
+
+      if (centerInput) centerInput.value = appState.schoolName || ``;
+      if (courseInput) courseInput.value = appState.courseName || ``;
+      if (nameInput) nameInput.value = appState.studentName || ``;
+    }
+
+    function syncTeacherControlsFromState() {
+      const cfgSchool = document.getElementById(`cfg-school`);
+      const cfgCourse = document.getElementById(`cfg-course`);
+      if (cfgSchool) cfgSchool.value = appState.schoolName || ``;
+      if (cfgCourse) cfgCourse.value = appState.courseName || ``;
+      updateModeCardsUI();
+      renderBaseToggleList();
+      renderManualList();
+      clearFeedback(`single-feedback`);
+      clearFeedback(`bulk-feedback`);
+      clearFeedback(`teacher-save-status`);
+    }
+
+    function schedulePersist() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(function() {
+        persistStateNow();
+      }, 300);
+    }
+
+    async function persistStateNow() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Silently ignore transient host save failures */
+        }
+      }
+    }
+
+    async function saveTeacherConfig() {
+      syncTeacherHeaderInputs();
+      await persistStateNow();
+      showFeedback(`teacher-save-status`, `Configuració desada al navegador.`, false);
+    }
+
+    function printWorksheet() {
+      const teacherPanel = document.getElementById(`teacher-panel`);
+      if (teacherPanel) teacherPanel.classList.remove(`is-open`);
+      const posterModal = document.getElementById(`poster-modal`);
+      if (posterModal) posterModal.classList.remove(`is-open`);
+      window.print();
+    }
+
+    function mergeSavedState(saved) {
+      const def = createDefaultState();
+      if (!saved || typeof saved !== `object`) return def;
+      if (typeof saved.schoolName === `string`) def.schoolName = saved.schoolName;
+      if (typeof saved.courseName === `string`) def.courseName = saved.courseName;
+      if (typeof saved.studentName === `string`) def.studentName = saved.studentName;
+      if (saved.mode === `default` || saved.mode === `manual` || saved.mode === `mix`) {
+        def.mode = saved.mode;
+      }
+      if (saved.baseEnabled && typeof saved.baseEnabled === `object`) {
+        for (let i = 0; i < BASE_QUESTIONS.length; i++) {
+          const id = BASE_QUESTIONS[i].id;
+          if (typeof saved.baseEnabled[id] === `boolean`) {
+            def.baseEnabled[id] = saved.baseEnabled[id];
+          }
+        }
+      }
+      if (Array.isArray(saved.manualQuestions)) {
+        def.manualQuestions = saved.manualQuestions.filter(function(q) {
+          return q && typeof q.text === `string` && (q.type === `L` || q.type === `I`);
+        });
+      }
+      if (saved.answers && typeof saved.answers === `object`) {
+        def.answers = saved.answers;
+      }
+      if (typeof saved.inlineZoom === `boolean`) {
+        def.inlineZoom = saved.inlineZoom;
+      }
+      return def;
+    }
+
+    document.addEventListener(`keydown`, function(event) {
+      if (event.key === `Escape`) {
+        const posterModal = document.getElementById(`poster-modal`);
+        if (posterModal && posterModal.classList.contains(`is-open`)) {
+          closePosterModal();
+          return;
+        }
+        const teacherPanel = document.getElementById(`teacher-panel`);
+        if (teacherPanel && teacherPanel.classList.contains(`is-open`)) {
+          closeTeacherPanel();
+        }
+      }
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            appState = mergeSavedState(saved);
+          }
+        } catch (err) {
+          /* Start with default state if host state unavailable */
+        }
+      }
+
+      syncStudentHeaderFromState();
+      setInlineZoom(appState.inlineZoom);
+      renderQuestions();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

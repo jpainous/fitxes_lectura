@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>Fitxa de lectura 32 — Lloc de conducció del Renault Espace GTS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --tertiary-container: #defbe6;
+      --error: #da1e28;
+      --error-container: #fff1f1;
+      --on-error: #ffffff;
+
+      /* Shared semantic & focus tokens */
+      --positive: #198038;
+      --warning: #b28600;
+      --warning-container: #fcf4d6;
+      --focus: #0f62fe;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .doc-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .doc-header__title-block {
+      max-width: 65ch;
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+      display: block;
+    }
+
+    .doc-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .doc-title strong {
+      font-weight: 600;
+    }
+
+    .doc-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    .doc-header__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      min-height: 32px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: var(--body-size);
+      line-height: 1.2;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding-right: var(--space-xl);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+    .btn-primary:disabled {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-ghost {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-ghost[aria-expanded="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .btn-danger-ghost {
+      background-color: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-ghost:hover {
+      background-color: var(--error-container);
+    }
+
+    /* Hidden Teacher Configuration Panel */
+    .teacher-panel {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .teacher-panel[hidden] {
+      display: none;
+    }
+
+    .teacher-panel__header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .teacher-panel__title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .teacher-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .syntax-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: var(--rule);
+      color: var(--on-surface);
+    }
+
+    .syntax-chip--l {
+      border-left: 3px solid var(--data-1);
+    }
+    .syntax-chip--i {
+      border-left: 3px solid var(--data-2);
+    }
+
+    .teacher-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .carbon-select,
+    .carbon-input {
+      min-height: 44px;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0;
+      width: 100%;
+    }
+    .carbon-select {
+      padding-right: var(--space-xl);
+    }
+
+    .checkbox-tile {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border-bottom: var(--field-rule);
+      cursor: pointer;
+    }
+
+    .checkbox-tile input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .teacher-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+    }
+
+    .teacher-key {
+      background-color: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .teacher-key[hidden] {
+      display: none;
+    }
+
+    .teacher-key__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .teacher-key__item {
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--outline);
+      font-size: 0.875rem;
+    }
+    .teacher-key__item--l {
+      border-left-color: var(--data-1);
+    }
+    .teacher-key__item--i {
+      border-left-color: var(--data-2);
+    }
+
+    /* Main Workspace Split */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .workspace--expanded {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Document Viewer Column */
+    .document-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .section-title strong {
+      font-weight: 600;
+    }
+
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      min-width: 3.5rem;
+      text-align: center;
+      color: var(--on-surface);
+      padding: 0 var(--space-xs);
+    }
+
+    /* Expandable Blueprint Canvas */
+    .blueprint-frame {
+      background-color: var(--surface-container-low);
+      border: var(--rule);
+      position: relative;
+      overflow: auto;
+      max-height: 640px;
+      transition: max-height var(--dur-short) var(--ease-out);
+    }
+
+    .workspace--expanded .blueprint-frame {
+      max-height: 82vh;
+    }
+
+    .blueprint-canvas {
+      transform-origin: top left;
+      width: 100%;
+      min-width: 680px;
+      padding: var(--space-md);
+      background-color: var(--background);
+    }
+
+    .cockpit-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    /* SVG Architectural Line Styles using CSS tokens */
+    .svg-shell {
+      fill: var(--surface-container-low);
+      stroke: var(--on-surface);
+      stroke-width: 1.75;
+    }
+    .svg-panel {
+      fill: var(--background);
+      stroke: var(--on-surface);
+      stroke-width: 1.35;
+    }
+    .svg-recess {
+      fill: var(--surface-container-high);
+      stroke: var(--outline);
+      stroke-width: 1.1;
+    }
+    .svg-detail {
+      fill: none;
+      stroke: var(--on-surface-variant);
+      stroke-width: 1;
+    }
+    .svg-vent {
+      fill: var(--background);
+      stroke: var(--on-surface-variant);
+      stroke-width: 1;
+    }
+    .svg-wheel {
+      fill: var(--surface-container-high);
+      stroke: var(--on-surface);
+      stroke-width: 2.2;
+    }
+    .svg-leader {
+      fill: none;
+      stroke: var(--outline);
+      stroke-width: 1.1;
+      stroke-dasharray: 3 2;
+    }
+    .svg-leader--active {
+      stroke: var(--primary);
+      stroke-width: 2;
+      stroke-dasharray: none;
+    }
+    .svg-text-sub {
+      font-family: var(--font-label);
+      font-size: 9.5px;
+      fill: var(--on-surface-variant);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .pin-group {
+      cursor: pointer;
+    }
+    .pin-circle {
+      fill: var(--background);
+      stroke: var(--on-surface);
+      stroke-width: 1.5;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .pin-text {
+      font-family: var(--font-label);
+      font-size: 10px;
+      font-weight: 600;
+      fill: var(--on-surface);
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .pin-group:hover .pin-circle,
+    .pin-group:focus-visible .pin-circle {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .pin-group.is-selected .pin-circle {
+      fill: var(--primary);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .pin-group.is-selected .pin-text {
+      fill: var(--on-primary);
+    }
+    .pin-group.is-hinted .pin-circle {
+      fill: var(--warning-container);
+      stroke: var(--warning);
+      stroke-width: 2.4;
+    }
+
+    /* Inspector Bar */
+    .inspector-bar {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .inspector-bar__main {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .inspector-num {
+      font-family: var(--font-label);
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .inspector-title {
+      font-weight: 600;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .inspector-meta {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Legend Directory */
+    .legend-panel {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .legend-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .zone-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xs);
+    }
+
+    .zone-tab {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+    .zone-tab:hover {
+      color: var(--on-surface);
+    }
+    .zone-tab.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+      gap: 1px;
+      background-color: var(--outline-variant);
+      border: var(--rule);
+    }
+
+    .legend-item {
+      background-color: var(--background);
+      border: 0;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .legend-item:hover {
+      background-color: var(--surface-container-low);
+    }
+    .legend-item.is-selected {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .legend-item__num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 1.75rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+    .legend-item.is-selected .legend-item__num {
+      color: var(--on-primary-container);
+    }
+    .legend-item__text {
+      font-size: 0.875rem;
+      line-height: 1.35;
+    }
+
+    /* Comprehension Quiz Column */
+    .quiz-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .metric-tile {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .metric-tile--active {
+      border-bottom: var(--indicator);
+    }
+
+    .metric-tile__value {
+      font-family: var(--font-label);
+      font-size: 1.5rem;
+      font-weight: 300;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .questions-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-card {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 3px solid transparent;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .question-card.is-correct {
+      border-left-color: var(--tertiary);
+    }
+    .question-card.is-wrong {
+      border-left-color: var(--error);
+    }
+
+    .question-card__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .question-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.08em;
+    }
+
+    .type-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+    .type-badge--l {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .type-badge--i {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .question-prompt {
+      margin: 0;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.4;
+    }
+
+    .options-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .option-btn.is-chosen {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 500;
+    }
+    .option-btn.is-right {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+    .option-btn.is-wrong-choice {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .option-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 1.5rem;
+      padding-top: 2px;
+      color: var(--on-surface-variant);
+    }
+    .option-btn.is-chosen .option-letter {
+      color: var(--on-primary-container);
+    }
+
+    .question-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    .hint-btn {
+      background: transparent;
+      border: 0;
+      color: var(--primary);
+      cursor: pointer;
+      font-size: 0.875rem;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .hint-btn:hover {
+      color: var(--primary-hover);
+    }
+
+    .feedback-strip {
+      background-color: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      border-left: 3px solid var(--outline);
+      color: var(--on-surface);
+    }
+    .feedback-strip--ok {
+      border-left-color: var(--tertiary);
+    }
+    .feedback-strip--err {
+      border-left-color: var(--error);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+    }
+
+    .inline-status {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .source-note {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .legend-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .summary-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Header (sense capçalera original del centre educatiu) -->
+    <header class="doc-header">
+      <div class="doc-header__title-block">
+        <span class="mono-label">Fitxa de lectura núm. 32 · Document tècnic interactiu</span>
+        <h1 class="doc-title">Lloc de conducció — <strong>Renault Espace GTS</strong></h1>
+        <p class="doc-lede">Inspecciona el diagrama numerat dels 32 comandaments del vehicle, amplia la fitxa quan necessitis més detall i respon les qüestions de comprensió lectora.</p>
+      </div>
+      <div class="doc-header__actions">
+        <span class="status-pill" id="header-progress-pill" aria-live="polite">0 / 14 respostes</span>
+        <button type="button" class="btn btn-ghost btn-compact" id="btn-toggle-teacher" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+          Configuració docent
+        </button>
+      </div>
+    </header>
+
+    <!-- Panell de configuració docent amagat per defecte amb sintaxi [L] / [I] -->
+    <section class="teacher-panel" id="teacher-panel" hidden aria-label="Configuració docent">
+      <div class="teacher-panel__header">
+        <div>
+          <span class="mono-label">Espai reservat · Gestió d'activitats</span>
+          <h2 class="teacher-panel__title">Configuració docent — Tipologia [L] / [I]</h2>
+        </div>
+        <div class="teacher-stats">
+          <span class="syntax-chip syntax-chip--l">[L] Localització directa: 10</span>
+          <span class="syntax-chip syntax-chip--i">[I] Inferència indirecta: 4</span>
+        </div>
+      </div>
+
+      <div class="teacher-controls">
+        <div class="field-group">
+          <label class="field-label" for="select-question-filter">Bloc de preguntes visible ([L] / [I])</label>
+          <select class="carbon-select" id="select-question-filter" onchange="updateTeacherFilter(this.value)">
+            <option value="all">Totes: 10 [L] + 4 [I] (14 preguntes)</option>
+            <option value="L">Només [L] Localització directa (10)</option>
+            <option value="I">Només [I] Inferència indirecta (4)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="select-eval-mode">Modalitat de correcció</label>
+          <select class="carbon-select" id="select-eval-mode" onchange="updateEvalMode(this.value)">
+            <option value="guided">Pràctica guiada (pistes i retorn immediat)</option>
+            <option value="exam">Avaluació (correcció global al final)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Etiquetes a l'alumnat</span>
+          <label class="checkbox-tile" for="chk-show-tags">
+            <input type="checkbox" id="chk-show-tags" onchange="toggleStudentTags(this.checked)">
+            <span>Mostra les etiquetes [L] i [I] a les preguntes</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="teacher-actions-row">
+        <button type="button" class="btn btn-secondary btn-compact" id="btn-toggle-key" onclick="toggleAnswerKey()">Mostra el solucionari [L] / [I]</button>
+        <button type="button" class="btn btn-ghost btn-compact" onclick="exportStudentReport()">Exporta informe (.txt)</button>
+        <button type="button" class="btn btn-danger-ghost btn-compact" id="btn-teacher-reset" onclick="handleResetClick(this)">Reinicia activitat</button>
+        <button type="button" class="btn btn-ghost btn-compact" onclick="toggleTeacherPanel()">Tanca panell</button>
+      </div>
+
+      <div class="teacher-key" id="teacher-key" hidden>
+        <span class="mono-label">Solucionari comentat per al professorat · Sintaxi [L] / [I]</span>
+        <div class="teacher-key__grid" id="teacher-key-grid"></div>
+      </div>
+    </section>
+
+    <!-- Primary Workspace -->
+    <main class="workspace" id="workspace">
+      <!-- Left: Expandable Technical Document -->
+      <section class="document-section" aria-labelledby="doc-section-heading">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">Document de referència · Esquema numerat 01–32</span>
+            <h2 class="section-title" id="doc-section-heading">Quadre de comandaments <strong>ampliable</strong></h2>
+          </div>
+          <button type="button" class="btn btn-secondary btn-compact" id="btn-expand-doc" aria-pressed="false" onclick="toggleExpandDocument()">
+            Amplia el document
+          </button>
+        </div>
+
+        <div class="doc-toolbar">
+          <div class="zoom-controls" role="group" aria-label="Controls d'ampliació del document">
+            <button type="button" class="btn btn-ghost btn-compact" onclick="adjustZoom(-20)" aria-label="Redueix el zoom">− Zoom</button>
+            <span class="zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="btn btn-ghost btn-compact" onclick="adjustZoom(20)" aria-label="Augmenta el zoom">+ Zoom</button>
+            <button type="button" class="btn btn-ghost btn-compact" onclick="setZoom(100)">Restableix</button>
+          </div>
+          <span class="inline-status">Fes clic sobre qualsevol número (1–32) per identificar-lo.</span>
+        </div>
+
+        <div class="blueprint-frame" id="blueprint-frame" tabindex="0" aria-label="Esquema interactiu del lloc de conducció del Renault Espace GTS">
+          <div class="blueprint-canvas" id="blueprint-canvas">
+            <!-- Technical CAD SVG Schematic of Renault Espace GTS Cockpit (1-32) -->
+            <svg class="cockpit-svg" viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama numerat dels 32 comandaments del Renault Espace GTS">
+              <defs>
+                <pattern id="speakerGrid" width="4" height="4" patternUnits="userSpaceOnUse">
+                  <circle cx="1.5" cy="1.5" r="0.7" fill="var(--outline)" />
+                </pattern>
+              </defs>
+
+              <!-- Outer Cabin Contour -->
+              <path class="svg-shell" d="M 35 125 C 85 75, 220 48, 480 48 C 740 48, 875 75, 925 125 L 945 455 L 860 515 L 100 515 L 15 455 Z" />
+
+              <!-- Windshield base line -->
+              <path class="svg-detail" d="M 75 112 C 180 68, 340 60, 480 60 C 620 60, 780 68, 885 112" />
+
+              <!-- Upper Dashboard Wrap-around Deck -->
+              <path class="svg-panel" d="M 65 130 C 175 88, 330 78, 480 78 C 630 78, 785 88, 895 130 L 905 245 C 790 228, 635 224, 480 224 C 325 224, 170 228, 55 245 Z" />
+
+              <!-- Left Door Trim (Driver) -->
+              <path class="svg-panel" d="M 22 145 L 72 136 L 78 445 L 25 450 Z" />
+              <!-- Left Door Handle (29) -->
+              <rect class="svg-recess" x="34" y="218" width="28" height="14" rx="2" />
+              <!-- Left Door Switch Pack (30) -->
+              <rect class="svg-recess" x="33" y="268" width="30" height="58" rx="2" />
+              <line class="svg-detail" x1="38" y1="284" x2="58" y2="284" />
+              <line class="svg-detail" x1="38" y1="300" x2="58" y2="300" />
+              <line class="svg-detail" x1="38" y1="316" x2="58" y2="316" />
+              <!-- Left Door Speaker (28) -->
+              <circle cx="48" cy="390" r="24" fill="url(#speakerGrid)" stroke="var(--on-surface)" stroke-width="1.2" />
+
+              <!-- Right Door Trim (Passenger) -->
+              <path class="svg-panel" d="M 938 145 L 888 136 L 882 445 L 935 450 Z" />
+              <!-- Right Door Handle (16) -->
+              <rect class="svg-recess" x="898" y="218" width="28" height="14" rx="2" />
+              <!-- Right Door Switch (17) -->
+              <rect class="svg-recess" x="897" y="278" width="30" height="28" rx="2" />
+              <!-- Right Door Speaker (15) -->
+              <circle cx="912" cy="390" r="24" fill="url(#speakerGrid)" stroke="var(--on-surface)" stroke-width="1.2" />
+
+              <!-- Upper Left Speaker (2) & Left Vent (3) -->
+              <ellipse cx="145" cy="112" rx="24" ry="10" fill="url(#speakerGrid)" stroke="var(--on-surface)" stroke-width="1.1" />
+              <rect class="svg-vent" x="98" y="150" width="44" height="30" rx="2" />
+              <line class="svg-detail" x1="104" y1="158" x2="136" y2="158" />
+              <line class="svg-detail" x1="104" y1="165" x2="136" y2="165" />
+              <line class="svg-detail" x1="104" y1="172" x2="136" y2="172" />
+
+              <!-- Driver Climate Pod (1) -->
+              <rect class="svg-recess" x="88" y="192" width="54" height="44" rx="3" />
+              <circle class="svg-detail" cx="104" cy="214" r="7" />
+              <circle class="svg-detail" cx="126" cy="214" r="7" />
+              <text class="svg-text-sub" x="92" y="248">CLIMA COND.</text>
+
+              <!-- Upper Right Speaker (13) & Right Vent (12) -->
+              <ellipse cx="815" cy="112" rx="24" ry="10" fill="url(#speakerGrid)" stroke="var(--on-surface)" stroke-width="1.1" />
+              <rect class="svg-vent" x="818" y="150" width="44" height="30" rx="2" />
+              <line class="svg-detail" x1="824" y1="158" x2="856" y2="158" />
+              <line class="svg-detail" x1="824" y1="165" x2="856" y2="165" />
+              <line class="svg-detail" x1="824" y1="172" x2="856" y2="172" />
+
+              <!-- Passenger Temp Pod (14) -->
+              <rect class="svg-recess" x="818" y="192" width="54" height="44" rx="3" />
+              <circle class="svg-detail" cx="845" cy="214" r="9" />
+              <text class="svg-text-sub" x="808" y="248">TEMP. PASS.</text>
+
+              <!-- Central Instrument Binnacle (11) & Indicators (5, 7) -->
+              <path class="svg-recess" d="M 355 110 C 405 94, 555 94, 605 110 L 620 158 L 340 158 Z" />
+              <rect class="svg-panel" x="362" y="116" width="236" height="34" rx="3" />
+              <circle class="svg-detail" cx="385" cy="133" r="10" />
+              <rect class="svg-detail" x="406" y="122" width="128" height="22" rx="2" />
+              <circle class="svg-detail" cx="554" cy="133" r="8" />
+              <text class="svg-text-sub" x="415" y="106">RENAULT ESPACE GTS</text>
+
+              <!-- Central Air Vents (10) -->
+              <rect class="svg-vent" x="402" y="172" width="66" height="32" rx="2" />
+              <rect class="svg-vent" x="492" y="172" width="66" height="32" rx="2" />
+              <line class="svg-detail" x1="408" y1="181" x2="462" y2="181" />
+              <line class="svg-detail" x1="408" y1="188" x2="462" y2="188" />
+              <line class="svg-detail" x1="408" y1="195" x2="462" y2="195" />
+              <line class="svg-detail" x1="498" y1="181" x2="552" y2="181" />
+              <line class="svg-detail" x1="498" y1="188" x2="552" y2="188" />
+              <line class="svg-detail" x1="498" y1="195" x2="552" y2="195" />
+
+              <!-- Upper Dashboard Storage / Cofre de bordo (19) -->
+              <rect class="svg-panel" x="624" y="114" width="142" height="44" rx="4" />
+              <line class="svg-detail" x1="636" y1="136" x2="754" y2="136" />
+
+              <!-- Passenger Airbag (18) -->
+              <rect class="svg-recess" x="624" y="168" width="152" height="42" rx="3" />
+              <text class="svg-text-sub" x="664" y="193">AIRBAG</text>
+
+              <!-- Lower Dashboard / Glovebox & Cupholder (20) -->
+              <path class="svg-panel" d="M 595 232 L 875 245 L 860 355 L 595 340 Z" />
+              <rect class="svg-recess" x="625" y="254" width="205" height="68" rx="3" />
+              <circle class="svg-detail" cx="652" cy="288" r="13" />
+              <circle class="svg-detail" cx="686" cy="288" r="13" />
+              <rect class="svg-detail" x="720" y="264" width="96" height="48" rx="2" />
+
+              <!-- Lower Left Driver Under-Dash (27, 25, 24, 23) -->
+              <path class="svg-panel" d="M 85 245 L 345 232 L 345 345 L 95 355 Z" />
+              <!-- Headlight height wheel (25) & Cruise (24) -->
+              <rect class="svg-recess" x="128" y="260" width="26" height="28" rx="2" />
+              <rect class="svg-recess" x="168" y="260" width="32" height="28" rx="2" />
+              <!-- Bonnet release (27) -->
+              <path class="svg-recess" d="M 102 318 L 136 318 L 132 342 L 106 342 Z" />
+
+              <!-- Steering Column & Wheel (4, 6, 8, 22, 23) -->
+              <!-- Left Stalk (4) -->
+              <path class="svg-recess" d="M 176 218 L 236 226 L 234 238 L 174 232 Z" />
+              <!-- Right Stalk (8) -->
+              <path class="svg-recess" d="M 308 226 L 368 218 L 370 232 L 310 238 Z" />
+              <!-- Steering Column Housing -->
+              <rect class="svg-recess" x="234" y="220" width="76" height="90" rx="6" />
+              <!-- Ignition Key Switch (22) -->
+              <circle class="svg-panel" cx="318" cy="264" r="10" />
+              <line class="svg-detail" x1="314" y1="264" x2="322" y2="264" />
+              <!-- Steering Height Adjuster (23) -->
+              <rect class="svg-panel" x="240" y="302" width="26" height="10" rx="2" />
+
+              <!-- Steering Wheel Rim -->
+              <circle cx="272" cy="242" r="76" fill="none" stroke="var(--on-surface)" stroke-width="11" />
+              <circle cx="272" cy="242" r="76" fill="none" stroke="var(--surface-container-high)" stroke-width="6" />
+              <!-- Wheel Spokes -->
+              <path class="svg-wheel" d="M 204 235 L 242 238 L 242 252 L 204 252 Z" />
+              <path class="svg-wheel" d="M 302 238 L 340 235 L 340 252 L 302 252 Z" />
+              <path class="svg-wheel" d="M 262 272 L 282 272 L 285 314 L 259 314 Z" />
+              <!-- Driver Airbag Hub (6) -->
+              <rect class="svg-panel" x="238" y="218" width="68" height="54" rx="14" />
+              <text class="svg-text-sub" x="252" y="248">AIRBAG</text>
+
+              <!-- Center Console (26, 9, 31, 32, 21) -->
+              <path class="svg-panel" d="M 382 230 L 578 230 L 590 485 L 370 485 Z" />
+              <!-- Defrost / Mirrors switches (26) -->
+              <rect class="svg-recess" x="415" y="244" width="130" height="32" rx="2" />
+              <rect class="svg-panel" x="425" y="250" width="28" height="20" rx="1" />
+              <rect class="svg-panel" x="466" y="250" width="28" height="20" rx="1" />
+              <rect class="svg-panel" x="507" y="250" width="28" height="20" rx="1" />
+
+              <!-- Lighter (31) & Accessory Socket (32) -->
+              <circle class="svg-recess" cx="445" cy="306" r="11" />
+              <circle class="svg-recess" cx="515" cy="306" r="11" />
+
+              <!-- Gear Lever (9) -->
+              <ellipse class="svg-recess" cx="480" cy="378" rx="34" ry="24" />
+              <line x1="480" y1="378" x2="480" y2="338" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round" />
+              <circle class="svg-wheel" cx="480" cy="332" r="13" />
+
+              <!-- Handbrake (21) -->
+              <rect class="svg-recess" x="466" y="425" width="28" height="52" rx="4" />
+              <rect class="svg-panel" x="472" y="416" width="16" height="34" rx="3" />
+
+              <!-- Leader lines connecting callout pins to components -->
+              <g id="svg-leaders">
+                <line class="svg-leader" data-pin="1" x1="115" y1="214" x2="115" y2="275" />
+                <line class="svg-leader" data-pin="2" x1="145" y1="112" x2="145" y2="42" />
+                <line class="svg-leader" data-pin="3" x1="120" y1="165" x2="86" y2="104" />
+                <line class="svg-leader" data-pin="4" x1="196" y1="224" x2="178" y2="150" />
+                <line class="svg-leader" data-pin="5" x1="362" y1="133" x2="320" y2="70" />
+                <line class="svg-leader" data-pin="6" x1="272" y1="245" x2="272" y2="176" />
+                <line class="svg-leader" data-pin="7" x1="385" y1="133" x2="385" y2="42" />
+                <line class="svg-leader" data-pin="8" x1="345" y1="224" x2="375" y2="180" />
+                <line class="svg-leader" data-pin="9" x1="480" y1="332" x2="545" y2="352" />
+                <line class="svg-leader" data-pin="10" x1="480" y1="188" x2="480" y2="216" />
+                <line class="svg-leader" data-pin="11" x1="480" y1="133" x2="480" y2="42" />
+                <line class="svg-leader" data-pin="12" x1="840" y1="165" x2="868" y2="104" />
+                <line class="svg-leader" data-pin="13" x1="815" y1="112" x2="815" y2="42" />
+                <line class="svg-leader" data-pin="14" x1="845" y1="214" x2="845" y2="275" />
+                <line class="svg-leader" data-pin="15" x1="912" y1="390" x2="875" y2="435" />
+                <line class="svg-leader" data-pin="16" x1="912" y1="225" x2="912" y2="175" />
+                <line class="svg-leader" data-pin="17" x1="912" y1="292" x2="880" y2="325" />
+                <line class="svg-leader" data-pin="18" x1="700" y1="189" x2="745" y2="215" />
+                <line class="svg-leader" data-pin="19" x1="695" y1="136" x2="695" y2="42" />
+                <line class="svg-leader" data-pin="20" x1="715" y1="288" x2="715" y2="388" />
+                <line class="svg-leader" data-pin="21" x1="480" y1="450" x2="545" y2="462" />
+                <line class="svg-leader" data-pin="22" x1="318" y1="264" x2="345" y2="305" />
+                <line class="svg-leader" data-pin="23" x1="253" y1="307" x2="253" y2="388" />
+                <line class="svg-leader" data-pin="24" x1="184" y1="274" x2="195" y2="388" />
+                <line class="svg-leader" data-pin="25" x1="141" y1="274" x2="141" y2="388" />
+                <line class="svg-leader" data-pin="26" x1="480" y1="260" x2="565" y2="258" />
+                <line class="svg-leader" data-pin="27" x1="119" y1="330" x2="95" y2="388" />
+                <line class="svg-leader" data-pin="28" x1="48" y1="390" x2="48" y2="445" />
+                <line class="svg-leader" data-pin="29" x1="48" y1="225" x2="48" y2="175" />
+                <line class="svg-leader" data-pin="30" x1="48" y1="297" x2="78" y2="335" />
+                <line class="svg-leader" data-pin="31" x1="445" y1="306" x2="410" y2="335" />
+                <line class="svg-leader" data-pin="32" x1="515" y1="306" x2="555" y2="306" />
+              </g>
+
+              <!-- Interactive Numbered Callout Pins (1–32) -->
+              <g id="svg-pins">
+                <g class="pin-group" data-pin="2" tabindex="0" role="button" aria-label="Número 2: Emplaçament per a altaveu" onclick="selectPin(2)"><circle class="pin-circle" cx="145" cy="36" r="13" /><text class="pin-text" x="145" y="36">2</text></g>
+                <g class="pin-group" data-pin="5" tabindex="0" role="button" aria-label="Número 5: Avisadors sonors" onclick="selectPin(5)"><circle class="pin-circle" cx="315" cy="64" r="13" /><text class="pin-text" x="315" y="64">5</text></g>
+                <g class="pin-group" data-pin="7" tabindex="0" role="button" aria-label="Número 7: Comptavoltes o aforador de GLP" onclick="selectPin(7)"><circle class="pin-circle" cx="385" cy="36" r="13" /><text class="pin-text" x="385" y="36">7</text></g>
+                <g class="pin-group" data-pin="11" tabindex="0" role="button" aria-label="Número 11: Aparells de control" onclick="selectPin(11)"><circle class="pin-circle" cx="480" cy="36" r="13" /><text class="pin-text" x="480" y="36">11</text></g>
+                <g class="pin-group" data-pin="19" tabindex="0" role="button" aria-label="Número 19: Cofre de bord" onclick="selectPin(19)"><circle class="pin-circle" cx="695" cy="36" r="13" /><text class="pin-text" x="695" y="36">19</text></g>
+                <g class="pin-group" data-pin="13" tabindex="0" role="button" aria-label="Número 13: Emplaçament per a altaveu" onclick="selectPin(13)"><circle class="pin-circle" cx="815" cy="36" r="13" /><text class="pin-text" x="815" y="36">13</text></g>
+
+                <g class="pin-group" data-pin="3" tabindex="0" role="button" aria-label="Número 3: Airejador lateral esquerre" onclick="selectPin(3)"><circle class="pin-circle" cx="84" cy="96" r="13" /><text class="pin-text" x="84" y="96">3</text></g>
+                <g class="pin-group" data-pin="12" tabindex="0" role="button" aria-label="Número 12: Airejador lateral dret" onclick="selectPin(12)"><circle class="pin-circle" cx="872" cy="96" r="13" /><text class="pin-text" x="872" y="96">12</text></g>
+
+                <g class="pin-group" data-pin="29" tabindex="0" role="button" aria-label="Número 29: Palanca d'obertura de la porta del conductor" onclick="selectPin(29)"><circle class="pin-circle" cx="48" cy="168" r="13" /><text class="pin-text" x="48" y="168">29</text></g>
+                <g class="pin-group" data-pin="4" tabindex="0" role="button" aria-label="Número 4: Palanca de llums, botzina i intermitents" onclick="selectPin(4)"><circle class="pin-circle" cx="176" cy="144" r="13" /><text class="pin-text" x="176" y="144">4</text></g>
+                <g class="pin-group" data-pin="6" tabindex="0" role="button" aria-label="Número 6: Emplaçament airbag conductor" onclick="selectPin(6)"><circle class="pin-circle" cx="272" cy="170" r="13" /><text class="pin-text" x="272" y="170">6</text></g>
+                <g class="pin-group" data-pin="8" tabindex="0" role="button" aria-label="Número 8: Palanca d'eixugaparabrises i lluneta posterior" onclick="selectPin(8)"><circle class="pin-circle" cx="378" cy="176" r="13" /><text class="pin-text" x="378" y="176">8</text></g>
+                <g class="pin-group" data-pin="10" tabindex="0" role="button" aria-label="Número 10: Airejadors centrals d'aire" onclick="selectPin(10)"><circle class="pin-circle" cx="480" cy="218" r="13" /><text class="pin-text" x="480" y="218">10</text></g>
+                <g class="pin-group" data-pin="18" tabindex="0" role="button" aria-label="Número 18: Emplaçament airbag passatger" onclick="selectPin(18)"><circle class="pin-circle" cx="756" cy="218" r="13" /><text class="pin-text" x="756" y="218">18</text></g>
+                <g class="pin-group" data-pin="16" tabindex="0" role="button" aria-label="Número 16: Palanca d'obertura porta passatger" onclick="selectPin(16)"><circle class="pin-circle" cx="912" cy="168" r="13" /><text class="pin-text" x="912" y="168">16</text></g>
+
+                <g class="pin-group" data-pin="1" tabindex="0" role="button" aria-label="Número 1: Comandament conductor calefacció, ventilació i aire condicionat" onclick="selectPin(1)"><circle class="pin-circle" cx="115" cy="282" r="13" /><text class="pin-text" x="115" y="282">1</text></g>
+                <g class="pin-group" data-pin="14" tabindex="0" role="button" aria-label="Número 14: Comandament passatger de temperatura" onclick="selectPin(14)"><circle class="pin-circle" cx="845" cy="282" r="13" /><text class="pin-text" x="845" y="282">14</text></g>
+                <g class="pin-group" data-pin="17" tabindex="0" role="button" aria-label="Número 17: Contactor alçavidres passatger" onclick="selectPin(17)"><circle class="pin-circle" cx="876" cy="332" r="13" /><text class="pin-text" x="876" y="332">17</text></g>
+
+                <g class="pin-group" data-pin="30" tabindex="0" role="button" aria-label="Número 30: Contactors de comandaments alçavidres i retrovisors" onclick="selectPin(30)"><circle class="pin-circle" cx="78" cy="342" r="13" /><text class="pin-text" x="78" y="342">30</text></g>
+                <g class="pin-group" data-pin="22" tabindex="0" role="button" aria-label="Número 22: Contactor d'arrencada" onclick="selectPin(22)"><circle class="pin-circle" cx="348" cy="312" r="13" /><text class="pin-text" x="348" y="312">22</text></g>
+                <g class="pin-group" data-pin="26" tabindex="0" role="button" aria-label="Número 26: Interruptors desgel/desentelament lluneta i retrovisors" onclick="selectPin(26)"><circle class="pin-circle" cx="568" cy="258" r="13" /><text class="pin-text" x="568" y="258">26</text></g>
+                <g class="pin-group" data-pin="31" tabindex="0" role="button" aria-label="Número 31: Encenedor" onclick="selectPin(31)"><circle class="pin-circle" cx="406" cy="340" r="13" /><text class="pin-text" x="406" y="340">31</text></g>
+                <g class="pin-group" data-pin="32" tabindex="0" role="button" aria-label="Número 32: Presa d'accessoris" onclick="selectPin(32)"><circle class="pin-circle" cx="562" cy="306" r="13" /><text class="pin-text" x="562" y="306">32</text></g>
+
+                <g class="pin-group" data-pin="27" tabindex="0" role="button" aria-label="Número 27: Palanca obertura del capó" onclick="selectPin(27)"><circle class="pin-circle" cx="95" cy="396" r="13" /><text class="pin-text" x="95" y="396">27</text></g>
+                <g class="pin-group" data-pin="25" tabindex="0" role="button" aria-label="Número 25: Roda de reglatge elèctric de l'alçada dels fars" onclick="selectPin(25)"><circle class="pin-circle" cx="141" cy="396" r="13" /><text class="pin-text" x="141" y="396">25</text></g>
+                <g class="pin-group" data-pin="24" tabindex="0" role="button" aria-label="Número 24: Reglatge regulador de velocitat" onclick="selectPin(24)"><circle class="pin-circle" cx="195" cy="396" r="13" /><text class="pin-text" x="195" y="396">24</text></g>
+                <g class="pin-group" data-pin="23" tabindex="0" role="button" aria-label="Número 23: Reglatge de l'alçada del volant" onclick="selectPin(23)"><circle class="pin-circle" cx="253" cy="396" r="13" /><text class="pin-text" x="253" y="396">23</text></g>
+
+                <g class="pin-group" data-pin="9" tabindex="0" role="button" aria-label="Número 9: Palanca de velocitats" onclick="selectPin(9)"><circle class="pin-circle" cx="552" cy="356" r="13" /><text class="pin-text" x="552" y="356">9</text></g>
+                <g class="pin-group" data-pin="20" tabindex="0" role="button" aria-label="Número 20: Portagots i guantera" onclick="selectPin(20)"><circle class="pin-circle" cx="715" cy="396" r="13" /><text class="pin-text" x="715" y="396">20</text></g>
+                <g class="pin-group" data-pin="21" tabindex="0" role="button" aria-label="Número 21: Fre de mà" onclick="selectPin(21)"><circle class="pin-circle" cx="552" cy="466" r="13" /><text class="pin-text" x="552" y="466">21</text></g>
+
+                <g class="pin-group" data-pin="28" tabindex="0" role="button" aria-label="Número 28: Emplaçament per a altaveu" onclick="selectPin(28)"><circle class="pin-circle" cx="48" cy="452" r="13" /><text class="pin-text" x="48" y="452">28</text></g>
+                <g class="pin-group" data-pin="15" tabindex="0" role="button" aria-label="Número 15: Emplaçament per a altaveu" onclick="selectPin(15)"><circle class="pin-circle" cx="872" cy="442" r="13" /><text class="pin-text" x="872" y="442">15</text></g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Active Element Inspector -->
+        <div class="inspector-bar" id="inspector-bar" aria-live="polite">
+          <div class="inspector-bar__main">
+            <div class="inspector-num" id="inspector-num">01</div>
+            <div>
+              <p class="inspector-title" id="inspector-title">Comandament del conductor de calefacció, ventilació i aire condicionat</p>
+              <p class="inspector-meta" id="inspector-meta">Zona: Porta i costat del conductor · Manual del Renault Espace GTS</p>
+            </div>
+          </div>
+          <div class="zoom-controls">
+            <button type="button" class="btn btn-ghost btn-compact" onclick="stepPin(-1)">← Anterior</button>
+            <button type="button" class="btn btn-ghost btn-compact" onclick="stepPin(1)">Següent →</button>
+          </div>
+        </div>
+
+        <!-- Filterable Numbered Directory 1–32 -->
+        <div class="legend-panel">
+          <div class="legend-toolbar">
+            <div class="field-group">
+              <label class="field-label" for="legend-search">Cerca a la llegenda (número o comandament)</label>
+              <input type="search" class="carbon-input" id="legend-search" placeholder="Ex.: 27, capó, airbag, retrovisors…" oninput="filterLegend(this.value)">
+            </div>
+            <span class="mono-label" id="legend-count">32 de 32 elements</span>
+          </div>
+
+          <div class="zone-tabs" role="tablist" aria-label="Filtra per zona del vehicle">
+            <button type="button" class="zone-tab is-active" role="tab" aria-selected="true" onclick="setZoneFilter('all', this)">Tots (32)</button>
+            <button type="button" class="zone-tab" role="tab" aria-selected="false" onclick="setZoneFilter('driver', this)">Conductor i porta esquerra</button>
+            <button type="button" class="zone-tab" role="tab" aria-selected="false" onclick="setZoneFilter('wheel', this)">Volant i quadre</button>
+            <button type="button" class="zone-tab" role="tab" aria-selected="false" onclick="setZoneFilter('center', this)">Consola central</button>
+            <button type="button" class="zone-tab" role="tab" aria-selected="false" onclick="setZoneFilter('passenger', this)">Passatger i porta dreta</button>
+          </div>
+
+          <div class="legend-grid" id="legend-grid"></div>
+        </div>
+      </section>
+
+      <!-- Right: 10 [L] + 4 [I] Comprehension Questions -->
+      <section class="quiz-section" aria-labelledby="quiz-section-heading">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">Comprensió lectora · Observo i contesto</span>
+            <h2 class="section-title" id="quiz-section-heading">Qüestionari de <strong>lectura</strong></h2>
+          </div>
+          <span class="mono-label" id="active-filter-caption">14 preguntes actives</span>
+        </div>
+
+        <div class="summary-strip">
+          <div class="metric-tile metric-tile--active">
+            <span class="mono-label">Respostes</span>
+            <div class="metric-tile__value" id="metric-answered">0 / 14</div>
+          </div>
+          <div class="metric-tile">
+            <span class="mono-label">Encerts</span>
+            <div class="metric-tile__value" id="metric-correct">—</div>
+          </div>
+          <div class="metric-tile">
+            <span class="mono-label">Puntuació</span>
+            <div class="metric-tile__value" id="metric-score">—</div>
+          </div>
+        </div>
+
+        <div class="questions-list" id="questions-list"></div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary" id="btn-check-all" onclick="checkAllAnswers()">Comprova les respostes</button>
+          <button type="button" class="btn btn-ghost" id="btn-student-reset" onclick="handleResetClick(this)">Reinicia respostes</button>
+          <p class="inline-status" id="quiz-status-msg" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="source-note">
+      <span>Contingut adaptat de la Fitxa de lectura núm. 32: Lloc de conducció del manual d'utilització del Renault Espace GTS.</span>
+      <span>Drecera docent: Alt + D</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CONTROLS = [
+      { id: 1, zone: `driver`, label: `Comandament del conductor de calefacció, ventilació i aire condicionat`, detail: `Costat esquerre del tauler · Climatització del conductor` },
+      { id: 2, zone: `driver`, label: `Emplaçament per a altaveu`, detail: `Cantonada superior esquerra del tauler` },
+      { id: 3, zone: `driver`, label: `Airejador lateral esquerre`, detail: `Sortida d'aire lateral del conductor` },
+      { id: 4, zone: `wheel`, label: `Palanca de: llums indicadors de direcció, botzina, il·luminació exterior, llums davanters de boira i llums posteriors de boira`, detail: `Columna de direcció (costat esquerre)` },
+      { id: 5, zone: `wheel`, label: `Avisadors sonors`, detail: `Quadre d'instruments · Alertes acústiques` },
+      { id: 6, zone: `wheel`, label: `Emplaçament airbag conductor`, detail: `Nucli central del volant` },
+      { id: 7, zone: `wheel`, label: `Comptavoltes o aforador de GLP`, detail: `Quadre d'instruments (zona esquerra)` },
+      { id: 8, zone: `wheel`, label: `Palanca d'eixugaparabrises/rentavidres i de la lluneta posterior`, detail: `Columna de direcció (costat dret)` },
+      { id: 9, zone: `center`, label: `Palanca de velocitats`, detail: `Consola central inferior` },
+      { id: 10, zone: `center`, label: `Airejadors centrals d'aire`, detail: `Part central del tauler de comandaments` },
+      { id: 11, zone: `wheel`, label: `Aparells de control`, detail: `Quadre central d'instruments i indicadors` },
+      { id: 12, zone: `passenger`, label: `Airejador lateral dret`, detail: `Sortida d'aire lateral del passatger` },
+      { id: 13, zone: `passenger`, label: `Emplaçament per a altaveu`, detail: `Cantonada superior dreta del tauler` },
+      { id: 14, zone: `passenger`, label: `Comandament passatger de temperatura`, detail: `Costat dret del tauler · Regulació tèrmica individual` },
+      { id: 15, zone: `passenger`, label: `Emplaçament per a altaveu`, detail: `Part inferior de la porta del passatger` },
+      { id: 16, zone: `passenger`, label: `Palanca d'obertura de la porta del passatger`, detail: `Panell superior de la porta dreta` },
+      { id: 17, zone: `passenger`, label: `Contactor de l'alçavidres del passatger`, detail: `Reposabraços de la porta del passatger` },
+      { id: 18, zone: `passenger`, label: `Emplaçament airbag passatger`, detail: `Part frontal dreta del tauler` },
+      { id: 19, zone: `center`, label: `Cofre de bord`, detail: `Compartiment superior integrat al tauler` },
+      { id: 20, zone: `center`, label: `Portagots i guantera`, detail: `Zona inferior dreta del tauler i consola` },
+      { id: 21, zone: `center`, label: `Fre de mà`, detail: `Part posterior de la consola central` },
+      { id: 22, zone: `wheel`, label: `Contactor d'arrencada`, detail: `Lateral dret de la columna de direcció` },
+      { id: 23, zone: `driver`, label: `Reglatge de l'alçada del volant`, detail: `Sota la columna de direcció` },
+      { id: 24, zone: `driver`, label: `Reglatge del regulador de velocitat`, detail: `Part inferior esquerra del tauler` },
+      { id: 25, zone: `driver`, label: `Roda de reglatge elèctric de l'alçada dels fars`, detail: `Part inferior esquerra del tauler` },
+      { id: 26, zone: `center`, label: `Interruptors: desgel/desentelament de la lluneta posterior i dels retrovisors tèrmics elèctrics`, detail: `Part superior de la consola central` },
+      { id: 27, zone: `driver`, label: `Palanca d'obertura del capó`, detail: `Lateral inferior esquerre (zona peus)` },
+      { id: 28, zone: `driver`, label: `Emplaçament per a altaveu`, detail: `Part inferior de la porta del conductor` },
+      { id: 29, zone: `driver`, label: `Palanca d'obertura de la porta del conductor`, detail: `Panell superior de la porta esquerra` },
+      { id: 30, zone: `driver`, label: `Contactors de comandaments de: alçavidres elèctrics davanters, alçavidres elèctrics posteriors i retrovisors elèctrics`, detail: `Reposabraços de la porta del conductor` },
+      { id: 31, zone: `center`, label: `Encenedor`, detail: `Consola central (sota els interruptors)` },
+      { id: 32, zone: `center`, label: `Presa d'accessoris`, detail: `Consola central (costat de l'encenedor)` }
+    ];
+
+    const QUESTIONS = [
+      {
+        id: `L1`,
+        type: `L`,
+        prompt: `A quin model de vehicle correspon aquest manual d'utilització?`,
+        options: [
+          `Renault Megane Scénic`,
+          `Renault Espace GTS`,
+          `Renault Laguna RXE`,
+          `Renault Espace dCi`
+        ],
+        answerIndex: 1,
+        pins: [11],
+        rationale: `Al peu de la fitxa tècnica s'indica textualment el model: Renault Espace GTS.`
+      },
+      {
+        id: `L2`,
+        type: `L`,
+        prompt: `Quin número representa la palanca d'obertura del capó?`,
+        options: [
+          `Número 23`,
+          `Número 25`,
+          `Número 27`,
+          `Número 29`
+        ],
+        answerIndex: 2,
+        pins: [27],
+        rationale: `A la llegenda del diagrama, el número 27 correspon a la «Palanca d'obertura del capó».`
+      },
+      {
+        id: `L3`,
+        type: `L`,
+        prompt: `A quin element del vehicle fa referència el número 9?`,
+        options: [
+          `Fre de mà`,
+          `Palanca de velocitats`,
+          `Contactor d'arrencada`,
+          `Airejadors centrals d'aire`
+        ],
+        answerIndex: 1,
+        pins: [9],
+        rationale: `El número 9 identifica la «Palanca de velocitats» situada a la consola central.`
+      },
+      {
+        id: `L4`,
+        type: `L`,
+        prompt: `Per a què s'utilitza el comandament assenyalat amb el número 8?`,
+        options: [
+          `Per regular el volum dels altaveus i la ràdio`,
+          `Per accionar les llums de boira i la botzina`,
+          `Per activar l'eixugaparabrises/rentavidres i la lluneta posterior`,
+          `Per ajustar l'alçada del volant i els fars`
+        ],
+        answerIndex: 2,
+        pins: [8],
+        rationale: `El número 8 és la «Palanca d'eixugaparabrises/rentavidres i de la lluneta posterior».`
+      },
+      {
+        id: `L5`,
+        type: `L`,
+        prompt: `Quants emplaçaments per a altaveus apareixen numerats a la fitxa?`,
+        options: [
+          `2 emplaçaments`,
+          `3 emplaçaments`,
+          `4 emplaçaments`,
+          `6 emplaçaments`
+        ],
+        answerIndex: 2,
+        pins: [2, 13, 15, 28],
+        rationale: `Hi ha 4 emplaçaments per a altaveu: els números 2, 13, 15 i 28.`
+      },
+      {
+        id: `L6`,
+        type: `L`,
+        prompt: `Quina funció tenen els interruptors del número 26?`,
+        options: [
+          `Desgel i desentelament de la lluneta posterior i dels retrovisors tèrmics elèctrics`,
+          `Obertura del cofre de bord i de la guantera`,
+          `Bloqueig dels alçavidres posteriors i del capó`,
+          `Activació del regulador de velocitat i del comptavoltes`
+        ],
+        answerIndex: 0,
+        pins: [26],
+        rationale: `El número 26 agrupa els interruptors de «desgel/desentelament de la lluneta posterior i dels retrovisors tèrmics elèctrics».`
+      },
+      {
+        id: `L7`,
+        type: `L`,
+        prompt: `Quin número identifica el contactor d'arrencada?`,
+        options: [
+          `Número 20`,
+          `Número 22`,
+          `Número 24`,
+          `Número 32`
+        ],
+        answerIndex: 1,
+        pins: [22],
+        rationale: `El número 22 correspon al «Contactor d'arrencada», a tocar de la columna de direcció.`
+      },
+      {
+        id: `L8`,
+        type: `L`,
+        prompt: `Quins dos elements es troben agrupats sota el número 20?`,
+        options: [
+          `Encenedor i presa d'accessoris`,
+          `Cofre de bord i airbag del passatger`,
+          `Portagots i guantera`,
+          `Aparells de control i avisadors sonors`
+        ],
+        answerIndex: 2,
+        pins: [20],
+        rationale: `El número 20 indica conjuntament «Portagots i guantera».`
+      },
+      {
+        id: `L9`,
+        type: `L`,
+        prompt: `Quin número correspon al comandament de temperatura del passatger?`,
+        options: [
+          `Número 1`,
+          `Número 12`,
+          `Número 14`,
+          `Número 17`
+        ],
+        answerIndex: 2,
+        pins: [14],
+        rationale: `El número 14 és el «Comandament passatger de temperatura», al costat dret del tauler.`
+      },
+      {
+        id: `L10`,
+        type: `L`,
+        prompt: `Quines dues possibilitats indica el número 7 segons l'equipament del vehicle?`,
+        options: [
+          `Velocímetre o rellotge digital`,
+          `Comptavoltes o aforador de GLP`,
+          `Indicador d'oli o temperatura exterior`,
+          `Regulador de velocitat o fre de mà`
+        ],
+        answerIndex: 1,
+        pins: [7],
+        rationale: `El número 7 figura textualment com a «Comptavoltes o aforador de GLP».`
+      },
+      {
+        id: `I1`,
+        type: `I`,
+        prompt: `Si condueixes amb boira intensa i necessites encendre els llums adequats i fer sonar la botzina, quin únic comandament integra totes aquestes accions?`,
+        options: [
+          `La roda 25, perquè regula l'alçada dels fars`,
+          `La palanca 4, perquè reuneix il·luminació exterior, llums de boira davanters/posteriors i botzina`,
+          `Els interruptors 26, perquè eliminen la humitat dels vidres`,
+          `La palanca 8, perquè neteja el parabrisa i la lluneta`
+        ],
+        answerIndex: 1,
+        pins: [4],
+        rationale: `Inferència basada en el número 4: concentra la il·luminació exterior, les llums de boira (davanteres i posteriors), els intermitents i la botzina en una sola palanca.`
+      },
+      {
+        id: `I2`,
+        type: `I`,
+        prompt: `Si el passatger té fred mentre el conductor prefereix aire més fresc, quina evidència de la fitxa confirma que cadascú pot ajustar la seva temperatura?`,
+        options: [
+          `La presència d'airejadors centrals (10) i laterals (3 i 12)`,
+          `L'existència d'un comandament de climatització del conductor (1) i d'un comandament de temperatura propi del passatger (14)`,
+          `La possibilitat d'obrir les finestres amb els contactors 30 i 17`,
+          `La presència d'un cofre de bord (19) entre els dos seients`
+        ],
+        answerIndex: 1,
+        pins: [1, 14],
+        rationale: `En comparar els punts 1 i 14 es dedueix que la climatització disposa de comandaments separats per a conductor (1) i passatger (14).`
+      },
+      {
+        id: `I3`,
+        type: `I`,
+        prompt: `Comparant els punts 17 i 30, quina limitació té el passatger respecte al conductor pel que fa als vidres i retrovisors?`,
+        options: [
+          `El passatger pot controlar tots els vidres del cotxe excepte el del conductor`,
+          `El conductor controla tots els alçavidres (davanters i posteriors) i els retrovisors elèctrics (30), mentre que el passatger només acciona el seu alçavidres (17)`,
+          `Cap dels dos no pot regular els retrovisors elèctricament`,
+          `El passatger també controla el desgel dels retrovisors des del número 17`
+        ],
+        answerIndex: 1,
+        pins: [30, 17],
+        rationale: `El punt 30 inclou alçavidres davanters, posteriors i retrovisors elèctrics, mentre que el punt 17 es limita únicament a l'alçavidres del passatger.`
+      },
+      {
+        id: `I4`,
+        type: `I`,
+        prompt: `Per què la presa d'accessoris (32), l'encenedor (31) i el portagots (20) estan situats a la zona central i no a les portes?`,
+        options: [
+          `Perquè només es poden utilitzar amb el motor aturat i el capó obert (27)`,
+          `Perquè són elements d'ús compartit accessibles tant per al conductor com per al passatger davanter`,
+          `Perquè formen part obligatòria dels sistemes d'airbag (6 i 18)`,
+          `Perquè serveixen per regular l'alçada del volant (23) i dels fars (25)`
+        ],
+        answerIndex: 1,
+        pins: [31, 32, 20],
+        rationale: `La ubicació a la consola central permet que tant el conductor com l'acompanyant hi accedeixin sense interferir amb la conducció ni amb els comandaments de les portes.`
+      }
+    ];
+
+    const appState = {
+      selectedPin: 1,
+      zoom: 100,
+      expanded: false,
+      zoneFilter: `all`,
+      searchQuery: ``,
+      answers: {},
+      checked: false,
+      hintedQuestionId: null,
+      teacherOpen: false,
+      teacherConfig: {
+        showTags: false,
+        filterMode: `all`,
+        evalMode: `guided`,
+        showKey: false
+      }
+    };
+
+    function getFilteredQuestions() {
+      const mode = appState.teacherConfig.filterMode;
+      if (mode === `L`) return QUESTIONS.filter((q) => q.type === `L`);
+      if (mode === `I`) return QUESTIONS.filter((q) => q.type === `I`);
+      return QUESTIONS;
+    }
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState({
+          selectedPin: appState.selectedPin,
+          zoom: appState.zoom,
+          expanded: appState.expanded,
+          answers: appState.answers,
+          checked: appState.checked,
+          teacherConfig: appState.teacherConfig
+        }).catch(() => {});
+      }
+    }
+
+    function selectPin(pinId) {
+      appState.selectedPin = pinId;
+      updateSchematicSelection();
+      updateInspector(pinId);
+      renderLegend();
+      persistState();
+    }
+
+    function stepPin(delta) {
+      let next = appState.selectedPin + delta;
+      if (next < 1) next = 32;
+      if (next > 32) next = 1;
+      selectPin(next);
+    }
+
+    function updateSchematicSelection() {
+      const pins = document.querySelectorAll(`.pin-group`);
+      const leaders = document.querySelectorAll(`.svg-leader`);
+      let hintedPins = [];
+      if (appState.hintedQuestionId) {
+        const q = QUESTIONS.find((item) => item.id === appState.hintedQuestionId);
+        if (q) hintedPins = q.pins;
+      }
+
+      pins.forEach((el) => {
+        const id = Number(el.getAttribute(`data-pin`));
+        el.classList.toggle(`is-selected`, id === appState.selectedPin);
+        el.classList.toggle(`is-hinted`, hintedPins.includes(id));
+      });
+
+      leaders.forEach((line) => {
+        const id = Number(line.getAttribute(`data-pin`));
+        line.classList.toggle(`svg-leader--active`, id === appState.selectedPin || hintedPins.includes(id));
+      });
+    }
+
+    function updateInspector(pinId) {
+      const item = CONTROLS.find((c) => c.id === pinId);
+      if (!item) return;
+      const numEl = document.getElementById(`inspector-num`);
+      const titleEl = document.getElementById(`inspector-title`);
+      const metaEl = document.getElementById(`inspector-meta`);
+      if (numEl) numEl.textContent = String(item.id).padStart(2, `0`);
+      if (titleEl) titleEl.textContent = item.label;
+      if (metaEl) metaEl.textContent = `${item.detail} · Manual del Renault Espace GTS`;
+    }
+
+    function setZoom(val) {
+      const clamped = Math.max(80, Math.min(200, val));
+      appState.zoom = clamped;
+      const canvas = document.getElementById(`blueprint-canvas`);
+      const readout = document.getElementById(`zoom-readout`);
+      if (canvas) {
+        canvas.style.width = `${clamped}%`;
+      }
+      if (readout) readout.textContent = `${clamped}%`;
+      persistState();
+    }
+
+    function adjustZoom(delta) {
+      setZoom(appState.zoom + delta);
+    }
+
+    function toggleExpandDocument() {
+      appState.expanded = !appState.expanded;
+      const ws = document.getElementById(`workspace`);
+      const btn = document.getElementById(`btn-expand-doc`);
+      if (ws) ws.classList.toggle(`workspace--expanded`, appState.expanded);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, appState.expanded ? `true` : `false`);
+        btn.textContent = appState.expanded ? `Redueix la vista` : `Amplia el document`;
+      }
+      persistState();
+    }
+
+    function setZoneFilter(zone, tabBtn) {
+      appState.zoneFilter = zone;
+      document.querySelectorAll(`.zone-tab`).forEach((tab) => {
+        tab.classList.remove(`is-active`);
+        tab.setAttribute(`aria-selected`, `false`);
+      });
+      if (tabBtn) {
+        tabBtn.classList.add(`is-active`);
+        tabBtn.setAttribute(`aria-selected`, `true`);
+      }
+      renderLegend();
+    }
+
+    function filterLegend(query) {
+      appState.searchQuery = query.trim().toLowerCase();
+      renderLegend();
+    }
+
+    function renderLegend() {
+      const grid = document.getElementById(`legend-grid`);
+      const countEl = document.getElementById(`legend-count`);
+      if (!grid) return;
+
+      const filtered = CONTROLS.filter((item) => {
+        const matchesZone = appState.zoneFilter === `all` || item.zone === appState.zoneFilter;
+        const matchesText = !appState.searchQuery ||
+          String(item.id).includes(appState.searchQuery) ||
+          item.label.toLowerCase().includes(appState.searchQuery) ||
+          item.detail.toLowerCase().includes(appState.searchQuery);
+        return matchesZone && matchesText;
+      });
+
+      if (countEl) countEl.textContent = `${filtered.length} de 32 elements`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="legend-item" style="grid-column: 1 / -1; cursor: default;"><span class="legend-item__text">Cap element coincideix amb la cerca. Prova un altre terme o reinicia el filtre.</span></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        const selected = item.id === appState.selectedPin ? ` is-selected` : ``;
+        const padded = String(item.id).padStart(2, `0`);
+        return `<button type="button" class="legend-item${selected}" onclick="selectPin(${item.id})">
+          <span class="legend-item__num">${padded}</span>
+          <span class="legend-item__text">${item.label}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function chooseOption(questionId, optionIndex) {
+      appState.answers[questionId] = optionIndex;
+      if (appState.teacherConfig.evalMode === `guided`) {
+        const q = QUESTIONS.find((item) => item.id === questionId);
+        if (q && q.pins.length > 0) {
+          appState.selectedPin = q.pins[0];
+          updateSchematicSelection();
+          updateInspector(q.pins[0]);
+          renderLegend();
+        }
+      }
+      renderQuestions();
+      updateMetrics();
+      persistState();
+    }
+
+    function showQuestionHint(questionId) {
+      const q = QUESTIONS.find((item) => item.id === questionId);
+      if (!q) return;
+      appState.hintedQuestionId = appState.hintedQuestionId === questionId ? null : questionId;
+      if (appState.hintedQuestionId && q.pins.length > 0) {
+        appState.selectedPin = q.pins[0];
+        updateInspector(q.pins[0]);
+        const frame = document.getElementById(`blueprint-frame`);
+        if (frame) frame.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+      updateSchematicSelection();
+      renderLegend();
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const listEl = document.getElementById(`questions-list`);
+      const captionEl = document.getElementById(`active-filter-caption`);
+      if (!listEl) return;
+
+      const activeQuestions = getFilteredQuestions();
+      if (captionEl) captionEl.textContent = `${activeQuestions.length} preguntes actives`;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const showTags = appState.teacherConfig.showTags;
+      const isGuided = appState.teacherConfig.evalMode === `guided`;
+
+      listEl.innerHTML = activeQuestions.map((q, idx) => {
+        const chosen = appState.answers[q.id];
+        const hasChosen = typeof chosen === `number`;
+        const shouldReveal = appState.checked || (isGuided && hasChosen);
+        const isCorrect = hasChosen && chosen === q.answerIndex;
+
+        let cardClass = `question-card`;
+        if (shouldReveal && hasChosen) {
+          cardClass += isCorrect ? ` is-correct` : ` is-wrong`;
+        }
+
+        const tagHtml = showTags
+          ? `<span class="type-badge ${q.type === `L` ? `type-badge--l` : `type-badge--i`}">[${q.type}] ${q.type === `L` ? `Localització` : `Inferència`}</span>`
+          : ``;
+
+        const optionsHtml = q.options.map((opt, optIdx) => {
+          let optClass = `option-btn`;
+          if (hasChosen && chosen === optIdx) optClass += ` is-chosen`;
+          if (shouldReveal) {
+            if (optIdx === q.answerIndex) optClass += ` is-right`;
+            else if (hasChosen && chosen === optIdx) optClass += ` is-wrong-choice`;
+          }
+          return `<button type="button" class="${optClass}" onclick="chooseOption('${q.id}', ${optIdx})" aria-pressed="${hasChosen && chosen === optIdx ? `true` : `false`}">
+            <span class="option-letter">${letters[optIdx]}</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join(``);
+
+        const hintLabel = appState.hintedQuestionId === q.id ? `Oculta pista visual` : `Mostra pista al diagrama`;
+        const hintHtml = isGuided
+          ? `<button type="button" class="hint-btn" onclick="showQuestionHint('${q.id}')">${hintLabel}</button>`
+          : `<span></span>`;
+
+        let feedbackHtml = ``;
+        if (shouldReveal && hasChosen) {
+          const fbClass = isCorrect ? `feedback-strip feedback-strip--ok` : `feedback-strip feedback-strip--err`;
+          const prefix = isCorrect ? `Correcte.` : `Revisa la fitxa.`;
+          feedbackHtml = `<div class="${fbClass}"><strong>${prefix}</strong> ${q.rationale}</div>`;
+        } else if (appState.checked && !hasChosen) {
+          feedbackHtml = `<div class="feedback-strip feedback-strip--err"><strong>Sense resposta.</strong> Selecciona una opció abans de finalitzar.</div>`;
+        }
+
+        const displayNum = String(idx + 1).padStart(2, `0`);
+        return `<article class="${cardClass}" id="q-card-${q.id}">
+          <div class="question-card__head">
+            <span class="question-num">PREGUNTA ${displayNum}</span>
+            ${tagHtml}
+          </div>
+          <p class="question-prompt">${q.prompt}</p>
+          <div class="options-list" role="group" aria-label="Opcions de la pregunta ${displayNum}">
+            ${optionsHtml}
+          </div>
+          ${feedbackHtml}
+          <div class="question-footer">
+            ${hintHtml}
+            <span class="mono-label">${hasChosen ? `Opció ${letters[chosen]} seleccionada` : `Pendent`}</span>
+          </div>
+        </article>`;
+      }).join(``);
+    }
+
+    function updateMetrics() {
+      const activeQuestions = getFilteredQuestions();
+      const total = activeQuestions.length;
+      let answered = 0;
+      let correct = 0;
+      const isGuided = appState.teacherConfig.evalMode === `guided`;
+
+      activeQuestions.forEach((q) => {
+        const chosen = appState.answers[q.id];
+        if (typeof chosen === `number`) {
+          answered += 1;
+          if (chosen === q.answerIndex) correct += 1;
+        }
+      });
+
+      const pill = document.getElementById(`header-progress-pill`);
+      const mAns = document.getElementById(`metric-answered`);
+      const mCor = document.getElementById(`metric-correct`);
+      const mSco = document.getElementById(`metric-score`);
+
+      if (pill) pill.textContent = `${answered} / ${total} respostes`;
+      if (mAns) mAns.textContent = `${answered} / ${total}`;
+
+      const showScore = appState.checked || (isGuided && answered > 0);
+      if (mCor) mCor.textContent = showScore ? `${correct} / ${total}` : `—`;
+      if (mSco) {
+        if (!showScore) {
+          mSco.textContent = `—`;
+        } else {
+          const base = appState.checked ? total : answered;
+          const pct = base > 0 ? Math.round((correct / base) * 100) : 0;
+          mSco.textContent = `${pct}%`;
+        }
+      }
+    }
+
+    function checkAllAnswers() {
+      const activeQuestions = getFilteredQuestions();
+      const unanswered = activeQuestions.filter((q) => typeof appState.answers[q.id] !== `number`).length;
+      appState.checked = true;
+      renderQuestions();
+      updateMetrics();
+      persistState();
+
+      const msgEl = document.getElementById(`quiz-status-msg`);
+      if (msgEl) {
+        if (unanswered > 0) {
+          msgEl.textContent = `Correcció aplicada. Queden ${unanswered} preguntes sense respondre.`;
+        } else {
+          const correct = activeQuestions.filter((q) => appState.answers[q.id] === q.answerIndex).length;
+          msgEl.textContent = `Avaluació completada: ${correct} encerts de ${activeQuestions.length}.`;
+        }
+      }
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma el reinici`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = btn.id === `btn-teacher-reset` ? `Reinicia activitat` : `Reinicia respostes`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = btn.id === `btn-teacher-reset` ? `Reinicia activitat` : `Reinicia respostes`;
+      appState.answers = {};
+      appState.checked = false;
+      appState.hintedQuestionId = null;
+      const msgEl = document.getElementById(`quiz-status-msg`);
+      if (msgEl) msgEl.textContent = `S'han esborrat totes les respostes.`;
+      updateSchematicSelection();
+      renderQuestions();
+      updateMetrics();
+      persistState();
+    }
+
+    /* Teacher Panel Logic */
+    function toggleTeacherPanel() {
+      appState.teacherOpen = !appState.teacherOpen;
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (panel) panel.hidden = !appState.teacherOpen;
+      if (btn) btn.setAttribute(`aria-expanded`, appState.teacherOpen ? `true` : `false`);
+    }
+
+    function updateTeacherFilter(val) {
+      appState.teacherConfig.filterMode = val;
+      renderQuestions();
+      updateMetrics();
+      persistState();
+    }
+
+    function updateEvalMode(val) {
+      appState.teacherConfig.evalMode = val;
+      if (val === `exam`) appState.hintedQuestionId = null;
+      updateSchematicSelection();
+      renderQuestions();
+      updateMetrics();
+      persistState();
+    }
+
+    function toggleStudentTags(checked) {
+      appState.teacherConfig.showTags = Boolean(checked);
+      renderQuestions();
+      persistState();
+    }
+
+    function toggleAnswerKey() {
+      appState.teacherConfig.showKey = !appState.teacherConfig.showKey;
+      const keyEl = document.getElementById(`teacher-key`);
+      const btnEl = document.getElementById(`btn-toggle-key`);
+      if (keyEl) keyEl.hidden = !appState.teacherConfig.showKey;
+      if (btnEl) btnEl.textContent = appState.teacherConfig.showKey ? `Oculta el solucionari [L] / [I]` : `Mostra el solucionari [L] / [I]`;
+      if (appState.teacherConfig.showKey) renderAnswerKey();
+      persistState();
+    }
+
+    function renderAnswerKey() {
+      const grid = document.getElementById(`teacher-key-grid`);
+      if (!grid) return;
+      grid.innerHTML = QUESTIONS.map((q) => {
+        const cls = q.type === `L` ? `teacher-key__item--l` : `teacher-key__item--i`;
+        const ansText = q.options[q.answerIndex];
+        return `<div class="teacher-key__item ${cls}">
+          <span class="mono-label">[${q.id}] · Comandament(s): ${q.pins.join(`, `)}</span>
+          <strong>${q.prompt}</strong><br>
+          <span>Resposta: ${ansText}</span>
+        </div>`;
+      }).join(``);
+    }
+
+    function exportStudentReport() {
+      const activeQuestions = getFilteredQuestions();
+      const letters = [`A`, `B`, `C`, `D`];
+      let correctCount = 0;
+      const lines = [
+        `FITXA DE LECTURA 32 — RENAULT ESPACE GTS`,
+        `Informe de resultats ([L] Localització directa / [I] Inferència indirecta)`,
+        `----------------------------------------------------------------------`
+      ];
+
+      activeQuestions.forEach((q) => {
+        const chosen = appState.answers[q.id];
+        const hasChosen = typeof chosen === `number`;
+        const ok = hasChosen && chosen === q.answerIndex;
+        if (ok) correctCount += 1;
+        lines.push(`[${q.id}] ${q.prompt}`);
+        lines.push(`  Resposta alumne: ${hasChosen ? `${letters[chosen]} - ${q.options[chosen]}` : `Sense resposta`}`);
+        lines.push(`  Solució: ${letters[q.answerIndex]} - ${q.options[q.answerIndex]} (${ok ? `CORRECTA` : `INCORRECTA`})`);
+      });
+
+      lines.push(`----------------------------------------------------------------------`);
+      lines.push(`Total encerts: ${correctCount} / ${activeQuestions.length}`);
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fitxa32_renault_espace_gts_resultats.txt`
+        });
+      }
+    }
+
+    function syncTeacherInputs() {
+      const filterEl = document.getElementById(`select-question-filter`);
+      const modeEl = document.getElementById(`select-eval-mode`);
+      const chkEl = document.getElementById(`chk-show-tags`);
+      const keyEl = document.getElementById(`teacher-key`);
+      const keyBtn = document.getElementById(`btn-toggle-key`);
+
+      if (filterEl) filterEl.value = appState.teacherConfig.filterMode;
+      if (modeEl) modeEl.value = appState.teacherConfig.evalMode;
+      if (chkEl) chkEl.checked = appState.teacherConfig.showTags;
+      if (keyEl) keyEl.hidden = !appState.teacherConfig.showKey;
+      if (keyBtn) keyBtn.textContent = appState.teacherConfig.showKey ? `Oculta el solucionari [L] / [I]` : `Mostra el solucionari [L] / [I]`;
+      if (appState.teacherConfig.showKey) renderAnswerKey();
+    }
+
+    document.addEventListener(`keydown`, (e) => {
+      if (e.altKey && (e.key === `d` || e.key === `D`)) {
+        e.preventDefault();
+        toggleTeacherPanel();
+      } else if (e.key === `Escape` && appState.expanded) {
+        toggleExpandDocument();
+      }
+    });
+
+    document.querySelectorAll(`.pin-group`).forEach((pinEl) => {
+      pinEl.addEventListener(`keydown`, (e) => {
+        if (e.key === `Enter` || e.key === ` `) {
+          e.preventDefault();
+          const id = Number(pinEl.getAttribute(`data-pin`));
+          selectPin(id);
+        }
+      });
+    });
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.selectedPin === `number`) appState.selectedPin = saved.selectedPin;
+            if (typeof saved.zoom === `number`) appState.zoom = saved.zoom;
+            if (typeof saved.expanded === `boolean`) appState.expanded = saved.expanded;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (typeof saved.checked === `boolean`) appState.checked = saved.checked;
+            if (saved.teacherConfig && typeof saved.teacherConfig === `object`) {
+              appState.teacherConfig = Object.assign({}, appState.teacherConfig, saved.teacherConfig);
+            }
+          }
+        }
+      } catch (err) {
+        /* Safe fallback when no saved state exists */
+      }
+
+      if (appState.expanded) {
+        const ws = document.getElementById(`workspace`);
+        const btn = document.getElementById(`btn-expand-doc`);
+        if (ws) ws.classList.add(`workspace--expanded`);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, `true`);
+          btn.textContent = `Redueix la vista`;
+        }
+      }
+
+      setZoom(appState.zoom);
+      syncTeacherInputs();
+      updateSchematicSelection();
+      updateInspector(appState.selectedPin);
+      renderLegend();
+      renderQuestions();
+      updateMetrics();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

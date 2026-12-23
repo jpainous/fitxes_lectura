@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Fitxa de lectura núm. 8 — Envàs de tomate frito Solís</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Handbook style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* 2. Packaging label domain tokens (no inline hex in body) */
+      --label-red: #b81d18;
+      --label-red-deep: #8d1310;
+      --label-red-bright: #d93829;
+      --label-cream: #fff7e6;
+      --label-paper: #fffdf8;
+      --label-green: #2e7d32;
+      --label-green-dark: #1b5e20;
+      --label-green-pale: #e8f5e9;
+      --label-gold: #e6a817;
+      --label-ink: #1a1a1a;
+      --label-muted: #4a4e52;
+      --label-border: #d5cfc2;
+      --label-wood: #c68b59;
+      --label-wood-dark: #8c5a32;
+      --label-white: #ffffff;
+      --backdrop-scrim: rgba(11, 12, 12, 0.72);
+
+      /* 3. Shared design foundation tokens */
+      --positive: #00703c;
+      --positive-container: #e3f2eb;
+      --warning: #8a4b08;
+      --warning-container: #fdf4e7;
+      --focus: var(--primary);
+
+      /* Tool type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: var(--on-surface);
+    }
+
+    /* Top index bar */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .index-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .index-code {
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .index-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .gear-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .gear-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .gear-btn[aria-expanded="true"] {
+      background: var(--primary-container);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .gear-btn:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Headings */
+    .worksheet-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+      margin: var(--space-md) 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .worksheet-subtitle {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      max-width: 68ch;
+    }
+
+    /* Student & school identity grid */
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group--wide {
+      grid-column: span 2;
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: block;
+    }
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      line-height: 1.4;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .textarea-input {
+      resize: vertical;
+      min-height: 76px;
+    }
+    .text-input:focus-visible,
+    .select-input:focus-visible,
+    .textarea-input:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Buttons (Handbook grounded ledge) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover {
+      background: var(--on-primary-container);
+    }
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+    .button--danger-text {
+      background: var(--background);
+      color: var(--error);
+      border: 1px solid var(--error);
+      box-shadow: none;
+    }
+    .button--danger-text:hover {
+      background: var(--surface-container-low);
+    }
+    .button--small {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    /* Inset callout */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      max-width: 78ch;
+    }
+    .inset p {
+      margin: 0;
+    }
+
+    /* Teacher configuration panel (hidden by default) */
+    .teacher-panel {
+      border: 2px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .teacher-panel[hidden] {
+      display: none;
+    }
+    .teacher-panel__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .teacher-panel__title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .teacher-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .teacher-card__heading {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .mode-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .mode-option {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border: 2px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .mode-option:has(input:checked) {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+    .mode-option:has(input:focus-visible) {
+      outline: var(--focus-ring);
+      box-shadow: var(--focus-bar);
+    }
+    .mode-option__top {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+    }
+    .mode-option__desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .row-end {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .syntax-box {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .syntax-box code {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .manual-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .manual-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+    .manual-item__body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .manual-item__text {
+      font-weight: 600;
+      margin: 0;
+    }
+    .manual-item__hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .teacher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+    .inline-status {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      min-height: 1.4em;
+    }
+    .inline-status--ok { color: var(--positive); }
+    .inline-status--err { color: var(--error); }
+
+    /* Full-width packaging showcase */
+    .label-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      width: 100%;
+    }
+    .label-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .label-toolbar__heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin: 0;
+    }
+    .label-toolbar__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .label-canvas {
+      width: 100%;
+      border: 2px solid var(--on-surface);
+      background: var(--label-paper);
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr 0.95fr 1.25fr;
+      overflow: hidden;
+    }
+    .label-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px dashed var(--outline-variant);
+      cursor: pointer;
+      text-align: left;
+      background: transparent;
+      padding: 0;
+      border-top: 0;
+      border-bottom: 0;
+      border-left: 0;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .label-zone:last-child {
+      border-right: 0;
+    }
+    .label-zone:hover {
+      background: var(--surface-container-low);
+    }
+    .label-zone:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: -3px;
+      box-shadow: var(--focus-bar);
+      z-index: 2;
+    }
+    .label-zone__badge {
+      position: absolute;
+      top: var(--space-xs);
+      right: var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      letter-spacing: 0.03em;
+      opacity: 0.88;
+      z-index: 3;
+    }
+
+    /* Panel 1: Front of Solis can */
+    .solis-front {
+      background: var(--label-red);
+      color: var(--label-white);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+      gap: var(--space-sm);
+    }
+    .solis-front__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+    .solis-es-bueno {
+      font-size: 0.6875rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: var(--label-gold);
+      color: var(--label-ink);
+      padding: 2px 6px;
+      display: inline-block;
+    }
+    .solis-maggi {
+      background: var(--label-gold);
+      color: var(--label-red-deep);
+      font-weight: 900;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border: 1px solid var(--label-white);
+    }
+    .solis-brand-box {
+      text-align: center;
+      padding: var(--space-xs) 0;
+    }
+    .solis-logo {
+      font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--label-white);
+      display: block;
+    }
+    .solis-subtitle {
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--label-cream);
+      display: block;
+      margin-top: 2px;
+    }
+    .solis-sin-conservantes {
+      align-self: center;
+      background: var(--label-green-dark);
+      color: var(--label-white);
+      border: 1.5px solid var(--label-white);
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .solis-art {
+      width: 100%;
+      max-width: 185px;
+      margin: 0 auto;
+      display: block;
+    }
+    .solis-weight-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--label-red-bright);
+      padding-top: var(--space-xs);
+    }
+    .solis-weight-badge {
+      background: var(--label-white);
+      color: var(--label-red-deep);
+      font-weight: 900;
+      font-size: 1.125rem;
+      padding: 2px 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .solis-weight-note {
+      font-size: 0.6875rem;
+      color: var(--label-cream);
+      font-weight: 600;
+    }
+
+    /* Panel 2: Ingredients & Care */
+    .solis-ingredients {
+      padding: var(--space-md);
+      background: var(--label-paper);
+      color: var(--label-ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      min-height: 100%;
+    }
+    .solis-block-title {
+      font-weight: 800;
+      color: var(--label-red-deep);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .solis-ingredients p {
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .solis-conservation {
+      background: var(--label-cream);
+      border-left: 3px solid var(--label-red);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .solis-hablemos {
+      border-top: 1px solid var(--label-border);
+      padding-top: var(--space-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.75rem;
+    }
+    .solis-hablemos__title {
+      font-weight: 800;
+      color: var(--label-green-dark);
+    }
+
+    /* Panel 3: Licopeno & Compass */
+    .solis-lycopene {
+      padding: var(--space-md);
+      background: var(--label-cream);
+      color: var(--label-ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      min-height: 100%;
+    }
+    .lycopene-header {
+      background: var(--label-green-dark);
+      color: var(--label-white);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 800;
+      font-size: 0.8125rem;
+      line-height: 1.25;
+    }
+    .lycopene-body {
+      background: var(--label-paper);
+      border: 1px solid var(--label-border);
+      padding: var(--space-sm);
+      font-size: 0.75rem;
+    }
+    .lycopene-body strong {
+      color: var(--label-red-deep);
+    }
+    .compass-box {
+      border: 1px solid var(--label-ink);
+      background: var(--label-white);
+      padding: var(--space-xs) var(--space-sm);
+      text-align: center;
+    }
+    .compass-box__brand {
+      font-weight: 900;
+      font-size: 0.875rem;
+      color: var(--label-ink);
+      display: block;
+    }
+    .compass-box__sub {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--label-muted);
+    }
+
+    /* Panel 4: Nutritional table & Manufacturer & Barcode */
+    .solis-nutrition {
+      padding: var(--space-md);
+      background: var(--label-paper);
+      color: var(--label-ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.75rem;
+      min-height: 100%;
+    }
+    .solis-nutri-header {
+      font-weight: 900;
+      color: var(--label-red-deep);
+      font-size: 0.8125rem;
+      border-bottom: 2px solid var(--label-red);
+      padding-bottom: 2px;
+    }
+    .nutri-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+    }
+    .nutri-table th {
+      text-align: left;
+      font-weight: 800;
+      border-bottom: 1px solid var(--label-ink);
+      padding: 2px 0;
+    }
+    .nutri-table th:last-child,
+    .nutri-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+    }
+    .nutri-table td {
+      padding: 2px 0;
+      border-bottom: 1px solid var(--label-border);
+    }
+    .nutri-indent {
+      padding-left: var(--space-sm);
+      color: var(--label-muted);
+    }
+    .legal-block {
+      font-size: 0.6875rem;
+      line-height: 1.35;
+      color: var(--label-muted);
+      border-top: 1px solid var(--label-border);
+      padding-top: var(--space-xs);
+    }
+    .legal-block strong {
+      color: var(--label-ink);
+    }
+    .barcode-wrap {
+      background: var(--label-white);
+      border: 1px solid var(--label-border);
+      padding: var(--space-xs) var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .barcode-digits {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Progress & print strip */
+    .worksheet-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .progress-count {
+      font-weight: 800;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Question sections */
+    .questions-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .section-head {
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .section-head__title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin: 0;
+    }
+    .section-head__desc {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+    }
+    .question-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .question-card {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .question-card__header {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .step-badge--inference {
+      background: var(--tertiary);
+    }
+    .question-prompt-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1;
+    }
+    .question-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .tag-loc {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+    }
+    .tag-inf {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+    }
+    .tag-custom {
+      background: var(--warning-container);
+      color: var(--warning);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+    }
+    .question-text {
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0;
+      line-height: 1.4;
+    }
+    .hint-toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .hint-btn {
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) 0;
+      color: var(--tertiary);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .hint-btn:hover {
+      text-decoration-thickness: 3px;
+    }
+    .hint-btn:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+    .hint-box {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .hint-box[hidden] {
+      display: none;
+    }
+
+    /* Empty state */
+    .empty-state {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .empty-state h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+    }
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+
+    /* Zoom / Detail Breakdown Modal */
+    .zoom-modal {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .zoom-modal[hidden] {
+      display: none;
+    }
+    .zoom-dialog {
+      background: var(--background);
+      border: 3px solid var(--on-surface);
+      width: 100%;
+      max-width: 1120px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .zoom-dialog__head {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      background: var(--background);
+    }
+    .zoom-dialog__title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin: 0;
+    }
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .zoom-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .zone-tab {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .zone-tab[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .zone-tab:focus-visible {
+      outline: var(--focus-ring);
+      box-shadow: var(--focus-bar);
+    }
+    .zoom-dialog__body {
+      padding: var(--space-lg);
+      overflow-y: auto;
+      background: var(--surface-container-low);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .zoom-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .zoom-detail-grid--single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .zoom-card {
+      background: var(--background);
+      border: 2px solid var(--on-surface);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .zoom-card__kicker {
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .zoom-card__content {
+      font-size: calc(1rem * var(--zoom-scale, 1.15));
+      line-height: 1.55;
+    }
+    .zoom-card__content .nutri-table {
+      font-size: calc(0.95rem * var(--zoom-scale, 1.15));
+    }
+    .zoom-card__content .legal-block {
+      font-size: calc(0.9rem * var(--zoom-scale, 1.15));
+    }
+
+    /* Footer */
+    .worksheet-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .label-canvas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .label-zone {
+        border-bottom: 1px dashed var(--outline-variant);
+      }
+      .identity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .teacher-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .label-canvas {
+        grid-template-columns: 1fr;
+      }
+      .label-zone {
+        border-right: 0;
+      }
+      .identity-grid {
+        grid-template-columns: 1fr;
+      }
+      .field-group--wide {
+        grid-column: span 1;
+      }
+      .question-list {
+        grid-template-columns: 1fr;
+      }
+      .mode-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print / Export to PDF rules */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: var(--background) !important;
+        font-size: 10.5pt;
+      }
+      .page-grid {
+        padding: 0;
+        max-width: 100%;
+        gap: 10pt;
+      }
+      .no-print,
+      .gear-btn,
+      .teacher-panel,
+      .zoom-modal,
+      .label-zone__badge,
+      .hint-toggle-row,
+      .hint-box,
+      .worksheet-controls,
+      .worksheet-footer {
+        display: none !important;
+      }
+      .label-canvas {
+        grid-template-columns: 1fr 1.15fr 0.95fr 1.25fr !important;
+        border: 1.5pt solid var(--on-surface);
+        break-inside: avoid;
+      }
+      .solis-front,
+      .solis-sin-conservantes,
+      .lycopene-header,
+      .step-badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .identity-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+        padding: 8pt;
+        border-left: 3pt solid var(--on-surface);
+        background: var(--surface-container-low) !important;
+      }
+      .text-input, .textarea-input {
+        border: 1pt solid var(--on-surface);
+        min-height: 24pt;
+        padding: 4pt 6pt;
+      }
+      .textarea-input {
+        min-height: 44pt;
+      }
+      .question-list {
+        grid-template-columns: 1fr !important;
+        gap: 8pt;
+      }
+      .question-card {
+        break-inside: avoid;
+        padding-top: 6pt;
+      }
+      .questions-section {
+        break-before: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Top Index Header -->
+    <header>
+      <div class="index-header">
+        <div class="index-meta">
+          <span class="index-code">Fitxa de lectura núm. 8</span>
+          <span class="index-tag">Comprensió lectora d'envasos</span>
+          <span class="index-tag no-print" id="active-mode-badge">Versió per defecte</span>
+        </div>
+        <button
+          type="button"
+          id="gear-toggle-btn"
+          class="gear-btn no-print"
+          aria-expanded="false"
+          aria-controls="teacher-panel"
+          aria-label="Obre la configuració docent"
+          title="Configuració docent">
+          <i data-lucide="settings" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <h1 class="worksheet-title">Envàs i etiqueta: Tomate frito Solís</h1>
+      <p class="worksheet-subtitle">Lectura atenta d'un envàs real d'alimentació: localització directa de dades i inferència sobre el producte.</p>
+
+      <!-- Student & School Identity Bar -->
+      <section class="identity-grid" aria-label="Dades de l'alumne i del centre">
+        <div class="field-group field-group--wide">
+          <label class="field-label" for="student-school">Nom del centre</label>
+          <input type="text" id="student-school" class="text-input" placeholder="Escriu el nom del centre educatiu" oninput="onStudentFieldChange()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="student-course">Curs</label>
+          <input type="text" id="student-course" class="text-input" placeholder="Ex.: 4t de Primària / 1r d'ESO" oninput="onStudentFieldChange()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="student-date">Data</label>
+          <input type="text" id="student-date" class="text-input" placeholder="Ex.: 22/12/2026" oninput="onStudentFieldChange()">
+        </div>
+        <div class="field-group field-group--wide" style="grid-column: 1 / -1;">
+          <label class="field-label" for="student-name">Nom i cognoms de l'alumne/a</label>
+          <input type="text" id="student-name" class="text-input" placeholder="Escriu el teu nom i cognoms" oninput="onStudentFieldChange()">
+        </div>
+      </section>
+    </header>
+
+    <!-- Hidden Teacher Configuration Panel -->
+    <section id="teacher-panel" class="teacher-panel no-print" aria-label="Configuració docent" hidden>
+      <div class="teacher-panel__header">
+        <div>
+          <h2 class="teacher-panel__title">Configuració docent de la fitxa</h2>
+          <p class="field-hint">Personalitza la capçalera, tria quines preguntes es mostren i afegeix qüestions pròpies. Aquest panell s'amaga automàticament en imprimir o exportar a PDF.</p>
+        </div>
+        <button type="button" class="button button--secondary button--small" onclick="toggleTeacherPanel(false)">
+          <i data-lucide="x" aria-hidden="true"></i>
+          Tanca el panell
+        </button>
+      </div>
+
+      <div class="teacher-grid">
+        <!-- Personalització centre i curs + Mode -->
+        <div class="teacher-card">
+          <h3 class="teacher-card__heading">1. Personalització de centre, curs i versió</h3>
+
+          <div class="row-end">
+            <div class="field-group" style="flex: 2 1 200px;">
+              <label class="field-label" for="cfg-school">Nom del centre (fixat per defecte)</label>
+              <input type="text" id="cfg-school" class="text-input" placeholder="Ex.: Escola Pau Casals" oninput="onTeacherIdentityInput()">
+            </div>
+            <div class="field-group" style="flex: 1 1 150px;">
+              <label class="field-label" for="cfg-course">Curs / Nivell</label>
+              <input type="text" id="cfg-course" class="text-input" placeholder="Ex.: 5è de Primària" oninput="onTeacherIdentityInput()">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Versió de preguntes activa</span>
+            <div class="mode-options" role="radiogroup" aria-label="Versió de preguntes">
+              <label class="mode-option">
+                <span class="mode-option__top">
+                  <input type="radio" name="cfg-mode" value="default" onchange="setQuestionMode('default')">
+                  <span>Per defecte</span>
+                </span>
+                <span class="mode-option__desc">10 de localització + 4 d'inferència</span>
+              </label>
+              <label class="mode-option">
+                <span class="mode-option__top">
+                  <input type="radio" name="cfg-mode" value="manual" onchange="setQuestionMode('manual')">
+                  <span>Manual</span>
+                </span>
+                <span class="mode-option__desc">Només les teves preguntes</span>
+              </label>
+              <label class="mode-option">
+                <span class="mode-option__top">
+                  <input type="radio" name="cfg-mode" value="mixed" onchange="setQuestionMode('mixed')">
+                  <span>Barreja</span>
+                </span>
+                <span class="mode-option__desc">Defecte + manuals</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Afegir preguntes manuals per formulari -->
+        <div class="teacher-card">
+          <h3 class="teacher-card__heading">2. Afegeix pregunta manual (formulari)</h3>
+
+          <div class="row-end">
+            <div class="field-group" style="flex: 1 1 180px;">
+              <label class="field-label" for="manual-type">Tipus de pregunta</label>
+              <select id="manual-type" class="select-input">
+                <option value="L">[L] Localització directa</option>
+                <option value="I">[I] Inferència indirecta</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="manual-text">Enunciat de la pregunta</label>
+            <textarea id="manual-text" class="textarea-input" rows="2" placeholder="Escriu la pregunta en català..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="manual-hint">Pista per a l'alumne/a (opcional)</label>
+            <input type="text" id="manual-hint" class="text-input" placeholder="Ex.: Mira la part inferior de la taula nutricional">
+          </div>
+
+          <div class="row-end">
+            <button type="button" class="button button--secondary" onclick="addSingleManualQuestion()">
+              <i data-lucide="plus" aria-hidden="true"></i>
+              Afegeix pregunta
+            </button>
+            <span id="single-form-msg" class="inline-status" role="status"></span>
+          </div>
+        </div>
+
+        <!-- Afegir en bloc amb [L] i [I] -->
+        <div class="teacher-card">
+          <h3 class="teacher-card__heading">3. Afegeix preguntes en bloc</h3>
+          <div class="syntax-box">
+            <strong>Sintaxi per línies:</strong> comença cada línia amb <code>[L]</code> per a localització o <code>[I]</code> per a inferència.<br>
+            Exemple:<br>
+            <code>[L] Quina quantitat de fibra aporta per cada 100 g?</code><br>
+            <code>[I] Per què creus que l'etiqueta porta un codi de barres?</code>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="bulk-questions">Bloc de preguntes</label>
+            <textarea id="bulk-questions" class="textarea-input" rows="4" placeholder="[L] ...&#10;[I] ..."></textarea>
+          </div>
+          <div class="row-end">
+            <button type="button" class="button button--secondary" onclick="addBulkManualQuestions()">
+              <i data-lucide="list-plus" aria-hidden="true"></i>
+              Importa en bloc
+            </button>
+            <span id="bulk-form-msg" class="inline-status" role="status"></span>
+          </div>
+        </div>
+
+        <!-- Llista de preguntes manuals -->
+        <div class="teacher-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <h3 class="teacher-card__heading" style="border:0; padding:0;">4. Preguntes manuals desades (<span id="manual-count">0</span>)</h3>
+            <button type="button" id="clear-manual-btn" class="button button--danger-text button--small" onclick="clearAllManualQuestions(this)">Esborra totes</button>
+          </div>
+          <ul id="manual-questions-list" class="manual-list"></ul>
+          <p id="manual-empty-msg" class="field-hint">Encara no has afegit cap pregunta manual.</p>
+        </div>
+      </div>
+
+      <div class="teacher-actions">
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+          <button type="button" class="button" onclick="saveTeacherConfig()">
+            <i data-lucide="save" aria-hidden="true"></i>
+            Desa la configuració
+          </button>
+          <button type="button" class="button button--secondary" onclick="printWorksheet()">
+            <i data-lucide="printer" aria-hidden="true"></i>
+            Imprimeix / Exporta a PDF
+          </button>
+        </div>
+        <span id="teacher-save-status" class="inline-status" role="status"></span>
+      </div>
+    </section>
+
+    <!-- Instructions Callout -->
+    <aside class="inset" aria-label="Instruccions de la fitxa">
+      <p><strong>Com treballar aquesta fitxa:</strong> Observa amb atenció l'envàs complet de <em>tomate frito Solís</em> (el text original de l'etiqueta és en castellà). Si necessites llegir millor la lletra petita, prem el botó <strong>Amplia l'etiqueta</strong> o fes clic damunt de qualsevol part de l'envàs. Després, respon en català les preguntes de localització i les d'inferència.</p>
+    </aside>
+
+    <!-- Full-Width Label Showcase -->
+    <section class="label-section" aria-label="Envàs i etiqueta completa">
+      <div class="label-toolbar">
+        <h2 class="label-toolbar__heading">Observo l'envàs complet</h2>
+        <div class="label-toolbar__actions no-print">
+          <span class="field-hint">Fes clic sobre qualsevol part per veure-la en detall</span>
+          <button type="button" class="button" id="open-zoom-btn" onclick="openZoomModal('all')">
+            <i data-lucide="zoom-in" aria-hidden="true"></i>
+            Amplia l'etiqueta
+          </button>
+        </div>
+      </div>
+
+      <div class="label-canvas" lang="es">
+        <!-- Zone 1: Front Label -->
+        <button type="button" class="label-zone" onclick="openZoomModal('front')" aria-label="Amplia la zona 1: Cara frontal de l'envàs">
+          <span class="label-zone__badge no-print">1 · Frontal</span>
+          <div class="solis-front">
+            <div class="solis-front__top">
+              <span class="solis-es-bueno">ES BUENO SABER</span>
+              <span class="solis-maggi">Maggi</span>
+            </div>
+
+            <div class="solis-brand-box">
+              <span class="solis-logo">Solís</span>
+              <span class="solis-subtitle">tomate frito</span>
+            </div>
+
+            <span class="solis-sin-conservantes">Sin conservantes</span>
+
+            <!-- Vector illustration of tomatoes and wooden spoon -->
+            <svg class="solis-art" viewBox="0 0 200 115" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Wooden spoon -->
+              <rect x="92" y="54" width="96" height="10" rx="5" transform="rotate(-14 92 54)" fill="var(--label-wood)" stroke="var(--label-wood-dark)" stroke-width="1.5"/>
+              <ellipse cx="98" cy="59" rx="22" ry="14" transform="rotate(-14 98 59)" fill="var(--label-wood)" stroke="var(--label-wood-dark)" stroke-width="1.5"/>
+              <ellipse cx="98" cy="58" rx="16" ry="9" transform="rotate(-14 98 58)" fill="var(--label-red-bright)"/>
+              <!-- Large tomato -->
+              <circle cx="58" cy="64" r="31" fill="var(--label-red-bright)" stroke="var(--label-red-deep)" stroke-width="2"/>
+              <ellipse cx="46" cy="52" rx="7" ry="11" transform="rotate(-25 46 52)" fill="var(--label-cream)" opacity="0.28"/>
+              <!-- Calyx leaves on large tomato -->
+              <path d="M58 34 L50 24 L56 30 L60 20 L62 30 L70 25 L60 35 Z" fill="var(--label-green-dark)"/>
+              <path d="M58 35 C52 38, 43 38, 41 43 C48 41, 55 39, 58 35 Z" fill="var(--label-green)"/>
+              <path d="M59 35 C65 38, 74 37, 76 42 C69 41, 63 39, 59 35 Z" fill="var(--label-green)"/>
+              <!-- Second smaller tomato -->
+              <circle cx="136" cy="78" r="24" fill="var(--label-red-bright)" stroke="var(--label-red-deep)" stroke-width="2"/>
+              <ellipse cx="127" cy="68" rx="5" ry="8" transform="rotate(-20 127 68)" fill="var(--label-cream)" opacity="0.28"/>
+              <path d="M136 55 L130 47 L136 52 L141 45 L140 53 L148 49 L138 56 Z" fill="var(--label-green-dark)"/>
+            </svg>
+
+            <div class="solis-weight-row">
+              <span class="solis-weight-note">Peso neto:</span>
+              <span class="solis-weight-badge">400g</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Zone 2: Ingredients, Storage & Consumer Line -->
+        <button type="button" class="label-zone" onclick="openZoomModal('ingredients')" aria-label="Amplia la zona 2: Ingredients i conservació">
+          <span class="label-zone__badge no-print">2 · Ingredients</span>
+          <div class="solis-ingredients">
+            <div>
+              <h3 class="solis-block-title">Ingredientes</h3>
+              <p><strong>Ingredientes:</strong> Tomate y concentrado de tomate (167g de tomate para elaborar 100g de tomate frito), aceite girasol, almidón modificado de maíz, jarabe de glucosa y fructosa, sal, azúcar, potenciador del sabor (glutamato monosódico), cebolla, ajo, aroma, pimienta blanca.</p>
+            </div>
+
+            <div class="solis-conservation">
+              <p style="margin:0 0 4px 0;">Una vez abierto, mantener en el frigorífico.</p>
+              <p style="margin:0;">Consumir preferentemente antes del fin de: <strong>ver tapa.</strong></p>
+            </div>
+
+            <div class="solis-hablemos">
+              <span class="solis-hablemos__title">Hablemos</span>
+              <span>www.nestle.es</span>
+              <span><strong>Tel. 902 112 113</strong></span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Zone 3: Lycopene & Nutritional Compass -->
+        <button type="button" class="label-zone" onclick="openZoomModal('lycopene')" aria-label="Amplia la zona 3: Licopè i Nutritional Compass">
+          <span class="label-zone__badge no-print">3 · Licopè</span>
+          <div class="solis-lycopene">
+            <div class="lycopene-header">
+              Fuente Natural<br>de Licopeno
+            </div>
+
+            <div class="lycopene-body">
+              <p style="margin:0;"><strong>¿Sabías que...</strong> El Licopeno es un antioxidante que se encuentra de forma natural en el tomate y ejerce efectos beneficiosos sobre el organismo. Más información en <strong>www.nestle.es/Solis</strong></p>
+            </div>
+
+            <div class="compass-box">
+              <span class="compass-box__brand">Nestlé</span>
+              <span class="compass-box__sub">NUTRITIONAL COMPASS®</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Zone 4: Nutrition Table, Manufacturer & Barcode -->
+        <button type="button" class="label-zone" onclick="openZoomModal('nutrition')" aria-label="Amplia la zona 4: Taula nutricional, fabricant i codi de barres">
+          <span class="label-zone__badge no-print">4 · Nutrició</span>
+          <div class="solis-nutrition">
+            <div class="solis-nutri-header">SOLÍS, tomates rojos fritos</div>
+
+            <table class="nutri-table" aria-label="Información nutricional por 100g">
+              <thead>
+                <tr>
+                  <th>INFORMACIÓN NUTRICIONAL<br><span style="font-weight:400;">Valores medios por 100g</span></th>
+                  <th>Por 100 g</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Valor energético</td>
+                  <td>306 kJ / 73 kcal</td>
+                </tr>
+                <tr>
+                  <td>Proteínas</td>
+                  <td>1,5 g</td>
+                </tr>
+                <tr>
+                  <td>Hidratos de carbono</td>
+                  <td>9,9 g</td>
+                </tr>
+                <tr>
+                  <td class="nutri-indent">de los cuales azúcares</td>
+                  <td>6,5 g</td>
+                </tr>
+                <tr>
+                  <td>Grasas</td>
+                  <td>3,0 g</td>
+                </tr>
+                <tr>
+                  <td class="nutri-indent">de las cuales saturadas</td>
+                  <td>0,4 g</td>
+                </tr>
+                <tr>
+                  <td>Fibra alimentaria</td>
+                  <td>1,2 g</td>
+                </tr>
+                <tr>
+                  <td>Sodio</td>
+                  <td>0,62 g</td>
+                </tr>
+                <tr>
+                  <td><strong>Licopeno</strong></td>
+                  <td><strong>12,5 mg</strong></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="legal-block">
+              Marcas Registradas por Société des Produits Nestlé, S.A.<br>
+              <strong>NESTLÉ ESPAÑA, S.A.</strong> Edificio Nestlé<br>
+              08950 Esplugues de Llobregat (Barcelona)
+            </div>
+
+            <div class="barcode-wrap">
+              <svg width="160" height="28" viewBox="0 0 160 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="2" y="2" width="2" height="24" fill="var(--label-ink)"/>
+                <rect x="6" y="2" width="1" height="24" fill="var(--label-ink)"/>
+                <rect x="10" y="2" width="3" height="22" fill="var(--label-ink)"/>
+                <rect x="16" y="2" width="1" height="22" fill="var(--label-ink)"/>
+                <rect x="20" y="2" width="2" height="22" fill="var(--label-ink)"/>
+                <rect x="26" y="2" width="4" height="22" fill="var(--label-ink)"/>
+                <rect x="33" y="2" width="1" height="22" fill="var(--label-ink)"/>
+                <rect x="37" y="2" width="2" height="22" fill="var(--label-ink)"/>
+                <rect x="42" y="2" width="3" height="22" fill="var(--label-ink)"/>
+                <rect x="49" y="2" width="1" height="22" fill="var(--label-ink)"/>
+                <rect x="53" y="2" width="2" height="22" fill="var(--label-ink)"/>
+                <rect x="58" y="2" width="4" height="22" fill="var(--label-ink)"/>
+                <rect x="65" y="2" width="1" height="22" fill="var(--label-ink)"/>
+                <rect x="69" y="2" width="3" height="22" fill="var(--label-ink)"/>
+                <rect x="75" y="2" width="1" height="22" fill="var(--label-ink)"/>
+                <rect x="79" y="2" width="2" height="24" fill="var(--label-ink)"/>
+                <rect x="83" y="2" width="2" height="24" fill="var(--label-ink)"/>
+                <rect x="89" y="2" width="3" height="22" fill="var(--label-ink)"/>
+                <rect x="95" y="2" width="1" height="22" fill="var(--label-ink)"/>
+                <rect x="99" y="2" width="2" height="22" fill="var(--label-ink)"/>
+                <rect x="105" y="2" width="4" height="22" fill="var(--label-ink)"/>
+                <rect x="112" y="2" width="1" height="22" fill="var(--label-ink)"/>
+                <rect x="116" y="2" width="3" height="22" fill="var(--label-ink)"/>
+                <rect x="122" y="2" width="2" height="22" fill="var(--label-ink)"/>
+                <rect x="127" y="2" width="1" height="22" fill="var(--label-ink)"/>
+                <rect x="131" y="2" width="4" height="22" fill="var(--label-ink)"/>
+                <rect x="138" y="2" width="2" height="22" fill="var(--label-ink)"/>
+                <rect x="144" y="2" width="1" height="22" fill="var(--label-ink)"/>
+                <rect x="149" y="2" width="2" height="24" fill="var(--label-ink)"/>
+                <rect x="153" y="2" width="2" height="24" fill="var(--label-ink)"/>
+              </svg>
+              <span class="barcode-digits">8413000 064644</span>
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Student Progress & Print Controls -->
+    <section class="worksheet-controls no-print" aria-label="Progrés i accions de la fitxa">
+      <div class="progress-summary">
+        <span class="progress-count" id="progress-counter">Respostes escrites: 0 de 14</span>
+        <span class="field-hint" id="progress-hint">Pots anar escrivint les respostes; es desen automàticament.</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+        <button type="button" class="button button--secondary" onclick="printWorksheet()">
+          <i data-lucide="printer" aria-hidden="true"></i>
+          Imprimeix / Exporta a PDF
+        </button>
+        <button type="button" id="reset-answers-btn" class="button button--secondary" onclick="resetStudentAnswers(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          Neteja respostes
+        </button>
+      </div>
+    </section>
+
+    <!-- Questions Container (rendered dynamically according to mode) -->
+    <div id="questions-root" style="display:flex; flex-direction:column; gap:var(--space-xl);"></div>
+
+    <footer class="worksheet-footer no-print">
+      <span>Fitxa de lectura núm. 8 · Adaptació interactiva basada en l'envàs original de tomate frito Solís (400 g).</span>
+      <span id="save-indicator" aria-live="polite"></span>
+    </footer>
+  </main>
+
+  <!-- Zoom / Detail Breakdown Modal -->
+  <div id="zoom-modal" class="zoom-modal no-print" role="dialog" aria-modal="true" aria-labelledby="zoom-modal-title" hidden>
+    <div class="zoom-dialog">
+      <div class="zoom-dialog__head">
+        <h2 id="zoom-modal-title" class="zoom-dialog__title">Vista ampliada de l'etiqueta</h2>
+        <div class="zoom-controls">
+          <span class="field-label" style="margin-right:4px;">Mida del text:</span>
+          <button type="button" class="zone-tab" data-zoom="1" onclick="setZoomLevel(1)" aria-pressed="false">100%</button>
+          <button type="button" class="zone-tab" data-zoom="1.2" onclick="setZoomLevel(1.2)" aria-pressed="true">120%</button>
+          <button type="button" class="zone-tab" data-zoom="1.45" onclick="setZoomLevel(1.45)" aria-pressed="false">145%</button>
+          <button type="button" class="zone-tab" data-zoom="1.7" onclick="setZoomLevel(1.7)" aria-pressed="false">170%</button>
+          <button type="button" class="button button--secondary button--small" id="close-zoom-btn" onclick="closeZoomModal()">
+            <i data-lucide="x" aria-hidden="true"></i>
+            Tanca
+          </button>
+        </div>
+      </div>
+
+      <div class="zoom-tabs" role="toolbar" aria-label="Desglossament per zones de l'etiqueta">
+        <button type="button" class="zone-tab" data-zone="all" onclick="selectZoomZone('all')" aria-pressed="true">Tota l'etiqueta</button>
+        <button type="button" class="zone-tab" data-zone="front" onclick="selectZoomZone('front')" aria-pressed="false">1. Frontal i pes net</button>
+        <button type="button" class="zone-tab" data-zone="ingredients" onclick="selectZoomZone('ingredients')" aria-pressed="false">2. Ingredients i conservació</button>
+        <button type="button" class="zone-tab" data-zone="lycopene" onclick="selectZoomZone('lycopene')" aria-pressed="false">3. Licopè i atenció</button>
+        <button type="button" class="zone-tab" data-zone="nutrition" onclick="selectZoomZone('nutrition')" aria-pressed="false">4. Taula nutricional i fabricant</button>
+      </div>
+
+      <div id="zoom-modal-body" class="zoom-dialog__body" style="--zoom-scale: 1.2;"></div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DEFAULT_QUESTIONS = [
+      // 10 preguntes de localització directa (L)
+      {
+        id: `def-l-1`,
+        type: `L`,
+        text: `Què conté aquesta llauna: tomàquet fregit o tomàquet cru?`,
+        hint: `Mira el títol gran sota la marca «Solís», a la cara frontal de la llauna.`
+      },
+      {
+        id: `def-l-2`,
+        type: `L`,
+        text: `Quin pes net té el producte?`,
+        hint: `Fixa't a la part inferior esquerra de la cara frontal de l'envàs.`
+      },
+      {
+        id: `def-l-3`,
+        type: `L`,
+        text: `El sucre apareix entre els ingredients del producte?`,
+        hint: `Llegeix amb calma tota la llista de la zona 2 («Ingredientes»).`
+      },
+      {
+        id: `def-l-4`,
+        type: `L`,
+        text: `Com es diu l'empresa que elabora o comercialitza aquest tomàquet Solís a Espanya?`,
+        hint: `Consulta la lletra petita de la part inferior de la zona 4 (sota la taula nutricional).`
+      },
+      {
+        id: `def-l-5`,
+        type: `L`,
+        text: `Quants hidrats de carboni té per cada 100 g de producte?`,
+        hint: `Busca la fila «Hidratos de carbono» dins la taula «INFORMACIÓN NUTRICIONAL».`
+      },
+      {
+        id: `def-l-6`,
+        type: `L`,
+        text: `A quina població i província es troba l'empresa que figura a l'etiqueta?`,
+        hint: `Llegeix l'adreça postal que hi ha a sota de «NESTLÉ ESPAÑA, S.A.».`
+      },
+      {
+        id: `def-l-7`,
+        type: `L`,
+        text: `Quants grams de tomàquet s'utilitzen per elaborar 100 g d'aquest tomàquet fregit?`,
+        hint: `Està escrit entre parèntesis al començament de la llista d'ingredients.`
+      },
+      {
+        id: `def-l-8`,
+        type: `L`,
+        text: `Quin és el número de telèfon d'atenció al consumidor («Hablemos»)?`,
+        hint: `Mira la part inferior de la zona 2, just sota les indicacions de conservació.`
+      },
+      {
+        id: `def-l-9`,
+        type: `L`,
+        text: `Quin antioxidant natural del tomàquet destaca l'etiqueta i quina quantitat en té per cada 100 g?`,
+        hint: `Combina la informació de la zona 3 («Fuente Natural de...») amb l'última fila de la taula nutricional.`
+      },
+      {
+        id: `def-l-10`,
+        type: `L`,
+        text: `On indica l'envàs que hem de mirar per saber la data de consum preferent?`,
+        hint: `Llegeix la frase «Consumir preferentemente antes del fin de...» a la zona 2.`
+      },
+      // 4 preguntes d'inferència indirecta (I)
+      {
+        id: `def-i-1`,
+        type: `I`,
+        text: `Si per fer 100 g de tomàquet fregit es fan servir 167 g de tomàquet, per què creus que el producte final pesa menys que els tomàquets inicials?`,
+        hint: `Pensa en què passa amb l'aigua que tenen els tomàquets frescos quan els cuinem o els fregim.`
+      },
+      {
+        id: `def-i-2`,
+        type: `I`,
+        text: `L'etiqueta indica que, un cop oberta la llauna, s'ha de guardar al frigorífic. Per què és especialment necessari fer-ho en aquest producte?`,
+        hint: `Relaciona la dada «Sin conservantes» de la cara frontal amb la conservació un cop obert l'envàs.`
+      },
+      {
+        id: `def-i-3`,
+        type: `I`,
+        text: `L'envàs destaca que no té conservants, però això vol dir que no porta ni sucre ni sal afegits? Raona la teva resposta.`,
+        hint: `Compara el segell «Sin conservantes» amb els ingredients reals que apareixen a la zona 2.`
+      },
+      {
+        id: `def-i-4`,
+        type: `I`,
+        text: `Si vols preparar macarrons per a quatre persones i la recepta demana 250 g de tomàquet fregit, quantes llaunes com aquesta has de comprar i què hauràs de fer amb el que sobri?`,
+        hint: `Compara els 250 g de la recepta amb el pes net de la llauna (400 g) i recorda la norma de conservació.`
+      }
+    ];
+
+    let appState = {
+      config: {
+        schoolName: ``,
+        course: ``,
+        mode: `default`,
+        manualQuestions: []
+      },
+      student: {
+        name: ``,
+        date: ``,
+        schoolName: ``,
+        course: ``,
+        answers: {}
+      }
+    };
+
+    let currentZoomZone = `all`;
+    let currentZoomScale = 1.2;
+    let lastFocusedBeforeModal = null;
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function persistState(statusText) {
+      const indicator = document.getElementById(`save-indicator`);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+        if (indicator && statusText) {
+          indicator.textContent = statusText;
+        }
+      } catch (err) {
+        if (indicator) {
+          indicator.textContent = `No s'ha pogut desar automàticament.`;
+        }
+      }
+    }
+
+    function getActiveQuestions() {
+      const mode = appState.config.mode;
+      const manuals = Array.isArray(appState.config.manualQuestions) ? appState.config.manualQuestions : [];
+      if (mode === `manual`) {
+        return manuals;
+      }
+      if (mode === `mixed`) {
+        return [...DEFAULT_QUESTIONS, ...manuals];
+      }
+      return DEFAULT_QUESTIONS;
+    }
+
+    function updateModeBadge() {
+      const badge = document.getElementById(`active-mode-badge`);
+      if (!badge) return;
+      const labels = {
+        default: `Versió per defecte`,
+        manual: `Versió manual`,
+        mixed: `Versió barreja`
+      };
+      badge.textContent = labels[appState.config.mode] || `Versió per defecte`;
+    }
+
+    function syncIdentityFieldsToDom() {
+      const sSchool = document.getElementById(`student-school`);
+      const sCourse = document.getElementById(`student-course`);
+      const sName = document.getElementById(`student-name`);
+      const sDate = document.getElementById(`student-date`);
+      const cSchool = document.getElementById(`cfg-school`);
+      const cCourse = document.getElementById(`cfg-course`);
+
+      if (cSchool) cSchool.value = appState.config.schoolName || ``;
+      if (cCourse) cCourse.value = appState.config.course || ``;
+
+      if (sSchool) {
+        sSchool.value = appState.student.schoolName || appState.config.schoolName || ``;
+      }
+      if (sCourse) {
+        sCourse.value = appState.student.course || appState.config.course || ``;
+      }
+      if (sName) sName.value = appState.student.name || ``;
+      if (sDate) sDate.value = appState.student.date || ``;
+
+      const radios = document.querySelectorAll(`input[name="cfg-mode"]`);
+      radios.forEach(function(r) {
+        r.checked = r.value === appState.config.mode;
+      });
+      updateModeBadge();
+    }
+
+    function onStudentFieldChange() {
+      const sSchool = document.getElementById(`student-school`);
+      const sCourse = document.getElementById(`student-course`);
+      const sName = document.getElementById(`student-name`);
+      const sDate = document.getElementById(`student-date`);
+
+      appState.student.schoolName = sSchool ? sSchool.value : ``;
+      appState.student.course = sCourse ? sCourse.value : ``;
+      appState.student.name = sName ? sName.value : ``;
+      appState.student.date = sDate ? sDate.value : ``;
+
+      persistState(`Dades de l'alumne desades`);
+    }
+
+    function onTeacherIdentityInput() {
+      const cSchool = document.getElementById(`cfg-school`);
+      const cCourse = document.getElementById(`cfg-course`);
+      const sSchool = document.getElementById(`student-school`);
+      const sCourse = document.getElementById(`student-course`);
+
+      appState.config.schoolName = cSchool ? cSchool.value : ``;
+      appState.config.course = cCourse ? cCourse.value : ``;
+
+      if (sSchool) {
+        sSchool.value = appState.config.schoolName;
+        appState.student.schoolName = appState.config.schoolName;
+      }
+      if (sCourse) {
+        sCourse.value = appState.config.course;
+        appState.student.course = appState.config.course;
+      }
+    }
+
+    function toggleTeacherPanel(forceState) {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`gear-toggle-btn`);
+      if (!panel || !btn) return;
+      const shouldOpen = typeof forceState === `boolean` ? forceState : panel.hasAttribute(`hidden`);
+      if (shouldOpen) {
+        panel.removeAttribute(`hidden`);
+        btn.setAttribute(`aria-expanded`, `true`);
+        renderManualQuestionsList();
+      } else {
+        panel.setAttribute(`hidden`, ``);
+        btn.setAttribute(`aria-expanded`, `false`);
+      }
+      refreshIcons();
+    }
+
+    function setQuestionMode(mode) {
+      appState.config.mode = mode;
+      updateModeBadge();
+      renderQuestions();
+      persistState(`Versió actualitzada`);
+    }
+
+    function addSingleManualQuestion() {
+      const typeEl = document.getElementById(`manual-type`);
+      const textEl = document.getElementById(`manual-text`);
+      const hintEl = document.getElementById(`manual-hint`);
+      const msgEl = document.getElementById(`single-form-msg`);
+      if (!typeEl || !textEl || !msgEl) return;
+
+      const text = textEl.value.trim();
+      const hint = hintEl ? hintEl.value.trim() : ``;
+      const type = typeEl.value === `I` ? `I` : `L`;
+
+      if (!text) {
+        msgEl.className = `inline-status inline-status--err`;
+        msgEl.textContent = `Escriu l'enunciat de la pregunta abans d'afegir-la.`;
+        return;
+      }
+
+      appState.config.manualQuestions.push({
+        id: `man-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        type: type,
+        text: text,
+        hint: hint,
+        custom: true
+      });
+
+      textEl.value = ``;
+      if (hintEl) hintEl.value = ``;
+      msgEl.className = `inline-status inline-status--ok`;
+      msgEl.textContent = `Pregunta [${type}] afegida.`;
+
+      if (appState.config.mode === `default`) {
+        appState.config.mode = `mixed`;
+        syncIdentityFieldsToDom();
+      }
+
+      renderManualQuestionsList();
+      renderQuestions();
+      persistState(`Pregunta afegida`);
+    }
+
+    function addBulkManualQuestions() {
+      const bulkEl = document.getElementById(`bulk-questions`);
+      const msgEl = document.getElementById(`bulk-form-msg`);
+      if (!bulkEl || !msgEl) return;
+
+      const raw = bulkEl.value;
+      const lines = raw.split(/\r?\n/).map(function(l) { return l.trim(); }).filter(function(l) { return l.length > 0; });
+
+      if (lines.length === 0) {
+        msgEl.className = `inline-status inline-status--err`;
+        msgEl.textContent = `Enganxa almenys una línia amb [L] o [I].`;
+        return;
+      }
+
+      let added = 0;
+      const invalidLines = [];
+
+      lines.forEach(function(line, idx) {
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (match && match[2].trim().length > 0) {
+          appState.config.manualQuestions.push({
+            id: `man-bulk-${Date.now()}-${idx}-${Math.floor(Math.random() * 1000)}`,
+            type: match[1].toUpperCase(),
+            text: match[2].trim(),
+            hint: ``,
+            custom: true
+          });
+          added += 1;
+        } else {
+          invalidLines.push(idx + 1);
+        }
+      });
+
+      if (added === 0) {
+        msgEl.className = `inline-status inline-status--err`;
+        msgEl.textContent = `Cap línia vàlida. Comença cada pregunta amb [L] o [I].`;
+        return;
+      }
+
+      bulkEl.value = ``;
+      msgEl.className = `inline-status inline-status--ok`;
+      msgEl.textContent = invalidLines.length > 0
+        ? `Importades ${added} preguntes. Línies sense prefix [L]/[I] ignorades: ${invalidLines.join(`, `)}.`
+        : `S'han importat ${added} preguntes correctament.`;
+
+      if (appState.config.mode === `default`) {
+        appState.config.mode = `mixed`;
+        syncIdentityFieldsToDom();
+      }
+
+      renderManualQuestionsList();
+      renderQuestions();
+      persistState(`Bloc de preguntes importat`);
+    }
+
+    function deleteManualQuestion(id) {
+      appState.config.manualQuestions = appState.config.manualQuestions.filter(function(q) {
+        return q.id !== id;
+      });
+      renderManualQuestionsList();
+      renderQuestions();
+      persistState(`Pregunta suprimida`);
+    }
+
+    function clearAllManualQuestions(btn) {
+      if (!btn) return;
+      if (appState.config.manualQuestions.length === 0) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma esborrar-les totes`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Esborra totes`;
+      appState.config.manualQuestions = [];
+      renderManualQuestionsList();
+      renderQuestions();
+      persistState(`Preguntes manuals esborrades`);
+    }
+
+    function renderManualQuestionsList() {
+      const listEl = document.getElementById(`manual-questions-list`);
+      const emptyEl = document.getElementById(`manual-empty-msg`);
+      const countEl = document.getElementById(`manual-count`);
+      const clearBtn = document.getElementById(`clear-manual-btn`);
+      if (!listEl || !emptyEl || !countEl) return;
+
+      const items = appState.config.manualQuestions;
+      countEl.textContent = String(items.length);
+      if (clearBtn) {
+        clearBtn.dataset.armed = `false`;
+        clearBtn.textContent = `Esborra totes`;
+        clearBtn.disabled = items.length === 0;
+      }
+
+      if (items.length === 0) {
+        listEl.innerHTML = ``;
+        emptyEl.style.display = `block`;
+        return;
+      }
+
+      emptyEl.style.display = `none`;
+      listEl.innerHTML = items.map(function(q) {
+        const tagClass = q.type === `I` ? `tag-inf` : `tag-loc`;
+        const tagText = q.type === `I` ? `[I] Inferència` : `[L] Localització`;
+        const hintHtml = q.hint ? `<p class="manual-item__hint">Pista: ${escapeHtml(q.hint)}</p>` : ``;
+        return `
+          <li class="manual-item">
+            <div class="manual-item__body">
+              <span class="${tagClass}" style="align-self:flex-start;">${tagText}</span>
+              <p class="manual-item__text">${escapeHtml(q.text)}</p>
+              ${hintHtml}
+            </div>
+            <button type="button" class="button button--danger-text button--small" onclick="deleteManualQuestion('${escapeHtml(q.id)}')" aria-label="Suprimeix la pregunta">
+              Suprimeix
+            </button>
+          </li>
+        `;
+      }).join(``);
+    }
+
+    async function saveTeacherConfig() {
+      onTeacherIdentityInput();
+      const statusEl = document.getElementById(`teacher-save-status`);
+      await persistState(`Configuració docent desada`);
+      if (statusEl) {
+        statusEl.className = `inline-status inline-status--ok`;
+        statusEl.textContent = `Configuració desada correctament.`;
+      }
+    }
+
+    function onAnswerInput(qId, value) {
+      appState.student.answers[qId] = value;
+      updateProgressCounter();
+      persistState(`Respostes desades`);
+    }
+
+    function toggleHint(qId, btn) {
+      const box = document.getElementById(`hint-box-${qId}`);
+      if (!box || !btn) return;
+      const isHidden = box.hasAttribute(`hidden`);
+      if (isHidden) {
+        box.removeAttribute(`hidden`);
+        btn.textContent = `Amaga la pista`;
+        btn.setAttribute(`aria-expanded`, `true`);
+      } else {
+        box.setAttribute(`hidden`, ``);
+        btn.textContent = `Mostra una pista`;
+        btn.setAttribute(`aria-expanded`, `false`);
+      }
+    }
+
+    function updateProgressCounter() {
+      const counter = document.getElementById(`progress-counter`);
+      if (!counter) return;
+      const active = getActiveQuestions();
+      const answered = active.filter(function(q) {
+        const val = appState.student.answers[q.id];
+        return typeof val === `string` && val.trim().length > 0;
+      }).length;
+      counter.textContent = `Respostes escrites: ${answered} de ${active.length}`;
+    }
+
+    function renderQuestionCard(q, index) {
+      const savedVal = appState.student.answers[q.id] || ``;
+      const badgeClass = q.type === `I` ? `step-badge step-badge--inference` : `step-badge`;
+      const typeTag = q.type === `I`
+        ? `<span class="tag-inf">Inferència indirecta</span>`
+        : `<span class="tag-loc">Localització directa</span>`;
+      const customTag = q.custom ? `<span class="tag-custom">Docent</span>` : ``;
+      const hintControls = q.hint
+        ? `
+          <div class="hint-toggle-row no-print">
+            <button type="button" class="hint-btn" aria-expanded="false" aria-controls="hint-box-${escapeHtml(q.id)}" onclick="toggleHint('${escapeHtml(q.id)}', this)">Mostra una pista</button>
+          </div>
+          <div id="hint-box-${escapeHtml(q.id)}" class="hint-box no-print" hidden>${escapeHtml(q.hint)}</div>
+        `
+        : ``;
+
+      return `
+        <article class="question-card">
+          <div class="question-card__header">
+            <span class="${badgeClass}">${index}</span>
+            <div class="question-prompt-wrap">
+              <div class="question-tags">
+                ${typeTag}
+                ${customTag}
+              </div>
+              <p class="question-text">${escapeHtml(q.text)}</p>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ans-${escapeHtml(q.id)}">Resposta de l'alumne/a</label>
+            <textarea
+              id="ans-${escapeHtml(q.id)}"
+              class="textarea-input"
+              rows="2"
+              placeholder="Escriu aquí la teva resposta..."
+              oninput="onAnswerInput('${escapeHtml(q.id)}', this.value)">${escapeHtml(savedVal)}</textarea>
+          </div>
+          ${hintControls}
+        </article>
+      `;
+    }
+
+    function renderQuestions() {
+      const root = document.getElementById(`questions-root`);
+      if (!root) return;
+
+      const active = getActiveQuestions();
+      const locQuestions = active.filter(function(q) { return q.type === `L`; });
+      const infQuestions = active.filter(function(q) { return q.type === `I`; });
+
+      if (active.length === 0) {
+        root.innerHTML = `
+          <div class="empty-state">
+            <h3>No hi ha preguntes manuals en aquesta versió</h3>
+            <p>Has seleccionat la versió <strong>Manual</strong>, però encara no hi ha cap pregunta afegida. Obre la configuració docent per crear preguntes amb <code>[L]</code> o <code>[I]</code>, o canvia a la versió per defecte.</p>
+            <button type="button" class="button no-print" onclick="toggleTeacherPanel(true)">Obre la configuració docent</button>
+          </div>
+        `;
+        updateProgressCounter();
+        return;
+      }
+
+      let html = ``;
+      let counter = 1;
+
+      if (locQuestions.length > 0) {
+        html += `
+          <section class="questions-section" aria-label="Preguntes de localització directa">
+            <div class="section-head">
+              <div>
+                <h2 class="section-head__title">Part 1 · Localització directa (${locQuestions.length})</h2>
+                <p class="section-head__desc">Busca la informació mirant directament les dades de l'envàs.</p>
+              </div>
+            </div>
+            <div class="question-list">
+              ${locQuestions.map(function(q) {
+                const card = renderQuestionCard(q, counter);
+                counter += 1;
+                return card;
+              }).join(``)}
+            </div>
+          </section>
+        `;
+      }
+
+      if (infQuestions.length > 0) {
+        html += `
+          <section class="questions-section" aria-label="Preguntes d'inferència indirecta">
+            <div class="section-head">
+              <div>
+                <h2 class="section-head__title">Part 2 · Inferència indirecta (${infQuestions.length})</h2>
+                <p class="section-head__desc">Interpreta el que diu l'etiqueta i raona la resposta amb sentit crític.</p>
+              </div>
+            </div>
+            <div class="question-list">
+              ${infQuestions.map(function(q) {
+                const card = renderQuestionCard(q, counter);
+                counter += 1;
+                return card;
+              }).join(``)}
+            </div>
+          </section>
+        `;
+      }
+
+      root.innerHTML = html;
+      updateProgressCounter();
+    }
+
+    function resetStudentAnswers(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i> Prem de nou per confirmar`;
+        refreshIcons();
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Neteja respostes`;
+      appState.student.answers = {};
+      renderQuestions();
+      persistState(`Respostes netejades`);
+      refreshIcons();
+    }
+
+    function printWorksheet() {
+      toggleTeacherPanel(false);
+      closeZoomModal();
+      window.print();
+    }
+
+    /* Zoom / Breakdown Modal */
+    function getZoneBreakdownHtml(zone) {
+      const zones = {
+        front: `
+          <article class="zoom-card" lang="es">
+            <p class="zoom-card__kicker" lang="ca">Zona 1 · Cara frontal i pes net</p>
+            <div class="zoom-card__content">
+              <div class="solis-front" style="min-height:auto;">
+                <div class="solis-front__top">
+                  <span class="solis-es-bueno">ES BUENO SABER</span>
+                  <span class="solis-maggi">Maggi</span>
+                </div>
+                <div class="solis-brand-box">
+                  <span class="solis-logo" style="font-size:2.4rem;">Solís</span>
+                  <span class="solis-subtitle" style="font-size:1.35rem;">tomate frito</span>
+                </div>
+                <span class="solis-sin-conservantes" style="font-size:0.9rem;">Sin conservantes</span>
+                <div class="solis-weight-row" style="margin-top:0.5rem;">
+                  <span class="solis-weight-note" style="font-size:0.9rem;">Peso neto:</span>
+                  <span class="solis-weight-badge" style="font-size:1.35rem;">400g</span>
+                </div>
+              </div>
+              <p lang="ca" style="margin:0.75rem 0 0 0; color:var(--on-surface-variant);">Text frontal exacte: <strong>«Solís · ES BUENO SABER · (Maggi) · Sin conservantes · tomate frito · 400g»</strong>.</p>
+            </div>
+          </article>
+        `,
+        ingredients: `
+          <article class="zoom-card" lang="es">
+            <p class="zoom-card__kicker" lang="ca">Zona 2 · Llista d'ingredients, conservació i telèfon</p>
+            <div class="zoom-card__content">
+              <h3 class="solis-block-title" style="font-size:0.95rem;">Ingredientes</h3>
+              <p style="margin:0 0 0.75rem 0;"><strong>Ingredientes:</strong> Tomate y concentrado de tomate (<strong>167g de tomate</strong> para elaborar <strong>100g de tomate frito</strong>), aceite girasol, almidón modificado de maíz, jarabe de glucosa y fructosa, sal, azúcar, potenciador del sabor (glutamato monosódico), cebolla, ajo, aroma, pimienta blanca.</p>
+              <div class="solis-conservation" style="font-size:inherit; padding:0.75rem;">
+                <p style="margin:0 0 0.35rem 0;">Una vez abierto, mantener en el frigorífico.</p>
+                <p style="margin:0;">Consumir preferentemente antes del fin de: <strong>ver tapa.</strong></p>
+              </div>
+              <div class="solis-hablemos" style="font-size:inherit; margin-top:0.75rem; padding-top:0.5rem;">
+                <span class="solis-hablemos__title">Hablemos</span>
+                <span>www.nestle.es</span>
+                <span><strong>Tel. 902 112 113</strong></span>
+              </div>
+            </div>
+          </article>
+        `,
+        lycopene: `
+          <article class="zoom-card" lang="es">
+            <p class="zoom-card__kicker" lang="ca">Zona 3 · Licopè i Nutritional Compass®</p>
+            <div class="zoom-card__content">
+              <div class="lycopene-header" style="font-size:1.05rem; padding:0.6rem 0.8rem;">
+                Fuente Natural de Licopeno
+              </div>
+              <div class="lycopene-body" style="font-size:inherit; margin:0.75rem 0; padding:0.85rem;">
+                <p style="margin:0;"><strong>¿Sabías que...</strong> El <strong>Licopeno</strong> es un antioxidante que se encuentra de forma natural en el tomate y ejerce efectos beneficiosos sobre el organismo. Más información en <strong>www.nestle.es/Solis</strong></p>
+              </div>
+              <div class="compass-box" style="padding:0.6rem;">
+                <span class="compass-box__brand" style="font-size:1.1rem;">Nestlé</span>
+                <span class="compass-box__sub" style="font-size:0.85rem;">NUTRITIONAL COMPASS®</span>
+              </div>
+            </div>
+          </article>
+        `,
+        nutrition: `
+          <article class="zoom-card" lang="es">
+            <p class="zoom-card__kicker" lang="ca">Zona 4 · Taula nutricional, fabricant i codi de barres</p>
+            <div class="zoom-card__content">
+              <div class="solis-nutri-header" style="font-size:1.05rem; margin-bottom:0.5rem;">SOLÍS, tomates rojos fritos</div>
+              <table class="nutri-table">
+                <thead>
+                  <tr>
+                    <th>INFORMACIÓN NUTRICIONAL (Valores medios por 100g)</th>
+                    <th>Por 100 g</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Valor energético</td><td>306 kJ / 73 kcal</td></tr>
+                  <tr><td>Proteínas</td><td>1,5 g</td></tr>
+                  <tr><td>Hidratos de carbono</td><td>9,9 g</td></tr>
+                  <tr><td class="nutri-indent">de los cuales azúcares</td><td>6,5 g</td></tr>
+                  <tr><td>Grasas</td><td>3,0 g</td></tr>
+                  <tr><td class="nutri-indent">de las cuales saturadas</td><td>0,4 g</td></tr>
+                  <tr><td>Fibra alimentaria</td><td>1,2 g</td></tr>
+                  <tr><td>Sodio</td><td>0,62 g</td></tr>
+                  <tr><td><strong>Licopeno</strong></td><td><strong>12,5 mg</strong></td></tr>
+                </tbody>
+              </table>
+              <div class="legal-block" style="margin-top:0.75rem; padding-top:0.5rem;">
+                Marcas Registradas por Société des Produits Nestlé, S.A.<br>
+                <strong>NESTLÉ ESPAÑA, S.A.</strong> Edificio Nestlé<br>
+                <strong>08950 Esplugues de Llobregat (Barcelona)</strong>
+              </div>
+              <div class="barcode-wrap" style="margin-top:0.75rem;">
+                <span class="barcode-digits" style="font-size:1rem;">Codi de barres: 8413000 064644</span>
+              </div>
+            </div>
+          </article>
+        `
+      };
+
+      if (zone === `all`) {
+        return zones.front + zones.ingredients + zones.lycopene + zones.nutrition;
+      }
+      return zones[zone] || zones.front;
+    }
+
+    function renderZoomModalBody() {
+      const body = document.getElementById(`zoom-modal-body`);
+      if (!body) return;
+      body.style.setProperty(`--zoom-scale`, String(currentZoomScale));
+      const gridClass = currentZoomZone === `all` ? `zoom-detail-grid` : `zoom-detail-grid zoom-detail-grid--single`;
+      body.innerHTML = `<div class="${gridClass}">${getZoneBreakdownHtml(currentZoomZone)}</div>`;
+    }
+
+    function selectZoomZone(zone) {
+      currentZoomZone = zone;
+      const tabs = document.querySelectorAll(`.zoom-tabs .zone-tab`);
+      tabs.forEach(function(tab) {
+        tab.setAttribute(`aria-pressed`, tab.dataset.zone === zone ? `true` : `false`);
+      });
+      renderZoomModalBody();
+    }
+
+    function setZoomLevel(scale) {
+      currentZoomScale = scale;
+      const btns = document.querySelectorAll(`.zoom-controls .zone-tab`);
+      btns.forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, Number(btn.dataset.zoom) === scale ? `true` : `false`);
+      });
+      renderZoomModalBody();
+    }
+
+    function openZoomModal(zone) {
+      const modal = document.getElementById(`zoom-modal`);
+      if (!modal) return;
+      lastFocusedBeforeModal = document.activeElement;
+      modal.removeAttribute(`hidden`);
+      selectZoomZone(zone || `all`);
+      const closeBtn = document.getElementById(`close-zoom-btn`);
+      if (closeBtn) closeBtn.focus();
+      refreshIcons();
+    }
+
+    function closeZoomModal() {
+      const modal = document.getElementById(`zoom-modal`);
+      if (!modal || modal.hasAttribute(`hidden`)) return;
+      modal.setAttribute(`hidden`, ``);
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === `function`) {
+        lastFocusedBeforeModal.focus();
+      }
+    }
+
+    document.addEventListener(`keydown`, function(e) {
+      if (e.key === `Escape`) {
+        closeZoomModal();
+      }
+    });
+
+    (function bindModalBackdrop() {
+      const modal = document.getElementById(`zoom-modal`);
+      if (!modal) return;
+      modal.addEventListener(`click`, function(e) {
+        if (e.target === modal) {
+          closeZoomModal();
+        }
+      });
+    })();
+
+    (function bindGearButton() {
+      const gearBtn = document.getElementById(`gear-toggle-btn`);
+      if (!gearBtn) return;
+      gearBtn.addEventListener(`click`, function() {
+        toggleTeacherPanel();
+      });
+    })();
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.config && typeof saved.config === `object`) {
+              appState.config.schoolName = saved.config.schoolName || ``;
+              appState.config.course = saved.config.course || ``;
+              appState.config.mode = [`default`, `manual`, `mixed`].includes(saved.config.mode) ? saved.config.mode : `default`;
+              appState.config.manualQuestions = Array.isArray(saved.config.manualQuestions) ? saved.config.manualQuestions : [];
+            }
+            if (saved.student && typeof saved.student === `object`) {
+              appState.student.name = saved.student.name || ``;
+              appState.student.date = saved.student.date || ``;
+              appState.student.schoolName = saved.student.schoolName || ``;
+              appState.student.course = saved.student.course || ``;
+              appState.student.answers = saved.student.answers && typeof saved.student.answers === `object` ? saved.student.answers : {};
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback to fresh initial state if state API is unavailable
+      }
+
+      syncIdentityFieldsToDom();
+      renderManualQuestionsList();
+      renderQuestions();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

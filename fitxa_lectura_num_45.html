@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Fitxa de lectura núm. 45 — Endevinalles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (earth strata - Canopy) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+      --paper-sheet: #fffdf8;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #f9e1e0;
+      --on-error-container: #7c1c1a;
+
+      /* Illustration & ink accents */
+      --illo-coral: #c84b31;
+      --illo-coral-soft: #efb2a2;
+      --illo-sky: #4b6b78;
+      --illo-leaf: #4f8a5b;
+      --illo-petal: #d9822b;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Shared semantic tokens */
+      --positive: #2d6a42;
+      --positive-bg: #d8efe0;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgba(42, 48, 43, 0.06);
+      --shadow-soft-hover: 0 8px 28px rgba(42, 48, 43, 0.1);
+      --border-soft: 1px solid rgba(203, 197, 184, 0.75);
+      --focus-glow: 0 0 0 3px rgba(54, 105, 72, 0.28);
+      --overlay-scrim: rgba(42, 48, 43, 0.72);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1260px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-soft-hover);
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      border: var(--border-soft);
+      color: var(--on-surface-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .btn-danger {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Hidden Teacher Config Panel */
+    .teacher-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-md);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .teacher-panel[hidden] { display: none; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .teacher-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+
+    .teacher-head h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .teacher-settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .toggle-card {
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .toggle-label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .toggle-label strong {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .toggle-label span {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .switch-input {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .syntax-box {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .syntax-help {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .syntax-help code {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      background-color: var(--paper-sheet);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: var(--border-soft);
+      display: inline-block;
+      word-break: break-word;
+    }
+
+    .field-label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .syntax-textarea {
+      width: 100%;
+      min-height: 240px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--paper-sheet);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .syntax-textarea:focus {
+      outline: none;
+      box-shadow: var(--focus-glow);
+      border-color: var(--primary);
+    }
+
+    .teacher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .teacher-status {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-primary-container);
+    }
+    .teacher-status.is-error {
+      color: var(--error);
+    }
+
+    /* Canopy Cycle Strip + Diagnostic Summary */
+    .status-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+
+    .card.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .rhythm-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .rhythm-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .rhythm-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .swatch-l { background-color: var(--primary); }
+    .swatch-i { background-color: var(--tertiary-container); border: 1px solid var(--tertiary); }
+    .swatch-err { background-color: var(--error); }
+
+    .season-strip {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 0;
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .season-cell:hover { transform: translateY(-1px); }
+    .season-cell.is-prep {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .season-cell.is-done {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .season-cell.is-wrong {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+    .season-cell.is-selected {
+      box-shadow: 0 0 0 2px var(--on-surface);
+    }
+
+    /* Diagnostic Summary Metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-primary-container);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-primary-container);
+    }
+    .metric-note {
+      font-size: 0.8125rem;
+      color: var(--on-primary-container);
+      opacity: 0.88;
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Left Column: Expandable Source Document */
+    .doc-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .doc-toolbar-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .doc-toolbar-title h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+    }
+
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-width: 46px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .doc-viewport {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow: auto;
+      max-height: 78vh;
+      border: var(--border-soft);
+    }
+
+    .doc-sheet {
+      background-color: var(--paper-sheet);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      transform-origin: top left;
+      transition: transform var(--dur-short) var(--ease-out);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .sheet-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--on-surface);
+    }
+
+    .sheet-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .riddles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .riddle-box {
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .riddle-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .riddle-verse {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 0.96875rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .sheet-instruction {
+      background-color: var(--surface-container-low);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.9375rem;
+    }
+    .sheet-instruction strong {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-right: var(--space-xs);
+    }
+
+    .pictures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(115px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .picture-tile {
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      position: relative;
+    }
+
+    .picture-num {
+      align-self: flex-start;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .picture-svg {
+      width: 84px;
+      height: 84px;
+      display: block;
+    }
+
+    /* Interactive quick-match inside worksheet */
+    .quick-match-box {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quick-match-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .match-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .match-field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .match-select {
+      min-height: 44px;
+      padding: 6px 28px 6px 10px;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--paper-sheet);
+      font-family: var(--font-label);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .match-select.is-ok {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .match-select.is-bad {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .match-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Lightbox / Expanded Document View */
+    .doc-modal[hidden] { display: none; }
+    .doc-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background-color: var(--overlay-scrim);
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-md);
+      gap: var(--space-sm);
+    }
+
+    .doc-modal-bar {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .doc-modal-body {
+      flex: 1;
+      overflow: auto;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .doc-modal-sheet {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Right Column: Questions */
+    .quiz-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .quiz-toolbar h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .pill {
+      min-height: 38px;
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .pill.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .questions-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .q-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-md);
+      scroll-margin-top: var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .q-card:hover {
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .q-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .type-badge {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--rounded-full);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .type-badge.is-l {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .type-badge.is-i {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .q-prompt {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--on-surface);
+    }
+
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--paper-sheet);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--background);
+      box-shadow: 0 2px 8px rgba(42, 48, 43, 0.07);
+    }
+    .option-btn.is-chosen {
+      background-color: var(--surface-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .option-btn.is-correct {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .option-btn.is-incorrect {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+
+    .opt-letter {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .option-btn.is-correct .opt-letter {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-incorrect .opt-letter {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .q-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      display: grid;
+      gap: 2px;
+    }
+    .q-feedback.is-ok {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .q-feedback.is-bad {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .quiz-footer-bar {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .inline-msg {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* SVG Illustration classes (only CSS tokens, zero inline hex) */
+    .illo-stroke {
+      stroke: var(--on-surface);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .illo-fill-paper { fill: var(--paper-sheet); stroke: var(--on-surface); stroke-width: 2; stroke-linejoin: round; }
+    .illo-fill-loam { fill: var(--surface-container-high); stroke: var(--on-surface); stroke-width: 2; stroke-linejoin: round; }
+    .illo-fill-green { fill: var(--illo-leaf); stroke: var(--on-surface); stroke-width: 2; stroke-linejoin: round; }
+    .illo-fill-coral { fill: var(--illo-coral); stroke: var(--on-surface); stroke-width: 2; stroke-linejoin: round; }
+    .illo-fill-coral-soft { fill: var(--illo-coral-soft); stroke: var(--on-surface); stroke-width: 2; stroke-linejoin: round; }
+    .illo-fill-ochre { fill: var(--tertiary-container); stroke: var(--on-surface); stroke-width: 2; stroke-linejoin: round; }
+    .illo-fill-sky { fill: var(--illo-sky); stroke: var(--on-surface); stroke-width: 2; stroke-linejoin: round; }
+    .illo-fill-petal { fill: var(--illo-petal); stroke: var(--on-surface); stroke-width: 2; stroke-linejoin: round; }
+    .illo-dot { fill: var(--on-surface); }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+      .status-band { grid-template-columns: 1fr; }
+      .doc-viewport { max-height: none; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .match-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .doc-sheet { padding: var(--space-md); }
+      .card, .doc-panel, .q-card { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="title-block">
+        <span class="kicker">Comprensió lectora · Fitxa 45</span>
+        <h1>Endevinalles i relació visual</h1>
+        <p class="subtitle">Llegeix amb atenció les cinc endevinalles de la fitxa, observa les imatges numerades i respon les preguntes de localització directa i d’inferència.</p>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost" id="btn-toggle-teacher" aria-expanded="false" aria-controls="teacher-panel">
+          <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+          <span>Configuració docent</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-export-csv">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span>Exporta CSV</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hidden Teacher Configuration Panel ([L] / [I] Syntax) -->
+    <section class="teacher-panel" id="teacher-panel" hidden aria-label="Configuració docent">
+      <div class="teacher-head">
+        <h2>
+          <i data-lucide="lock-open" aria-hidden="true"></i>
+          <span>Configuració docent · Sintaxi [L] / [I]</span>
+        </h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-teacher">
+          <i data-lucide="x" aria-hidden="true"></i>
+          <span>Amaga el panell</span>
+        </button>
+      </div>
+
+      <div class="teacher-settings-grid">
+        <div class="toggle-card">
+          <label class="toggle-label" for="chk-show-badges">
+            <strong>Mostra etiquetes [L] / [I] a l’alumnat</strong>
+            <span>Indica a cada pregunta si és de localització o d’inferència</span>
+          </label>
+          <input type="checkbox" class="switch-input" id="chk-show-badges" checked>
+        </div>
+
+        <div class="toggle-card">
+          <label class="toggle-label" for="chk-instant-feedback">
+            <strong>Correcció immediata</strong>
+            <span>Desactiva-ho per fer un mode d’avaluació i corregir al final</span>
+          </label>
+          <input type="checkbox" class="switch-input" id="chk-instant-feedback" checked>
+        </div>
+
+        <div class="toggle-card">
+          <label class="toggle-label" for="chk-shuffle-questions">
+            <strong>Ordre barrejat de preguntes</strong>
+            <span>Alterna les preguntes [L] i [I] en lloc d’agrupar-les</span>
+          </label>
+          <input type="checkbox" class="switch-input" id="chk-shuffle-questions">
+        </div>
+      </div>
+
+      <div class="syntax-box">
+        <div class="syntax-help">
+          <strong>Sintaxi del banc de preguntes ([L] = Localització directa · [I] = Inferència indirecta):</strong>
+          <code>[L] Enunciat de la pregunta | Opció A | Opció B | Opció C | Opció D :: Lletra correcta (A/B/C/D) :: Explicació</code>
+          <code>[I] Enunciat d'inferència | Opció A | Opció B | Opció C | Opció D :: Lletra correcta (A/B/C/D) :: Explicació</code>
+        </div>
+
+        <label class="field-label" for="teacher-syntax-input">
+          <span>Editor directe de preguntes [L] / [I]</span>
+          <span id="syntax-count-readout">Detectades: 10 [L] · 4 [I]</span>
+        </label>
+        <textarea id="teacher-syntax-input" class="syntax-textarea" spellcheck="false"></textarea>
+
+        <div class="teacher-actions">
+          <div class="topbar-actions">
+            <button type="button" class="btn btn-primary" id="btn-apply-syntax">
+              <i data-lucide="check" aria-hidden="true"></i>
+              <span>Aplica canvis</span>
+            </button>
+            <button type="button" class="btn btn-danger" id="btn-restore-defaults" data-armed="false">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Restaura 10 [L] + 4 [I] originals</span>
+            </button>
+          </div>
+          <span id="teacher-status-msg" class="teacher-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Canopy Rhythm Strip + Diagnostic Summary -->
+    <section class="status-band" aria-label="Progrés i diagnòstic de lectura">
+      <div class="card rhythm-card">
+        <div class="rhythm-header">
+          <div>
+            <span class="kicker">Seqüència de preguntes</span>
+            <div class="rhythm-legend" style="margin-top: var(--space-xs);">
+              <span class="legend-dot"><span class="swatch swatch-l"></span> Encertada</span>
+              <span class="legend-dot"><span class="swatch swatch-i"></span> Inferència [I] pendent</span>
+              <span class="legend-dot"><span class="swatch swatch-err"></span> Per revisar</span>
+            </div>
+          </div>
+          <span class="kicker" id="rhythm-counter-label">0 de 14 respostes</span>
+        </div>
+
+        <div class="season-strip" role="navigation" aria-label="Navegació ràpida per preguntes">
+          <span class="kicker" style="color: var(--on-surface-variant);">Preguntes</span>
+          <div class="season-cells" id="rhythm-cells"></div>
+        </div>
+      </div>
+
+      <div class="card is-leaf-highlight">
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <span class="metric-label">Puntuació global</span>
+            <span class="metric-value" id="metric-total">0 / 14</span>
+            <span class="metric-note" id="metric-total-note">Comença quan vulguis</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Relació visual (A–E)</span>
+            <span class="metric-value" id="metric-match">0 / 5</span>
+            <span class="metric-note" id="metric-match-note">Endevinalla i imatge</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Localització [L]</span>
+            <span class="metric-value" id="metric-l">0 / 10</span>
+            <span class="metric-note">Dades explícites</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Inferència [I]</span>
+            <span class="metric-value" id="metric-i">0 / 4</span>
+            <span class="metric-note">Deducció i sentit</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace: Expandable Worksheet + Interactive Questions -->
+    <section class="workspace" aria-label="Espai de lectura i preguntes">
+      <!-- Left: Expandable Source Document -->
+      <article class="doc-panel" aria-label="Document principal ampliable">
+        <div class="doc-toolbar">
+          <div class="doc-toolbar-title">
+            <span class="kicker">Document de lectura</span>
+            <h2>Fitxa núm. 45 · Endevinalles</h2>
+          </div>
+          <div class="zoom-controls">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-zoom-out" aria-label="Redueix el zoom del document">
+              <i data-lucide="zoom-out" aria-hidden="true"></i>
+            </button>
+            <span class="zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-zoom-in" aria-label="Augmenta el zoom del document">
+              <i data-lucide="zoom-in" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-expand-doc">
+              <i data-lucide="maximize-2" aria-hidden="true"></i>
+              <span>Amplia</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="doc-viewport" id="doc-viewport">
+          <div class="doc-sheet" id="doc-sheet-source">
+            <div class="sheet-head">
+              <h3 class="sheet-title">Fitxa de lectura núm. 45</h3>
+              <span class="sheet-badge">Endevinalles</span>
+            </div>
+
+            <div class="riddles-grid">
+              <div class="riddle-box">
+                <span class="riddle-letter">A</span>
+                <p class="riddle-verse">
+                  Tinc fulles sense ser arbre,<br>
+                  et parlo sense tenir veu;<br>
+                  si m’obres no em queixo,<br>
+                  endevina qui soc jo.
+                </p>
+              </div>
+
+              <div class="riddle-box">
+                <span class="riddle-letter">B</span>
+                <p class="riddle-verse">
+                  En dues castanyoles<br>
+                  vaig tancat,<br>
+                  i en treure’m del mar<br>
+                  em poso ben vermell.
+                </p>
+              </div>
+
+              <div class="riddle-box">
+                <span class="riddle-letter">C</span>
+                <p class="riddle-verse">
+                  Magatzem d’històries trencades<br>
+                  diuen molts que jo soc,<br>
+                  i en escoles i oficines<br>
+                  pels racons hi soc.
+                </p>
+              </div>
+
+              <div class="riddle-box">
+                <span class="riddle-letter">D</span>
+                <p class="riddle-verse">
+                  Xicarró i ballarí,<br>
+                  passa les nits rondant<br>
+                  amb llança i amb cornetí.
+                </p>
+              </div>
+
+              <div class="riddle-box">
+                <span class="riddle-letter">E</span>
+                <p class="riddle-verse">
+                  No soc estació del metro<br>
+                  ni soc estació del tren,<br>
+                  però soc una estació<br>
+                  on mil flors es veuen.
+                </p>
+              </div>
+            </div>
+
+            <div class="sheet-instruction">
+              <strong>Observo i contesto:</strong>
+              <span>1. Relaciona cada endevinalla amb la imatge que la representa.</span>
+            </div>
+
+            <div class="pictures-grid" aria-label="Cinc imatges numerades de l'1 al 5">
+              <!-- Image 1: Paperera (C) -->
+              <div class="picture-tile">
+                <span class="picture-num">1</span>
+                <svg class="picture-svg" viewBox="0 0 100 100" aria-label="Imatge número 1">
+                  <polygon class="illo-fill-paper" points="35,28 45,14 58,25 46,35" />
+                  <polygon class="illo-fill-ochre" points="50,30 64,16 74,28 60,38" />
+                  <path class="illo-fill-loam" d="M26 32 L74 32 L67 86 L33 86 Z" />
+                  <line class="illo-stroke" x1="23" y1="32" x2="77" y2="32" />
+                  <line class="illo-stroke" x1="40" y1="42" x2="43" y2="76" />
+                  <line class="illo-stroke" x1="50" y1="42" x2="50" y2="76" />
+                  <line class="illo-stroke" x1="60" y1="42" x2="57" y2="76" />
+                </svg>
+              </div>
+
+              <!-- Image 2: Mosquit (D) -->
+              <div class="picture-tile">
+                <span class="picture-num">2</span>
+                <svg class="picture-svg" viewBox="0 0 100 100" aria-label="Imatge número 2">
+                  <ellipse class="illo-fill-paper" cx="44" cy="34" rx="18" ry="8" transform="rotate(-24 44 34)" />
+                  <ellipse class="illo-fill-paper" cx="56" cy="31" rx="16" ry="7" transform="rotate(15 56 31)" />
+                  <ellipse class="illo-fill-loam" cx="50" cy="52" rx="16" ry="7" transform="rotate(-10 50 52)" />
+                  <circle class="illo-fill-loam" cx="68" cy="48" r="7" />
+                  <circle class="illo-dot" cx="70" cy="46" r="2" />
+                  <line class="illo-stroke" x1="74" y1="50" x2="90" y2="56" />
+                  <path class="illo-stroke" d="M44 57 L36 74 L28 80" />
+                  <path class="illo-stroke" d="M52 58 L50 76 L44 84" />
+                  <path class="illo-stroke" d="M60 56 L66 74 L74 80" />
+                  <path class="illo-stroke" d="M22 28 Q16 24 20 18" />
+                  <path class="illo-stroke" d="M16 32 Q10 26 14 16" />
+                </svg>
+              </div>
+
+              <!-- Image 3: Llibre (A) -->
+              <div class="picture-tile">
+                <span class="picture-num">3</span>
+                <svg class="picture-svg" viewBox="0 0 100 100" aria-label="Imatge número 3">
+                  <path class="illo-fill-sky" d="M14 28 L50 36 L86 28 L86 76 L50 84 L14 76 Z" />
+                  <path class="illo-fill-paper" d="M18 24 Q34 22 50 32 L50 76 Q34 68 18 71 Z" />
+                  <path class="illo-fill-paper" d="M82 24 Q66 22 50 32 L50 76 Q66 68 82 71 Z" />
+                  <line class="illo-stroke" x1="25" y1="36" x2="43" y2="40" />
+                  <line class="illo-stroke" x1="25" y1="45" x2="43" y2="49" />
+                  <line class="illo-stroke" x1="25" y1="54" x2="40" y2="57" />
+                  <line class="illo-stroke" x1="57" y1="40" x2="75" y2="36" />
+                  <line class="illo-stroke" x1="57" y1="49" x2="75" y2="45" />
+                  <line class="illo-stroke" x1="57" y1="58" x2="71" y2="55" />
+                </svg>
+              </div>
+
+              <!-- Image 4: Primavera / Mil flors (E) -->
+              <div class="picture-tile">
+                <span class="picture-num">4</span>
+                <svg class="picture-svg" viewBox="0 0 100 100" aria-label="Imatge número 4">
+                  <path class="illo-stroke" d="M28 84 L28 52" />
+                  <path class="illo-stroke" d="M52 84 L52 44" />
+                  <path class="illo-stroke" d="M74 84 L74 56" />
+                  <ellipse class="illo-fill-green" cx="21" cy="70" rx="7" ry="4" transform="rotate(-25 21 70)" />
+                  <ellipse class="illo-fill-green" cx="59" cy="68" rx="8" ry="4" transform="rotate(20 59 68)" />
+                  <circle class="illo-fill-coral-soft" cx="28" cy="44" r="6" />
+                  <circle class="illo-fill-coral-soft" cx="20" cy="50" r="6" />
+                  <circle class="illo-fill-coral-soft" cx="36" cy="50" r="6" />
+                  <circle class="illo-fill-ochre" cx="28" cy="50" r="5" />
+                  <circle class="illo-fill-petal" cx="52" cy="30" r="7" />
+                  <circle class="illo-fill-petal" cx="43" cy="38" r="7" />
+                  <circle class="illo-fill-petal" cx="61" cy="38" r="7" />
+                  <circle class="illo-fill-petal" cx="52" cy="46" r="7" />
+                  <circle class="illo-fill-paper" cx="52" cy="38" r="5" />
+                  <circle class="illo-fill-sky" cx="74" cy="48" r="6" />
+                  <circle class="illo-fill-sky" cx="67" cy="55" r="6" />
+                  <circle class="illo-fill-sky" cx="81" cy="55" r="6" />
+                  <circle class="illo-fill-ochre" cx="74" cy="55" r="4.5" />
+                </svg>
+              </div>
+
+              <!-- Image 5: Marisc vermell dins dues closques com castanyoles (B) -->
+              <div class="picture-tile">
+                <span class="picture-num">5</span>
+                <svg class="picture-svg" viewBox="0 0 100 100" aria-label="Imatge número 5">
+                  <path class="illo-stroke" d="M16 80 Q28 74 40 80 T64 80 T86 80" />
+                  <path class="illo-fill-loam" d="M22 48 C18 24 44 16 56 34 L50 56 Z" />
+                  <path class="illo-fill-coral" d="M38 50 C42 36 62 36 66 50 C64 62 42 64 38 50 Z" />
+                  <path class="illo-fill-loam" d="M24 54 C28 74 72 78 78 52 L50 56 Z" />
+                  <line class="illo-stroke" x1="36" y1="32" x2="46" y2="52" />
+                  <line class="illo-stroke" x1="46" y1="26" x2="50" y2="52" />
+                  <line class="illo-stroke" x1="42" y1="68" x2="50" y2="56" />
+                  <line class="illo-stroke" x1="58" y1="68" x2="54" y2="56" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Riddle-to-Image Matcher -->
+        <div class="quick-match-box">
+          <p class="quick-match-title">Activitat de la fitxa: relaciona cada endevinalla (A–E) amb la imatge (1–5)</p>
+          <div class="match-row">
+            <div class="match-field">
+              <label for="match-A">Endevinalla A</label>
+              <select id="match-A" class="match-select" onchange="handleMatchChange('A', this.value)">
+                <option value="">Tria…</option>
+                <option value="1">Imatge 1</option>
+                <option value="2">Imatge 2</option>
+                <option value="3">Imatge 3</option>
+                <option value="4">Imatge 4</option>
+                <option value="5">Imatge 5</option>
+              </select>
+            </div>
+            <div class="match-field">
+              <label for="match-B">Endevinalla B</label>
+              <select id="match-B" class="match-select" onchange="handleMatchChange('B', this.value)">
+                <option value="">Tria…</option>
+                <option value="1">Imatge 1</option>
+                <option value="2">Imatge 2</option>
+                <option value="3">Imatge 3</option>
+                <option value="4">Imatge 4</option>
+                <option value="5">Imatge 5</option>
+              </select>
+            </div>
+            <div class="match-field">
+              <label for="match-C">Endevinalla C</label>
+              <select id="match-C" class="match-select" onchange="handleMatchChange('C', this.value)">
+                <option value="">Tria…</option>
+                <option value="1">Imatge 1</option>
+                <option value="2">Imatge 2</option>
+                <option value="3">Imatge 3</option>
+                <option value="4">Imatge 4</option>
+                <option value="5">Imatge 5</option>
+              </select>
+            </div>
+            <div class="match-field">
+              <label for="match-D">Endevinalla D</label>
+              <select id="match-D" class="match-select" onchange="handleMatchChange('D', this.value)">
+                <option value="">Tria…</option>
+                <option value="1">Imatge 1</option>
+                <option value="2">Imatge 2</option>
+                <option value="3">Imatge 3</option>
+                <option value="4">Imatge 4</option>
+                <option value="5">Imatge 5</option>
+              </select>
+            </div>
+            <div class="match-field">
+              <label for="match-E">Endevinalla E</label>
+              <select id="match-E" class="match-select" onchange="handleMatchChange('E', this.value)">
+                <option value="">Tria…</option>
+                <option value="1">Imatge 1</option>
+                <option value="2">Imatge 2</option>
+                <option value="3">Imatge 3</option>
+                <option value="4">Imatge 4</option>
+                <option value="5">Imatge 5</option>
+              </select>
+            </div>
+          </div>
+          <div class="match-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-check-match">
+              <i data-lucide="check-circle-2" aria-hidden="true"></i>
+              <span>Comprova la relació</span>
+            </button>
+            <span class="inline-msg" id="match-feedback" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Right: 14 Questions (10 [L] + 4 [I]) -->
+      <section class="quiz-panel" aria-label="Qüestionari de comprensió lectora">
+        <div class="quiz-toolbar">
+          <h2>Qüestionari de comprensió</h2>
+          <div class="filter-pills" role="group" aria-label="Filtra les preguntes">
+            <button type="button" class="pill is-active" data-filter="all" onclick="setQuestionFilter('all')">Totes (14)</button>
+            <button type="button" class="pill" data-filter="L" onclick="setQuestionFilter('L')">Localització [L]</button>
+            <button type="button" class="pill" data-filter="I" onclick="setQuestionFilter('I')">Inferència [I]</button>
+            <button type="button" class="pill" data-filter="pending" onclick="setQuestionFilter('pending')">Pendents</button>
+          </div>
+        </div>
+
+        <div class="questions-list" id="questions-list"></div>
+
+        <div class="quiz-footer-bar">
+          <div class="topbar-actions">
+            <button type="button" class="btn btn-primary" id="btn-grade-all" hidden>
+              <i data-lucide="check-square" aria-hidden="true"></i>
+              <span>Corregeix tot el qüestionari</span>
+            </button>
+            <button type="button" class="btn btn-danger" id="btn-reset-answers" data-armed="false">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Reinicia respostes</span>
+            </button>
+          </div>
+          <span class="inline-msg" id="quiz-footer-msg" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Expanded Document Modal / Lightbox -->
+  <div class="doc-modal" id="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+    <div class="doc-modal-bar">
+      <strong id="doc-modal-title" style="font-family: var(--font-headline); font-size: var(--subhead-size);">Vista ampliada · Fitxa de lectura núm. 45</strong>
+      <div class="zoom-controls">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-modal-zoom-out" aria-label="Redueix en vista ampliada">
+          <i data-lucide="zoom-out" aria-hidden="true"></i>
+        </button>
+        <span class="zoom-readout" id="modal-zoom-readout">125%</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-modal-zoom-in" aria-label="Augmenta en vista ampliada">
+          <i data-lucide="zoom-in" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-close-modal">
+          <i data-lucide="minimize-2" aria-hidden="true"></i>
+          <span>Tanca vista ampliada</span>
+        </button>
+      </div>
+    </div>
+    <div class="doc-modal-body">
+      <div class="doc-sheet doc-modal-sheet" id="doc-sheet-modal"></div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const DEFAULT_QUESTIONS_SYNTAX = `[L] Quina endevinalla afirma que té fulles sense ser un arbre? | Endevinalla A | Endevinalla B | Endevinalla C | Endevinalla E :: A :: L'endevinalla A comença literalment dient: «Tinc fulles sense ser arbre».
+[L] Segons l'endevinalla A, què passa quan l'obrim? | Fa soroll | No es queixa | Es posa vermella | Tanca les fulles :: B :: El text diu explícitament: «si m'obres no em queixo».
+[L] Dins de què va tancat el protagonista de l'endevinalla B? | Dins d'una capsa de fusta | Dins de dues castanyoles | Dins d'un magatzem | Dins d'una estació :: B :: L'endevinalla B indica textualment: «En dues castanyoles vaig tancat».
+[L] De quin color es posa el protagonista de l'endevinalla B quan el treuen del mar? | Blau | Groc | Vermell | Verd :: C :: El text afirma: «en treure'm del mar em poso ben vermell».
+[L] En quins dos llocs es troba el «magatzem d'històries trencades» de l'endevinalla C? | Al mar i als rius | Al metro i al tren | En escoles i oficines | Als boscos i jardins :: C :: L'endevinalla C diu literalment: «i en escoles i oficines pels racons hi soc».
+[L] En quina part de les escoles i oficines se situa l'objecte de l'endevinalla C? | Al mig de la taula | Pels racons | Darrere de les portes | A la biblioteca :: B :: El text precisa exactament: «pels racons hi soc».
+[L] Quan passa rondant el personatge «xicarró i ballarí» de l'endevinalla D? | Al migdia | A primera hora del matí | Les nits | Tota la tarda :: C :: L'endevinalla D diu textualment: «passa les nits rondant».
+[L] Quins dos elements porta amb ell el personatge de l'endevinalla D? | Un llibre i un llapis | Una llança i un cornetí | Dues castanyoles i una xarxa | Una flor i un barret :: B :: El text ho especifica al final: «amb llança i amb cornetí».
+[L] Quines dues estacions diu l'endevinalla E que NO és? | D'autobusos ni d'aeroport | D'hivern ni de tardor | Del metro ni del tren | De ràdio ni de televisió :: C :: L'endevinalla E comença dient: «No soc estació del metro ni soc estació del tren».
+[L] Què s'hi veu a l'estació de l'endevinalla E? | Mil flors | Mil arbres sense fulles | Mil vaixells al mar | Mil papers estripats :: A :: El text acaba dient: «però soc una estació on mil flors es veuen».
+[I] A l'endevinalla A («et parlo sense tenir veu»), per què diu que parla si no té veu? | Perquè fa soroll en caure a terra | Perquè transmet paraules i històries mitjançant l'escriptura de les seves pàgines | Perquè té un altaveu amagat a la coberta | Perquè les fulles dels arbres xiuxiuegen amb el vent :: B :: Un llibre (imatge 3) no té veu humana, però comunica relats i coneixements a través del text escrit a les seves fulles.
+[I] Per què l'endevinalla C anomena «històries trencades» el que guarda al seu interior? | Perquè hi desem llibres nous sense obrir | Perquè a la paperera s'hi llencen fulls, notes o esborranys estripats o descartats | Perquè guarda joguines trencades del pati | Perquè és una prestatgeria antiga d'oficina :: B :: A les escoles i oficines, la paperera (imatge 1) recull papers escrits, dibuixos o textos rebutjats i esquinçats.
+[I] A l'endevinalla D, a què fan referència metafòricament la «llança» i el «cornetí» del personatge? | A una espasa de joguina i un tambor | A la trompa fina amb què pica i al brunzit agut que fa en volar de nit | A una antena de ràdio i a una sirena | A les potes llargues i a les ales de colors :: B :: El mosquit (imatge 2) fa servir la trompa com una «llança» per picar i el brunzit nocturn del seu vol recorda un «cornetí».
+[I] Amb quina imatge de la fitxa es relaciona l'endevinalla E i quin doble sentit té la paraula «estació»? | Amb la imatge 3, perquè parla d'una parada de llibres | Amb la imatge 4, perquè es refereix a l'estació de l'any (la primavera) i no a una parada de transport | Amb la imatge 1, perquè al metro hi ha moltes papereres | Amb la imatge 5, perquè al mar també hi ha estacions :: B :: L'endevinalla juga amb la polisèmia d'«estació» (parada de transport vs. època de l'any) per descriure la primavera florida (imatge 4).`;
+
+    const CORRECT_MATCH = { A: '3', B: '5', C: '1', D: '2', E: '4' };
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    let appState = {
+      questionsSyntax: DEFAULT_QUESTIONS_SYNTAX,
+      answers: {},
+      matches: { A: '', B: '', C: '', D: '', E: '' },
+      matchChecked: false,
+      showBadges: true,
+      instantFeedback: true,
+      shuffleQuestions: false,
+      examGraded: false,
+      filter: 'all',
+      docZoom: 100,
+      modalZoom: 125
+    };
+
+    let parsedQuestions = [];
+    let displayOrder = [];
+
+    function parseSyntax(rawText) {
+      const lines = rawText.split('\n');
+      const items = [];
+      const errors = [];
+
+      lines.forEach((line, idx) => {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith('#')) return;
+
+        const tagMatch = trimmed.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!tagMatch) {
+          errors.push(`Línia ${idx + 1}: falta el prefix [L] o [I].`);
+          return;
+        }
+
+        const type = tagMatch[1].toUpperCase();
+        const body = tagMatch[2];
+        const segments = body.split('::').map(s => s.trim());
+
+        if (segments.length < 2) {
+          errors.push(`Línia ${idx + 1}: separa les opcions i la resposta correcta amb «::».`);
+          return;
+        }
+
+        const leftParts = segments[0].split('|').map(s => s.trim()).filter(Boolean);
+        if (leftParts.length < 3) {
+          errors.push(`Línia ${idx + 1}: cal l'enunciat i com a mínim dues opcions separades amb «|».`);
+          return;
+        }
+
+        const prompt = leftParts[0];
+        const options = leftParts.slice(1, 5);
+        let correctRaw = segments[1].toUpperCase();
+        let correctIndex = LETTERS.indexOf(correctRaw);
+
+        if (correctIndex === -1) {
+          const num = parseInt(correctRaw, 10);
+          if (!isNaN(num) && num >= 1 && num <= options.length) {
+            correctIndex = num - 1;
+          }
+        }
+
+        if (correctIndex === -1 || correctIndex >= options.length) {
+          errors.push(`Línia ${idx + 1}: la resposta correcta «${segments[1]}» no correspon a cap opció (A-${LETTERS[options.length - 1]}).`);
+          return;
+        }
+
+        const explanation = segments[2] ? segments.slice(2).join(' :: ') : ``;
+        items.push({
+          id: `q_${items.length + 1}`,
+          num: items.length + 1,
+          type,
+          prompt,
+          options,
+          correctIndex,
+          explanation
+        });
+      });
+
+      return { items, errors };
+    }
+
+    function buildDisplayOrder() {
+      const indices = parsedQuestions.map((_, i) => i);
+      if (!appState.shuffleQuestions) {
+        displayOrder = indices;
+        return;
+      }
+      // Deterministic interleave so L and I mix cleanly and consistently across reloads
+      const lIndices = [];
+      const iIndices = [];
+      parsedQuestions.forEach((q, idx) => {
+        if (q.type === 'L') lIndices.push(idx);
+        else iIndices.push(idx);
+      });
+      const mixed = [];
+      const maxLen = Math.max(lIndices.length, iIndices.length);
+      let li = 0;
+      let ii = 0;
+      for (let step = 0; step < indices.length; step++) {
+        if ((step % 3 === 1 && ii < iIndices.length) || li >= lIndices.length) {
+          mixed.push(iIndices[ii++]);
+        } else {
+          mixed.push(lIndices[li++]);
+        }
+      }
+      displayOrder = mixed;
+    }
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore storage quota or sandbox transient errors
+        }
+      }
+    }
+
+    function updateSyntaxReadout() {
+      const textarea = document.getElementById('teacher-syntax-input');
+      const readout = document.getElementById('syntax-count-readout');
+      if (!textarea || !readout) return;
+      const res = parseSyntax(textarea.value);
+      const lCount = res.items.filter(q => q.type === 'L').length;
+      const iCount = res.items.filter(q => q.type === 'I').length;
+      readout.textContent = res.errors.length
+        ? `Detectades: ${lCount} [L] · ${iCount} [I] (${res.errors.length} avís)`
+        : `Detectades: ${lCount} [L] · ${iCount} [I]`;
+    }
+
+    function renderDocZoom() {
+      const sheet = document.getElementById('doc-sheet-source');
+      const readout = document.getElementById('zoom-readout');
+      if (sheet) {
+        const scale = appState.docZoom / 100;
+        sheet.style.transform = `scale(${scale})`;
+        sheet.style.width = scale > 1 ? `${100 / scale}%` : `100%`;
+        sheet.style.marginBottom = '0px';
+        if (scale > 1) {
+          requestAnimationFrame(() => {
+            sheet.style.marginBottom = `${Math.ceil((scale - 1) * sheet.offsetHeight)}px`;
+          });
+        }
+      }
+      if (readout) readout.textContent = `${appState.docZoom}%`;
+    }
+
+    function renderModalZoom() {
+      const sheet = document.getElementById('doc-sheet-modal');
+      const readout = document.getElementById('modal-zoom-readout');
+      if (sheet) {
+        const scale = appState.modalZoom / 100;
+        sheet.style.transform = `scale(${scale})`;
+        sheet.style.width = scale > 1 ? `${100 / scale}%` : `100%`;
+        sheet.style.marginBottom = '0px';
+        if (scale > 1) {
+          requestAnimationFrame(() => {
+            sheet.style.marginBottom = `${Math.ceil((scale - 1) * sheet.offsetHeight)}px`;
+          });
+        }
+      }
+      if (readout) readout.textContent = `${appState.modalZoom}%`;
+    }
+
+    function isQuestionRevealed(qId) {
+      const chosen = appState.answers[qId];
+      if (chosen === undefined || chosen === null) return false;
+      return appState.instantFeedback || appState.examGraded;
+    }
+
+    function renderMatches() {
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      let correctCount = 0;
+      let filledCount = 0;
+
+      letters.forEach(letter => {
+        const sel = document.getElementById(`match-${letter}`);
+        if (!sel) return;
+        const val = appState.matches[letter] || '';
+        sel.value = val;
+        if (val) filledCount++;
+        sel.classList.remove('is-ok', 'is-bad');
+        if (appState.matchChecked && val) {
+          if (val === CORRECT_MATCH[letter]) {
+            sel.classList.add('is-ok');
+            correctCount++;
+          } else {
+            sel.classList.add('is-bad');
+          }
+        }
+      });
+
+      const matchMetric = document.getElementById('metric-match');
+      const matchNote = document.getElementById('metric-match-note');
+      if (matchMetric) {
+        matchMetric.textContent = appState.matchChecked
+          ? `${correctCount} / 5`
+          : `${filledCount} / 5`;
+      }
+      if (matchNote) {
+        if (appState.matchChecked) {
+          matchNote.textContent = `Comprovades (${correctCount} encerts)`;
+        } else if (filledCount > 0) {
+          matchNote.textContent = `Triades (pendents de comprovar)`;
+        } else {
+          matchNote.textContent = `Endevinalla i imatge`;
+        }
+      }
+
+      const msg = document.getElementById('match-feedback');
+      if (msg) {
+        if (!appState.matchChecked) {
+          msg.textContent = filledCount > 0 ? `${filledCount} de 5 relacionades.` : ``;
+        } else if (correctCount === 5) {
+          msg.textContent = `Excel·lent! Totes 5 endevinalles relacionades correctament.`;
+        } else {
+          msg.textContent = `${correctCount} de 5 correctes. Revisa les marcades en vermell.`;
+        }
+      }
+    }
+
+    function renderSummaryAndRhythm() {
+      const total = parsedQuestions.length;
+      const lTotal = parsedQuestions.filter(q => q.type === 'L').length;
+      const iTotal = parsedQuestions.filter(q => q.type === 'I').length;
+
+      let answered = 0;
+      let totalCorrect = 0;
+      let lCorrect = 0;
+      let iCorrect = 0;
+
+      parsedQuestions.forEach(q => {
+        const ans = appState.answers[q.id];
+        if (ans !== undefined && ans !== null) {
+          answered++;
+          if (isQuestionRevealed(q.id) && ans === q.correctIndex) {
+            totalCorrect++;
+            if (q.type === 'L') lCorrect++;
+            else iCorrect++;
+          }
+        }
+      });
+
+      const elTotal = document.getElementById('metric-total');
+      const elNote = document.getElementById('metric-total-note');
+      const elL = document.getElementById('metric-l');
+      const elI = document.getElementById('metric-i');
+      const elCounter = document.getElementById('rhythm-counter-label');
+
+      if (elTotal) elTotal.textContent = `${totalCorrect} / ${total}`;
+      if (elL) elL.textContent = `${lCorrect} / ${lTotal}`;
+      if (elI) elI.textContent = `${iCorrect} / ${iTotal}`;
+      if (elCounter) elCounter.textContent = `${answered} de ${total} respostes`;
+
+      if (elNote) {
+        if (answered === 0) {
+          elNote.textContent = `Comença quan vulguis`;
+        } else if (!appState.instantFeedback && !appState.examGraded) {
+          elNote.textContent = `Mode avaluació (${answered}/${total} marcades)`;
+        } else if (totalCorrect === total && total > 0) {
+          elNote.textContent = `Totes les preguntes encertades!`;
+        } else {
+          elNote.textContent = `${answered} de ${total} respostes enviades`;
+        }
+      }
+
+      // Rhythm cells
+      const cellsWrap = document.getElementById('rhythm-cells');
+      if (cellsWrap) {
+        cellsWrap.innerHTML = '';
+        displayOrder.forEach((origIdx, posIdx) => {
+          const q = parsedQuestions[origIdx];
+          if (!q) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'season-cell';
+          btn.textContent = `${posIdx + 1}`;
+          btn.title = `Pregunta ${posIdx + 1}`;
+          btn.setAttribute('aria-label', `Ves a la pregunta ${posIdx + 1}`);
+
+          const ans = appState.answers[q.id];
+          const revealed = isQuestionRevealed(q.id);
+          if (revealed) {
+            if (ans === q.correctIndex) btn.classList.add('is-done');
+            else btn.classList.add('is-wrong');
+          } else if (ans !== undefined && ans !== null) {
+            btn.classList.add('is-selected');
+          } else if (q.type === 'I' && appState.showBadges) {
+            btn.classList.add('is-prep');
+          }
+
+          btn.onclick = function() {
+            jumpToQuestion(q.id);
+          };
+          cellsWrap.appendChild(btn);
+        });
+      }
+
+      // Update filter button counts
+      const filterAll = document.querySelector('[data-filter="all"]');
+      const filterL = document.querySelector('[data-filter="L"]');
+      const filterI = document.querySelector('[data-filter="I"]');
+      const filterPending = document.querySelector('[data-filter="pending"]');
+      const pendingCount = total - answered;
+
+      if (filterAll) filterAll.textContent = `Totes (${total})`;
+      if (filterL) filterL.textContent = `Localització [L] (${lTotal})`;
+      if (filterI) filterI.textContent = `Inferència [I] (${iTotal})`;
+      if (filterPending) filterPending.textContent = `Pendents (${pendingCount})`;
+
+      const gradeBtn = document.getElementById('btn-grade-all');
+      if (gradeBtn) {
+        gradeBtn.hidden = appState.instantFeedback;
+        gradeBtn.disabled = answered === 0;
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-list');
+      if (!container) return;
+      container.innerHTML = '';
+
+      let visibleCount = 0;
+
+      displayOrder.forEach((origIdx, posIdx) => {
+        const q = parsedQuestions[origIdx];
+        if (!q) return;
+
+        const ans = appState.answers[q.id];
+        const isAnswered = ans !== undefined && ans !== null;
+
+        if (appState.filter === 'L' && q.type !== 'L') return;
+        if (appState.filter === 'I' && q.type !== 'I') return;
+        if (appState.filter === 'pending' && isAnswered) return;
+
+        visibleCount++;
+
+        const card = document.createElement('article');
+        card.className = 'q-card';
+        card.id = `card-${q.id}`;
+
+        const header = document.createElement('div');
+        header.className = 'q-header';
+
+        const numEl = document.createElement('span');
+        numEl.className = 'q-num';
+        numEl.textContent = `Pregunta ${posIdx + 1} de ${parsedQuestions.length}`;
+        header.appendChild(numEl);
+
+        if (appState.showBadges) {
+          const badge = document.createElement('span');
+          badge.className = `type-badge ${q.type === 'L' ? 'is-l' : 'is-i'}`;
+          badge.textContent = q.type === 'L' ? `[L] Localització directa` : `[I] Inferència indirecta`;
+          header.appendChild(badge);
+        }
+
+        const promptEl = document.createElement('p');
+        promptEl.className = 'q-prompt';
+        promptEl.textContent = q.prompt;
+
+        const optsGrid = document.createElement('div');
+        optsGrid.className = 'options-grid';
+
+        const revealed = isQuestionRevealed(q.id);
+
+        q.options.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+
+          if (revealed) {
+            if (optIdx === q.correctIndex) {
+              btn.classList.add('is-correct');
+            } else if (ans === optIdx) {
+              btn.classList.add('is-incorrect');
+            }
+          } else if (ans === optIdx) {
+            btn.classList.add('is-chosen');
+          }
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'opt-letter';
+          letterSpan.textContent = LETTERS[optIdx] || `${optIdx + 1}`;
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = optText;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          btn.onclick = function() {
+            selectOption(q.id, optIdx);
+          };
+
+          optsGrid.appendChild(btn);
+        });
+
+        card.appendChild(header);
+        card.appendChild(promptEl);
+        card.appendChild(optsGrid);
+
+        if (revealed) {
+          const fb = document.createElement('div');
+          const isOk = ans === q.correctIndex;
+          fb.className = `q-feedback ${isOk ? 'is-ok' : 'is-bad'}`;
+
+          const fbTitle = document.createElement('strong');
+          fbTitle.textContent = isOk
+            ? `Correcte!`
+            : `Incorrecte. La resposta correcta és la ${LETTERS[q.correctIndex]}.`;
+          fb.appendChild(fbTitle);
+
+          if (q.explanation) {
+            const fbDesc = document.createElement('span');
+            fbDesc.textContent = q.explanation;
+            fb.appendChild(fbDesc);
+          }
+          card.appendChild(fb);
+        }
+
+        container.appendChild(card);
+      });
+
+      if (visibleCount === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'card';
+        empty.textContent = appState.filter === 'pending'
+          ? `Ja has respost totes les preguntes d'aquesta fitxa.`
+          : `No hi ha preguntes que coincideixin amb aquest filtre.`;
+        container.appendChild(empty);
+      }
+    }
+
+    function selectOption(qId, optIdx) {
+      appState.answers[qId] = optIdx;
+      renderQuestions();
+      renderSummaryAndRhythm();
+      saveAppState();
+    }
+
+    function setQuestionFilter(filterKey) {
+      appState.filter = filterKey;
+      document.querySelectorAll('.filter-pills .pill').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.filter === filterKey);
+      });
+      renderQuestions();
+      saveAppState();
+    }
+
+    function jumpToQuestion(qId) {
+      if (appState.filter !== 'all') {
+        setQuestionFilter('all');
+      }
+      const target = document.getElementById(`card-${qId}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function handleMatchChange(letter, val) {
+      appState.matches[letter] = val;
+      appState.matchChecked = false;
+      renderMatches();
+      saveAppState();
+    }
+
+    function openExpandedModal() {
+      const modal = document.getElementById('doc-modal');
+      const source = document.getElementById('doc-sheet-source');
+      const target = document.getElementById('doc-sheet-modal');
+      if (!modal || !source || !target) return;
+      target.innerHTML = source.innerHTML;
+      modal.hidden = false;
+      renderModalZoom();
+      const closeBtn = document.getElementById('btn-close-modal');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeExpandedModal() {
+      const modal = document.getElementById('doc-modal');
+      if (modal) modal.hidden = true;
+      const expandBtn = document.getElementById('btn-expand-doc');
+      if (expandBtn) expandBtn.focus();
+    }
+
+    function toggleTeacherPanel(forceState) {
+      const panel = document.getElementById('teacher-panel');
+      const btn = document.getElementById('btn-toggle-teacher');
+      if (!panel || !btn) return;
+      const willOpen = typeof forceState === 'boolean' ? forceState : panel.hidden;
+      panel.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
+
+    function applyTeacherSyntax() {
+      const textarea = document.getElementById('teacher-syntax-input');
+      const status = document.getElementById('teacher-status-msg');
+      if (!textarea || !status) return;
+
+      const res = parseSyntax(textarea.value);
+      if (res.errors.length > 0) {
+        status.classList.add('is-error');
+        status.textContent = res.errors[0];
+        return;
+      }
+      if (res.items.length === 0) {
+        status.classList.add('is-error');
+        status.textContent = `Afegeix com a mínim una pregunta amb el prefix [L] o [I].`;
+        return;
+      }
+
+      appState.questionsSyntax = textarea.value;
+      appState.answers = {};
+      appState.examGraded = false;
+      parsedQuestions = res.items;
+      buildDisplayOrder();
+
+      status.classList.remove('is-error');
+      const lCount = parsedQuestions.filter(q => q.type === 'L').length;
+      const iCount = parsedQuestions.filter(q => q.type === 'I').length;
+      status.textContent = `Canvis aplicats: ${lCount} [L] i ${iCount} [I] actives.`;
+
+      renderQuestions();
+      renderSummaryAndRhythm();
+      saveAppState();
+    }
+
+    function restoreDefaultQuestions(btn) {
+      const status = document.getElementById('teacher-status-msg');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>Clica de nou per confirmar</span>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Restaura 10 [L] + 4 [I] originals</span>`;
+      if (window.lucide) lucide.createIcons();
+
+      const textarea = document.getElementById('teacher-syntax-input');
+      if (textarea) textarea.value = DEFAULT_QUESTIONS_SYNTAX;
+      appState.questionsSyntax = DEFAULT_QUESTIONS_SYNTAX;
+      appState.answers = {};
+      appState.examGraded = false;
+      parsedQuestions = parseSyntax(DEFAULT_QUESTIONS_SYNTAX).items;
+      buildDisplayOrder();
+      updateSyntaxReadout();
+
+      if (status) {
+        status.classList.remove('is-error');
+        status.textContent = `Restaurat el banc original de 10 [L] + 4 [I].`;
+      }
+      renderQuestions();
+      renderSummaryAndRhythm();
+      saveAppState();
+    }
+
+    function resetStudentAnswers(btn) {
+      const msg = document.getElementById('quiz-footer-msg');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>Clica de nou per esborrar</span>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reinicia respostes</span>`;
+      if (window.lucide) lucide.createIcons();
+
+      appState.answers = {};
+      appState.matches = { A: '', B: '', C: '', D: '', E: '' };
+      appState.matchChecked = false;
+      appState.examGraded = false;
+
+      if (msg) msg.textContent = `Totes les respostes s'han reiniciat.`;
+      renderMatches();
+      renderQuestions();
+      renderSummaryAndRhythm();
+      saveAppState();
+    }
+
+    function exportResultsCsv() {
+      const rows = [
+        ['Pregunta', 'Tipus', 'Enunciat', 'Resposta alumne', 'Resposta correcta', 'Resultat']
+      ];
+      displayOrder.forEach((origIdx, posIdx) => {
+        const q = parsedQuestions[origIdx];
+        if (!q) return;
+        const ans = appState.answers[q.id];
+        const chosenText = (ans !== undefined && ans !== null && q.options[ans]) ? q.options[ans] : 'Sense resposta';
+        const correctText = q.options[q.correctIndex] || '';
+        const resultText = (ans === undefined || ans === null) ? 'Pendent' : (ans === q.correctIndex ? 'Correcte' : 'Incorrecte');
+        rows.push([
+          `${posIdx + 1}`,
+          `[${q.type}]`,
+          q.prompt,
+          chosenText,
+          correctText,
+          resultText
+        ]);
+      });
+
+      ['A', 'B', 'C', 'D', 'E'].forEach(letter => {
+        const chosenImg = appState.matches[letter] ? `Imatge ${appState.matches[letter]}` : 'Sense resposta';
+        const correctImg = `Imatge ${CORRECT_MATCH[letter]}`;
+        const resImg = !appState.matches[letter]
+          ? 'Pendent'
+          : (appState.matches[letter] === CORRECT_MATCH[letter] ? 'Correcte' : 'Incorrecte');
+        rows.push([
+          `Relació ${letter}`,
+          '[Fitxa]',
+          `Imatge de l'endevinalla ${letter}`,
+          chosenImg,
+          correctImg,
+          resImg
+        ]);
+      });
+
+      const csvContent = rows
+        .map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'fitxa_45_resultats.csv'
+        });
+      } else {
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'fitxa_45_resultats.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      const msg = document.getElementById('quiz-footer-msg');
+      if (msg) msg.textContent = `Resultats exportats en CSV.`;
+    }
+
+    function wireControls() {
+      const btnTeacher = document.getElementById('btn-toggle-teacher');
+      if (btnTeacher) btnTeacher.onclick = function() { toggleTeacherPanel(); };
+
+      const btnCloseTeacher = document.getElementById('btn-close-teacher');
+      if (btnCloseTeacher) btnCloseTeacher.onclick = function() { toggleTeacherPanel(false); };
+
+      const btnApply = document.getElementById('btn-apply-syntax');
+      if (btnApply) btnApply.onclick = function() { applyTeacherSyntax(); };
+
+      const btnRestore = document.getElementById('btn-restore-defaults');
+      if (btnRestore) btnRestore.onclick = function() { restoreDefaultQuestions(this); };
+
+      const textarea = document.getElementById('teacher-syntax-input');
+      if (textarea) textarea.oninput = function() { updateSyntaxReadout(); };
+
+      const chkBadges = document.getElementById('chk-show-badges');
+      if (chkBadges) {
+        chkBadges.onchange = function() {
+          appState.showBadges = this.checked;
+          renderQuestions();
+          renderSummaryAndRhythm();
+          saveAppState();
+        };
+      }
+
+      const chkInstant = document.getElementById('chk-instant-feedback');
+      if (chkInstant) {
+        chkInstant.onchange = function() {
+          appState.instantFeedback = this.checked;
+          if (this.checked) appState.examGraded = false;
+          renderQuestions();
+          renderSummaryAndRhythm();
+          saveAppState();
+        };
+      }
+
+      const chkShuffle = document.getElementById('chk-shuffle-questions');
+      if (chkShuffle) {
+        chkShuffle.onchange = function() {
+          appState.shuffleQuestions = this.checked;
+          buildDisplayOrder();
+          renderQuestions();
+          renderSummaryAndRhythm();
+          saveAppState();
+        };
+      }
+
+      const btnZoomIn = document.getElementById('btn-zoom-in');
+      if (btnZoomIn) {
+        btnZoomIn.onclick = function() {
+          appState.docZoom = Math.min(150, appState.docZoom + 15);
+          renderDocZoom();
+          saveAppState();
+        };
+      }
+
+      const btnZoomOut = document.getElementById('btn-zoom-out');
+      if (btnZoomOut) {
+        btnZoomOut.onclick = function() {
+          appState.docZoom = Math.max(85, appState.docZoom - 15);
+          renderDocZoom();
+          saveAppState();
+        };
+      }
+
+      const btnExpand = document.getElementById('btn-expand-doc');
+      if (btnExpand) btnExpand.onclick = function() { openExpandedModal(); };
+
+      const btnCloseModal = document.getElementById('btn-close-modal');
+      if (btnCloseModal) btnCloseModal.onclick = function() { closeExpandedModal(); };
+
+      const btnModalIn = document.getElementById('btn-modal-zoom-in');
+      if (btnModalIn) {
+        btnModalIn.onclick = function() {
+          appState.modalZoom = Math.min(170, appState.modalZoom + 15);
+          renderModalZoom();
+          saveAppState();
+        };
+      }
+
+      const btnModalOut = document.getElementById('btn-modal-zoom-out');
+      if (btnModalOut) {
+        btnModalOut.onclick = function() {
+          appState.modalZoom = Math.max(100, appState.modalZoom - 15);
+          renderModalZoom();
+          saveAppState();
+        };
+      }
+
+      const btnCheckMatch = document.getElementById('btn-check-match');
+      if (btnCheckMatch) {
+        btnCheckMatch.onclick = function() {
+          appState.matchChecked = true;
+          renderMatches();
+          saveAppState();
+        };
+      }
+
+      const btnGradeAll = document.getElementById('btn-grade-all');
+      if (btnGradeAll) {
+        btnGradeAll.onclick = function() {
+          appState.examGraded = true;
+          const msg = document.getElementById('quiz-footer-msg');
+          if (msg) msg.textContent = `Qüestionari corregit.`;
+          renderQuestions();
+          renderSummaryAndRhythm();
+          saveAppState();
+        };
+      }
+
+      const btnReset = document.getElementById('btn-reset-answers');
+      if (btnReset) btnReset.onclick = function() { resetStudentAnswers(this); };
+
+      const btnExport = document.getElementById('btn-export-csv');
+      if (btnExport) btnExport.onclick = function() { exportResultsCsv(); };
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          const modal = document.getElementById('doc-modal');
+          if (modal && !modal.hidden) closeExpandedModal();
+        }
+      });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+            if (!appState.matches) appState.matches = { A: '', B: '', C: '', D: '', E: '' };
+            if (!appState.answers) appState.answers = {};
+          }
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+
+      const parsed = parseSyntax(appState.questionsSyntax || DEFAULT_QUESTIONS_SYNTAX);
+      parsedQuestions = parsed.items.length > 0 ? parsed.items : parseSyntax(DEFAULT_QUESTIONS_SYNTAX).items;
+      buildDisplayOrder();
+
+      const textarea = document.getElementById('teacher-syntax-input');
+      if (textarea) textarea.value = appState.questionsSyntax || DEFAULT_QUESTIONS_SYNTAX;
+
+      const chkBadges = document.getElementById('chk-show-badges');
+      if (chkBadges) chkBadges.checked = !!appState.showBadges;
+
+      const chkInstant = document.getElementById('chk-instant-feedback');
+      if (chkInstant) chkInstant.checked = !!appState.instantFeedback;
+
+      const chkShuffle = document.getElementById('chk-shuffle-questions');
+      if (chkShuffle) chkShuffle.checked = !!appState.shuffleQuestions;
+
+      document.querySelectorAll('.filter-pills .pill').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.filter === (appState.filter || 'all'));
+      });
+
+      wireControls();
+      updateSyntaxReadout();
+      renderDocZoom();
+      renderMatches();
+      renderQuestions();
+      renderSummaryAndRhythm();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

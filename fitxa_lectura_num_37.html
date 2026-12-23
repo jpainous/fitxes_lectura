@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Fitxa de lectura núm. 37 — Llista oficial de premis i bitllet de loteria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --input-border: #b8b3a6;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fdeceb;
+
+      /* Semantic */
+      --positive: #1f6b48;
+      --positive-bg: #eaf5ef;
+      --warning: #8f5600;
+      --warning-bg: #fdf4e3;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Document facsimile palette */
+      --doc-paper: #fdfcf8;
+      --doc-ink: #1b1b1d;
+      --doc-muted: #525258;
+      --doc-rule: #333338;
+      --doc-grid: #c9c4b8;
+      --doc-zebra: #f5f3ec;
+      --doc-highlight: #fef08a;
+      --doc-col-tint: #eef5f7;
+      --doc-ticket-bg: #e7eee8;
+      --doc-ticket-border: #2f5266;
+      --doc-ticket-seal: #992222;
+      --doc-ticket-gold: #8a6418;
+      --doc-modal-backdrop: rgba(23, 24, 26, 0.78);
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape & effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1380px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing dossier header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 68ch;
+      line-height: 1.45;
+    }
+
+    /* Summary KPI strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .figure-sub {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Progress meter */
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Main workspace grid: Document left, Questions right */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .workspace.expanded-doc {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Section headers */
+    .section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: var(--heading-tracking);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--input-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--tertiary-soft);
+      border-color: var(--tertiary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+    .btn-icon {
+      width: 44px;
+      padding: 0;
+    }
+
+    /* Document Viewer Card */
+    .doc-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      min-width: 3.4rem;
+      text-align: center;
+      color: var(--on-surface);
+    }
+    .doc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .col-guide-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+    }
+    .col-guide-label {
+      font-family: var(--font-label);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      margin-right: var(--space-xs);
+    }
+    .col-pill {
+      min-width: 36px;
+      min-height: 36px;
+      padding: 0 0.5rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+    .col-pill:hover {
+      background: var(--surface-container);
+    }
+    .col-pill.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .doc-viewport {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      overflow: auto;
+      max-height: 740px;
+      padding: var(--space-md);
+    }
+    .workspace.expanded-doc .doc-viewport {
+      max-height: none;
+    }
+
+    .doc-scale-wrapper {
+      transform-origin: top left;
+      width: max-content;
+      min-width: 100%;
+    }
+
+    /* Authentic Lottery Document Facsimile */
+    .official-sheet {
+      background: var(--doc-paper);
+      color: var(--doc-ink);
+      border: 1.5px solid var(--doc-rule);
+      padding: var(--space-md);
+      width: 980px;
+      font-family: var(--font-body);
+      box-shadow: none;
+    }
+    .sheet-top-grid {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: stretch;
+      margin-bottom: var(--space-md);
+    }
+
+    /* Lottery Ticket Facsimile */
+    .lottery-ticket {
+      background: var(--doc-ticket-bg);
+      border: 2px solid var(--doc-ticket-border);
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.4rem;
+      position: relative;
+    }
+    .ticket-inner-frame {
+      border: 1px dashed var(--doc-ticket-border);
+      padding: 0.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      background: var(--doc-paper);
+    }
+    .ticket-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1.5px solid var(--doc-ticket-border);
+      padding-bottom: 0.35rem;
+      gap: 0.5rem;
+    }
+    .ticket-brand {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      color: var(--doc-ticket-border);
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+    .ticket-draw-badge {
+      text-align: right;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--doc-ink);
+      line-height: 1.25;
+    }
+    .ticket-body {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+      align-items: center;
+      padding-block: 0.25rem;
+    }
+    .ticket-number-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .ticket-micro {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--doc-muted);
+      text-transform: uppercase;
+    }
+    .ticket-digits {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.75rem;
+      letter-spacing: 0.1em;
+      color: var(--doc-ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .ticket-price-seal {
+      border: 2px solid var(--doc-ticket-seal);
+      color: var(--doc-ticket-seal);
+      padding: 0.3rem 0.45rem;
+      text-align: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    .ticket-price-num {
+      font-size: 1.25rem;
+      display: block;
+    }
+    .ticket-price-unit {
+      font-size: 0.625rem;
+      text-transform: uppercase;
+    }
+    .ticket-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--doc-ink);
+      border-top: 1px solid var(--doc-grid);
+      padding-top: 0.3rem;
+    }
+    .ticket-barcode {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      padding-top: 0.25rem;
+      border-top: 1px solid var(--doc-grid);
+    }
+    .barcode-bars {
+      width: 100%;
+      height: 20px;
+      display: block;
+    }
+    .barcode-code {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      letter-spacing: 0.06em;
+      color: var(--doc-ink);
+    }
+
+    /* Official Header Block */
+    .official-header {
+      border: 1px solid var(--doc-rule);
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--doc-paper);
+    }
+    .official-kicker {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--doc-ticket-border);
+    }
+    .official-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.15;
+      margin: 0.2rem 0;
+      color: var(--doc-ink);
+      text-transform: uppercase;
+    }
+    .official-sub {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--doc-ink);
+      margin: 0.2rem 0;
+    }
+    .official-deadline {
+      margin-top: 0.45rem;
+      padding: 0.4rem 0.6rem;
+      background: var(--doc-zebra);
+      border-left: 3px solid var(--doc-ticket-seal);
+      font-size: 0.8125rem;
+      color: var(--doc-ink);
+    }
+    .official-desc {
+      margin: 0.45rem 0 0 0;
+      font-size: 0.8rem;
+      color: var(--doc-muted);
+      font-style: italic;
+    }
+
+    /* 10-column Official Prize Table */
+    .prize-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      border: 1.5px solid var(--doc-rule);
+    }
+    .prize-table th,
+    .prize-table td {
+      border-right: 1px solid var(--doc-grid);
+      border-bottom: 1px solid var(--doc-grid);
+      padding: 0.16rem 0.26rem;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .prize-table thead th {
+      background: var(--doc-zebra);
+      color: var(--doc-ink);
+      font-weight: 600;
+      text-align: center;
+      border-bottom: 1.5px solid var(--doc-rule);
+    }
+    .prize-table .col-digit-header {
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--surface-container);
+      border-right: 1.5px solid var(--doc-rule);
+    }
+    .prize-table .sub-hdr-num {
+      font-size: 0.65rem;
+      text-align: center;
+      color: var(--doc-muted);
+    }
+    .prize-table .sub-hdr-amt {
+      font-size: 0.65rem;
+      text-align: right;
+      color: var(--doc-muted);
+      border-right: 1.5px solid var(--doc-rule);
+    }
+    .prize-table td.num-cell {
+      text-align: center;
+      color: var(--doc-ink);
+      font-weight: 500;
+    }
+    .prize-table td.amt-cell {
+      text-align: right;
+      color: var(--doc-muted);
+      border-right: 1.5px solid var(--doc-rule);
+    }
+    .prize-table tr.block-sep td {
+      background: var(--doc-zebra);
+      height: 6px;
+      padding: 0;
+      border-bottom: 1px solid var(--doc-rule);
+    }
+    .prize-table td.major-prize {
+      font-weight: 700;
+      color: var(--doc-ink);
+      background: var(--doc-highlight);
+    }
+    .prize-table td.near-prize {
+      font-weight: 700;
+      color: var(--doc-ticket-seal);
+    }
+    .prize-table td.special-prize {
+      font-weight: 600;
+      color: var(--doc-ticket-border);
+    }
+    .prize-table td.col-active,
+    .prize-table th.col-active {
+      background: var(--doc-col-tint);
+    }
+
+    .sheet-footer {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--doc-rule);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--doc-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Questions Column */
+    .questions-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-tab {
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .filter-tab:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .filter-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .student-meta-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      flex: 1 1 220px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .text-input,
+    .textarea-input {
+      width: 100%;
+      padding: 0.625rem 0.75rem;
+      border: 1px solid var(--input-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
+    .text-input:focus,
+    .textarea-input:focus {
+      border-color: var(--secondary);
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .question-card.state-correct {
+      border-left: 4px solid var(--positive);
+    }
+    .question-card.state-partial {
+      border-left: 4px solid var(--warning);
+    }
+    .question-card.state-wrong {
+      border-left: 4px solid var(--error);
+    }
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .q-index-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .type-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .type-badge.type-L {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .type-badge.type-I {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .q-status-pill {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .q-status-pill.correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .q-status-pill.partial {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .q-status-pill.wrong {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .q-prompt {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.45;
+    }
+    .q-answer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .q-input-wrap {
+      flex: 1 1 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .q-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .q-feedback {
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+    .q-feedback.correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .q-feedback.partial {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .q-feedback.wrong {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .q-model-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: 0.55rem 0.75rem;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .worksheet-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .inline-status {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 1.25rem;
+    }
+
+    /* Hidden Teacher Config Panel */
+    .teacher-footer-bar {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--section-rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .source-credit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .teacher-toggle-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.8rem;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .teacher-toggle-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .teacher-panel {
+      background: var(--surface-container);
+      border: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .teacher-panel[hidden] {
+      display: none;
+    }
+    .teacher-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .switch-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 48px;
+      cursor: pointer;
+    }
+    .switch-card input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .syntax-help {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.875rem;
+    }
+    .syntax-help code {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      background: var(--surface-container);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+    }
+    .teacher-textarea {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      min-height: 280px;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .teacher-bar-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .syntax-stats {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Fullscreen Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--doc-modal-backdrop);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-md);
+      gap: var(--space-sm);
+    }
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+    .modal-bar {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .modal-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .modal-body {
+      flex: 1 1 auto;
+      overflow: auto;
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: left;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .doc-viewport {
+        max-height: 560px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .modal-backdrop {
+        padding: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Dossier Header (no school header) -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Fitxa de lectura núm. 37</span>
+          <span class="dossier-meta">Comprensió lectora · Sorteig del 6 de gener de 2008</span>
+        </div>
+        <span class="dossier-meta" id="header-mode-label">10 localització directa · 4 inferència indirecta</span>
+      </div>
+      <h1 class="title">Llista oficial de premis i bitllet de loteria</h1>
+      <p class="standfirst">
+        Examina el bitllet i la llista acumulada oficial de premis de la Lotería Nacional. Pots ampliar el document o obrir-lo a pantalla completa per llegir totes les xifres amb claredat abans de respondre les preguntes.
+      </p>
+    </header>
+
+    <!-- Progress KPI Strip -->
+    <section aria-label="Resum del progrés">
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="figure-label">Preguntes contestades</span>
+          <span class="figure-value" id="kpi-answered">0 / 14</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="kpi-progress-bar"></div>
+          </div>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Encerts comprovats</span>
+          <span class="figure-value" id="kpi-correct">0 / 14</span>
+          <span class="figure-sub" id="kpi-accuracy-text">Sense comprovacions encara</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Localització directa</span>
+          <span class="figure-value" id="kpi-local-count">0 / 10</span>
+          <span class="figure-sub">Dades literals al document</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Inferència indirecta</span>
+          <span class="figure-value" id="kpi-inf-count">0 / 4</span>
+          <span class="figure-sub">Raonament i deducció</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Workspace -->
+    <main class="workspace" id="main-workspace">
+      <!-- Left: Expandable Original Document -->
+      <section class="doc-panel" aria-labelledby="doc-section-title">
+        <div class="section-bar">
+          <div class="section-title-group">
+            <h2 class="section-heading" id="doc-section-title">Document original</h2>
+          </div>
+          <span class="dossier-meta">Text font en castellà</span>
+        </div>
+
+        <div class="doc-toolbar" role="toolbar" aria-label="Controls d'ampliació del document">
+          <div class="zoom-controls">
+            <button type="button" class="btn btn-sm btn-icon" onclick="adjustZoom(-15)" aria-label="Reduir el zoom del document">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+            <span class="zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="btn btn-sm btn-icon" onclick="adjustZoom(15)" aria-label="Augmentar el zoom del document">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+            <button type="button" class="btn btn-sm" onclick="setZoom(100)">Restablir</button>
+          </div>
+
+          <div class="doc-actions">
+            <button type="button" class="btn btn-sm" id="btn-inline-expand" onclick="toggleInlineExpand()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              <span>Ampliar amplada</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="openDocModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+              <span>Pantalla completa</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="col-guide-bar" aria-label="Guia visual de columnes per xifra final">
+          <span class="col-guide-label">Guia de columna (xifra final):</span>
+          <button type="button" class="col-pill" data-col="0" onclick="toggleHighlightCol(0)">0</button>
+          <button type="button" class="col-pill" data-col="1" onclick="toggleHighlightCol(1)">1</button>
+          <button type="button" class="col-pill" data-col="2" onclick="toggleHighlightCol(2)">2</button>
+          <button type="button" class="col-pill" data-col="3" onclick="toggleHighlightCol(3)">3</button>
+          <button type="button" class="col-pill" data-col="4" onclick="toggleHighlightCol(4)">4</button>
+          <button type="button" class="col-pill" data-col="5" onclick="toggleHighlightCol(5)">5</button>
+          <button type="button" class="col-pill" data-col="6" onclick="toggleHighlightCol(6)">6</button>
+          <button type="button" class="col-pill" data-col="7" onclick="toggleHighlightCol(7)">7</button>
+          <button type="button" class="col-pill" data-col="8" onclick="toggleHighlightCol(8)">8</button>
+          <button type="button" class="col-pill" data-col="9" onclick="toggleHighlightCol(9)">9</button>
+        </div>
+
+        <div class="doc-viewport" id="doc-viewport">
+          <div class="doc-scale-wrapper" id="doc-scale-wrapper">
+            <!-- Rendered by JS from single document data source -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Interactive Questions -->
+      <section class="questions-panel" aria-labelledby="questions-section-title">
+        <div class="section-bar">
+          <div class="section-title-group">
+            <h2 class="section-heading" id="questions-section-title">Observo i contesto</h2>
+          </div>
+          <span class="dossier-meta" id="visible-count-meta">14 qüestions</span>
+        </div>
+
+        <div class="student-meta-box" id="student-name-box">
+          <div class="field-group">
+            <label class="field-label" for="student-name-input">Nom i cognoms de l'alumne/a (opcional)</label>
+            <input type="text" id="student-name-input" class="text-input" placeholder="Escriu el teu nom per desar-lo a l'exportació" oninput="updateStudentName(this.value)">
+          </div>
+          <button type="button" class="btn btn-sm" onclick="exportStudentCsv()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Exportar CSV</span>
+          </button>
+        </div>
+
+        <div class="filter-row" id="filter-row">
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar preguntes per tipus">
+            <button type="button" class="filter-tab active" data-filter="all" onclick="setQuestionFilter('all')" role="tab" aria-selected="true">Totes (<span id="count-all">14</span>)</button>
+            <button type="button" class="filter-tab" data-filter="L" onclick="setQuestionFilter('L')" role="tab" aria-selected="false">Localització directa (<span id="count-L">10</span>)</button>
+            <button type="button" class="filter-tab" data-filter="I" onclick="setQuestionFilter('I')" role="tab" aria-selected="false">Inferència indirecta (<span id="count-I">4</span>)</button>
+          </div>
+        </div>
+
+        <div class="questions-list" id="questions-list">
+          <!-- Questions rendered by JS -->
+        </div>
+
+        <div class="worksheet-actions">
+          <div class="q-btn-group">
+            <button type="button" class="btn btn-primary" id="btn-check-all" onclick="checkAllQuestions()">Comprovar totes les respostes</button>
+            <button type="button" class="btn" onclick="resetStudentAnswers(this)">Reiniciar respostes</button>
+          </div>
+          <span class="inline-status" id="worksheet-status" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer with discreet Teacher Config trigger -->
+    <footer class="teacher-footer-bar">
+      <span class="source-credit">
+        Contingut basat en la Fitxa núm. 37 · Lotería Nacional (Sorteig del 6 de gener de 2008). Les dades s'emmagatzemen en la sessió de l'aplicació.
+      </span>
+      <button type="button" class="teacher-toggle-btn" id="teacher-toggle-btn" onclick="toggleTeacherPanel()" aria-expanded="false" aria-controls="teacher-panel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Configuració docent</span>
+      </button>
+    </footer>
+
+    <!-- Hidden Teacher Configuration Panel -->
+    <section class="teacher-panel" id="teacher-panel" hidden aria-labelledby="teacher-panel-title">
+      <div class="section-bar">
+        <div class="section-title-group">
+          <span class="dossier-pill">Espai docent</span>
+          <h2 class="section-heading" id="teacher-panel-title">Configuració de la fitxa i sintaxi [L] / [I]</h2>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="toggleTeacherPanel()">Tancar panell</button>
+      </div>
+
+      <div class="teacher-options-grid">
+        <label class="switch-card">
+          <span>Mostrar etiquetes [L] i [I] a l'alumnat</span>
+          <input type="checkbox" id="cfg-show-tags" onchange="updateTeacherOption('showTypeTags', this.checked)">
+        </label>
+        <label class="switch-card">
+          <span>Permetre autocorrecció i resposta model</span>
+          <input type="checkbox" id="cfg-allow-check" onchange="updateTeacherOption('allowCheckAndModel', this.checked)">
+        </label>
+        <label class="switch-card">
+          <span>Barrejar l'ordre de les preguntes</span>
+          <input type="checkbox" id="cfg-shuffle" onchange="updateTeacherOption('shuffleQuestions', this.checked)">
+        </label>
+        <label class="switch-card">
+          <span>Mostrar camp de nom i exportació CSV</span>
+          <input type="checkbox" id="cfg-show-name" onchange="updateTeacherOption('showNameInput', this.checked)">
+        </label>
+      </div>
+
+      <div class="syntax-help">
+        <strong>Sintaxi d'edició [L] / [I]:</strong> escriu una pregunta per línia amb l'etiqueta <code>[L]</code> (localització directa) o <code>[I]</code> (inferència indirecta).
+        Separa les parts amb <code>|</code>: <code>[L] Enunciat | condició1; opcióA / opcióB | Resposta model</code>.
+        El punt i coma (<code>;</code>) exigeix que apareguin tots els elements; la barra inclinada (<code>/</code>) accepta alternatives equivalents.
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="teacher-syntax-editor">Banc de preguntes en sintaxi [L] / [I]</label>
+        <textarea id="teacher-syntax-editor" class="textarea-input teacher-textarea" oninput="updateSyntaxPreview()"></textarea>
+      </div>
+
+      <div class="teacher-bar-bottom">
+        <span class="syntax-stats" id="syntax-stats">Detectades: 10 [L] · 4 [I] · Total: 14</span>
+        <div class="q-btn-group">
+          <button type="button" class="btn btn-primary" onclick="applyTeacherSyntax()">Aplicar canvis</button>
+          <button type="button" class="btn" onclick="restoreDefaultSyntax(this)">Restaurar originals</button>
+        </div>
+      </div>
+      <div class="inline-status" id="teacher-status" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <!-- Fullscreen Document Lightbox Modal -->
+  <div class="modal-backdrop" id="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-doc-title">
+    <div class="modal-bar">
+      <h2 class="modal-title" id="modal-doc-title">Vista ampliada del document original (Fitxa núm. 37)</h2>
+      <div class="zoom-controls">
+        <button type="button" class="btn btn-sm btn-icon" onclick="adjustModalZoom(-20)" aria-label="Reduir el zoom a pantalla completa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+        <span class="zoom-readout" id="modal-zoom-readout">135%</span>
+        <button type="button" class="btn btn-sm btn-icon" onclick="adjustModalZoom(20)" aria-label="Augmentar el zoom a pantalla completa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="closeDocModal()">Tancar</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modal-doc-body">
+      <div class="doc-scale-wrapper" id="modal-scale-wrapper"></div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DEFAULT_TEACHER_SYNTAX = [
+      `[L] Quin dia es va celebrar el sorteig del qual tens al davant la llista oficial de premis? | 6; gener / enero; 2008 | El 6 de gener de 2008 (sorteig núm. 2).`,
+      `[L] Fins a quin dia es podran cobrar els premis d'aquest sorteig? | 7; abril; 2008 | Fins al 7 d'abril de 2008, inclusivament.`,
+      `[L] Quin número s'ha emportat el primer premi de 2.000.000 €? | 87657 / 87.657 | El número 87657.`,
+      `[L] Quina quantitat de diners ha rebut el segon premi (número 71098)? | 1000200 / 1.000.200 | 1.000.200 € (un milió dos-cents euros per bitllet).`,
+      `[L] Amb quin número juguem si tenim el bitllet de loteria que apareix a la imatge? | 44553 / 44.553 | Amb el número 44553 (sèrie 38a).`,
+      `[L] Quin és el preu en euros imprès en aquest bitllet de loteria? | 20 | 20 € (vint euros).`,
+      `[L] De quantes sèries consta aquest sorteig i quants bitllets té cada sèrie? | 55 / cinquanta-cinc; 100000 / 100.000 / cent mil | Consta de 55 sèries de 100.000 bitllets cadascuna.`,
+      `[L] Quants euros per bitllet corresponen al número 71057 i quants al número 87656? | 2200 / 2.200; 13600 / 13.600 | Al 71057 li corresponen 2.200 € i al 87656 li corresponen 13.600 €.`,
+      `[L] Quin import en euros correspon al número 91917 a la columna del 7? | 14200 / 14.200 | 14.200 € per bitllet.`,
+      `[L] Quina entitat d'estalvis figura al peu de la llista oficial i a quin carrer de Còrdova té la seu? | caja de ahorros / monte de piedad / cajasur; tejares / 18-24 | Caja de Ahorros y Monte de Piedad de Córdoba (CajaSur), a Ronda de los Tejares, 18-24 (Còrdova).`,
+      `[I] Si posseïm el bitllet 44553 de la fitxa, haurem obtingut algun premi? Explica com ho has deduït observant la llista. | no; 44553 / columna / acabats en 3 / apareix / surt / llista / reintegrament | No, perquè el 44553 no figura a la columna dels números acabats en 3 (només hi ha les centenes del 71000 i 87600, el 73593 i el 73973) i el 3 tampoc no té reintegrament.`,
+      `[I] Comparant els premis base de les columnes del 0 al 9 als blocs del 71000 i del 87600, quines tres xifres finals dedueixes que tenen un reintegrament extra de 200 €? | 2; 7; 8 | Les xifres finals 2, 7 i 8: en totes dues centenes cobren 1.200 € de base en lloc de 1.000 € (200 € més), igual que el segon premi (71098) que suma 200 € fins a 1.000.200 €.`,
+      `[I] Tenint en compte que el sorteig va ser el 6 de gener de 2008 i el termini acaba el 7 d'abril de 2008, quants mesos complets (o dies totals) tenen els guanyadors per cobrar el premi? | 3 mesos / tres mesos / 92 dies / 91 dies / 90 dies | Tenen 3 mesos i 1 dia (92 dies naturals en total, ja que el 2008 va ser any de traspàs amb 29 dies al febrer).`,
+      `[I] Per què els números 87656 i 87658 reben premis tan alts (13.600 € i 13.800 €) respecte a la resta de la seva fila, i per què el 87658 cobra 200 € més que el 87656? | aproximac / anterior / posterior / primer premi / veins / costat; reintegrament / acaba en 8 / xifra 8 / 200 | Perquè són les aproximacions (anterior i posterior) al primer premi (87657), acumulades amb la centena; el 87658 cobra 200 € més perquè acaba en 8, xifra premiada amb reintegrament.`
+    ].join('\n');
+
+    const DEFAULT_STATE = {
+      answers: {},
+      checked: {},
+      revealedModels: {},
+      studentName: ``,
+      docZoom: 100,
+      modalZoom: 135,
+      inlineExpanded: false,
+      highlightCol: null,
+      activeFilter: `all`,
+      teacherConfig: {
+        showTypeTags: true,
+        allowCheckAndModel: true,
+        shuffleQuestions: false,
+        showNameInput: true,
+        rawSyntax: DEFAULT_TEACHER_SYNTAX
+      }
+    };
+
+    let appState = cloneDeep(DEFAULT_STATE);
+    let parsedQuestions = [];
+
+    function cloneDeep(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function normalizeText(str) {
+      return String(str || ``)
+        .toLowerCase()
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``)
+        .replace(/[€$]/g, ` `)
+        .replace(/\s+/g, ` `)
+        .trim();
+    }
+
+    function normalizeDigitsAware(str) {
+      const base = normalizeText(str);
+      // Also create a version where dots/spaces inside numbers like 1.000.200 become 1000200
+      const compactNums = base.replace(/(\d)[.\s](?=\d{3}\b)/g, `$1`);
+      return { base, compactNums };
+    }
+
+    /* Official Prize Table Data Builder (100% faithful to Ficha 37) */
+    function getPrizeForNumber(numStr) {
+      const lastDigit = Number(numStr.slice(-1));
+      const base = (lastDigit === 2 || lastDigit === 7 || lastDigit === 8) ? `1.200` : `1.000`;
+      const specialMap = {
+        '71003': { amt: `1.400`, cls: `special-prize` },
+        '71008': { amt: `1.600`, cls: `special-prize` },
+        '71057': { amt: `2.200`, cls: `special-prize` },
+        '71059': { amt: `1.400`, cls: `special-prize` },
+        '71072': { amt: `1.600`, cls: `special-prize` },
+        '71083': { amt: `1.400`, cls: `special-prize` },
+        '71097': { amt: `7.200`, cls: `near-prize` },
+        '71098': { amt: `1.000.200`, cls: `major-prize` },
+        '71099': { amt: `7.000`, cls: `near-prize` },
+        '87603': { amt: `2.400`, cls: `special-prize` },
+        '87608': { amt: `1.600`, cls: `special-prize` },
+        '87656': { amt: `13.600`, cls: `near-prize` },
+        '87657': { amt: `2.000.000`, cls: `major-prize` },
+        '87658': { amt: `13.800`, cls: `near-prize` },
+        '87659': { amt: `1.400`, cls: `special-prize` },
+        '87672': { amt: `1.600`, cls: `special-prize` },
+        '87683': { amt: `1.400`, cls: `special-prize` }
+      };
+      if (specialMap[numStr]) return specialMap[numStr];
+      return { amt: base, cls: `` };
+    }
+
+    function buildOfficialDocumentHtml() {
+      const topRows = [
+        { 8: { num: `28318`, amt: `14.200`, cls: `special-prize` } },
+        { 8: { num: `47798`, amt: `14.200`, cls: `special-prize` } },
+        { 8: { num: `50028`, amt: `14.200`, cls: `special-prize` } },
+        { 0: { num: `01030`, amt: `14.000`, cls: `special-prize` }, 6: { num: `47156`, amt: `14.000`, cls: `special-prize` }, 8: { num: `50698`, amt: `14.200`, cls: `special-prize` } },
+        { 8: { num: `64958`, amt: `14.200`, cls: `special-prize` }, 9: { num: `21579`, amt: `14.000`, cls: `special-prize` } }
+      ];
+
+      const midRows = [
+        { 3: { num: `73593`, amt: `14.000`, cls: `special-prize` } },
+        { 3: { num: `73973`, amt: `14.000`, cls: `special-prize` } }
+      ];
+
+      const bottomRows = [
+        { 1: { num: `90611`, amt: `14.000`, cls: `special-prize` }, 7: { num: `91917`, amt: `14.200`, cls: `special-prize` } }
+      ];
+
+      function renderSparseRow(rowObj) {
+        let cells = ``;
+        for (let c = 0; c <= 9; c++) {
+          const activeCls = appState.highlightCol === c ? ` col-active` : ``;
+          if (rowObj[c]) {
+            const item = rowObj[c];
+            const extra = item.cls ? ` ${item.cls}` : ``;
+            cells += `<td class="num-cell${extra}${activeCls}" data-col="${c}">${item.num}</td>`;
+            cells += `<td class="amt-cell${extra}${activeCls}" data-col="${c}">${item.amt}</td>`;
+          } else {
+            cells += `<td class="num-cell${activeCls}" data-col="${c}"></td>`;
+            cells += `<td class="amt-cell${activeCls}" data-col="${c}"></td>`;
+          }
+        }
+        return `<tr>${cells}</tr>`;
+      }
+
+      function renderCentenaRows(prefix) {
+        let html = ``;
+        for (let tens = 0; tens < 10; tens++) {
+          let cells = ``;
+          for (let unit = 0; unit <= 9; unit++) {
+            const numStr = `${prefix}${tens}${unit}`;
+            const prize = getPrizeForNumber(numStr);
+            const activeCls = appState.highlightCol === unit ? ` col-active` : ``;
+            const extra = prize.cls ? ` ${prize.cls}` : ``;
+            cells += `<td class="num-cell${extra}${activeCls}" data-col="${unit}">${numStr}</td>`;
+            cells += `<td class="amt-cell${extra}${activeCls}" data-col="${unit}">${prize.amt}</td>`;
+          }
+          html += `<tr>${cells}</tr>`;
+        }
+        return html;
+      }
+
+      let colHeadersTop = ``;
+      let colHeadersSub = ``;
+      for (let c = 0; c <= 9; c++) {
+        const activeCls = appState.highlightCol === c ? ` col-active` : ``;
+        colHeadersTop += `<th colspan="2" class="col-digit-header${activeCls}" data-col="${c}">${c}</th>`;
+        colHeadersSub += `<th class="sub-hdr-num${activeCls}" data-col="${c}">Números</th><th class="sub-hdr-amt${activeCls}" data-col="${c}">Euros/Billete</th>`;
+      }
+
+      let rowsHtml = ``;
+      topRows.forEach((r) => { rowsHtml += renderSparseRow(r); });
+      rowsHtml += `<tr class="block-sep"><td colspan="20"></td></tr>`;
+      rowsHtml += renderCentenaRows(`710`);
+      rowsHtml += `<tr class="block-sep"><td colspan="20"></td></tr>`;
+      midRows.forEach((r) => { rowsHtml += renderSparseRow(r); });
+      rowsHtml += `<tr class="block-sep"><td colspan="20"></td></tr>`;
+      rowsHtml += renderCentenaRows(`876`);
+      rowsHtml += `<tr class="block-sep"><td colspan="20"></td></tr>`;
+      bottomRows.forEach((r) => { rowsHtml += renderSparseRow(r); });
+
+      return `
+        <article class="official-sheet" aria-label="Facsímil del bitllet i la llista oficial de premis">
+          <div class="sheet-top-grid">
+            <div class="lottery-ticket" aria-label="Bitllet de Loteria Nacional">
+              <div class="ticket-inner-frame">
+                <div class="ticket-head">
+                  <div class="ticket-brand">LOTERÍA<br>NACIONAL</div>
+                  <div class="ticket-draw-badge">
+                    <strong>SORTEO 2 / 08</strong><br>
+                    6 de enero de 2008
+                  </div>
+                </div>
+                <div class="ticket-body">
+                  <div class="ticket-number-box">
+                    <span class="ticket-micro">Número</span>
+                    <span class="ticket-digits">44553</span>
+                  </div>
+                  <div class="ticket-price-seal">
+                    <span class="ticket-price-num">20 €</span>
+                    <span class="ticket-price-unit">Precio</span>
+                  </div>
+                </div>
+                <div class="ticket-meta-row">
+                  <span>Serie: <strong>38ª</strong></span>
+                  <span>Décima parte del billete</span>
+                </div>
+                <div class="ticket-barcode">
+                  <svg class="barcode-bars" viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true">
+                    <rect x="2" y="0" width="3" height="20" fill="currentColor"/>
+                    <rect x="8" y="0" width="1" height="20" fill="currentColor"/>
+                    <rect x="12" y="0" width="4" height="20" fill="currentColor"/>
+                    <rect x="19" y="0" width="2" height="20" fill="currentColor"/>
+                    <rect x="24" y="0" width="1" height="20" fill="currentColor"/>
+                    <rect x="28" y="0" width="5" height="20" fill="currentColor"/>
+                    <rect x="36" y="0" width="2" height="20" fill="currentColor"/>
+                    <rect x="42" y="0" width="3" height="20" fill="currentColor"/>
+                    <rect x="49" y="0" width="1" height="20" fill="currentColor"/>
+                    <rect x="54" y="0" width="4" height="20" fill="currentColor"/>
+                    <rect x="62" y="0" width="2" height="20" fill="currentColor"/>
+                    <rect x="68" y="0" width="3" height="20" fill="currentColor"/>
+                    <rect x="75" y="0" width="1" height="20" fill="currentColor"/>
+                    <rect x="80" y="0" width="5" height="20" fill="currentColor"/>
+                    <rect x="89" y="0" width="2" height="20" fill="currentColor"/>
+                    <rect x="95" y="0" width="3" height="20" fill="currentColor"/>
+                    <rect x="102" y="0" width="1" height="20" fill="currentColor"/>
+                    <rect x="107" y="0" width="4" height="20" fill="currentColor"/>
+                    <rect x="115" y="0" width="2" height="20" fill="currentColor"/>
+                    <rect x="121" y="0" width="3" height="20" fill="currentColor"/>
+                    <rect x="128" y="0" width="1" height="20" fill="currentColor"/>
+                    <rect x="133" y="0" width="5" height="20" fill="currentColor"/>
+                    <rect x="142" y="0" width="2" height="20" fill="currentColor"/>
+                    <rect x="148" y="0" width="3" height="20" fill="currentColor"/>
+                    <rect x="155" y="0" width="1" height="20" fill="currentColor"/>
+                    <rect x="160" y="0" width="4" height="20" fill="currentColor"/>
+                    <rect x="168" y="0" width="2" height="20" fill="currentColor"/>
+                    <rect x="174" y="0" width="3" height="20" fill="currentColor"/>
+                    <rect x="181" y="0" width="1" height="20" fill="currentColor"/>
+                    <rect x="186" y="0" width="5" height="20" fill="currentColor"/>
+                    <rect x="195" y="0" width="2" height="20" fill="currentColor"/>
+                    <rect x="201" y="0" width="3" height="20" fill="currentColor"/>
+                    <rect x="208" y="0" width="2" height="20" fill="currentColor"/>
+                    <rect x="214" y="0" width="4" height="20" fill="currentColor"/>
+                  </svg>
+                  <span class="barcode-code">510038&gt;0645795768</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="official-header">
+              <div>
+                <div class="official-kicker">LOTERÍA NACIONAL · LISTA OFICIAL</div>
+                <h3 class="official-title">SORTEO DEL DÍA 6 DE ENERO DE 2008</h3>
+                <p class="official-sub">Cincuenta y cinco series de 100.000 billetes cada una</p>
+              </div>
+              <div>
+                <div class="official-deadline">
+                  Estos premios podrán cobrarse hasta el día <strong>7 de abril de 2008, INCLUSIVE</strong>
+                </div>
+                <p class="official-desc">
+                  Lista acumulada de las cantidades que han correspondido a los números premiados, clasificados por su cifra final
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <table class="prize-table">
+            <thead>
+              <tr>${colHeadersTop}</tr>
+              <tr>${colHeadersSub}</tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+
+          <div class="sheet-footer">
+            <span>Caja de Ahorros y Monte de Piedad de Córdoba, Ronda de los Tejares, 18-24. CÓRDOBA.</span>
+            <span>R. M. de Córdoba, Tomo 569, Folio 1, Hoja CO-2.423, Inscr. 1ª. N.I.F.: G-14004485</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDocumentViews() {
+      const html = buildOfficialDocumentHtml();
+      const inlineWrapper = document.getElementById(`doc-scale-wrapper`);
+      const modalWrapper = document.getElementById(`modal-scale-wrapper`);
+      if (inlineWrapper) {
+        inlineWrapper.innerHTML = html;
+        applyZoomTransform(inlineWrapper, appState.docZoom);
+      }
+      if (modalWrapper) {
+        modalWrapper.innerHTML = html;
+        applyZoomTransform(modalWrapper, appState.modalZoom);
+      }
+
+      const zoomReadout = document.getElementById(`zoom-readout`);
+      if (zoomReadout) zoomReadout.textContent = `${appState.docZoom}%`;
+      const modalReadout = document.getElementById(`modal-zoom-readout`);
+      if (modalReadout) modalReadout.textContent = `${appState.modalZoom}%`;
+
+      document.querySelectorAll(`.col-pill`).forEach((btn) => {
+        const colNum = Number(btn.getAttribute(`data-col`));
+        btn.classList.toggle(`active`, appState.highlightCol === colNum);
+      });
+    }
+
+    function applyZoomTransform(wrapper, zoomPct) {
+      const scale = zoomPct / 100;
+      wrapper.style.transform = `scale(${scale})`;
+      const baseWidth = 980;
+      wrapper.style.width = `${Math.round(baseWidth * scale)}px`;
+      const sheet = wrapper.querySelector(`.official-sheet`);
+      if (sheet) {
+        wrapper.style.minHeight = `${Math.round(sheet.offsetHeight * scale)}px`;
+      }
+    }
+
+    function setZoom(pct) {
+      appState.docZoom = Math.max(60, Math.min(200, pct));
+      renderDocumentViews();
+      saveState();
+    }
+
+    function adjustZoom(delta) {
+      setZoom(appState.docZoom + delta);
+    }
+
+    function adjustModalZoom(delta) {
+      appState.modalZoom = Math.max(75, Math.min(220, appState.modalZoom + delta));
+      renderDocumentViews();
+      saveState();
+    }
+
+    function toggleInlineExpand() {
+      appState.inlineExpanded = !appState.inlineExpanded;
+      const ws = document.getElementById(`main-workspace`);
+      const btn = document.getElementById(`btn-inline-expand`);
+      if (ws) ws.classList.toggle(`expanded-doc`, appState.inlineExpanded);
+      if (btn) {
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = appState.inlineExpanded ? `Vista en dues columnes` : `Ampliar amplada`;
+      }
+      saveState();
+    }
+
+    function toggleHighlightCol(col) {
+      appState.highlightCol = appState.highlightCol === col ? null : col;
+      renderDocumentViews();
+      saveState();
+    }
+
+    function openDocModal() {
+      const modal = document.getElementById(`doc-modal`);
+      if (!modal) return;
+      modal.hidden = false;
+      renderDocumentViews();
+    }
+
+    function closeDocModal() {
+      const modal = document.getElementById(`doc-modal`);
+      if (modal) modal.hidden = true;
+    }
+
+    /* [L] / [I] Syntax Parser */
+    function parseTeacherSyntax(rawText) {
+      const lines = String(rawText || ``)
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l.length > 0 && !l.startsWith(`#`));
+
+      const items = [];
+      lines.forEach((line, idx) => {
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        const type = match ? match[1].toUpperCase() : `L`;
+        const content = match ? match[2] : line;
+        const parts = content.split(`|`).map((p) => p.trim());
+
+        const prompt = parts[0] || `Pregunta ${idx + 1}`;
+        let matchRule = ``;
+        let modelAnswer = ``;
+
+        if (parts.length >= 3) {
+          matchRule = parts[1];
+          modelAnswer = parts.slice(2).join(` | `);
+        } else if (parts.length === 2) {
+          modelAnswer = parts[1];
+          matchRule = parts[1];
+        }
+
+        items.push({
+          id: `q_${idx + 1}`,
+          num: idx + 1,
+          type,
+          prompt,
+          matchRule,
+          modelAnswer
+        });
+      });
+      return items;
+    }
+
+    function evaluateAnswer(question, userInput) {
+      const raw = String(userInput || ``).trim();
+      if (!raw) {
+        return { status: `empty`, message: `Escriu una resposta abans de comprovar.` };
+      }
+
+      if (!question.matchRule) {
+        return {
+          status: `correct`,
+          message: `Resposta registrada correctament.`
+        };
+      }
+
+      const { base, compactNums } = normalizeDigitsAware(raw);
+      const clauses = question.matchRule
+        .split(`;`)
+        .map((c) => c.trim())
+        .filter(Boolean);
+
+      if (clauses.length === 0) {
+        return { status: `correct`, message: `Resposta registrada.` };
+      }
+
+      let matchedCount = 0;
+      clauses.forEach((clause) => {
+        const alts = clause.split(`/`).map((a) => normalizeDigitsAware(a).compactNums).filter(Boolean);
+        const ok = alts.some((alt) => compactNums.includes(alt) || base.includes(alt));
+        if (ok) matchedCount++;
+      });
+
+      if (matchedCount === clauses.length) {
+        return {
+          status: `correct`,
+          message: `Molt bé! La teva resposta recull la informació clau del document.`
+        };
+      }
+      if (matchedCount > 0) {
+        return {
+          status: `partial`,
+          message: `Resposta incompleta (${matchedCount} de ${clauses.length} elements clau detectats). Revisa el document per completar-la.`
+        };
+      }
+      return {
+        status: `wrong`,
+        message: `Aquesta resposta no coincideix amb les dades del document. Torna a consultar la llista o el bitllet.`
+      };
+    }
+
+    function getOrderedQuestions() {
+      const list = parsedQuestions.slice();
+      if (appState.teacherConfig.shuffleQuestions) {
+        // Deterministic shuffle based on length + id so UI stays stable during typing
+        list.sort((a, b) => {
+          const ha = ((a.num * 37) % 19);
+          const hb = ((b.num * 37) % 19);
+          return ha - hb;
+        });
+      }
+      return list;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-list`);
+      if (!container) return;
+
+      const ordered = getOrderedQuestions();
+      const showTags = appState.teacherConfig.showTypeTags;
+      const allowCheck = appState.teacherConfig.allowCheckAndModel;
+
+      const filterRow = document.getElementById(`filter-row`);
+      if (filterRow) filterRow.hidden = !showTags;
+
+      const activeFilter = showTags ? appState.activeFilter : `all`;
+      const filtered = ordered.filter((q) => activeFilter === `all` || q.type === activeFilter);
+
+      const totalL = parsedQuestions.filter((q) => q.type === `L`).length;
+      const totalI = parsedQuestions.filter((q) => q.type === `I`).length;
+
+      const countAllEl = document.getElementById(`count-all`);
+      const countLEl = document.getElementById(`count-L`);
+      const countIEl = document.getElementById(`count-I`);
+      const visibleMetaEl = document.getElementById(`visible-count-meta`);
+      const headerModeEl = document.getElementById(`header-mode-label`);
+
+      if (countAllEl) countAllEl.textContent = String(parsedQuestions.length);
+      if (countLEl) countLEl.textContent = String(totalL);
+      if (countIEl) countIEl.textContent = String(totalI);
+      if (visibleMetaEl) visibleMetaEl.textContent = `${filtered.length} qüestions visibles`;
+      if (headerModeEl) headerModeEl.textContent = `${totalL} localització directa · ${totalI} inferència indirecta`;
+
+      const checkAllBtn = document.getElementById(`btn-check-all`);
+      if (checkAllBtn) checkAllBtn.hidden = !allowCheck;
+
+      const nameBox = document.getElementById(`student-name-box`);
+      if (nameBox) nameBox.hidden = !appState.teacherConfig.showNameInput;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <strong>No hi ha preguntes en aquesta categoria.</strong>
+            <p>Selecciona «Totes» al filtre o afegeix preguntes al panell docent.</p>
+          </div>
+        `;
+        updateKpis();
+        return;
+      }
+
+      container.innerHTML = filtered.map((q) => {
+        const idxLabel = String(q.num).padStart(2, `0`);
+        const val = appState.answers[q.id] || ``;
+        const checkObj = appState.checked[q.id] || null;
+        const modelShown = Boolean(appState.revealedModels[q.id]);
+
+        const cardStateCls = checkObj && allowCheck && checkObj.status !== `empty` ? ` state-${checkObj.status}` : ``;
+        const typeBadge = showTags
+          ? `<span class="type-badge type-${q.type}">${q.type === `L` ? `[L] Localització directa` : `[I] Inferència indirecta`}</span>`
+          : ``;
+
+        let statusPill = ``;
+        if (checkObj && allowCheck && checkObj.status !== `empty`) {
+          const pillText = checkObj.status === `correct` ? `Correcta` : (checkObj.status === `partial` ? `Incompleta` : `Revisa`);
+          statusPill = `<span class="q-status-pill ${checkObj.status}">${pillText}</span>`;
+        }
+
+        const feedbackHtml = (checkObj && allowCheck)
+          ? `<div class="q-feedback ${checkObj.status === `empty` ? `partial` : checkObj.status}">${escapeHtml(checkObj.message)}</div>`
+          : ``;
+
+        const modelHtml = (modelShown && allowCheck && q.modelAnswer)
+          ? `<div class="q-model-box"><strong>Resposta model:</strong> ${escapeHtml(q.modelAnswer)}</div>`
+          : ``;
+
+        const isLongQuestion = q.type === `I` || q.prompt.length > 95;
+        const inputControl = isLongQuestion
+          ? `<textarea id="input-${q.id}" class="textarea-input" rows="2" oninput="handleAnswerInput('${q.id}', this.value)">${escapeHtml(val)}</textarea>`
+          : `<input type="text" id="input-${q.id}" class="text-input" value="${escapeHtml(val)}" oninput="handleAnswerInput('${q.id}', this.value)">`;
+
+        const actionButtons = allowCheck
+          ? `
+            <div class="q-btn-group">
+              <button type="button" class="btn btn-sm btn-primary" onclick="checkSingleQuestion('${q.id}')">Comprovar</button>
+              <button type="button" class="btn btn-sm" onclick="toggleModelAnswer('${q.id}')">${modelShown ? `Amagar model` : `Veure model`}</button>
+            </div>
+          `
+          : ``;
+
+        return `
+          <article class="question-card${cardStateCls}" id="card-${q.id}">
+            <div class="q-header">
+              <div class="q-index-wrap">
+                <span class="index-num">${idxLabel}</span>
+                ${typeBadge}
+              </div>
+              ${statusPill}
+            </div>
+            <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+            <div class="q-answer-row">
+              <div class="q-input-wrap">
+                <label class="field-label" for="input-${q.id}">La teva resposta</label>
+                ${inputControl}
+              </div>
+              ${actionButtons}
+            </div>
+            ${feedbackHtml}
+            ${modelHtml}
+          </article>
+        `;
+      }).join(``);
+
+      document.querySelectorAll(`.filter-tab`).forEach((tab) => {
+        const isAct = tab.getAttribute(`data-filter`) === activeFilter;
+        tab.classList.toggle(`active`, isAct);
+        tab.setAttribute(`aria-selected`, isAct ? `true` : `false`);
+      });
+
+      updateKpis();
+    }
+
+    function updateKpis() {
+      const total = parsedQuestions.length;
+      const totalL = parsedQuestions.filter((q) => q.type === `L`).length;
+      const totalI = parsedQuestions.filter((q) => q.type === `I`).length;
+
+      let answered = 0;
+      let correct = 0;
+      let ansL = 0;
+      let ansI = 0;
+
+      parsedQuestions.forEach((q) => {
+        const val = String(appState.answers[q.id] || ``).trim();
+        if (val.length > 0) {
+          answered++;
+          if (q.type === `L`) ansL++;
+          else ansI++;
+        }
+        const chk = appState.checked[q.id];
+        if (chk && chk.status === `correct`) correct++;
+      });
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+      const kpiAns = document.getElementById(`kpi-answered`);
+      const kpiProg = document.getElementById(`kpi-progress-bar`);
+      const kpiCorr = document.getElementById(`kpi-correct`);
+      const kpiAcc = document.getElementById(`kpi-accuracy-text`);
+      const kpiL = document.getElementById(`kpi-local-count`);
+      const kpiI = document.getElementById(`kpi-inf-count`);
+
+      if (kpiAns) kpiAns.textContent = `${answered} / ${total}`;
+      if (kpiProg) kpiProg.style.width = `${pct}%`;
+      if (kpiCorr) kpiCorr.textContent = appState.teacherConfig.allowCheckAndModel ? `${correct} / ${total}` : `—`;
+      if (kpiAcc) {
+        if (!appState.teacherConfig.allowCheckAndModel) {
+          kpiAcc.textContent = `Mode avaluació (sense autocorrecció)`;
+        } else {
+          const checkedTotal = parsedQuestions.filter((q) => appState.checked[q.id] && appState.checked[q.id].status !== `empty`).length;
+          kpiAcc.textContent = checkedTotal > 0 ? `${checkedTotal} comprovades (${Math.round((correct / checkedTotal) * 100)}% encert)` : `Sense comprovacions encara`;
+        }
+      }
+      if (kpiL) kpiL.textContent = `${ansL} / ${totalL}`;
+      if (kpiI) kpiI.textContent = `${ansI} / ${totalI}`;
+    }
+
+    function handleAnswerInput(qId, value) {
+      appState.answers[qId] = value;
+      // Clear stale feedback badge while editing without destroying DOM focus
+      if (appState.checked[qId]) {
+        delete appState.checked[qId];
+      }
+      updateKpis();
+      saveState();
+    }
+
+    function checkSingleQuestion(qId) {
+      const q = parsedQuestions.find((item) => item.id === qId);
+      if (!q) return;
+      const inputEl = document.getElementById(`input-${qId}`);
+      const val = inputEl ? inputEl.value : (appState.answers[qId] || ``);
+      appState.answers[qId] = val;
+      appState.checked[qId] = evaluateAnswer(q, val);
+      renderQuestions();
+      saveState();
+    }
+
+    function toggleModelAnswer(qId) {
+      appState.revealedModels[qId] = !appState.revealedModels[qId];
+      renderQuestions();
+      saveState();
+    }
+
+    function checkAllQuestions() {
+      let emptyCount = 0;
+      parsedQuestions.forEach((q) => {
+        const val = appState.answers[q.id] || ``;
+        if (!String(val).trim()) emptyCount++;
+        appState.checked[q.id] = evaluateAnswer(q, val);
+      });
+      renderQuestions();
+      saveState();
+      const statusEl = document.getElementById(`worksheet-status`);
+      if (statusEl) {
+        statusEl.textContent = emptyCount > 0
+          ? `S'han comprovat totes les preguntes. Queden ${emptyCount} preguntes sense resposta.`
+          : `Totes les preguntes s'han comprovat correctament.`;
+      }
+    }
+
+    function resetStudentAnswers(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica un altre cop per confirmar`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reiniciar respostes`;
+      }
+      appState.answers = {};
+      appState.checked = {};
+      appState.revealedModels = {};
+      renderQuestions();
+      saveState();
+      const statusEl = document.getElementById(`worksheet-status`);
+      if (statusEl) statusEl.textContent = `S'han esborrat totes les respostes de la fitxa.`;
+    }
+
+    function setQuestionFilter(filter) {
+      appState.activeFilter = filter;
+      renderQuestions();
+      saveState();
+    }
+
+    function updateStudentName(val) {
+      appState.studentName = val;
+      saveState();
+    }
+
+    function exportStudentCsv() {
+      const lines = [
+        [`Alumne`, `Núm`, `Tipus`, `Pregunta`, `Resposta alumne`, `Estat`, `Resposta model`].join(`;`)
+      ];
+      parsedQuestions.forEach((q) => {
+        const ans = String(appState.answers[q.id] || ``).replace(/[\r\n;]+/g, ` `);
+        const chk = appState.checked[q.id] ? appState.checked[q.id].status : `sense_comprovar`;
+        const row = [
+          String(appState.studentName || `Anònim`).replace(/;/g, `,`),
+          q.num,
+          q.type,
+          String(q.prompt).replace(/;/g, `,`),
+          ans,
+          chk,
+          String(q.modelAnswer || ``).replace(/;/g, `,`)
+        ];
+        lines.push(row.join(`;`));
+      });
+      const csvContent = lines.join(`\n`);
+      const api = window.notebookAppApi;
+      if (api && typeof api.triggerFileDownload === `function`) {
+        api.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `fitxa37_loteria_respostes.csv`
+        });
+      } else {
+        const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `fitxa37_loteria_respostes.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+      const statusEl = document.getElementById(`worksheet-status`);
+      if (statusEl) statusEl.textContent = `S'ha exportat l'arxiu CSV amb les respostes.`;
+    }
+
+    /* Hidden Teacher Panel Controls */
+    function toggleTeacherPanel() {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`teacher-toggle-btn`);
+      if (!panel) return;
+      const willOpen = panel.hidden;
+      panel.hidden = !willOpen;
+      if (btn) btn.setAttribute(`aria-expanded`, willOpen ? `true` : `false`);
+      if (willOpen) {
+        syncTeacherInputsFromState();
+        panel.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function syncTeacherInputsFromState() {
+      const cfg = appState.teacherConfig;
+      const elTags = document.getElementById(`cfg-show-tags`);
+      const elCheck = document.getElementById(`cfg-allow-check`);
+      const elShuffle = document.getElementById(`cfg-shuffle`);
+      const elName = document.getElementById(`cfg-show-name`);
+      const elEditor = document.getElementById(`teacher-syntax-editor`);
+
+      if (elTags) elTags.checked = Boolean(cfg.showTypeTags);
+      if (elCheck) elCheck.checked = Boolean(cfg.allowCheckAndModel);
+      if (elShuffle) elShuffle.checked = Boolean(cfg.shuffleQuestions);
+      if (elName) elName.checked = Boolean(cfg.showNameInput);
+      if (elEditor) elEditor.value = cfg.rawSyntax || DEFAULT_TEACHER_SYNTAX;
+      updateSyntaxPreview();
+    }
+
+    function updateTeacherOption(key, value) {
+      appState.teacherConfig[key] = Boolean(value);
+      renderQuestions();
+      saveState();
+      const statusEl = document.getElementById(`teacher-status`);
+      if (statusEl) statusEl.textContent = `Configuració actualitzada.`;
+    }
+
+    function updateSyntaxPreview() {
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      const stats = document.getElementById(`syntax-stats`);
+      if (!editor || !stats) return;
+      const preview = parseTeacherSyntax(editor.value);
+      const countL = preview.filter((q) => q.type === `L`).length;
+      const countI = preview.filter((q) => q.type === `I`).length;
+      stats.textContent = `Detectades: ${countL} [L] · ${countI} [I] · Total: ${preview.length}`;
+    }
+
+    function applyTeacherSyntax() {
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      const statusEl = document.getElementById(`teacher-status`);
+      if (!editor) return;
+      const nextQuestions = parseTeacherSyntax(editor.value);
+      if (nextQuestions.length === 0) {
+        if (statusEl) statusEl.textContent = `Error: escriu almenys una pregunta vàlida amb [L] o [I].`;
+        return;
+      }
+      appState.teacherConfig.rawSyntax = editor.value;
+      parsedQuestions = nextQuestions;
+      appState.checked = {};
+      renderQuestions();
+      saveState();
+      if (statusEl) statusEl.textContent = `S'han aplicat ${nextQuestions.length} preguntes al qüestionari.`;
+    }
+
+    function restoreDefaultSyntax(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma restauració`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Restaurar originals`;
+      }
+      appState.teacherConfig.rawSyntax = DEFAULT_TEACHER_SYNTAX;
+      parsedQuestions = parseTeacherSyntax(DEFAULT_TEACHER_SYNTAX);
+      appState.checked = {};
+      syncTeacherInputsFromState();
+      renderQuestions();
+      saveState();
+      const statusEl = document.getElementById(`teacher-status`);
+      if (statusEl) statusEl.textContent = `S'han restaurat les 14 preguntes originals (10 [L] + 4 [I]).`;
+    }
+
+    /* State Persistence via notebookAppApi */
+    async function saveState() {
+      const api = window.notebookAppApi;
+      if (api && typeof api.setAppState === `function`) {
+        try {
+          await api.setAppState(appState);
+        } catch (err) {
+          // Ignore transient host errors cleanly
+        }
+      }
+    }
+
+    async function initApp() {
+      const api = window.notebookAppApi;
+      if (api && typeof api.getAppState === `function`) {
+        try {
+          const saved = await api.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...cloneDeep(DEFAULT_STATE),
+              ...saved,
+              teacherConfig: {
+                ...cloneDeep(DEFAULT_STATE.teacherConfig),
+                ...(saved.teacherConfig || {})
+              }
+            };
+          }
+        } catch (err) {
+          // Fall back to defaults
+        }
+      }
+
+      parsedQuestions = parseTeacherSyntax(appState.teacherConfig.rawSyntax || DEFAULT_TEACHER_SYNTAX);
+
+      const nameInput = document.getElementById(`student-name-input`);
+      if (nameInput) nameInput.value = appState.studentName || ``;
+
+      const ws = document.getElementById(`main-workspace`);
+      const expBtn = document.getElementById(`btn-inline-expand`);
+      if (ws) ws.classList.toggle(`expanded-doc`, Boolean(appState.inlineExpanded));
+      if (expBtn) {
+        const span = expBtn.querySelector(`span`);
+        if (span) span.textContent = appState.inlineExpanded ? `Vista en dues columnes` : `Ampliar amplada`;
+      }
+
+      renderDocumentViews();
+      renderQuestions();
+      syncTeacherInputsFromState();
+
+      document.addEventListener(`keydown`, (ev) => {
+        if (ev.key === `Escape`) {
+          closeDocModal();
+        }
+      });
+
+      if (api && typeof api.notifyAppReady === `function`) {
+        api.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

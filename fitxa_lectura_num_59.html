@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="figure">
+  <title>Fitxa de lectura 59 — Piràmide de població d'Espanya (2005)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Semantic */
+      --positive: #157357;
+      --positive-container: #edf7f3;
+      --warning: #9a4706;
+      --warning-container: #fef5eb;
+      --error-container: #fdf1f0;
+      --focus: #1f5fa8;
+      --backdrop: color-mix(in srgb, var(--on-surface) 72%, transparent);
+
+      /* Fonts */
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --ink-rule-heavy: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; background: var(--background); color: var(--on-surface); }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow-x: clip;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .masthead {
+      border-top: var(--ink-rule-heavy);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0 var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+    }
+
+    .masthead h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0;
+      max-width: 32ch;
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .hl-1 { background: var(--highlight-1); color: var(--tertiary); font-weight: 500; padding: 0 var(--space-xs); }
+    .hl-2 { background: var(--highlight-2); color: var(--secondary); font-weight: 500; padding: 0 var(--space-xs); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+
+    .btn:active:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+
+    .btn-ghost {
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+
+    .btn-ghost.is-active {
+      border-color: var(--on-surface);
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .btn-danger-armed:hover:not(:disabled) {
+      background: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Figure / Primary Expandable Document */
+    .figure-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .figure-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--ink-rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .figure-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .figure-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .chart-frame {
+      position: relative;
+      background: var(--background);
+      border-bottom: var(--ink-rule);
+      padding: var(--space-md) 0 var(--space-sm);
+    }
+
+    .chart-canvas-wrap {
+      width: 100%;
+      min-height: 480px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .chart-canvas-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 560px;
+    }
+
+    /* Expanded overlay mode */
+    .figure-section.is-expanded {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--background);
+      padding: var(--space-lg) var(--space-xl);
+      overflow-y: auto;
+      box-shadow: 0 0 0 100vmax var(--backdrop);
+    }
+
+    .figure-section.is-expanded .chart-canvas-wrap {
+      min-height: 600px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .zoom-controls {
+      display: none;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .figure-section.is-expanded .zoom-controls {
+      display: inline-flex;
+    }
+
+    .zoom-chip {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .zoom-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* SVG typography & styles */
+    .svg-series-label {
+      font-family: var(--font-headline);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .svg-label-male { fill: var(--secondary); }
+    .svg-label-female { fill: var(--tertiary); }
+
+    .svg-axis-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .svg-age-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+      fill: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .svg-gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+
+    .svg-baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1.25;
+    }
+
+    .bar-male {
+      fill: var(--data-2);
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .bar-female {
+      fill: var(--data-1);
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .cohort-row {
+      cursor: pointer;
+    }
+
+    .cohort-row-hit {
+      fill: transparent;
+    }
+
+    .cohort-row:hover .cohort-row-hit,
+    .cohort-row:focus-visible .cohort-row-hit,
+    .cohort-row.is-selected .cohort-row-hit {
+      fill: var(--surface-container-low);
+    }
+
+    .chart-has-selection .cohort-row:not(.is-selected) .bar-male,
+    .chart-has-selection .cohort-row:not(.is-selected) .bar-female {
+      opacity: 0.38;
+    }
+
+    .cohort-guide {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+      pointer-events: none;
+    }
+
+    .figure-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Ink-ruled stat row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-value {
+      font-family: var(--font-label);
+      font-size: 1.35rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+    }
+
+    .stat-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-xs);
+    }
+
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .stat-bar--blue > span {
+      background: var(--data-2);
+    }
+
+    /* Reading Comprehension Section */
+    .quiz-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      border-top: var(--ink-rule-heavy);
+      padding-top: var(--space-lg);
+    }
+
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .quiz-header h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .quiz-lead {
+      font-family: var(--font-body);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .tab-chip {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-chip:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+
+    .tab-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: 0 var(--space-sm);
+    }
+
+    .mode-switch select {
+      min-height: 44px;
+      padding: 0 var(--space-lg) 0 var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    /* Questions list */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .question-item {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      grid-template-columns: 3.25rem minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .q-index-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+
+    .q-number {
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .q-type-badge {
+      display: inline-block;
+      padding: 2px var(--space-xs);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .q-type-badge--L {
+      background: var(--surface-container);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+    }
+
+    .q-type-badge--I {
+      background: var(--surface-container);
+      color: var(--tertiary);
+      border: 1px solid var(--tertiary);
+    }
+
+    .q-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .q-prompt {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.4;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--outline);
+      background: var(--surface-container-low);
+    }
+
+    .option-btn.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      font-weight: 500;
+    }
+
+    .option-btn.is-correct {
+      border-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+
+    .option-btn.is-wrong {
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    .option-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      padding-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .q-feedback {
+      margin-top: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--outline);
+      background: var(--surface-container-low);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .q-feedback.is-correct {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+
+    .q-feedback.is-wrong {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+
+    .q-feedback-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      margin-right: var(--space-sm);
+    }
+
+    .q-feedback.is-correct .q-feedback-tag { color: var(--positive); }
+    .q-feedback.is-wrong .q-feedback-tag { color: var(--error); }
+
+    .empty-state {
+      padding: var(--space-xl);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Hidden Teacher Configuration Panel */
+    .teacher-bar {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .teacher-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .teacher-panel {
+      background: var(--surface-container-low);
+      border: var(--ink-rule);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .teacher-panel[hidden] {
+      display: none;
+    }
+
+    .teacher-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .teacher-panel-head h3 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .teacher-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .syntax-guide {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+      line-height: 1.5;
+    }
+
+    .teacher-textarea {
+      width: 100%;
+      min-height: 320px;
+      padding: var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--outline);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .status-banner.is-ok {
+      border-left-color: var(--positive);
+      color: var(--positive);
+      background: var(--positive-container);
+    }
+
+    .status-banner.is-warn {
+      border-left-color: var(--warning);
+      color: var(--warning);
+      background: var(--warning-container);
+    }
+
+    .status-banner.is-err {
+      border-left-color: var(--error);
+      color: var(--error);
+      background: var(--error-container);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .question-item {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+      .q-index-col {
+        flex-direction: row;
+        align-items: center;
+      }
+      .figure-section.is-expanded {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Masthead (without original school header) -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <span class="kicker">Fitxa de lectura · Núm. 59 · Demografia</span>
+        <span class="source" id="progress-pill">0 / 14 respostes</span>
+      </div>
+      <h1>Piràmide de població d'Espanya (2005)</h1>
+      <p class="deck">
+        Analitza la distribució per edat i sexe dels <span class="hl-2">homes</span> i les <span class="hl-1">dones</span> a Espanya l'any 2005 i respon les 14 preguntes de localització directa i inferència.
+      </p>
+    </header>
+
+    <!-- Primary Expandable Document: Population Pyramid -->
+    <section class="figure-section" id="figure-section" aria-label="Document principal: Piràmide de població">
+      <div class="figure-header">
+        <div class="figure-title-block">
+          <h2 class="chart-title">Piràmide de població, Espanya, 2005</h2>
+          <p class="chart-sub">Unitats: habitants (en milers) · 21 grups quinquennals d'edat (0–4 a 100+)</p>
+        </div>
+        <div class="figure-controls">
+          <div class="zoom-controls" aria-label="Control de zoom del gràfic">
+            <button type="button" class="zoom-chip is-active" id="zoom-100" onclick="setChartZoom(1)">100%</button>
+            <button type="button" class="zoom-chip" id="zoom-125" onclick="setChartZoom(1.25)">125%</button>
+            <button type="button" class="zoom-chip" id="zoom-150" onclick="setChartZoom(1.5)">150%</button>
+          </div>
+          <button type="button" class="btn btn-ghost is-active" id="btn-axis-guide" onclick="toggleAxisGuide()" aria-pressed="true">
+            Guia de lectura
+          </button>
+          <button type="button" class="btn" id="btn-expand-chart" onclick="toggleExpandChart()" aria-expanded="false">
+            Ampliar gràfic
+          </button>
+        </div>
+      </div>
+
+      <div class="chart-frame">
+        <div class="chart-canvas-wrap" id="chart-canvas-wrap">
+          <svg id="pyramid-svg" viewBox="0 0 860 540" role="img" aria-labelledby="pyramid-svg-title pyramid-svg-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="pyramid-svg-title">Piràmide de població d'Espanya, any 2005</title>
+            <desc id="pyramid-svg-desc">Gràfic de barres horitzontals comparant homes a l'esquerra i dones a la dreta en grups d'edat de 0-4 a 100+ anys, expressat en milers d'habitants fins a 2 500.</desc>
+          </svg>
+        </div>
+      </div>
+
+      <div class="figure-footer">
+        <span class="source">Font: Organització de les Nacions Unides (ONU)</span>
+        <span class="source" id="cohort-readout">Selecciona o passa el cursor per qualsevol faixa d'edat per projectar la lectura sobre l'eix.</span>
+      </div>
+
+      <!-- Ink-ruled live stat blocks -->
+      <div class="stats-row" aria-label="Resum d'activitat">
+        <div class="stat">
+          <span class="stat-label">Faixa inspeccionada</span>
+          <span class="stat-value" id="stat-cohort">—</span>
+          <span class="stat-sub" id="stat-cohort-detail">Cap grup seleccionat</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Progrés total</span>
+          <span class="stat-value" id="stat-total-progress">0 / 14</span>
+          <div class="stat-bar"><span id="bar-total-progress" style="width: 0%;"></span></div>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Localització directa [L]</span>
+          <span class="stat-value" id="stat-l-score">0 / 10</span>
+          <div class="stat-bar stat-bar--blue"><span id="bar-l-progress" style="width: 0%;"></span></div>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Inferència indirecta [I]</span>
+          <span class="stat-value" id="stat-i-score">0 / 4</span>
+          <div class="stat-bar"><span id="bar-i-progress" style="width: 0%;"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comprehension Questions Section -->
+    <section class="quiz-section" aria-label="Qüestionari de comprensió lectora">
+      <div class="quiz-header">
+        <div>
+          <h2>Observo i contesto</h2>
+          <p class="quiz-lead">
+            Respon les qüestions a partir de la lectura atenta de la piràmide: 10 preguntes de localització directa i 4 preguntes d'inferència indirecta.
+          </p>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="filter-tabs" role="group" aria-label="Filtre de preguntes">
+          <button type="button" class="tab-chip is-active" id="filter-all" aria-pressed="true" onclick="setFilter('all')">Totes (14)</button>
+          <button type="button" class="tab-chip" id="filter-L" aria-pressed="false" onclick="setFilter('L')">Localització [L] (10)</button>
+          <button type="button" class="tab-chip" id="filter-I" aria-pressed="false" onclick="setFilter('I')">Inferència [I] (4)</button>
+          <button type="button" class="tab-chip" id="filter-pending" aria-pressed="false" onclick="setFilter('pending')">Pendents</button>
+        </div>
+
+        <div class="action-group">
+          <label class="mode-switch" for="correction-mode">
+            <span>Correcció:</span>
+            <select id="correction-mode" onchange="setCorrectionMode(this.value)">
+              <option value="immediate">Immediata</option>
+              <option value="exam">En acabar</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-primary" id="btn-check-all" onclick="checkAllQuestions()">Comprova les respostes</button>
+          <button type="button" class="btn" id="btn-export" onclick="exportStudentSummary()">Exporta resum</button>
+          <button type="button" class="btn" id="btn-reset-answers" onclick="resetAnswers(this)">Reinicia</button>
+        </div>
+      </div>
+
+      <div id="quiz-status-banner" class="status-banner" hidden></div>
+
+      <div class="questions-list" id="questions-list"></div>
+    </section>
+
+    <!-- Discreet Footer Bar for Hidden Teacher Configuration Panel -->
+    <footer class="teacher-bar">
+      <span class="teacher-note">Fitxa interactiva de comprensió gràfica · Dades de referència ONU (2005)</span>
+      <button type="button" class="btn btn-ghost" id="btn-toggle-teacher" onclick="toggleTeacherPanel()" aria-expanded="false" aria-controls="teacher-panel">
+        Configuració docent
+      </button>
+    </footer>
+
+    <!-- Hidden Teacher Configuration Panel with [L] / [I] syntax -->
+    <section class="teacher-panel" id="teacher-panel" aria-label="Panell de configuració docent" hidden>
+      <div class="teacher-panel-head">
+        <h3>Configuració docent · Sintaxi [L] / [I]</h3>
+        <span class="source" id="teacher-counts-badge">10 [L] · 4 [I] · Total: 14</span>
+      </div>
+
+      <div class="teacher-options-grid">
+        <div class="field-group">
+          <span class="field-label">Visibilitat a l'aula</span>
+          <label class="checkbox-row" for="cfg-show-badges">
+            <input type="checkbox" id="cfg-show-badges" onchange="updateTeacherSetting('showBadges', this.checked)">
+            <span>Mostra les etiquetes [L] i [I] a l'alumnat</span>
+          </label>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Lectura del gràfic</span>
+          <label class="checkbox-row" for="cfg-exact-tooltip">
+            <input type="checkbox" id="cfg-exact-tooltip" onchange="updateTeacherSetting('showExactValues', this.checked)">
+            <span>Mostra xifres exactes en passar el cursor</span>
+          </label>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Ordre de les opcions</span>
+          <label class="checkbox-row" for="cfg-shuffle-options">
+            <input type="checkbox" id="cfg-shuffle-options" onchange="updateTeacherSetting('shuffleOptions', this.checked)">
+            <span>Barreja l'ordre de les opcions de resposta</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="teacher-syntax-editor">Banc de preguntes (sintaxi [L] = Localització directa / [I] = Inferència indirecta)</label>
+        <div class="syntax-guide">
+          Cada bloc comença amb <strong>[L]</strong> o <strong>[I]</strong> seguit de l'enunciat. A sota, escriu les opcions: <strong>-</strong> per a les incorrectes, <strong>*</strong> per a la correcta i <strong>@</strong> per a l'explicació opcional. Separa cada pregunta amb una línia en blanc.
+        </div>
+        <textarea id="teacher-syntax-editor" class="teacher-textarea" spellcheck="false" oninput="previewTeacherSyntax()"></textarea>
+      </div>
+
+      <div id="teacher-feedback-banner" class="status-banner" hidden></div>
+
+      <div class="action-group">
+        <button type="button" class="btn btn-primary" onclick="applyTeacherQuestions()">Aplica el qüestionari</button>
+        <button type="button" class="btn" id="btn-restore-defaults" onclick="restoreDefaultQuestions(this)">Restaura les 14 preguntes originals</button>
+        <button type="button" class="btn btn-ghost" onclick="toggleTeacherPanel()">Tanca el panell</button>
+      </div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // Demographic data: Spain 2005 Population Pyramid (in thousands) — UN Population Division profile
+    const PYRAMID_COHORTS = [
+      { age: `0–4`, males: 1100, females: 1040 },
+      { age: `5–9`, males: 1030, females: 980 },
+      { age: `10–14`, males: 1060, females: 1000 },
+      { age: `15–19`, males: 1200, females: 1140 },
+      { age: `20–24`, males: 1480, females: 1410 },
+      { age: `25–29`, males: 1820, females: 1730 },
+      { age: `30–34`, males: 1850, females: 1760 },
+      { age: `35–39`, males: 1760, females: 1700 },
+      { age: `40–44`, males: 1650, females: 1630 },
+      { age: `45–49`, males: 1480, females: 1490 },
+      { age: `50–54`, males: 1280, females: 1310 },
+      { age: `55–59`, males: 1180, females: 1230 },
+      { age: `60–64`, males: 1020, females: 1100 },
+      { age: `65–69`, males: 920, females: 1040 },
+      { age: `70–74`, males: 860, females: 1050 },
+      { age: `75–79`, males: 670, females: 910 },
+      { age: `80–84`, males: 420, females: 670 },
+      { age: `85–89`, males: 190, females: 370 },
+      { age: `90–94`, males: 65, females: 155 },
+      { age: `95–99`, males: 15, females: 45 },
+      { age: `100+`, males: 2, females: 6 }
+    ];
+
+    const DEFAULT_QUESTIONS_TEXT = `[L] Què representa aquesta piràmide?
+* La distribució per edat i sexe de la població d'Espanya l'any 2005
+- L'evolució de la natalitat a Europa entre 1950 i 2005
+- La població activa per sectors econòmics a Espanya
+- El cens d'habitants de les comunitats autònomes l'any 2005
+@ El títol superior del gràfic indica directament «Piràmide de població, Espanya, 2005».
+
+[L] Quina institució ha elaborat les dades d'aquesta gràfica?
+- L'Institut Nacional d'Estadística (INE)
+* L'Organització de les Nacions Unides (ONU)
+- L'Oficina Estadística Europea (Eurostat)
+- El Ministeri de Sanitat i Consum
+@ A la part inferior del document figura explícitament «Font: Organització de les Nacions Unides».
+
+[L] En quina unitat s'expressa el nombre d'habitants a l'eix horitzontal?
+- En percentatges sobre el total (%)
+- En milions d'habitants
+* En milers d'habitants
+- En centenars d'habitants
+@ L'etiqueta de l'eix inferior especifica «Habitants (en milers)».
+
+[L] Quins grups d'edat ocupen respectivament la base i el cim de la piràmide?
+* De 0–4 anys a la base i de 100+ anys al cim
+- De 0–9 anys a la base i de 85+ anys al cim
+- D'1–5 anys a la base i de 95–99 anys al cim
+- De 100+ anys a la base i de 0–4 anys al cim
+@ L'eix vertical dels grups d'edat comença a baix amb 0–4 anys i acaba a dalt amb 100+.
+
+[L] Quants anys abasta cadascun dels trams d'edat principals (tret de l'últim)?
+- Trams d'1 any
+* Trams de 5 anys
+- Trams de 10 anys
+- Trams de 2 anys
+@ Els intervals segueixen una seqüència quinquennal: 0–4, 5–9, 10–14, 15–19, etc.
+
+[L] Aproximadament, quants homes d'entre 20 i 24 anys mostra la piràmide?
+- Uns 500 milers (500 000 homes)
+- Uns 1 000 milers (1 000 000 d'homes)
+* Prop de 1 500 milers (aproximadament 1 480 000 homes)
+- Més de 2 500 milers (2 500 000 homes)
+@ Al costat esquerre (Homes), la barra del grup 20–24 s'acosta molt a la marca de 1 500 milers.
+
+[L] Aproximadament, quantes nenes d'entre 5 i 9 anys es representen al gràfic?
+- Unes 500 milers
+* Unes 1 000 milers (prop d'un milió)
+- Unes 1 800 milers
+- Unes 2 000 milers
+@ Al costat dret (Dones), la barra del tram 5–9 arriba molt a prop de la línia dels 1 000 milers.
+
+[L] Quin grup d'edat registra la població més reduïda de tot el gràfic?
+- El grup de 0–4 anys
+- El grup de 5–9 anys
+- El grup de 80–84 anys
+* El grup de 100+ anys
+@ Al capdamunt de la piràmide, les barres de la faixa 100+ són gairebé imperceptibles.
+
+[L] A quin costat es representen els homes i a quin costat les dones?
+- Homes a la dreta i dones a l'esquerra
+* Homes a l'esquerra i dones a la dreta
+- Tots dos a l'esquerra superposats
+- Homes a la base i dones a la part superior
+@ Els rètols superiors del gràfic situen «Homes» a la meitat esquerra i «Dones» a la dreta.
+
+[L] Quin és el valor màxim marcat a l'eix horitzontal a banda i banda del 0?
+- 1 500 milers
+- 2 000 milers
+* 2 500 milers
+- 3 000 milers
+@ L'escala horitzontal s'estén des del 0 central fins a 2 500 tant cap a l'esquerra com cap a la dreta.
+
+[I] A quina comunitat autònoma es refereix aquesta gràfica?
+- A Catalunya, pel volum de població adulta
+- A Andalusia, per la forma de la base
+* A cap comunitat autònoma en particular, sinó a tot l'Estat espanyol
+- A la Comunitat de Madrid, perquè la font és internacional
+@ S'infereix que correspon al conjunt d'Espanya tant pel títol estatal com perquè la suma de tots els trams supera els 43 milions d'habitants.
+
+[I] Comparant l'amplada dels grups de 25–44 anys amb els de 0–14 anys, què podem deduir?
+- Que la natalitat ha crescut moltíssim en els darrers quinze anys
+* Que la natalitat va baixar notablement respecte a les generacions anteriors
+- Que la població infantil supera àmpliament la població adulta
+- Que cada any neixen més de dos milions d'infants
+@ La base és més estreta que els trams centrals (25–44 anys), indici clar de descens de la fecunditat després dels anys setanta.
+
+[I] Si observem les barres a partir dels 75 anys, quina diferència demogràfica s'hi dedueix entre sexes?
+- Els homes viuen més anys que les dones en totes les edats avançades
+* Les dones tenen una esperança de vida més elevada, ja que hi ha més dones que homes en edats grans
+- La proporció d'homes i dones és idèntica a partir dels 80 anys
+- Hi ha menys dones que homes entre els 85 i els 99 anys
+@ A tots els esglaons superiors (de 65–69 fins a 100+), la barra de les dones és visiblement més llarga que la dels homes.
+
+[I] Tenint en compte la silueta general (base estreta, trams centrals amples i cim moderat), quin tipus de piràmide és?
+- Piràmide progressiva o en forma de pagoda
+* Piràmide regressiva o de bulb (pròpia d'una població envellida)
+- Piràmide estacionària amb tots els grups iguals
+- Piràmide invertida sense població adulta
+@ L'estrenyiment de la base enfront dels esglaons adults centrals caracteritza les piràmides regressives dels països amb baixa natalitat.`;
+
+    let appState = {
+      answers: {},
+      checked: false,
+      filter: `all`,
+      correctionMode: `immediate`,
+      showAxisGuide: true,
+      isExpanded: false,
+      zoomLevel: 1,
+      selectedCohortIdx: null,
+      teacherConfig: {
+        showBadges: true,
+        showExactValues: false,
+        shuffleOptions: false,
+        rawQuestionsText: DEFAULT_QUESTIONS_TEXT
+      }
+    };
+
+    let parsedQuestions = [];
+    let optionOrderMap = {};
+
+    function parseQuestionsSyntax(rawText) {
+      const blocks = String(rawText || ``).trim().split(/\n\s*\n+/);
+      const questions = [];
+      const errors = [];
+
+      blocks.forEach(function (block, idx) {
+        const lines = block.split(`\n`).map(function (l) { return l.trim(); }).filter(function (l) { return l.length > 0; });
+        if (lines.length === 0) return;
+
+        const firstLine = lines[0];
+        const match = firstLine.match(/^\[(L|I)\]\s+(.+)$/i);
+        if (!match) {
+          errors.push(`Bloc ${idx + 1}: ha de començar per [L] o [I] seguit de la pregunta.`);
+          return;
+        }
+
+        const type = match[1].toUpperCase();
+        const prompt = match[2].trim();
+        const options = [];
+        let correctIdx = -1;
+        let explanation = ``;
+
+        for (let i = 1; i < lines.length; i++) {
+          const line = lines[i];
+          if (line.startsWith(`*`)) {
+            if (correctIdx !== -1) {
+              errors.push(`Pregunta ${idx + 1}: només hi pot haver una opció marcada amb *.`);
+            }
+            correctIdx = options.length;
+            options.push(line.slice(1).trim());
+          } else if (line.startsWith(`-`)) {
+            options.push(line.slice(1).trim());
+          } else if (line.startsWith(`@`)) {
+            explanation = line.slice(1).trim();
+          } else {
+            errors.push(`Pregunta ${idx + 1}: línia no reconeguda ("${line.slice(0, 24)}…"). Usa -, * o @.`);
+          }
+        }
+
+        if (options.length < 2) {
+          errors.push(`Pregunta ${idx + 1}: calen com a mínim 2 opcions de resposta.`);
+          return;
+        }
+        if (correctIdx === -1) {
+          errors.push(`Pregunta ${idx + 1}: falta marcar la resposta correcta amb *.`);
+          return;
+        }
+
+        questions.push({
+          id: `q_${idx + 1}`,
+          num: idx + 1,
+          type: type,
+          prompt: prompt,
+          options: options,
+          correctIdx: correctIdx,
+          explanation: explanation
+        });
+      });
+
+      return { questions: questions, errors: errors };
+    }
+
+    function buildOptionOrderMap(questions, shuffle) {
+      const map = {};
+      questions.forEach(function (q) {
+        const indices = q.options.map(function (_, i) { return i; });
+        if (shuffle) {
+          for (let i = indices.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = indices[i];
+            indices[i] = indices[j];
+            indices[j] = tmp;
+          }
+        }
+        map[q.id] = indices;
+      });
+      return map;
+    }
+
+    function renderPyramidSVG() {
+      const svg = document.getElementById(`pyramid-svg`);
+      if (!svg) return;
+
+      const width = 860;
+      const height = 540;
+      const leftMargin = 78;
+      const rightMargin = 28;
+      const topMargin = 38;
+      const bottomMargin = 62;
+      const spineGap = 8;
+      const plotWidth = width - leftMargin - rightMargin;
+      const halfWidth = (plotWidth - spineGap) / 2;
+      const centerLeft = leftMargin + halfWidth;
+      const centerRight = centerLeft + spineGap;
+      const maxVal = 2500;
+      const ticks = [0, 500, 1000, 1500, 2000, 2500];
+      const plotHeight = height - topMargin - bottomMargin;
+      const rowHeight = plotHeight / PYRAMID_COHORTS.length;
+      const barHeight = Math.max(10, rowHeight - 4);
+
+      const parts = [];
+      parts.push(`<title id="pyramid-svg-title">Piràmide de població d'Espanya, any 2005</title>`);
+      parts.push(`<desc id="pyramid-svg-desc">Gràfic de barres horitzontals comparant homes a l'esquerra i dones a la dreta en grups d'edat de 0-4 a 100+ anys, expressat en milers d'habitants fins a 2 500.</desc>`);
+
+      // Column headers
+      parts.push(`<text x="${leftMargin}" y="18" class="svg-axis-label">Grups d'edat</text>`);
+      parts.push(`<text x="${centerLeft - halfWidth / 2}" y="20" text-anchor="middle" class="svg-series-label svg-label-male">HOMES</text>`);
+      parts.push(`<text x="${centerRight + halfWidth / 2}" y="20" text-anchor="middle" class="svg-series-label svg-label-female">DONES</text>`);
+
+      // Vertical dashed gridlines + bottom ticks
+      const baselineY = topMargin + plotHeight;
+      ticks.forEach(function (val) {
+        const dx = (val / maxVal) * halfWidth;
+        const xLeft = centerLeft - dx;
+        const xRight = centerRight + dx;
+
+        if (val > 0) {
+          parts.push(`<line x1="${xLeft.toFixed(1)}" y1="${topMargin}" x2="${xLeft.toFixed(1)}" y2="${baselineY}" class="svg-gridline" />`);
+          parts.push(`<line x1="${xRight.toFixed(1)}" y1="${topMargin}" x2="${xRight.toFixed(1)}" y2="${baselineY}" class="svg-gridline" />`);
+          parts.push(`<text x="${xLeft.toFixed(1)}" y="${baselineY + 18}" text-anchor="middle" class="svg-axis-label">${formatThousands(val)}</text>`);
+          parts.push(`<text x="${xRight.toFixed(1)}" y="${baselineY + 18}" text-anchor="middle" class="svg-axis-label">${formatThousands(val)}</text>`);
+        }
+      });
+
+      // Center 0 label & baselines
+      const spineMid = (centerLeft + centerRight) / 2;
+      parts.push(`<line x1="${centerLeft}" y1="${topMargin}" x2="${centerLeft}" y2="${baselineY}" class="svg-baseline" />`);
+      parts.push(`<line x1="${centerRight}" y1="${topMargin}" x2="${centerRight}" y2="${baselineY}" class="svg-baseline" />`);
+      parts.push(`<line x1="${leftMargin}" y1="${baselineY}" x2="${width - rightMargin}" y2="${baselineY}" class="svg-baseline" />`);
+      parts.push(`<text x="${spineMid}" y="${baselineY + 18}" text-anchor="middle" class="svg-axis-label">0</text>`);
+      parts.push(`<text x="${spineMid}" y="${baselineY + 42}" text-anchor="middle" class="svg-axis-label">Habitants (en milers)</text>`);
+
+      // Cohort rows (top = 100+, bottom = 0-4)
+      for (let idx = PYRAMID_COHORTS.length - 1; idx >= 0; idx--) {
+        const cohort = PYRAMID_COHORTS[idx];
+        const visualRow = PYRAMID_COHORTS.length - 1 - idx;
+        const rowY = topMargin + visualRow * rowHeight;
+        const barY = rowY + (rowHeight - barHeight) / 2;
+        const maleW = Math.max(1.5, (cohort.males / maxVal) * halfWidth);
+        const femaleW = Math.max(1.5, (cohort.females / maxVal) * halfWidth);
+        const maleX = centerLeft - maleW;
+        const femaleX = centerRight;
+        const isSelected = appState.selectedCohortIdx === idx;
+
+        parts.push(`<g class="cohort-row${isSelected ? ` is-selected` : ``}" tabindex="0" role="button" aria-label="Grup d'edat ${cohort.age}" data-cohort-idx="${idx}" onclick="selectCohort(${idx})" onmouseenter="hoverCohort(${idx})" onmouseleave="hoverCohort(null)" onkeydown="handleCohortKey(event, ${idx})">`);
+        parts.push(`<rect x="0" y="${rowY.toFixed(1)}" width="${width}" height="${rowHeight.toFixed(1)}" class="cohort-row-hit" />`);
+        parts.push(`<text x="${leftMargin - 12}" y="${(rowY + rowHeight / 2 + 4).toFixed(1)}" text-anchor="end" class="svg-age-label">${cohort.age}</text>`);
+        parts.push(`<rect x="${maleX.toFixed(1)}" y="${barY.toFixed(1)}" width="${maleW.toFixed(1)}" height="${barHeight.toFixed(1)}" class="bar-male" />`);
+        parts.push(`<rect x="${femaleX.toFixed(1)}" y="${barY.toFixed(1)}" width="${femaleW.toFixed(1)}" height="${barHeight.toFixed(1)}" class="bar-female" />`);
+
+        if (isSelected && appState.showAxisGuide) {
+          parts.push(`<line x1="${maleX.toFixed(1)}" y1="${(barY + barHeight).toFixed(1)}" x2="${maleX.toFixed(1)}" y2="${baselineY}" class="cohort-guide" />`);
+          parts.push(`<line x1="${(femaleX + femaleW).toFixed(1)}" y1="${(barY + barHeight).toFixed(1)}" x2="${(femaleX + femaleW).toFixed(1)}" y2="${baselineY}" class="cohort-guide" />`);
+        }
+
+        parts.push(`</g>`);
+      }
+
+      if (appState.selectedCohortIdx !== null) {
+        svg.classList.add(`chart-has-selection`);
+      } else {
+        svg.classList.remove(`chart-has-selection`);
+      }
+
+      svg.innerHTML = parts.join(``);
+      applyChartZoomStyle();
+    }
+
+    function formatThousands(num) {
+      return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, ` `);
+    }
+
+    function hoverCohort(idx) {
+      if (idx === null) {
+        if (appState.selectedCohortIdx === null) {
+          updateCohortReadout(null);
+        } else {
+          updateCohortReadout(appState.selectedCohortIdx);
+        }
+        return;
+      }
+      updateCohortReadout(idx);
+    }
+
+    function selectCohort(idx) {
+      if (appState.selectedCohortIdx === idx) {
+        appState.selectedCohortIdx = null;
+      } else {
+        appState.selectedCohortIdx = idx;
+      }
+      renderPyramidSVG();
+      updateCohortReadout(appState.selectedCohortIdx);
+      saveAppState();
+    }
+
+    function handleCohortKey(event, idx) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectCohort(idx);
+      } else if (event.key === `ArrowUp` && idx < PYRAMID_COHORTS.length - 1) {
+        event.preventDefault();
+        selectCohort(idx + 1);
+      } else if (event.key === `ArrowDown` && idx > 0) {
+        event.preventDefault();
+        selectCohort(idx - 1);
+      }
+    }
+
+    function updateCohortReadout(idx) {
+      const readoutEl = document.getElementById(`cohort-readout`);
+      const statCohort = document.getElementById(`stat-cohort`);
+      const statDetail = document.getElementById(`stat-cohort-detail`);
+      if (!readoutEl || !statCohort || !statDetail) return;
+
+      if (idx === null || idx < 0 || idx >= PYRAMID_COHORTS.length) {
+        readoutEl.textContent = `Selecciona o passa el cursor per qualsevol faixa d'edat per projectar la lectura sobre l'eix.`;
+        statCohort.textContent = `—`;
+        statDetail.textContent = `Cap grup seleccionat`;
+        return;
+      }
+
+      const cohort = PYRAMID_COHORTS[idx];
+      statCohort.textContent = `${cohort.age} anys`;
+
+      if (appState.teacherConfig.showExactValues) {
+        const line = `Homes: ${formatThousands(cohort.males)} milers · Dones: ${formatThousands(cohort.females)} milers`;
+        readoutEl.textContent = `Grup ${cohort.age} anys — ${line}`;
+        statDetail.textContent = line;
+      } else {
+        const diffText = cohort.females > cohort.males
+          ? `Més dones que homes en aquesta faixa`
+          : (cohort.males > cohort.females ? `Més homes que dones en aquesta faixa` : `Proporció equilibrada`);
+        readoutEl.textContent = `Grup ${cohort.age} anys seleccionat · Observa les línies guia fins a l'eix inferior.`;
+        statDetail.textContent = diffText;
+      }
+    }
+
+    function toggleAxisGuide() {
+      appState.showAxisGuide = !appState.showAxisGuide;
+      const btn = document.getElementById(`btn-axis-guide`);
+      if (btn) {
+        btn.classList.toggle(`is-active`, appState.showAxisGuide);
+        btn.setAttribute(`aria-pressed`, appState.showAxisGuide ? `true` : `false`);
+      }
+      renderPyramidSVG();
+      saveAppState();
+    }
+
+    function toggleExpandChart() {
+      appState.isExpanded = !appState.isExpanded;
+      const section = document.getElementById(`figure-section`);
+      const btn = document.getElementById(`btn-expand-chart`);
+      if (section) section.classList.toggle(`is-expanded`, appState.isExpanded);
+      if (btn) {
+        btn.textContent = appState.isExpanded ? `Reduir gràfic` : `Ampliar gràfic`;
+        btn.setAttribute(`aria-expanded`, appState.isExpanded ? `true` : `false`);
+      }
+      if (!appState.isExpanded) {
+        appState.zoomLevel = 1;
+      }
+      applyChartZoomStyle();
+      updateZoomButtons();
+    }
+
+    function setChartZoom(level) {
+      appState.zoomLevel = level;
+      applyChartZoomStyle();
+      updateZoomButtons();
+      saveAppState();
+    }
+
+    function applyChartZoomStyle() {
+      const svg = document.getElementById(`pyramid-svg`);
+      if (!svg) return;
+      const pct = Math.round((appState.isExpanded ? appState.zoomLevel : 1) * 100);
+      svg.style.width = `${pct}%`;
+    }
+
+    function updateZoomButtons() {
+      const z100 = document.getElementById(`zoom-100`);
+      const z125 = document.getElementById(`zoom-125`);
+      const z150 = document.getElementById(`zoom-150`);
+      if (z100) z100.classList.toggle(`is-active`, appState.zoomLevel === 1);
+      if (z125) z125.classList.toggle(`is-active`, appState.zoomLevel === 1.25);
+      if (z150) z150.classList.toggle(`is-active`, appState.zoomLevel === 1.5);
+    }
+
+    function setFilter(filterKey) {
+      appState.filter = filterKey;
+      renderFilterTabs();
+      renderQuestions();
+      saveAppState();
+    }
+
+    function renderFilterTabs() {
+      const lCount = parsedQuestions.filter(function (q) { return q.type === `L`; }).length;
+      const iCount = parsedQuestions.filter(function (q) { return q.type === `I`; }).length;
+      const pendingCount = parsedQuestions.filter(function (q) { return appState.answers[q.id] === undefined; }).length;
+
+      const tAll = document.getElementById(`filter-all`);
+      const tL = document.getElementById(`filter-L`);
+      const tI = document.getElementById(`filter-I`);
+      const tPend = document.getElementById(`filter-pending`);
+
+      if (tAll) {
+        tAll.textContent = `Totes (${parsedQuestions.length})`;
+        tAll.classList.toggle(`is-active`, appState.filter === `all`);
+        tAll.setAttribute(`aria-pressed`, appState.filter === `all` ? `true` : `false`);
+      }
+      if (tL) {
+        tL.textContent = `Localització [L] (${lCount})`;
+        tL.classList.toggle(`is-active`, appState.filter === `L`);
+        tL.setAttribute(`aria-pressed`, appState.filter === `L` ? `true` : `false`);
+      }
+      if (tI) {
+        tI.textContent = `Inferència [I] (${iCount})`;
+        tI.classList.toggle(`is-active`, appState.filter === `I`);
+        tI.setAttribute(`aria-pressed`, appState.filter === `I` ? `true` : `false`);
+      }
+      if (tPend) {
+        tPend.textContent = `Pendents (${pendingCount})`;
+        tPend.classList.toggle(`is-active`, appState.filter === `pending`);
+        tPend.setAttribute(`aria-pressed`, appState.filter === `pending` ? `true` : `false`);
+      }
+    }
+
+    function setCorrectionMode(mode) {
+      appState.correctionMode = mode === `exam` ? `exam` : `immediate`;
+      renderQuestions();
+      updateStats();
+      saveAppState();
+    }
+
+    function selectAnswer(questionId, originalOptIdx) {
+      appState.answers[questionId] = originalOptIdx;
+      renderFilterTabs();
+      renderQuestions();
+      updateStats();
+      saveAppState();
+    }
+
+    function updateQuizStatusBanner() {
+      const banner = document.getElementById(`quiz-status-banner`);
+      if (!banner) return;
+      if (!appState.checked) {
+        banner.hidden = true;
+        return;
+      }
+      const total = parsedQuestions.length;
+      const answered = parsedQuestions.filter(function (q) { return appState.answers[q.id] !== undefined; }).length;
+      const correct = parsedQuestions.filter(function (q) { return appState.answers[q.id] === q.correctIdx; }).length;
+
+      banner.hidden = false;
+      if (answered < total) {
+        banner.className = `status-banner is-warn`;
+        banner.textContent = `Has respost ${answered} de ${total} preguntes (${correct} encerts fins ara). Completa les pendents per obtenir la puntuació final.`;
+      } else {
+        banner.className = correct >= Math.ceil(total * 0.7) ? `status-banner is-ok` : `status-banner is-warn`;
+        banner.textContent = `Correcció completada: ${correct} encerts de ${total} preguntes (${Math.round((correct / total) * 100)}%).`;
+      }
+    }
+
+    function checkAllQuestions() {
+      appState.checked = true;
+      updateQuizStatusBanner();
+      renderQuestions();
+      updateStats();
+      saveAppState();
+    }
+
+    function resetAnswers(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Prem de nou per reiniciar`;
+        btn.classList.add(`btn-danger-armed`);
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reinicia`;
+            btn.classList.remove(`btn-danger-armed`);
+          }
+        }, 4000);
+        return;
+      }
+
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reinicia`;
+        btn.classList.remove(`btn-danger-armed`);
+      }
+
+      appState.answers = {};
+      appState.checked = false;
+      const banner = document.getElementById(`quiz-status-banner`);
+      if (banner) banner.hidden = true;
+
+      renderFilterTabs();
+      renderQuestions();
+      updateStats();
+      saveAppState();
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-list`);
+      if (!container) return;
+
+      const filtered = parsedQuestions.filter(function (q) {
+        if (appState.filter === `L`) return q.type === `L`;
+        if (appState.filter === `I`) return q.type === `I`;
+        if (appState.filter === `pending`) return appState.answers[q.id] === undefined;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">
+          <p>No hi ha cap pregunta pendent en aquest filtre.</p>
+          <button type="button" class="btn" onclick="setFilter('all')">Mostra totes les preguntes</button>
+        </div>`;
+        return;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`, `E`, `F`];
+      const showBadges = appState.teacherConfig.showBadges;
+      const isImmediate = appState.correctionMode === `immediate`;
+
+      const html = filtered.map(function (q) {
+        const chosen = appState.answers[q.id];
+        const hasChosen = chosen !== undefined;
+        const shouldReveal = (isImmediate && hasChosen) || appState.checked;
+        const order = optionOrderMap[q.id] || q.options.map(function (_, i) { return i; });
+        const numLabel = q.num < 10 ? `0${q.num}` : `${q.num}`;
+
+        const badgeHtml = showBadges
+          ? `<span class="q-type-badge q-type-badge--${q.type}" title="${q.type === `L` ? `Localització directa` : `Inferència indirecta`}">[${q.type}]</span>`
+          : ``;
+
+        const optionsHtml = order.map(function (origIdx, posIdx) {
+          const optText = q.options[origIdx];
+          let cls = `option-btn`;
+          if (shouldReveal) {
+            if (origIdx === q.correctIdx) {
+              cls += ` is-correct`;
+            } else if (chosen === origIdx) {
+              cls += ` is-wrong`;
+            }
+          } else if (chosen === origIdx) {
+            cls += ` is-selected`;
+          }
+
+          return `<button type="button" class="${cls}" onclick="selectAnswer('${q.id}', ${origIdx})" aria-pressed="${chosen === origIdx ? `true` : `false`}">
+            <span class="option-letter">${letters[posIdx] || (posIdx + 1)}.</span>
+            <span>${escapeHtml(optText)}</span>
+          </button>`;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (shouldReveal) {
+          if (!hasChosen) {
+            feedbackHtml = `<div class="q-feedback is-wrong"><span class="q-feedback-tag">Sense respondre</span>${q.explanation ? escapeHtml(q.explanation) : `Selecciona una opció per completar aquesta qüestió.`}</div>`;
+          } else if (chosen === q.correctIdx) {
+            feedbackHtml = `<div class="q-feedback is-correct"><span class="q-feedback-tag">Correcte</span>${q.explanation ? escapeHtml(q.explanation) : `Resposta encertada.`}</div>`;
+          } else {
+            feedbackHtml = `<div class="q-feedback is-wrong"><span class="q-feedback-tag">Revisa-ho</span>${q.explanation ? escapeHtml(q.explanation) : `Torna a consultar la piràmide per verificar la dada.`}</div>`;
+          }
+        }
+
+        return `<article class="question-item" id="${q.id}">
+          <div class="q-index-col">
+            <span class="q-number">${numLabel}</span>
+            ${badgeHtml}
+          </div>
+          <div class="q-body">
+            <h3 class="q-prompt">${escapeHtml(q.prompt)}</h3>
+            <div class="options-grid" role="group" aria-label="Opcions de la pregunta ${q.num}">
+              ${optionsHtml}
+            </div>
+            ${feedbackHtml}
+          </div>
+        </article>`;
+      }).join(``);
+
+      container.innerHTML = html;
+    }
+
+    function updateStats() {
+      const total = parsedQuestions.length;
+      const answered = parsedQuestions.filter(function (q) { return appState.answers[q.id] !== undefined; }).length;
+      const lQs = parsedQuestions.filter(function (q) { return q.type === `L`; });
+      const iQs = parsedQuestions.filter(function (q) { return q.type === `I`; });
+
+      const revealMode = appState.correctionMode === `immediate` || appState.checked;
+      const lVal = revealMode
+        ? lQs.filter(function (q) { return appState.answers[q.id] === q.correctIdx; }).length
+        : lQs.filter(function (q) { return appState.answers[q.id] !== undefined; }).length;
+      const iVal = revealMode
+        ? iQs.filter(function (q) { return appState.answers[q.id] === q.correctIdx; }).length
+        : iQs.filter(function (q) { return appState.answers[q.id] !== undefined; }).length;
+
+      const pill = document.getElementById(`progress-pill`);
+      const statTotal = document.getElementById(`stat-total-progress`);
+      const barTotal = document.getElementById(`bar-total-progress`);
+      const statL = document.getElementById(`stat-l-score`);
+      const barL = document.getElementById(`bar-l-progress`);
+      const statI = document.getElementById(`stat-i-score`);
+      const barI = document.getElementById(`bar-i-progress`);
+
+      if (pill) pill.textContent = `${answered} / ${total} respostes`;
+      if (statTotal) statTotal.textContent = `${answered} / ${total}`;
+      if (barTotal) barTotal.style.width = total > 0 ? `${Math.round((answered / total) * 100)}%` : `0%`;
+
+      const suffix = revealMode ? ` encerts` : ` respostes`;
+      if (statL) statL.textContent = `${lVal} / ${lQs.length}${suffix}`;
+      if (barL) barL.style.width = lQs.length > 0 ? `${Math.round((lVal / lQs.length) * 100)}%` : `0%`;
+
+      if (statI) statI.textContent = `${iVal} / ${iQs.length}${suffix}`;
+      if (barI) barI.style.width = iQs.length > 0 ? `${Math.round((iVal / iQs.length) * 100)}%` : `0%`;
+    }
+
+    function toggleTeacherPanel() {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (!panel || !btn) return;
+
+      const isOpening = panel.hidden;
+      panel.hidden = !isOpening;
+      btn.setAttribute(`aria-expanded`, isOpening ? `true` : `false`);
+      btn.classList.toggle(`is-active`, isOpening);
+
+      if (isOpening) {
+        syncTeacherForm();
+        panel.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function syncTeacherForm() {
+      const chkBadges = document.getElementById(`cfg-show-badges`);
+      const chkExact = document.getElementById(`cfg-exact-tooltip`);
+      const chkShuffle = document.getElementById(`cfg-shuffle-options`);
+      const editor = document.getElementById(`teacher-syntax-editor`);
+
+      if (chkBadges) chkBadges.checked = appState.teacherConfig.showBadges;
+      if (chkExact) chkExact.checked = appState.teacherConfig.showExactValues;
+      if (chkShuffle) chkShuffle.checked = appState.teacherConfig.shuffleOptions;
+      if (editor) editor.value = appState.teacherConfig.rawQuestionsText;
+      previewTeacherSyntax();
+    }
+
+    function updateTeacherSetting(key, val) {
+      appState.teacherConfig[key] = Boolean(val);
+      if (key === `shuffleOptions`) {
+        optionOrderMap = buildOptionOrderMap(parsedQuestions, appState.teacherConfig.shuffleOptions);
+      }
+      renderQuestions();
+      updateCohortReadout(appState.selectedCohortIdx);
+      saveAppState();
+    }
+
+    function previewTeacherSyntax() {
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      const badge = document.getElementById(`teacher-counts-badge`);
+      if (!editor || !badge) return;
+
+      const res = parseQuestionsSyntax(editor.value);
+      const lCount = res.questions.filter(function (q) { return q.type === `L`; }).length;
+      const iCount = res.questions.filter(function (q) { return q.type === `I`; }).length;
+      badge.textContent = `${lCount} [L] · ${iCount} [I] · Total: ${res.questions.length}`;
+    }
+
+    function applyTeacherQuestions() {
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      const feedback = document.getElementById(`teacher-feedback-banner`);
+      if (!editor || !feedback) return;
+
+      const res = parseQuestionsSyntax(editor.value);
+      if (res.errors.length > 0 || res.questions.length === 0) {
+        feedback.hidden = false;
+        feedback.className = `status-banner is-err`;
+        feedback.textContent = res.errors.length > 0
+          ? res.errors[0]
+          : `No s'ha detectat cap pregunta vàlida. Revisa la sintaxi [L] / [I].`;
+        return;
+      }
+
+      appState.teacherConfig.rawQuestionsText = editor.value;
+      appState.answers = {};
+      appState.checked = false;
+      parsedQuestions = res.questions;
+      optionOrderMap = buildOptionOrderMap(parsedQuestions, appState.teacherConfig.shuffleOptions);
+
+      const lCount = parsedQuestions.filter(function (q) { return q.type === `L`; }).length;
+      const iCount = parsedQuestions.filter(function (q) { return q.type === `I`; }).length;
+
+      feedback.hidden = false;
+      feedback.className = (lCount === 10 && iCount === 4) ? `status-banner is-ok` : `status-banner is-warn`;
+      feedback.textContent = `Qüestionari actualitzat: ${lCount} preguntes [L] i ${iCount} preguntes [I].`;
+
+      const quizBanner = document.getElementById(`quiz-status-banner`);
+      if (quizBanner) quizBanner.hidden = true;
+
+      renderFilterTabs();
+      renderQuestions();
+      updateStats();
+      saveAppState();
+    }
+
+    function restoreDefaultQuestions(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma la restauració`;
+        btn.classList.add(`btn-danger-armed`);
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Restaura les 14 preguntes originals`;
+            btn.classList.remove(`btn-danger-armed`);
+          }
+        }, 4000);
+        return;
+      }
+
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Restaura les 14 preguntes originals`;
+        btn.classList.remove(`btn-danger-armed`);
+      }
+
+      appState.teacherConfig.rawQuestionsText = DEFAULT_QUESTIONS_TEXT;
+      appState.answers = {};
+      appState.checked = false;
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      if (editor) editor.value = DEFAULT_QUESTIONS_TEXT;
+
+      const parsed = parseQuestionsSyntax(DEFAULT_QUESTIONS_TEXT);
+      parsedQuestions = parsed.questions;
+      optionOrderMap = buildOptionOrderMap(parsedQuestions, appState.teacherConfig.shuffleOptions);
+
+      const feedback = document.getElementById(`teacher-feedback-banner`);
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.className = `status-banner is-ok`;
+        feedback.textContent = `S'han restaurat les 10 preguntes [L] i les 4 preguntes [I] originals.`;
+      }
+
+      previewTeacherSyntax();
+      renderFilterTabs();
+      renderQuestions();
+      updateStats();
+      saveAppState();
+    }
+
+    function exportStudentSummary() {
+      const total = parsedQuestions.length;
+      const correct = parsedQuestions.filter(function (q) { return appState.answers[q.id] === q.correctIdx; }).length;
+      const lQs = parsedQuestions.filter(function (q) { return q.type === `L`; });
+      const iQs = parsedQuestions.filter(function (q) { return q.type === `I`; });
+      const lOk = lQs.filter(function (q) { return appState.answers[q.id] === q.correctIdx; }).length;
+      const iOk = iQs.filter(function (q) { return appState.answers[q.id] === q.correctIdx; }).length;
+
+      const lines = [
+        `FITXA DE LECTURA NÚM. 59 — PIRÀMIDE DE POBLACIÓ D'ESPANYA (2005)`,
+        `Font del document: Organització de les Nacions Unides (ONU)`,
+        `Resultat global: ${correct} / ${total}`,
+        `Localització directa [L]: ${lOk} / ${lQs.length}`,
+        `Inferència indirecta [I]: ${iOk} / ${iQs.length}`,
+        `------------------------------------------------------------`
+      ];
+
+      parsedQuestions.forEach(function (q) {
+        const chosen = appState.answers[q.id];
+        const status = chosen === undefined ? `Sense respondre` : (chosen === q.correctIdx ? `Correcte` : `Incorrecte`);
+        const chosenText = chosen !== undefined ? q.options[chosen] : `—`;
+        lines.push(`${q.num}. [${q.type}] ${q.prompt}`);
+        lines.push(`   Resposta: ${chosenText} (${status})`);
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join(`\n`),
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fitxa_59_piramide_espanya_2005.txt`
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function saveAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState(appState);
+      } catch (err) {
+        // Ignore transient sandbox state errors
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              answers: saved.answers && typeof saved.answers === `object` ? saved.answers : {},
+              checked: Boolean(saved.checked),
+              filter: saved.filter || `all`,
+              correctionMode: saved.correctionMode === `exam` ? `exam` : `immediate`,
+              showAxisGuide: saved.showAxisGuide !== undefined ? Boolean(saved.showAxisGuide) : true,
+              isExpanded: false,
+              zoomLevel: 1,
+              selectedCohortIdx: typeof saved.selectedCohortIdx === `number` ? saved.selectedCohortIdx : null,
+              teacherConfig: {
+                showBadges: saved.teacherConfig && saved.teacherConfig.showBadges !== undefined ? Boolean(saved.teacherConfig.showBadges) : true,
+                showExactValues: saved.teacherConfig && saved.teacherConfig.showExactValues !== undefined ? Boolean(saved.teacherConfig.showExactValues) : false,
+                shuffleOptions: saved.teacherConfig && saved.teacherConfig.shuffleOptions !== undefined ? Boolean(saved.teacherConfig.shuffleOptions) : false,
+                rawQuestionsText: saved.teacherConfig && typeof saved.teacherConfig.rawQuestionsText === `string` && saved.teacherConfig.rawQuestionsText.trim().length > 0
+                  ? saved.teacherConfig.rawQuestionsText
+                  : DEFAULT_QUESTIONS_TEXT
+              }
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback to clean defaults
+      }
+
+      const parsed = parseQuestionsSyntax(appState.teacherConfig.rawQuestionsText);
+      parsedQuestions = parsed.questions.length > 0 ? parsed.questions : parseQuestionsSyntax(DEFAULT_QUESTIONS_TEXT).questions;
+      optionOrderMap = buildOptionOrderMap(parsedQuestions, appState.teacherConfig.shuffleOptions);
+
+      const modeSel = document.getElementById(`correction-mode`);
+      if (modeSel) modeSel.value = appState.correctionMode;
+
+      const guideBtn = document.getElementById(`btn-axis-guide`);
+      if (guideBtn) {
+        guideBtn.classList.toggle(`is-active`, appState.showAxisGuide);
+        guideBtn.setAttribute(`aria-pressed`, appState.showAxisGuide ? `true` : `false`);
+      }
+
+      renderPyramidSVG();
+      updateCohortReadout(appState.selectedCohortIdx);
+      renderFilterTabs();
+      renderQuestions();
+      updateQuizStatusBanner();
+      updateStats();
+      syncTeacherForm();
+
+      document.addEventListener(`keydown`, function (e) {
+        if (e.key === `Escape` && appState.isExpanded) {
+          toggleExpandChart();
+        }
+        if (e.altKey && (e.key === `d` || e.key === `D`)) {
+          e.preventDefault();
+          toggleTeacherPanel();
+        }
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

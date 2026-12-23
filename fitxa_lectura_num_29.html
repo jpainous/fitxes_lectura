@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Fitxa de lectura núm. 29 — Els segells de Correus d’Espanya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing palette */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-control: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e8f0f3;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fcebe9;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--outline-control);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #8f5600;
+      --warning-soft: #fdf3dc;
+      --focus: var(--secondary);
+
+      /* Focused Tool type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Document zoom variable */
+      --doc-scale: 1;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier Header */
+    .dossier-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0;
+      max-width: 72ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--body-size);
+      cursor: pointer;
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn--primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn--accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn--accent:hover:not(:disabled) {
+      background: var(--tertiary-soft);
+    }
+
+    .btn--subtle {
+      background: transparent;
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .btn--subtle:hover:not(:disabled) {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn--active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .btn--icon {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs);
+    }
+
+    /* Hidden Teacher Panel */
+    .teacher-drawer {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: var(--card-border);
+      border-left: var(--card-border);
+      border-right: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .teacher-drawer[hidden] {
+      display: none;
+    }
+
+    .teacher-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+
+    .teacher-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .code-editor {
+      width: 100%;
+      min-height: 290px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .teacher-options-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    .syntax-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag-chip--l {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-chip--i {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .tag-chip--ok {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-chip--err {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Main Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .workspace-grid.is-expanded {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Expandable Primary Reading Document */
+    .document-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .document-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+
+    .toolbar-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      font-weight: 600;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 48px;
+      text-align: center;
+      color: var(--on-surface);
+    }
+
+    /* Scalable Reading Sheet Content */
+    .reading-sheet-wrap {
+      container-type: inline-size;
+    }
+
+    .reading-sheet {
+      display: grid;
+      gap: var(--space-lg);
+      font-size: calc(var(--body-size) * var(--doc-scale));
+    }
+
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .workspace-grid.is-expanded .stamps-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @container (max-width: 440px) {
+      .stamps-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .stamp-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      position: relative;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .stamp-card.is-highlighted {
+      background: var(--secondary-soft);
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+
+    .stamp-badge-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .stamp-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: calc(28px * var(--doc-scale));
+      height: calc(28px * var(--doc-scale));
+      min-width: 28px;
+      min-height: 28px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: calc(0.8125rem * var(--doc-scale));
+      border-radius: var(--badge-radius);
+    }
+
+    .stamp-value-tag {
+      font-family: var(--font-label);
+      font-size: calc(0.75rem * var(--doc-scale));
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .stamp-svg-frame {
+      width: 100%;
+      max-width: calc(210px * var(--doc-scale));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .stamp-svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .stamp-caption {
+      font-size: calc(0.8125rem * var(--doc-scale));
+      color: var(--on-surface-variant);
+      text-align: center;
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    /* Descriptive Text Cards (a, f, k, r) */
+    .texts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    @container (max-width: 480px) {
+      .texts-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .text-clue-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .text-clue-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: calc(26px * var(--doc-scale));
+      height: calc(26px * var(--doc-scale));
+      min-width: 26px;
+      min-height: 26px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: calc(0.8125rem * var(--doc-scale));
+      border-radius: var(--badge-radius);
+    }
+
+    .text-clue-body {
+      margin: 0;
+      font-size: calc(0.9375rem * var(--doc-scale));
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .worksheet-prompt-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .worksheet-prompt-label {
+      font-family: var(--font-label);
+      font-size: calc(0.75rem * var(--doc-scale));
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .worksheet-prompt-text {
+      margin: 0;
+      font-weight: 600;
+      font-size: calc(1rem * var(--doc-scale));
+    }
+
+    /* Right / Interactive Column */
+    .activities-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Status & Progress Summary Card */
+    .progress-summary {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-left: 2px solid var(--outline-variant);
+      padding-left: var(--space-sm);
+    }
+    .metric-tile:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+    }
+
+    /* Matching Exercise Card */
+    .activity-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .activity-card[hidden] {
+      display: none;
+    }
+
+    .matching-rows {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+
+    .match-stamp-info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .match-stamp-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+
+    .match-letter-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .letter-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .letter-btn:hover {
+      background: var(--surface-container);
+    }
+    .letter-btn.is-selected {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .letter-btn.is-correct {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .letter-btn.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .feedback-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      font-weight: 500;
+    }
+    .feedback-banner[hidden] {
+      display: none;
+    }
+    .feedback-banner--ok {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+    .feedback-banner--warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-left: 4px solid var(--warning);
+    }
+
+    /* Questions Section */
+    .questions-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .questions-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .question-card.is-self-ok {
+      border-left: 4px solid var(--positive);
+    }
+    .question-card.is-self-review {
+      border-left: 4px solid var(--warning);
+    }
+
+    .question-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .question-index-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    .question-prompt {
+      margin: 0;
+      font-weight: 600;
+      font-size: var(--body-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    .answer-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .answer-textarea {
+      width: 100%;
+      min-height: 68px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .question-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .self-check-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .model-answer-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+    }
+    .model-answer-box[hidden] {
+      display: none;
+    }
+    .model-answer-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .empty-state {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+
+    .footer-note {
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .inline-status-msg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .teacher-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .workspace-grid.is-expanded .stamps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .progress-summary {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .metric-tile {
+        border-left: 0;
+        border-top: 1px solid var(--outline-variant);
+        padding-left: 0;
+        padding-top: var(--space-sm);
+      }
+      .metric-tile:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .match-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .workspace-grid.is-expanded .stamps-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Dossier Header -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Fitxa de lectura · Núm. 29</span>
+          <span class="dossier-meta">Comprensió lectora · Segells de Correus d’Espanya</span>
+        </div>
+        <div class="inline-actions">
+          <button type="button" id="btn-toggle-teacher" class="btn btn--subtle" aria-expanded="false" aria-controls="teacher-drawer" onclick="toggleTeacherPanel()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+            </svg>
+            Configuració docent
+          </button>
+        </div>
+      </div>
+
+      <h1 class="title">Els segells de Correus d’Espanya i la seva història</h1>
+      <p class="standfirst">Observa amb atenció els quatre segells postals i els textos descriptius, relaciona cada número amb la lletra corresponent i respon les preguntes de localització i inferència.</p>
+    </header>
+
+    <!-- Hidden Teacher Configuration Panel -->
+    <section id="teacher-drawer" class="teacher-drawer" hidden aria-label="Panell de configuració docent">
+      <div class="teacher-header">
+        <div>
+          <span class="section-kicker">Àrea reservada per al professorat</span>
+          <h2 class="teacher-title">Configuració docent i editor [L] / [I]</h2>
+        </div>
+        <button type="button" class="btn btn--subtle" onclick="toggleTeacherPanel()">Tanca el panell</button>
+      </div>
+
+      <div class="teacher-grid">
+        <div class="field-group">
+          <label for="teacher-questions-editor" class="field-label">Llista de preguntes amb sintaxi [L] / [I]</label>
+          <p class="field-hint">Escriu una pregunta per línia començant per <code>[L]</code> (localització directa) o <code>[I]</code> (inferència indirecta). Opcionalment, afegeix la resposta model després de <code>=&gt;</code>.</p>
+          <textarea id="teacher-questions-editor" class="code-editor" spellcheck="false" oninput="previewParsedSyntax()"></textarea>
+          <div class="syntax-status" id="syntax-status-bar">
+            <span class="tag-chip tag-chip--l" id="count-l-chip">10 [L] Localització</span>
+            <span class="tag-chip tag-chip--i" id="count-i-chip">4 [I] Inferència</span>
+            <span class="inline-status-msg" id="teacher-save-msg" aria-live="polite"></span>
+          </div>
+          <div class="inline-actions">
+            <button type="button" class="btn btn--primary" onclick="applyTeacherQuestions()">Aplica preguntes</button>
+            <button type="button" class="btn" onclick="restoreDefaultQuestions(this)">Restaura les 14 originals</button>
+          </div>
+        </div>
+
+        <div class="teacher-options-card">
+          <div class="field-group">
+            <span class="field-label">Opcions de la fitxa per a l’alumnat</span>
+            <label class="toggle-row" for="opt-show-badges">
+              <input type="checkbox" id="opt-show-badges" checked onchange="updateTeacherOptions()">
+              <span>Mostra les etiquetes [L] i [I] a les preguntes</span>
+            </label>
+            <label class="toggle-row" for="opt-allow-model">
+              <input type="checkbox" id="opt-allow-model" checked onchange="updateTeacherOptions()">
+              <span>Permet consultar la resposta model</span>
+            </label>
+            <label class="toggle-row" for="opt-show-matching">
+              <input type="checkbox" id="opt-show-matching" checked onchange="updateTeacherOptions()">
+              <span>Mostra l’aparellament original (segells 1–4 ↔ a, f, k, r)</span>
+            </label>
+          </div>
+
+          <div class="field-group">
+            <label for="opt-active-filter" class="field-label">Bloc de preguntes visible</label>
+            <select id="opt-active-filter" class="select-input" onchange="updateTeacherOptions()">
+              <option value="all">Totes les preguntes ([L] + [I])</option>
+              <option value="L">Només localització directa [L]</option>
+              <option value="I">Només inferència indirecta [I]</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Gestió i exportació</span>
+            <div class="inline-actions">
+              <button type="button" class="btn" onclick="exportStudentWork()">Exporta respostes (.txt)</button>
+              <button type="button" id="btn-reset-student" class="btn" onclick="resetStudentProgress(this)">Reinicia progrés alumne</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Split / Expandable Workspace -->
+    <div id="workspace-grid" class="workspace-grid">
+      <!-- Left / Top: Expandable Original Document -->
+      <section class="document-panel" aria-label="Document principal ampliable">
+        <div class="document-toolbar">
+          <div class="toolbar-title-group">
+            <span class="section-kicker">Document d’observació</span>
+            <h2 class="section-heading">Làmina de segells i textos descriptius</h2>
+          </div>
+
+          <div class="zoom-controls" role="group" aria-label="Controls d’ampliació del document">
+            <button type="button" class="btn btn--icon" id="btn-zoom-out" onclick="changeZoom(-0.15)" aria-label="Redueix la mida del document">−</button>
+            <span class="zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="btn btn--icon" id="btn-zoom-in" onclick="changeZoom(0.15)" aria-label="Amplia la mida del document">+</button>
+            <button type="button" class="btn btn--accent" id="btn-expand-doc" aria-pressed="false" onclick="toggleExpandDoc()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+              </svg>
+              Amplia làmina
+            </button>
+          </div>
+        </div>
+
+        <div class="reading-sheet-wrap">
+          <div class="reading-sheet" id="reading-sheet">
+            <!-- 4 Postal Stamps -->
+            <div class="stamps-grid">
+              <!-- Stamp 1: 1 PTA Juan Carlos I -->
+              <article class="stamp-card" id="stamp-card-1">
+                <div class="stamp-badge-row">
+                  <span class="stamp-num">1</span>
+                  <span class="stamp-value-tag">Segell 1 · 1 PTA</span>
+                </div>
+                <div class="stamp-svg-frame">
+                  <svg viewBox="0 0 200 240" role="img" aria-label="Segell postal 1: Correos España 1 pesseta amb retrat del rei Joan Carles I">
+                    <rect x="6" y="6" width="188" height="228" rx="2" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="3" stroke-dasharray="6 5"/>
+                    <rect x="16" y="16" width="168" height="208" fill="var(--secondary-soft)" stroke="var(--data-1)" stroke-width="1.5"/>
+                    <text x="26" y="38" fill="var(--data-1)" font-family="var(--font-label)" font-size="13" font-weight="700">CORREOS</text>
+                    <text x="174" y="42" text-anchor="end" fill="var(--data-1)" font-family="var(--font-headline)" font-size="22" font-weight="700">1</text>
+                    <text x="174" y="56" text-anchor="end" fill="var(--data-1)" font-family="var(--font-label)" font-size="10" font-weight="600">PTA</text>
+                    <!-- Stylized profile portrait -->
+                    <ellipse cx="100" cy="118" rx="46" ry="56" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5"/>
+                    <path d="M92 84c14 0 24 10 24 25 0 8-3 13-3 18 0 4 4 7 4 10 0 3-4 6-8 7l-2 15H80l3-16c-9-4-15-15-15-28 0-18 10-31 24-31Z" fill="var(--data-1)" opacity="0.88"/>
+                    <path d="M77 96c4-9 14-14 25-12 7 1 12 6 14 13-7-4-17-5-26-3-5 1-9 2-13 2Z" fill="var(--on-primary)"/>
+                    <rect x="16" y="194" width="168" height="30" fill="var(--data-1)"/>
+                    <text x="100" y="214" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="15" font-weight="700" letter-spacing="3">ESPAÑA</text>
+                  </svg>
+                </div>
+                <p class="stamp-caption">CORREOS · ESPAÑA · 1 PTA</p>
+              </article>
+
+              <!-- Stamp 2: 2 PTAS Primer viaje Juan Carlos I y Sofía -->
+              <article class="stamp-card" id="stamp-card-2">
+                <div class="stamp-badge-row">
+                  <span class="stamp-num">2</span>
+                  <span class="stamp-value-tag">Segell 2 · 2 PTAS</span>
+                </div>
+                <div class="stamp-svg-frame">
+                  <svg viewBox="0 0 200 240" role="img" aria-label="Segell postal 2: Correos España 2 pessetes, primer viatge al continent americà de S.S.M.M. Joan Carles I i Sofia, juny de 1976">
+                    <rect x="6" y="6" width="188" height="228" rx="2" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="3" stroke-dasharray="6 5"/>
+                    <rect x="16" y="16" width="168" height="208" fill="var(--error-soft)" stroke="var(--data-4)" stroke-width="1.5"/>
+                    <text x="24" y="37" fill="var(--data-4)" font-family="var(--font-label)" font-size="11" font-weight="700">CORREOS</text>
+                    <text x="176" y="37" text-anchor="end" fill="var(--data-4)" font-family="var(--font-label)" font-size="11" font-weight="700">ESPAÑA</text>
+                    <text x="176" y="64" text-anchor="end" fill="var(--data-4)" font-family="var(--font-headline)" font-size="20" font-weight="700">2 PTAS</text>
+                    <!-- Dual royal profiles + Atlantic arc -->
+                    <circle cx="88" cy="112" r="44" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1.2"/>
+                    <path d="M56 128c14-14 48-16 68-2" fill="none" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    <path d="M68 148c0-15 6-26 14-31-3-8 1-18 10-19 9-1 15 6 15 15 0 6-2 10-1 14 5 5 8 12 8 21Z" fill="var(--data-4)" opacity="0.88"/>
+                    <path d="M88 148c0-12 5-21 12-25-2-7 2-15 9-15 8 0 13 6 13 14 0 5-2 8-1 11 4 4 6 9 6 15Z" fill="var(--tertiary)" opacity="0.82"/>
+                    <rect x="20" y="168" width="160" height="50" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1"/>
+                    <text x="100" y="182" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="7.2" font-weight="700">PRIMER VIAJE AL CONTINENTE</text>
+                    <text x="100" y="193" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="7.2" font-weight="700">AMERICANO DE S.S.M.M.</text>
+                    <text x="100" y="204" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-label)" font-size="7.5" font-weight="700">JUAN CARLOS I Y SOFÍA</text>
+                    <text x="100" y="214" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="7.2" font-weight="600">JUNIO 1976</text>
+                  </svg>
+                </div>
+                <p class="stamp-caption">PRIMER VIAJE AL CONTINENTE AMERICANO · JUNIO 1976</p>
+              </article>
+
+              <!-- Stamp 3: 12 PTA Mesquita de Còrdova -->
+              <article class="stamp-card" id="stamp-card-3">
+                <div class="stamp-badge-row">
+                  <span class="stamp-num">3</span>
+                  <span class="stamp-value-tag">Segell 3 · 12 PTA</span>
+                </div>
+                <div class="stamp-svg-frame">
+                  <svg viewBox="0 0 200 240" role="img" aria-label="Segell postal 3: Correos España 12 pessetes amb arcs de la Mesquita de Còrdova">
+                    <rect x="6" y="6" width="188" height="228" rx="2" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="3" stroke-dasharray="6 5"/>
+                    <rect x="16" y="16" width="168" height="208" fill="var(--positive-soft)" stroke="var(--data-3)" stroke-width="1.5"/>
+                    <text x="26" y="38" fill="var(--data-3)" font-family="var(--font-headline)" font-size="22" font-weight="700">12</text>
+                    <text x="53" y="38" fill="var(--data-3)" font-family="var(--font-label)" font-size="11" font-weight="700">PTA</text>
+                    <text x="174" y="36" text-anchor="end" fill="var(--data-3)" font-family="var(--font-label)" font-size="11" font-weight="700">CORREOS</text>
+                    <!-- Horseshoe arches of the Mezquita -->
+                    <rect x="26" y="54" width="148" height="128" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="1.2"/>
+                    <path d="M40 176V96a20 20 0 0 1 40 0v80" fill="none" stroke="var(--data-4)" stroke-width="5"/>
+                    <path d="M80 176V96a20 20 0 0 1 40 0v80" fill="none" stroke="var(--data-4)" stroke-width="5"/>
+                    <path d="M120 176V96a20 20 0 0 1 40 0v80" fill="none" stroke="var(--data-4)" stroke-width="5"/>
+                    <path d="M40 132a20 18 0 0 1 40 0" fill="none" stroke="var(--data-2)" stroke-width="4" stroke-dasharray="5 3"/>
+                    <path d="M80 132a20 18 0 0 1 40 0" fill="none" stroke="var(--data-2)" stroke-width="4" stroke-dasharray="5 3"/>
+                    <path d="M120 132a20 18 0 0 1 40 0" fill="none" stroke="var(--data-2)" stroke-width="4" stroke-dasharray="5 3"/>
+                    <line x1="40" y1="132" x2="40" y2="176" stroke="var(--data-3)" stroke-width="4"/>
+                    <line x1="80" y1="132" x2="80" y2="176" stroke="var(--data-3)" stroke-width="4"/>
+                    <line x1="120" y1="132" x2="120" y2="176" stroke="var(--data-3)" stroke-width="4"/>
+                    <line x1="160" y1="132" x2="160" y2="176" stroke="var(--data-3)" stroke-width="4"/>
+                    <rect x="16" y="194" width="168" height="30" fill="var(--data-3)"/>
+                    <text x="100" y="214" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="14" font-weight="700" letter-spacing="3">ESPAÑA</text>
+                  </svg>
+                </div>
+                <p class="stamp-caption">12 PTA · CORREOS ESPAÑA</p>
+              </article>
+
+              <!-- Stamp 4: 3 PTA Gustavo Adolfo Bécquer -->
+              <article class="stamp-card" id="stamp-card-4">
+                <div class="stamp-badge-row">
+                  <span class="stamp-num">4</span>
+                  <span class="stamp-value-tag">Segell 4 · 3 PTA</span>
+                </div>
+                <div class="stamp-svg-frame">
+                  <svg viewBox="0 0 200 240" role="img" aria-label="Segell postal 4: Correos España 3 pessetes dedicat a Gustavo Adolfo Bécquer">
+                    <rect x="6" y="6" width="188" height="228" rx="2" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="6 5"/>
+                    <rect x="16" y="16" width="168" height="208" fill="var(--tertiary-soft)" stroke="var(--tertiary)" stroke-width="1.5"/>
+                    <text x="26" y="38" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="700">CORREOS</text>
+                    <text x="174" y="42" text-anchor="end" fill="var(--tertiary)" font-family="var(--font-headline)" font-size="22" font-weight="700">3</text>
+                    <text x="174" y="56" text-anchor="end" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" font-weight="600">PTA</text>
+                    <!-- Romantic poet silhouette & quill -->
+                    <rect x="34" y="62" width="132" height="106" rx="4" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.2"/>
+                    <path d="M100 76c14 0 23 11 23 26 0 11-5 19-10 23l3 24H82l4-24c-6-4-11-12-11-23 0-15 10-26 25-26Z" fill="var(--on-surface)" opacity="0.86"/>
+                    <path d="M84 126c6 9 25 9 32 0 1 12-6 21-16 21s-17-9-16-21Z" fill="var(--tertiary)"/>
+                    <path d="M138 148c10-14 16-26 17-38-8 7-15 18-19 31l-4 11Z" fill="var(--data-1)"/>
+                    <text x="100" y="185" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="8.5" font-weight="700">GUSTAVO ADOLFO BÉCQUER</text>
+                    <rect x="16" y="194" width="168" height="30" fill="var(--on-surface)"/>
+                    <text x="100" y="214" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="14" font-weight="700" letter-spacing="3">ESPAÑA</text>
+                  </svg>
+                </div>
+                <p class="stamp-caption">GUSTAVO ADOLFO BÉCQUER · 3 PTA</p>
+              </article>
+            </div>
+
+            <!-- 4 Descriptive Text Cards -->
+            <div class="texts-grid" aria-label="Textos descriptius">
+              <article class="text-clue-card">
+                <span class="text-clue-letter">a</span>
+                <p class="text-clue-body">Joan Carles I i la seva esposa Sofia, reis d’Espanya.</p>
+              </article>
+
+              <article class="text-clue-card">
+                <span class="text-clue-letter">f</span>
+                <p class="text-clue-body">Bécquer, escriptor espanyol nascut a Sevilla el 1863 i mort a Madrid el 1870. Orfe als 10 anys, durant la seva infància i adolescència va viure a Sevilla. Més tard es va traslladar a Madrid. La seva obra més famosa és «Rimes i Llegendes».</p>
+              </article>
+
+              <article class="text-clue-card">
+                <span class="text-clue-letter">k</span>
+                <p class="text-clue-body">És el rei de tots els espanyols des de l’any 1975.</p>
+              </article>
+
+              <article class="text-clue-card">
+                <span class="text-clue-letter">r</span>
+                <p class="text-clue-body">La mesquita és un edifici destinat pels musulmans a l’oració. La mesquita de Còrdova es va començar a construir cap a l’any 780 d. C.</p>
+              </article>
+            </div>
+
+            <!-- Original Instruction Box -->
+            <div class="worksheet-prompt-box">
+              <span class="worksheet-prompt-label">Observo i contesto · Consigna de la fitxa</span>
+              <p class="worksheet-prompt-text">1. Col·loca a cada número (segell) la lletra (text) que li correspongui.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right / Bottom: Interactive Activities -->
+      <div class="activities-column">
+        <!-- Live Progress Summary -->
+        <section class="progress-summary" aria-label="Resum del progrés">
+          <div class="metric-tile">
+            <span class="metric-label">Aparellament</span>
+            <span class="metric-value" id="stat-matching">0 / 4</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Respostes escrites</span>
+            <span class="metric-value" id="stat-answered">0 / 14</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Revisades</span>
+            <span class="metric-value" id="stat-checked">0 / 14</span>
+          </div>
+        </section>
+
+        <!-- Activity 1: Original Stamp-to-Text Matching -->
+        <section id="matching-section" class="activity-card" aria-label="Aparellament de segells i textos">
+          <div class="questions-header">
+            <div>
+              <span class="section-kicker">Activitat 1 · Observació directa</span>
+              <h2 class="section-heading">Relaciona cada segell amb el seu text</h2>
+            </div>
+          </div>
+
+          <div class="matching-rows" id="matching-rows">
+            <div class="match-row" data-stamp="1" onmouseenter="highlightStamp(1)" onmouseleave="highlightStamp(null)">
+              <div class="match-stamp-info">
+                <span class="match-stamp-badge">1</span>
+                <span>Segell d’1 PTA (retrat del rei)</span>
+              </div>
+              <div class="match-letter-group" role="group" aria-label="Tria la lletra per al segell 1">
+                <button type="button" class="letter-btn" onclick="selectMatch(1, 'a')">a</button>
+                <button type="button" class="letter-btn" onclick="selectMatch(1, 'f')">f</button>
+                <button type="button" class="letter-btn" onclick="selectMatch(1, 'k')">k</button>
+                <button type="button" class="letter-btn" onclick="selectMatch(1, 'r')">r</button>
+              </div>
+            </div>
+
+            <div class="match-row" data-stamp="2" onmouseenter="highlightStamp(2)" onmouseleave="highlightStamp(null)">
+              <div class="match-stamp-info">
+                <span class="match-stamp-badge">2</span>
+                <span>Segell de 2 PTAS (viatge a Amèrica, 1976)</span>
+              </div>
+              <div class="match-letter-group" role="group" aria-label="Tria la lletra per al segell 2">
+                <button type="button" class="letter-btn" onclick="selectMatch(2, 'a')">a</button>
+                <button type="button" class="letter-btn" onclick="selectMatch(2, 'f')">f</button>
+                <button type="button" class="letter-btn" onclick="selectMatch(2, 'k')">k</button>
+                <button type="button" class="letter-btn" onclick="selectMatch(2, 'r')">r</button>
+              </div>
+            </div>
+
+            <div class="match-row" data-stamp="3" onmouseenter="highlightStamp(3)" onmouseleave="highlightStamp(null)">
+              <div class="match-stamp-info">
+                <span class="match-stamp-badge">3</span>
+                <span>Segell de 12 PTA (arcs de la Mesquita)</span>
+              </div>
+              <div class="match-letter-group" role="group" aria-label="Tria la lletra per al segell 3">
+                <button type="button" class="letter-btn" onclick="selectMatch(3, 'a')">a</button>
+                <button type="button" class="letter-btn" onclick="selectMatch(3, 'f')">f</button>
+                <button type="button" class="letter-btn" onclick="selectMatch(3, 'k')">k</button>
+                <button type="button" class="letter-btn" onclick="selectMatch(3, 'r')">r</button>
+              </div>
+            </div>
+
+            <div class="match-row" data-stamp="4" onmouseenter="highlightStamp(4)" onmouseleave="highlightStamp(null)">
+              <div class="match-stamp-info">
+                <span class="match-stamp-badge">4</span>
+                <span>Segell de 3 PTA (Gustavo Adolfo Bécquer)</span>
+              </div>
+              <div class="match-letter-group" role="group" aria-label="Tria la lletra per al segell 4">
+                <button type="button" class="letter-btn" onclick="selectMatch(4, 'a')">a</button>
+                <button type="button" class="letter-btn" onclick="selectMatch(4, 'f')">f</button>
+                <button type="button" class="letter-btn" onclick="selectMatch(4, 'k')">k</button>
+                <button type="button" class="letter-btn" onclick="selectMatch(4, 'r')">r</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="inline-actions">
+            <button type="button" class="btn btn--primary" onclick="checkMatching()">Comprova l’aparellament</button>
+            <button type="button" class="btn" onclick="clearMatching()">Esborra selecció</button>
+          </div>
+          <div id="matching-feedback" class="feedback-banner" hidden role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Activity 2: 10 [L] + 4 [I] Comprehension Questions -->
+        <section class="activity-card" aria-label="Preguntes de comprensió lectora">
+          <div class="questions-header">
+            <div>
+              <span class="section-kicker">Activitat 2 · Qüestionari graduat</span>
+              <h2 class="section-heading" id="questions-heading">14 preguntes de comprensió</h2>
+            </div>
+            <div class="filter-pills" id="student-filter-pills" role="group" aria-label="Filtra preguntes per tipus">
+              <button type="button" class="btn btn--subtle btn--active" data-filter="all" onclick="setStudentFilter('all')">Totes (14)</button>
+              <button type="button" class="btn btn--subtle" data-filter="L" onclick="setStudentFilter('L')">[L] Directes (10)</button>
+              <button type="button" class="btn btn--subtle" data-filter="I" onclick="setStudentFilter('I')">[I] Inferència (4)</button>
+            </div>
+          </div>
+
+          <div id="questions-list" class="questions-list"></div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer-note">
+      <span>Fitxa de lectura núm. 29 adaptada al català · Material base procedent del recull «CL_100 fichascomprensionlectora» (sense capçaleres institucionals originals).</span>
+      <span>Les respostes es desen automàticament en aquesta sessió de treball.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const DEFAULT_QUESTIONS_TEXT = `[L] Quin text descriptiu (a, f, k o r) correspon al segell número 1 (1 PTA)? => El text k: «És el rei de tots els espanyols des de l’any 1975.»
+[L] Quin valor en pessetes té el segell dedicat a Gustavo Adolfo Bécquer (segell 4)? => 3 PTA (3 pessetes).
+[L] En quin mes i any es va fer el primer viatge al continent americà dels reis Joan Carles I i Sofia? => El juny de 1976.
+[L] Quin edifici apareix al segell de 12 pessetes (segell 3) i per a què el destinen els musulmans? => La Mesquita de Còrdova, un edifici destinat a l’oració.
+[L] Cap a quin any es va començar a construir la Mesquita de Còrdova? => Cap a l’any 780 d. C.
+[L] En quina ciutat va néixer Gustavo Adolfo Bécquer i en quina va morir? => Va néixer a Sevilla i va morir a Madrid.
+[L] A quina edat va quedar orfe Gustavo Adolfo Bécquer? => Als 10 anys.
+[L] Quina és l’obra més famosa de Gustavo Adolfo Bécquer segons el text f? => «Rimes i Llegendes».
+[L] Des de quin any és rei Joan Carles I segons el text k? => Des de l’any 1975.
+[L] Quines dues paraules es repeteixen a tots quatre segells per identificar el servei postal i l’Estat? => «CORREOS» i «ESPAÑA».
+[I] Si compares l’any en què Joan Carles I va començar a regnar (1975) amb la data del segell 2 (juny de 1976), quant de temps havia passat aproximadament fins al seu primer viatge a Amèrica? => Aproximadament un any (entre sis mesos i un any des de l’inici del regnat el 1975).
+[I] Si ordenes els segells del valor més petit al més gran, quin és el de menor import i quin té un valor quatre vegades superior al de Bécquer (3 PTA)? => El de menor valor és el segell 1 (1 PTA) i el que val quatre vegades més que el de Bécquer (3 × 4 = 12) és el segell 3 de la Mesquita de Còrdova (12 PTA).
+[I] Què tenen en comú els quatre segells escollits en aquesta fitxa de lectura (Joan Carles I, el viatge reial, la Mesquita de Còrdova i Bécquer)? => Tots quatre formen part de Correus d’Espanya i representen figures històriques, monuments i referents culturals espanyols.
+[I] Tenint en compte on va néixer, on va passar la infància i l’adolescència i on va morir Bécquer, quina ciutat marca els seus inicis i quina l’etapa final de la seva vida? => Sevilla marca els seus inicis (naixement, infància i adolescència) i Madrid l’etapa final (trasllat i mort).`;
+
+    const MATCHING_KEY = { 1: `k`, 2: `a`, 3: `r`, 4: `f` };
+
+    let appState = {
+      zoom: 1,
+      expanded: false,
+      teacherOpen: false,
+      showBadges: true,
+      allowModel: true,
+      showMatching: true,
+      activeFilter: `all`,
+      studentFilter: `all`,
+      rawSyntax: DEFAULT_QUESTIONS_TEXT,
+      matches: { 1: ``, 2: ``, 3: ``, 4: `` },
+      matchingChecked: false,
+      answers: {},
+      revealed: {},
+      selfCheck: {}
+    };
+
+    let parsedQuestions = [];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function parseQuestionsSyntax(raw) {
+      const lines = String(raw || ``).split(/\r?\n/);
+      const result = [];
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) continue;
+        const type = match[1].toUpperCase();
+        const body = match[2];
+        const parts = body.split(`=>`);
+        const prompt = parts[0].trim();
+        const model = parts.length > 1 ? parts.slice(1).join(`=>`).trim() : ``;
+        if (!prompt) continue;
+        result.push({
+          id: `q_${result.length + 1}`,
+          type: type,
+          prompt: prompt,
+          model: model
+        });
+      }
+      return result;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore transient host errors cleanly
+        }
+      }
+    }
+
+    function applyZoomAndExpand() {
+      const root = document.documentElement;
+      root.style.setProperty(`--doc-scale`, String(appState.zoom));
+
+      const readout = document.getElementById(`zoom-readout`);
+      if (readout) {
+        readout.textContent = `${Math.round(appState.zoom * 100)}%`;
+      }
+
+      const btnOut = document.getElementById(`btn-zoom-out`);
+      const btnIn = document.getElementById(`btn-zoom-in`);
+      if (btnOut) btnOut.disabled = appState.zoom <= 0.85;
+      if (btnIn) btnIn.disabled = appState.zoom >= 1.45;
+
+      const grid = document.getElementById(`workspace-grid`);
+      const btnExpand = document.getElementById(`btn-expand-doc`);
+      if (grid) {
+        grid.classList.toggle(`is-expanded`, Boolean(appState.expanded));
+      }
+      if (btnExpand) {
+        btnExpand.setAttribute(`aria-pressed`, appState.expanded ? `true` : `false`);
+        btnExpand.innerHTML = appState.expanded
+          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M10 14l-7 7M14 10l7-7"/></svg> Redueix vista`
+          : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Amplia làmina`;
+      }
+    }
+
+    function changeZoom(delta) {
+      const next = Math.min(1.45, Math.max(0.85, Math.round((appState.zoom + delta) * 100) / 100));
+      appState.zoom = next;
+      applyZoomAndExpand();
+      persistState();
+    }
+
+    function toggleExpandDoc() {
+      appState.expanded = !appState.expanded;
+      applyZoomAndExpand();
+      persistState();
+    }
+
+    function toggleTeacherPanel() {
+      appState.teacherOpen = !appState.teacherOpen;
+      const drawer = document.getElementById(`teacher-drawer`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (drawer) drawer.hidden = !appState.teacherOpen;
+      if (btn) btn.setAttribute(`aria-expanded`, appState.teacherOpen ? `true` : `false`);
+      persistState();
+    }
+
+    function highlightStamp(num) {
+      for (let i = 1; i <= 4; i++) {
+        const card = document.getElementById(`stamp-card-${i}`);
+        if (card) {
+          card.classList.toggle(`is-highlighted`, num === i);
+        }
+      }
+    }
+
+    function renderMatching() {
+      const section = document.getElementById(`matching-section`);
+      if (section) {
+        section.hidden = !appState.showMatching;
+      }
+      const rows = document.querySelectorAll(`#matching-rows .match-row`);
+      rows.forEach(function (row) {
+        const stampId = Number(row.getAttribute(`data-stamp`));
+        const selected = appState.matches[stampId] || ``;
+        const buttons = row.querySelectorAll(`.letter-btn`);
+        buttons.forEach(function (btn) {
+          const letter = btn.textContent.trim();
+          btn.classList.remove(`is-selected`, `is-correct`, `is-wrong`);
+          if (selected === letter) {
+            if (appState.matchingChecked) {
+              btn.classList.add(MATCHING_KEY[stampId] === letter ? `is-correct` : `is-wrong`);
+            } else {
+              btn.classList.add(`is-selected`);
+            }
+          }
+        });
+      });
+
+      const feedback = document.getElementById(`matching-feedback`);
+      if (feedback) {
+        if (!appState.matchingChecked) {
+          feedback.hidden = true;
+        } else {
+          let score = 0;
+          for (let i = 1; i <= 4; i++) {
+            if (appState.matches[i] === MATCHING_KEY[i]) score++;
+          }
+          feedback.hidden = false;
+          if (score === 4) {
+            feedback.className = `feedback-banner feedback-banner--ok`;
+            feedback.textContent = `Excel·lent! Has encertat tots 4 aparellaments: 1 → k, 2 → a, 3 → r i 4 → f.`;
+          } else {
+            feedback.className = `feedback-banner feedback-banner--warn`;
+            feedback.textContent = `Has encertat ${score} de 4 aparellaments. Revisa les parelles marcades en vermell observant bé cada segell i text.`;
+          }
+        }
+      }
+      updateSummaryStats();
+    }
+
+    function selectMatch(stampId, letter) {
+      appState.matches[stampId] = appState.matches[stampId] === letter ? `` : letter;
+      appState.matchingChecked = false;
+      renderMatching();
+      persistState();
+    }
+
+    function checkMatching() {
+      appState.matchingChecked = true;
+      renderMatching();
+      persistState();
+    }
+
+    function clearMatching() {
+      appState.matches = { 1: ``, 2: ``, 3: ``, 4: `` };
+      appState.matchingChecked = false;
+      renderMatching();
+      persistState();
+    }
+
+    function getEffectiveFilter() {
+      if (appState.activeFilter !== `all`) {
+        return appState.activeFilter;
+      }
+      return appState.studentFilter;
+    }
+
+    function setStudentFilter(filter) {
+      appState.studentFilter = filter;
+      renderQuestions();
+      persistState();
+    }
+
+    function renderFilterPills() {
+      const pillsWrap = document.getElementById(`student-filter-pills`);
+      if (!pillsWrap) return;
+
+      const totalCount = parsedQuestions.length;
+      const lCount = parsedQuestions.filter(function (q) { return q.type === `L`; }).length;
+      const iCount = parsedQuestions.filter(function (q) { return q.type === `I`; }).length;
+
+      if (appState.activeFilter !== `all`) {
+        pillsWrap.hidden = true;
+        return;
+      }
+      pillsWrap.hidden = false;
+
+      const buttons = pillsWrap.querySelectorAll(`button`);
+      buttons.forEach(function (btn) {
+        const f = btn.getAttribute(`data-filter`);
+        if (f === `all`) btn.textContent = `Totes (${totalCount})`;
+        if (f === `L`) btn.textContent = `[L] Directes (${lCount})`;
+        if (f === `I`) btn.textContent = `[I] Inferència (${iCount})`;
+        btn.classList.toggle(`btn--active`, appState.studentFilter === f);
+      });
+    }
+
+    function renderQuestions() {
+      parsedQuestions = parseQuestionsSyntax(appState.rawSyntax);
+      renderFilterPills();
+
+      const heading = document.getElementById(`questions-heading`);
+      if (heading) {
+        const lCount = parsedQuestions.filter(function (q) { return q.type === `L`; }).length;
+        const iCount = parsedQuestions.filter(function (q) { return q.type === `I`; }).length;
+        heading.textContent = `${parsedQuestions.length} preguntes (${lCount} [L] · ${iCount} [I])`;
+      }
+
+      const listEl = document.getElementById(`questions-list`);
+      if (!listEl) return;
+
+      const effFilter = getEffectiveFilter();
+      const visible = parsedQuestions.filter(function (q) {
+        return effFilter === `all` ? true : q.type === effFilter;
+      });
+
+      if (visible.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">
+          <p><strong>No hi ha preguntes per mostrar en aquest filtre.</strong></p>
+          <p class="field-hint">Obre la configuració docent o mostra totes les preguntes per continuar treballant.</p>
+          <button type="button" class="btn" onclick="setStudentFilter('all')">Mostra totes les preguntes</button>
+        </div>`;
+        updateSummaryStats();
+        return;
+      }
+
+      const html = visible.map(function (q, idx) {
+        const displayNum = String(parsedQuestions.indexOf(q) + 1).padStart(2, `0`);
+        const ansVal = appState.answers[q.id] || ``;
+        const isRevealed = Boolean(appState.revealed[q.id]) && appState.allowModel;
+        const checkState = appState.selfCheck[q.id] || ``;
+        const cardStateClass = checkState === `ok` ? `is-self-ok` : (checkState === `review` ? `is-self-review` : ``);
+        const typeBadge = appState.showBadges
+          ? `<span class="tag-chip ${q.type === `L` ? `tag-chip--l` : `tag-chip--i`}">[${q.type}] ${q.type === `L` ? `Localització directa` : `Inferència indirecta`}</span>`
+          : ``;
+
+        const modelBtn = (appState.allowModel && q.model)
+          ? `<button type="button" class="btn btn--subtle" onclick="toggleModelAnswer('${q.id}')">${isRevealed ? `Amaga resposta model` : `Resposta model`}</button>`
+          : ``;
+
+        const modelBox = (appState.allowModel && q.model)
+          ? `<div class="model-answer-box" id="model-${q.id}" ${isRevealed ? `` : `hidden`}>
+               <span class="model-answer-title">Resposta model esperada</span>
+               <span>${escapeHtml(q.model)}</span>
+             </div>`
+          : ``;
+
+        return `<article class="question-card ${cardStateClass}" id="card-${q.id}">
+          <div class="question-top">
+            <div class="question-index-row">
+              <span class="index-num">${displayNum}</span>
+              ${typeBadge}
+            </div>
+          </div>
+          <p class="question-prompt">${escapeHtml(q.prompt)}</p>
+          <div class="field-group">
+            <label for="ans-${q.id}" class="answer-label">La teva resposta</label>
+            <textarea id="ans-${q.id}" class="answer-textarea" placeholder="Escriu aquí la teva resposta…" oninput="updateAnswer('${q.id}', this.value)">${escapeHtml(ansVal)}</textarea>
+          </div>
+          <div class="question-actions">
+            <div class="self-check-group">
+              ${modelBtn}
+            </div>
+            <div class="self-check-group" role="group" aria-label="Autoavaluació pregunta ${displayNum}">
+              <button type="button" class="btn btn--subtle ${checkState === `ok` ? `btn--active` : ``}" onclick="setSelfCheck('${q.id}', 'ok')">✓ Correcta</button>
+              <button type="button" class="btn btn--subtle ${checkState === `review` ? `btn--active` : ``}" onclick="setSelfCheck('${q.id}', 'review')">↻ Per revisar</button>
+            </div>
+          </div>
+          ${modelBox}
+        </article>`;
+      }).join(``);
+
+      listEl.innerHTML = html;
+      updateSummaryStats();
+    }
+
+    function updateAnswer(qId, value) {
+      appState.answers[qId] = value;
+      updateSummaryStats();
+      persistState();
+    }
+
+    function toggleModelAnswer(qId) {
+      appState.revealed[qId] = !appState.revealed[qId];
+      renderQuestions();
+      persistState();
+    }
+
+    function setSelfCheck(qId, status) {
+      appState.selfCheck[qId] = appState.selfCheck[qId] === status ? `` : status;
+      renderQuestions();
+      persistState();
+    }
+
+    function updateSummaryStats() {
+      const matchEl = document.getElementById(`stat-matching`);
+      const ansEl = document.getElementById(`stat-answered`);
+      const chkEl = document.getElementById(`stat-checked`);
+
+      let matchCorrect = 0;
+      let matchFilled = 0;
+      for (let i = 1; i <= 4; i++) {
+        if (appState.matches[i]) matchFilled++;
+        if (appState.matches[i] === MATCHING_KEY[i]) matchCorrect++;
+      }
+      if (matchEl) {
+        matchEl.textContent = appState.matchingChecked ? `${matchCorrect} / 4` : `${matchFilled} / 4`;
+      }
+
+      const total = parsedQuestions.length;
+      let answeredCount = 0;
+      let checkedOkCount = 0;
+      for (let j = 0; j < parsedQuestions.length; j++) {
+        const qId = parsedQuestions[j].id;
+        if (appState.answers[qId] && appState.answers[qId].trim().length > 0) answeredCount++;
+        if (appState.selfCheck[qId] === `ok`) checkedOkCount++;
+      }
+      if (ansEl) ansEl.textContent = `${answeredCount} / ${total}`;
+      if (chkEl) chkEl.textContent = `${checkedOkCount} / ${total}`;
+    }
+
+    function previewParsedSyntax() {
+      const editor = document.getElementById(`teacher-questions-editor`);
+      if (!editor) return;
+      const parsed = parseQuestionsSyntax(editor.value);
+      const lCount = parsed.filter(function (q) { return q.type === `L`; }).length;
+      const iCount = parsed.filter(function (q) { return q.type === `I`; }).length;
+
+      const lChip = document.getElementById(`count-l-chip`);
+      const iChip = document.getElementById(`count-i-chip`);
+      if (lChip) lChip.textContent = `${lCount} [L] Localització`;
+      if (iChip) iChip.textContent = `${iCount} [I] Inferència`;
+    }
+
+    function applyTeacherQuestions() {
+      const editor = document.getElementById(`teacher-questions-editor`);
+      const msg = document.getElementById(`teacher-save-msg`);
+      if (!editor) return;
+      const parsed = parseQuestionsSyntax(editor.value);
+      if (parsed.length === 0) {
+        if (msg) {
+          msg.style.color = `var(--error)`;
+          msg.textContent = `Afegeix almenys una línia que comenci per [L] o [I].`;
+        }
+        return;
+      }
+      appState.rawSyntax = editor.value;
+      renderQuestions();
+      persistState();
+      if (msg) {
+        msg.style.color = `var(--positive)`;
+        msg.textContent = `Desades ${parsed.length} preguntes.`;
+      }
+    }
+
+    function restoreDefaultQuestions(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica de nou per restaurar`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Restaura les 14 originals`;
+      }
+      appState.rawSyntax = DEFAULT_QUESTIONS_TEXT;
+      const editor = document.getElementById(`teacher-questions-editor`);
+      if (editor) editor.value = DEFAULT_QUESTIONS_TEXT;
+      previewParsedSyntax();
+      renderQuestions();
+      persistState();
+      const msg = document.getElementById(`teacher-save-msg`);
+      if (msg) {
+        msg.style.color = `var(--positive)`;
+        msg.textContent = `Restaurades 10 [L] + 4 [I] preguntes originals.`;
+      }
+    }
+
+    function updateTeacherOptions() {
+      const chkBadges = document.getElementById(`opt-show-badges`);
+      const chkModel = document.getElementById(`opt-allow-model`);
+      const chkMatching = document.getElementById(`opt-show-matching`);
+      const selFilter = document.getElementById(`opt-active-filter`);
+
+      if (chkBadges) appState.showBadges = chkBadges.checked;
+      if (chkModel) appState.allowModel = chkModel.checked;
+      if (chkMatching) appState.showMatching = chkMatching.checked;
+      if (selFilter) appState.activeFilter = selFilter.value;
+
+      renderMatching();
+      renderQuestions();
+      persistState();
+    }
+
+    function resetStudentProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma el reinici`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reinicia progrés alumne`;
+      }
+      appState.matches = { 1: ``, 2: ``, 3: ``, 4: `` };
+      appState.matchingChecked = false;
+      appState.answers = {};
+      appState.revealed = {};
+      appState.selfCheck = {};
+      renderMatching();
+      renderQuestions();
+      persistState();
+    }
+
+    function exportStudentWork() {
+      const lines = [
+        `FITXA DE LECTURA NÚM. 29 — SEGELLS DE CORREUS D'ESPANYA`,
+        `=======================================================`,
+        ``,
+        `1. APARELLAMENT ORIGINAL (1–4 ↔ a, f, k, r):`
+      ];
+      for (let i = 1; i <= 4; i++) {
+        const chosen = appState.matches[i] || `—`;
+        lines.push(`Segell ${i} → ${chosen} (Clau: ${MATCHING_KEY[i]})`);
+      }
+      lines.push(``);
+      lines.push(`2. PREGUNTES DE COMPRENSIÓ (${parsedQuestions.length}):`);
+      for (let j = 0; j < parsedQuestions.length; j++) {
+        const q = parsedQuestions[j];
+        const ans = (appState.answers[q.id] || ``).trim() || `(sense resposta)`;
+        const st = appState.selfCheck[q.id] === `ok` ? `Correcta` : (appState.selfCheck[q.id] === `review` ? `Per revisar` : `Pendent`);
+        lines.push(`${j + 1}. [${q.type}] ${q.prompt}`);
+        lines.push(`   Resposta alumne: ${ans}`);
+        lines.push(`   Estat: ${st}`);
+      }
+      const reportText = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: reportText,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fitxa_29_respostes.txt`
+        });
+      }
+    }
+
+    function syncTeacherControlsFromState() {
+      const drawer = document.getElementById(`teacher-drawer`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (drawer) drawer.hidden = !appState.teacherOpen;
+      if (btn) btn.setAttribute(`aria-expanded`, appState.teacherOpen ? `true` : `false`);
+
+      const editor = document.getElementById(`teacher-questions-editor`);
+      if (editor) editor.value = appState.rawSyntax;
+
+      const chkBadges = document.getElementById(`opt-show-badges`);
+      const chkModel = document.getElementById(`opt-allow-model`);
+      const chkMatching = document.getElementById(`opt-show-matching`);
+      const selFilter = document.getElementById(`opt-active-filter`);
+
+      if (chkBadges) chkBadges.checked = Boolean(appState.showBadges);
+      if (chkModel) chkModel.checked = Boolean(appState.allowModel);
+      if (chkMatching) chkMatching.checked = Boolean(appState.showMatching);
+      if (selFilter) selFilter.value = appState.activeFilter || `all`;
+
+      previewParsedSyntax();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Proceed with default state if load fails
+        }
+      }
+
+      syncTeacherControlsFromState();
+      applyZoomAndExpand();
+      renderMatching();
+      renderQuestions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

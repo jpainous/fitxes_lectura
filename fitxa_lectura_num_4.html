@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>Fitxa de lectura núm. 4 — La Bella Durmiente</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Haven palette */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      /* Storyboard art palette (used inside SVG scenes) */
+      --art-paper: #fbf8f1;
+      --art-border: #cfc8b8;
+      --art-ink: #27292c;
+      --art-stone: #e6dfd1;
+      --art-stone-dark: #c9bfa9;
+      --art-gold: #d29c3a;
+      --art-gold-light: #f2d58b;
+      --art-crimson: #b44a42;
+      --art-rose: #d97c82;
+      --art-rose-light: #f4ccd0;
+      --art-royal: #355872;
+      --art-royal-light: #89aec4;
+      --art-sage: #587b5c;
+      --art-forest: #354f39;
+      --art-forest-light: #bfd1bc;
+      --art-plum: #4f3a5c;
+      --art-night: #252c3f;
+      --art-skin: #f3d2b8;
+      --art-flame: #e07a38;
+      --art-backdrop: rgba(35, 39, 42, 0.72);
+
+      /* Fonts */
+      --font-headline: 'Outfit', sans-serif;
+      --font-body: 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Shared tokens */
+      --positive: var(--secondary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Focused Tool Type Scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      color: var(--on-surface);
+      background: var(--background);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline strong { font-weight: 600; }
+
+    .page-title { font-size: var(--display-size); }
+    .section-title { font-size: var(--headline-size); }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Hairline panels */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+
+    /* Header */
+    .sheet-header {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      align-items: end;
+    }
+
+    .meta-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .meta-display {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background: var(--background);
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .meta-display.is-empty {
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    /* Inputs & controls */
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      line-height: 1.5;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .select {
+      padding-right: var(--space-xl);
+    }
+
+    .textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .input:focus-visible,
+    .select:focus-visible,
+    .textarea:focus-visible,
+    .btn:focus-visible,
+    .icon-btn:focus-visible,
+    .vignette-zoom-hit:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--hairline-control);
+      background: transparent;
+      color: var(--on-surface);
+      box-shadow: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+    }
+
+    .btn-danger {
+      color: var(--error);
+      border-color: var(--outline);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--error);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .icon-btn--discrete {
+      opacity: 0.45;
+    }
+
+    .icon-btn--discrete:hover,
+    .icon-btn--discrete:focus-visible,
+    .icon-btn--discrete[aria-expanded="true"] {
+      opacity: 1;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .tag--slate {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Teacher Configuration Panel (Hidden by default) */
+    .teacher-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    .teacher-panel[hidden] {
+      display: none;
+    }
+
+    .teacher-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .teacher-block {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .version-selector {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .version-option {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      background: var(--surface-container-low);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .version-option:hover {
+      background: var(--background);
+    }
+
+    .version-option input {
+      margin: 0 var(--space-xs) 0 0;
+      accent-color: var(--primary);
+    }
+
+    .version-option.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .version-title-row {
+      display: flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--body-size);
+    }
+
+    .version-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    .form-row-inline {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .manual-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .manual-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+
+    .manual-item-body {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .manual-item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .teacher-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .status-msg {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    .status-msg.is-error {
+      color: var(--error);
+    }
+
+    /* Main Comic Sequence Showcase */
+    .section-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .storyboard-frame {
+      background: var(--art-paper);
+      border: 1px solid var(--art-border);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .storyboard-title-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--art-border);
+    }
+
+    .original-title-es {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--art-ink);
+      margin: 0;
+    }
+
+    .original-tech-es {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+
+    .vignettes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .vignette-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--art-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .vignette-zoom-hit {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: var(--art-paper);
+      cursor: zoom-in;
+      position: relative;
+      text-align: left;
+    }
+
+    .vignette-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+    }
+
+    .vignette-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-top: 1px solid var(--art-border);
+      background: var(--surface-container-low);
+    }
+
+    .vignette-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .vignette-zoom-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .vignette-zoom-btn:hover {
+      background: var(--primary-container);
+    }
+
+    .vignette-zoom-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Activities Section */
+    .activities-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-divider {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+    }
+
+    .instruction-lead {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+
+    .tip-note {
+      background: var(--surface-container);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 500;
+      margin-bottom: var(--space-md);
+    }
+
+    .dialogue-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .dialogue-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      container-type: inline-size;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .dialogue-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dialogue-cue {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .questions-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .question-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .question-prompt {
+      font-weight: 500;
+      color: var(--on-surface);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .question-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: start;
+    }
+
+    /* Footer / Progress Bar */
+    .worksheet-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+    }
+
+    .progress-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .action-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Enlarged Vignette Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--art-backdrop);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+    }
+
+    .lightbox[hidden] {
+      display: none;
+    }
+
+    .lightbox-dialog {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      width: min(960px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .lightbox-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .lightbox-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .lightbox-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .lightbox-body.is-full-seq {
+      grid-template-columns: 1fr;
+    }
+
+    .lightbox-stage {
+      background: var(--art-paper);
+      border: 1px solid var(--art-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      overflow: auto;
+    }
+
+    .lightbox-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform var(--dur-short) var(--ease-out);
+      transform-origin: center center;
+    }
+
+    .lightbox-stage.is-zoomed svg {
+      transform: scale(1.35);
+      transform-origin: top left;
+    }
+
+    .lightbox-side {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .lightbox-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    /* SVG Art classes (all colors via :root tokens) */
+    .art-sky-warm { fill: var(--art-gold-light); }
+    .art-sky-forest { fill: var(--art-forest-light); }
+    .art-sky-night { fill: var(--art-night); }
+    .art-sky-dawn { fill: var(--art-rose-light); }
+    .art-stone { fill: var(--art-stone); }
+    .art-stone-dark { fill: var(--art-stone-dark); }
+    .art-gold { fill: var(--art-gold); }
+    .art-gold-light { fill: var(--art-gold-light); }
+    .art-crimson { fill: var(--art-crimson); }
+    .art-rose { fill: var(--art-rose); }
+    .art-rose-light { fill: var(--art-rose-light); }
+    .art-royal { fill: var(--art-royal); }
+    .art-royal-light { fill: var(--art-royal-light); }
+    .art-sage { fill: var(--art-sage); }
+    .art-forest { fill: var(--art-forest); }
+    .art-plum { fill: var(--art-plum); }
+    .art-skin { fill: var(--art-skin); }
+    .art-flame { fill: var(--art-flame); }
+    .art-white { fill: var(--surface-container-low); }
+    .art-ink { fill: var(--art-ink); }
+    .art-line { stroke: var(--art-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .art-line-thin { stroke: var(--art-ink); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .art-line-gold { stroke: var(--art-gold); stroke-width: 1.8; stroke-linecap: round; fill: none; }
+    .art-line-thorn { stroke: var(--art-forest); stroke-width: 2.4; stroke-linecap: round; fill: none; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .vignettes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .teacher-grid,
+      .lightbox-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+      .meta-grid,
+      .vignettes-grid,
+      .dialogue-grid,
+      .version-selector,
+      .form-row-inline {
+        grid-template-columns: 1fr;
+      }
+      .storyboard-frame {
+        padding: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print / Export PDF */
+    @media print {
+      @page {
+        margin: 12mm;
+      }
+      body {
+        background: var(--surface-container-low);
+        color: var(--on-surface);
+      }
+      .no-print,
+      .teacher-panel,
+      .lightbox,
+      .vignette-zoom-btn,
+      .action-toolbar,
+      .icon-btn {
+        display: none !important;
+      }
+      .page-grid {
+        max-width: 100%;
+        padding: 0;
+        gap: var(--space-md);
+      }
+      .panel {
+        padding: var(--space-md);
+        border: var(--hairline);
+      }
+      .meta-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      }
+      .vignettes-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: var(--space-sm);
+      }
+      .dialogue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: var(--space-sm);
+      }
+      .textarea, .input {
+        border: var(--hairline-control);
+        background: var(--surface-container-low);
+      }
+      .vignette-zoom-hit {
+        cursor: default;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Capçalera neutra i adaptable -->
+    <header class="panel sheet-header">
+      <div class="header-top">
+        <div>
+          <span class="label">Comprensió lectora i expressió escrita</span>
+          <h1 class="headline page-title">Fitxa de lectura <strong>núm. 4</strong></h1>
+          <p class="caption-sage">Observa la seqüència d’imatges i crea els diàlegs de la història.</p>
+        </div>
+        <div class="header-actions no-print">
+          <button type="button" class="btn btn-sm" onclick="printWorksheet()" title="Imprimeix o exporta a PDF">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>Imprimeix / PDF</span>
+          </button>
+          <button
+            type="button"
+            id="btn-teacher-toggle"
+            class="icon-btn icon-btn--discrete"
+            aria-expanded="false"
+            aria-controls="teacher-panel"
+            aria-label="Configuració docent"
+            title="Configuració docent"
+            onclick="toggleTeacherPanel()"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-field">
+          <span class="field-label">Centre educatiu</span>
+          <div id="display-school" class="meta-display is-empty">Espai per al centre educatiu</div>
+        </div>
+        <div class="meta-field">
+          <span class="field-label">Curs</span>
+          <div id="display-course" class="meta-display is-empty">Espai per al curs</div>
+        </div>
+        <div class="meta-field">
+          <label for="input-student-name" class="field-label">Nom de l’alumne/a</label>
+          <input
+            type="text"
+            id="input-student-name"
+            class="input"
+            placeholder="Escriu el teu nom i cognoms"
+            oninput="updateStudentName(this.value)"
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Panell amagat de configuració docent -->
+    <aside id="teacher-panel" class="teacher-panel no-print" hidden aria-label="Panell de configuració docent">
+      <div class="teacher-panel-head">
+        <div>
+          <span class="label">Espai per al professorat</span>
+          <h2 class="headline section-title">Configuració <strong>docent</strong></h2>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="toggleTeacherPanel()">Tanca el panell</button>
+      </div>
+
+      <div class="teacher-grid">
+        <!-- Personalització del centre i curs -->
+        <div class="teacher-block">
+          <h3 class="headline" style="font-size: var(--subhead-size);">Dades de la <strong>capçalera</strong></h3>
+          <div>
+            <label for="teacher-school-input" class="field-label">Nom del centre</label>
+            <input
+              type="text"
+              id="teacher-school-input"
+              class="input"
+              placeholder="Ex.: Escola Pau Casals"
+              oninput="updateSchoolConfig(this.value)"
+            >
+          </div>
+          <div>
+            <label for="teacher-course-input" class="field-label">Curs o nivell</label>
+            <input
+              type="text"
+              id="teacher-course-input"
+              class="input"
+              placeholder="Ex.: 4t de Primària / 1r d’ESO"
+              oninput="updateCourseConfig(this.value)"
+            >
+          </div>
+        </div>
+
+        <!-- Selector de versió -->
+        <div class="teacher-block">
+          <h3 class="headline" style="font-size: var(--subhead-size);">Versió de les <strong>activitats</strong></h3>
+          <div class="version-selector" role="radiogroup" aria-label="Selector de versió">
+            <label class="version-option is-active" id="ver-opt-default">
+              <span class="version-title-row">
+                <input type="radio" name="activity-version" value="default" checked onchange="setVersionMode('default')">
+                Per defecte
+              </span>
+              <span class="version-desc">Només les activitats base de la fitxa.</span>
+            </label>
+            <label class="version-option" id="ver-opt-manual">
+              <span class="version-title-row">
+                <input type="radio" name="activity-version" value="manual" onchange="setVersionMode('manual')">
+                Manual
+              </span>
+              <span class="version-desc">Només les preguntes afegides pel docent.</span>
+            </label>
+            <label class="version-option" id="ver-opt-mix">
+              <span class="version-title-row">
+                <input type="radio" name="activity-version" value="mix" onchange="setVersionMode('mix')">
+                Barreja
+              </span>
+              <span class="version-desc">Activitats base + preguntes manuals.</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gestor de preguntes manuals -->
+      <div class="teacher-grid">
+        <div class="teacher-block">
+          <h3 class="headline" style="font-size: var(--subhead-size);">Afegeix una pregunta <strong>individual</strong></h3>
+          <div class="form-row-inline">
+            <div>
+              <label for="manual-q-type" class="field-label">Tipus de comprensió</label>
+              <select id="manual-q-type" class="select">
+                <option value="L">[L] Localització directa</option>
+                <option value="I">[I] Inferència indirecta</option>
+              </select>
+            </div>
+            <div>
+              <label for="manual-q-vignette" class="field-label">Vinyeta vinculada</label>
+              <select id="manual-q-vignette" class="select">
+                <option value="0">General (tota la seqüència)</option>
+                <option value="1">Vinyeta 1</option>
+                <option value="2">Vinyeta 2</option>
+                <option value="3">Vinyeta 3</option>
+                <option value="4">Vinyeta 4</option>
+                <option value="5">Vinyeta 5</option>
+                <option value="6">Vinyeta 6</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="manual-q-text" class="field-label">Enunciat de la pregunta o indicació</label>
+            <input
+              type="text"
+              id="manual-q-text"
+              class="input"
+              placeholder="Escriu la pregunta o indicació per a l’alumnat"
+            >
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="addSingleQuestion()">Afegeix pregunta</button>
+          </div>
+        </div>
+
+        <div class="teacher-block">
+          <h3 class="headline" style="font-size: var(--subhead-size);">Afegeix preguntes <strong>en bloc</strong></h3>
+          <div>
+            <label for="manual-bulk-text" class="field-label">Una pregunta per línia amb etiqueta [L] o [I]</label>
+            <textarea
+              id="manual-bulk-text"
+              class="textarea"
+              placeholder="[L] Quants personatges hi ha a la vinyeta 1?&#10;[I] Per què creus que la princesa s’acosta a la filosa?"
+            ></textarea>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="addBulkQuestions()">Importa en bloc</button>
+            <span class="label">[L] Localització directa · [I] Inferència indirecta</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Llista de preguntes manuals -->
+      <div class="teacher-block">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+          <h3 class="headline" style="font-size: var(--subhead-size);">Preguntes manuals <strong>afegides</strong> (<span id="manual-count">0</span>)</h3>
+          <button type="button" id="btn-clear-manual" class="btn btn-sm btn-danger" onclick="clearManualQuestions(this)">Esborra totes les manuals</button>
+        </div>
+        <div id="manual-questions-list" class="manual-list"></div>
+      </div>
+
+      <div class="teacher-footer">
+        <span id="teacher-status-msg" class="status-msg" aria-live="polite"></span>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn" onclick="printWorksheet()">Imprimeix / Exporta a PDF</button>
+          <button type="button" class="btn btn-primary" onclick="saveTeacherSettings()">Desa la configuració</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Zona principal: Seqüència de vinyetes a tota l'amplada -->
+    <main class="panel" aria-labelledby="seq-heading">
+      <div class="section-header-bar">
+        <div>
+          <span class="label">Document visual principal</span>
+          <h2 id="seq-heading" class="headline section-title">Seqüència de <strong>vinyetes sense text</strong></h2>
+        </div>
+        <button type="button" class="btn btn-sm no-print" onclick="openLightbox('all')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+          <span>Amplia la seqüència completa</span>
+        </button>
+      </div>
+
+      <div class="storyboard-frame">
+        <!-- Elements textuals originals de la imatge mantinguts en castellà -->
+        <div class="storyboard-title-bar">
+          <p class="original-title-es">La Bella Durmiente</p>
+          <span class="original-tech-es">Technirama · Technicolor</span>
+        </div>
+
+        <div id="vignettes-grid" class="vignettes-grid">
+          <!-- Vinyeta 1 -->
+          <article class="vignette-card">
+            <button type="button" class="vignette-zoom-hit" onclick="openLightbox(1)" aria-label="Amplia la vinyeta 1">
+              <svg class="vignette-svg" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vinyeta 1: al palau reial, els reis i dues fades bones envolten el bressol de la princesa mentre una fada fosca assenyala el bressol amb el seu bastó.">
+                <rect width="360" height="240" class="art-stone" />
+                <path d="M24 210 L24 72 Q90 22 156 72 L156 210 Z" class="art-sky-warm" />
+                <path d="M180 210 L180 72 Q246 22 312 72 L312 210 Z" class="art-sky-night" opacity="0.22" />
+                <rect x="0" y="198" width="360" height="42" class="art-stone-dark" />
+                <path d="M24 210 L24 72 Q90 22 156 72 L156 210" class="art-line" />
+                <!-- Bressol -->
+                <rect x="128" y="152" width="76" height="36" rx="10" class="art-gold" />
+                <path d="M128 164 L204 164 M142 188 L138 202 M190 188 L194 202" class="art-line" />
+                <rect x="128" y="152" width="76" height="36" rx="10" class="art-line" />
+                <circle cx="152" cy="147" r="10" class="art-skin" />
+                <path d="M142 145 Q152 136 162 145" class="art-gold-light" />
+                <circle cx="152" cy="147" r="10" class="art-line-thin" />
+                <path d="M158 152 Q178 144 198 152" class="art-rose-light" />
+                <!-- Reis -->
+                <rect x="46" y="114" width="34" height="84" rx="6" class="art-crimson" />
+                <circle cx="63" cy="96" r="13" class="art-skin" />
+                <path d="M51 85 L56 74 L63 82 L70 74 L75 85 Z" class="art-gold" />
+                <path d="M53 96 Q58 99 63 96" class="art-line-thin" />
+                <path d="M46 114 L80 114 L86 198 L42 198 Z" class="art-line" />
+                <rect x="86" y="122" width="30" height="76" rx="6" class="art-royal" />
+                <circle cx="101" cy="104" r="12" class="art-skin" />
+                <path d="M92 94 L97 85 L101 91 L106 85 L110 94 Z" class="art-gold" />
+                <path d="M86 122 L116 122 L118 198 L84 198 Z" class="art-line" />
+                <path d="M77 132 L112 138" class="art-line" />
+                <!-- Fades bones -->
+                <circle cx="218" cy="126" r="9" class="art-skin" />
+                <path d="M206 136 L230 136 L234 188 L202 188 Z" class="art-sage" />
+                <path d="M206 136 L230 136 L234 188 L202 188 Z" class="art-line-thin" />
+                <path d="M204 146 L190 132" class="art-line" />
+                <circle cx="188" cy="130" r="3" class="art-gold" />
+                <!-- Fada fosca (Malèfica) -->
+                <path d="M282 104 L322 104 L336 202 L262 202 Z" class="art-plum" />
+                <path d="M282 104 L322 104 L336 202 L262 202 Z" class="art-line" />
+                <circle cx="298" cy="86" r="13" class="art-skin" />
+                <path d="M285 82 Q278 60 288 54 Q295 70 298 74 Q302 70 309 54 Q319 60 311 82 Z" class="art-ink" />
+                <path d="M286 120 L238 134" class="art-line" />
+                <path d="M266 74 L258 202" class="art-line" />
+                <circle cx="266" cy="70" r="7" class="art-gold" />
+                <circle cx="266" cy="70" r="7" class="art-line-thin" />
+              </svg>
+            </button>
+            <div class="vignette-bar">
+              <span class="vignette-num">Vinyeta 1</span>
+              <button type="button" class="vignette-zoom-btn no-print" onclick="openLightbox(1)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+                <span>Amplia la vinyeta</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Vinyeta 2 -->
+          <article class="vignette-card">
+            <button type="button" class="vignette-zoom-hit" onclick="openLightbox(2)" aria-label="Amplia la vinyeta 2">
+              <svg class="vignette-svg" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vinyeta 2: al bosc, la jove princesa amb un cistell es troba amb el príncep i el seu cavall blanc entre els arbres.">
+                <rect width="360" height="240" class="art-sky-forest" />
+                <path d="M0 176 Q110 156 220 174 Q295 184 360 166 L360 240 L0 240 Z" class="art-sage" />
+                <!-- Arbres -->
+                <rect x="26" y="34" width="22" height="162" class="art-stone-dark" />
+                <circle cx="38" cy="36" r="46" class="art-forest" />
+                <circle cx="80" cy="46" r="32" class="art-forest" />
+                <rect x="294" y="24" width="26" height="170" class="art-stone-dark" />
+                <circle cx="308" cy="34" r="52" class="art-forest" />
+                <!-- Ocells -->
+                <path d="M98 62 Q105 54 112 62 Q119 54 126 62" class="art-line-thin" />
+                <path d="M138 48 Q144 42 150 48 Q156 42 162 48" class="art-line-thin" />
+                <!-- Princesa al bosc -->
+                <path d="M112 120 L138 120 L152 198 L98 198 Z" class="art-rose" />
+                <path d="M112 120 L138 120 L152 198 L98 198 Z" class="art-line" />
+                <circle cx="125" cy="96" r="13" class="art-skin" />
+                <path d="M112 94 Q125 76 138 94 L142 122 Q125 112 108 122 Z" class="art-gold" />
+                <circle cx="125" cy="96" r="13" class="art-line-thin" />
+                <!-- Cistell -->
+                <path d="M88 152 L112 152 L108 172 L92 172 Z" class="art-gold-light" />
+                <path d="M88 152 Q100 136 112 152 Z" class="art-line-thin" />
+                <path d="M136 130 L166 124" class="art-line" />
+                <!-- Cavall blanc -->
+                <ellipse cx="266" cy="150" rx="34" ry="20" class="art-white" />
+                <path d="M242 142 L228 112 L242 106 L254 134" class="art-white" />
+                <path d="M242 166 L242 204 M254 166 L256 204 M282 166 L282 204 M292 166 L296 204" class="art-line" />
+                <ellipse cx="266" cy="150" rx="34" ry="20" class="art-line" />
+                <!-- Príncep -->
+                <path d="M204 114 L232 114 L236 168 L200 168 Z" class="art-royal" />
+                <path d="M232 114 L250 166 L228 168 Z" class="art-crimson" />
+                <circle cx="218" cy="94" r="13" class="art-skin" />
+                <path d="M205 90 Q218 76 232 90" class="art-ink" />
+                <path d="M204 114 L232 114 L236 198 L200 198 Z" class="art-line" />
+                <path d="M202 128 L174 124" class="art-line" />
+              </svg>
+            </button>
+            <div class="vignette-bar">
+              <span class="vignette-num">Vinyeta 2</span>
+              <button type="button" class="vignette-zoom-btn no-print" onclick="openLightbox(2)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+                <span>Amplia la vinyeta</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Vinyeta 3 -->
+          <article class="vignette-card">
+            <button type="button" class="vignette-zoom-hit" onclick="openLightbox(3)" aria-label="Amplia la vinyeta 3">
+              <svg class="vignette-svg" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vinyeta 3: a la cambra de la torre, una figura encaputxada assenyala una filosa amb un fus brillant mentre la princesa s'hi acosta.">
+                <rect width="360" height="240" class="art-night" />
+                <path d="M40 240 L40 44 Q180 6 320 44 L320 240 Z" class="art-plum" opacity="0.55" />
+                <rect x="0" y="196" width="360" height="44" class="art-stone-dark" />
+                <!-- Finestra gòtica -->
+                <path d="M158 122 L158 58 Q180 34 202 58 L202 122 Z" class="art-royal-light" opacity="0.45" />
+                <path d="M158 122 L158 58 Q180 34 202 58 L202 122 Z" class="art-line" />
+                <!-- Filosa -->
+                <circle cx="226" cy="144" r="30" class="art-gold-light" opacity="0.45" />
+                <circle cx="226" cy="144" r="24" class="art-line-gold" />
+                <path d="M226 120 L226 168 M202 144 L250 144 M209 127 L243 161 M243 127 L209 161" class="art-line-gold" />
+                <path d="M196 188 L258 188 L226 144 Z" class="art-line" />
+                <line x1="252" y1="108" x2="252" y2="162" class="art-line-gold" />
+                <circle cx="252" cy="112" r="6" class="art-flame" />
+                <!-- Figura encaputxada -->
+                <path d="M268 102 Q292 78 314 102 L326 196 L262 196 Z" class="art-ink" />
+                <path d="M276 126 L252 120" class="art-line-gold" />
+                <!-- Princesa encuriosida -->
+                <path d="M98 118 L126 118 L140 196 L84 196 Z" class="art-rose" />
+                <path d="M98 118 L126 118 L140 196 L84 196 Z" class="art-line" />
+                <circle cx="112" cy="96" r="13" class="art-skin" />
+                <path d="M99 94 Q112 76 125 94 L128 118 L96 118 Z" class="art-gold" />
+                <circle cx="112" cy="96" r="13" class="art-line-thin" />
+                <path d="M126 128 L184 126" class="art-line" />
+              </svg>
+            </button>
+            <div class="vignette-bar">
+              <span class="vignette-num">Vinyeta 3</span>
+              <button type="button" class="vignette-zoom-btn no-print" onclick="openLightbox(3)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+                <span>Amplia la vinyeta</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Vinyeta 4 -->
+          <article class="vignette-card">
+            <button type="button" class="vignette-zoom-hit" onclick="openLightbox(4)" aria-label="Amplia la vinyeta 4">
+              <svg class="vignette-svg" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vinyeta 4: la princesa dorm en un llit envoltat de flors mentre les fades bones llancen un encanteri de son i tot el palau queda adormit.">
+                <rect width="360" height="240" class="art-royal" />
+                <rect x="0" y="192" width="360" height="48" class="art-stone-dark" />
+                <!-- Llit amb dosser -->
+                <rect x="74" y="66" width="176" height="18" rx="4" class="art-crimson" />
+                <path d="M84 84 L84 192 M240 84 L240 192" class="art-line" />
+                <rect x="84" y="148" width="156" height="36" rx="6" class="art-rose-light" />
+                <rect x="84" y="148" width="156" height="36" rx="6" class="art-line" />
+                <!-- Princesa adormida -->
+                <circle cx="118" cy="142" r="12" class="art-skin" />
+                <path d="M106 140 Q118 128 130 140" class="art-gold" />
+                <path d="M113 144 Q118 147 123 144" class="art-line-thin" />
+                <path d="M132 148 Q182 138 228 150 L228 176 L132 176 Z" class="art-rose" />
+                <!-- Fades fent dormir el castell -->
+                <circle cx="292" cy="76" r="10" class="art-skin" />
+                <path d="M280 86 L304 86 L310 132 L274 132 Z" class="art-sage" />
+                <path d="M280 100 L256 88" class="art-line-gold" />
+                <circle cx="254" cy="86" r="4" class="art-gold-light" />
+                <circle cx="52" cy="96" r="9" class="art-skin" />
+                <path d="M40 106 L64 106 L68 148 L36 148 Z" class="art-royal-light" />
+                <path d="M64 118 L88 106" class="art-line-gold" />
+                <!-- Estrelles de son -->
+                <circle cx="160" cy="108" r="3" class="art-gold-light" />
+                <circle cx="188" cy="98" r="4" class="art-gold-light" />
+                <circle cx="218" cy="112" r="3" class="art-gold-light" />
+                <!-- Bardisses començant -->
+                <path d="M0 218 Q48 186 96 222 M268 224 Q314 184 360 216" class="art-line-thorn" />
+              </svg>
+            </button>
+            <div class="vignette-bar">
+              <span class="vignette-num">Vinyeta 4</span>
+              <button type="button" class="vignette-zoom-btn no-print" onclick="openLightbox(4)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+                <span>Amplia la vinyeta</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Vinyeta 5 -->
+          <article class="vignette-card">
+            <button type="button" class="vignette-zoom-hit" onclick="openLightbox(5)" aria-label="Amplia la vinyeta 5">
+              <svg class="vignette-svg" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vinyeta 5: el príncep lluita amb l'espasa i l'escut entre espines davant d'un drac que treu foc, amb el castell al fons.">
+                <rect width="360" height="240" class="art-night" />
+                <!-- Castell al fons -->
+                <path d="M148 148 L148 64 L164 42 L180 64 L180 148 Z" class="art-plum" />
+                <path d="M126 148 L126 88 L138 72 L150 88 L150 148 Z" class="art-plum" />
+                <!-- Drac i foc -->
+                <path d="M220 176 Q234 94 282 72 Q328 52 346 98 L334 142 L352 186 L216 196 Z" class="art-ink" />
+                <path d="M242 96 L202 82 L226 112 Z" class="art-plum" />
+                <path d="M214 116 Q172 104 148 124 Q176 132 212 126 Z" class="art-flame" />
+                <circle cx="238" cy="108" r="3" class="art-gold" />
+                <!-- Espines -->
+                <path d="M0 198 Q70 156 148 192 Q220 162 360 202" class="art-line-thorn" />
+                <path d="M0 220 Q90 176 170 218 Q250 182 360 222" class="art-line-thorn" />
+                <!-- Príncep amb espasa i escut -->
+                <path d="M76 126 L104 126 L110 198 L70 198 Z" class="art-royal" />
+                <path d="M76 126 L56 184 L82 186 Z" class="art-crimson" />
+                <circle cx="90" cy="106" r="12" class="art-skin" />
+                <path d="M78 102 Q90 88 102 102" class="art-ink" />
+                <!-- Escut -->
+                <path d="M104 128 L128 128 L126 158 L116 168 L104 158 Z" class="art-gold" />
+                <path d="M104 128 L128 128 L126 158 L116 168 L104 158 Z" class="art-line-thin" />
+                <!-- Espasa -->
+                <line x1="94" y1="130" x2="146" y2="84" class="art-line-gold" />
+                <line x1="100" y1="118" x2="112" y2="128" class="art-line" />
+              </svg>
+            </button>
+            <div class="vignette-bar">
+              <span class="vignette-num">Vinyeta 5</span>
+              <button type="button" class="vignette-zoom-btn no-print" onclick="openLightbox(5)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+                <span>Amplia la vinyeta</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Vinyeta 6 -->
+          <article class="vignette-card">
+            <button type="button" class="vignette-zoom-hit" onclick="openLightbox(6)" aria-label="Amplia la vinyeta 6">
+              <svg class="vignette-svg" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vinyeta 6: a la cambra il·luminada del matí, la princesa desperta somrient amb el príncep i els reis celebrant el retrobament.">
+                <rect width="360" height="240" class="art-sky-dawn" />
+                <path d="M126 150 L126 44 Q180 12 234 44 L234 150 Z" class="art-sky-warm" />
+                <path d="M126 150 L126 44 Q180 12 234 44 L234 150 Z" class="art-line-thin" />
+                <rect x="0" y="194" width="360" height="46" class="art-stone" />
+                <!-- Reis feliços al fons -->
+                <rect x="40" y="116" width="30" height="78" rx="5" class="art-crimson" />
+                <circle cx="55" cy="98" r="11" class="art-skin" />
+                <path d="M46 88 L50 78 L55 85 L60 78 L64 88 Z" class="art-gold" />
+                <rect x="74" y="124" width="26" height="70" rx="5" class="art-royal" />
+                <circle cx="87" cy="108" r="10" class="art-skin" />
+                <path d="M79 99 L83 91 L87 96 L91 91 L95 99 Z" class="art-gold" />
+                <!-- Princesa desperta i somrient -->
+                <path d="M150 124 L178 124 L190 194 L138 194 Z" class="art-rose" />
+                <path d="M150 124 L178 124 L190 194 L138 194 Z" class="art-line" />
+                <circle cx="164" cy="102" r="13" class="art-skin" />
+                <path d="M151 100 Q164 82 177 100 L180 124 L148 124 Z" class="art-gold" />
+                <circle cx="164" cy="102" r="13" class="art-line-thin" />
+                <path d="M159 106 Q164 111 169 106" class="art-line-thin" />
+                <!-- Príncep somrient donant la mà -->
+                <path d="M214 118 L242 118 L246 194 L210 194 Z" class="art-royal" />
+                <path d="M242 118 L260 176 L236 182 Z" class="art-crimson" />
+                <circle cx="228" cy="98" r="13" class="art-skin" />
+                <path d="M215 94 Q228 80 241 94" class="art-ink" />
+                <path d="M214 118 L242 118 L246 194 L210 194 Z" class="art-line" />
+                <path d="M178 138 L214 138" class="art-line" />
+                <!-- Fada celebrant -->
+                <circle cx="304" cy="88" r="9" class="art-skin" />
+                <path d="M294 98 L314 98 L318 136 L290 136 Z" class="art-sage" />
+                <path d="M294 106 L276 92" class="art-line-gold" />
+                <circle cx="274" cy="90" r="4" class="art-gold" />
+              </svg>
+            </button>
+            <div class="vignette-bar">
+              <span class="vignette-num">Vinyeta 6</span>
+              <button type="button" class="vignette-zoom-btn no-print" onclick="openLightbox(6)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+                <span>Amplia la vinyeta</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bloc d'activitats adaptat -->
+    <section id="activities-container" class="activities-section" aria-label="Activitats de comprensió i expressió">
+      <!-- Renderitzat dinàmicament segons el selector de versió -->
+    </section>
+
+    <!-- Peu de fitxa i progrés -->
+    <footer class="worksheet-footer">
+      <div class="progress-summary">
+        <span id="progress-badge" class="tag">0 / 0 activitats completades</span>
+        <span id="save-indicator" class="label" aria-live="polite">Desat automàticament</span>
+      </div>
+      <div class="action-toolbar no-print">
+        <button type="button" id="btn-reset-answers" class="btn btn-sm btn-danger" onclick="resetStudentAnswers(this)">Esborra les respostes</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="printWorksheet()">Imprimeix / Exporta a PDF</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Visor ampliat de vinyetes -->
+  <div id="lightbox" class="lightbox no-print" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-dialog">
+      <div class="lightbox-top">
+        <div>
+          <span class="label">Vista ampliada amb detall</span>
+          <h2 id="lightbox-title" class="headline section-title">Vinyeta 1</h2>
+        </div>
+        <div class="lightbox-tabs" id="lightbox-tabs">
+          <button type="button" class="btn btn-sm" data-tab="all" onclick="openLightbox('all')">Totes</button>
+          <button type="button" class="btn btn-sm" data-tab="1" onclick="openLightbox(1)">1</button>
+          <button type="button" class="btn btn-sm" data-tab="2" onclick="openLightbox(2)">2</button>
+          <button type="button" class="btn btn-sm" data-tab="3" onclick="openLightbox(3)">3</button>
+          <button type="button" class="btn btn-sm" data-tab="4" onclick="openLightbox(4)">4</button>
+          <button type="button" class="btn btn-sm" data-tab="5" onclick="openLightbox(5)">5</button>
+          <button type="button" class="btn btn-sm" data-tab="6" onclick="openLightbox(6)">6</button>
+        </div>
+        <div style="display: flex; gap: var(--space-xs);">
+          <button type="button" id="btn-zoom-toggle" class="btn btn-sm" onclick="toggleDetailZoom()">Apropa (+35%)</button>
+          <button type="button" class="btn btn-sm" onclick="closeLightbox()">Tanca</button>
+        </div>
+      </div>
+
+      <div id="lightbox-body" class="lightbox-body">
+        <div id="lightbox-stage" class="lightbox-stage"></div>
+        <div id="lightbox-side" class="lightbox-side">
+          <p id="lightbox-scene-desc" class="dialogue-cue"></p>
+          <div id="lightbox-dialogue-box">
+            <label for="lightbox-dialogue-input" class="field-label">Diàleg per a aquesta vinyeta</label>
+            <textarea
+              id="lightbox-dialogue-input"
+              class="textarea"
+              rows="5"
+              placeholder="Escriu aquí què diuen els personatges..."
+              oninput="syncDialogueFromLightbox(this.value)"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="lightbox-nav">
+        <button type="button" id="btn-lb-prev" class="btn btn-sm" onclick="stepLightbox(-1)">Vinyeta anterior</button>
+        <button type="button" id="btn-lb-next" class="btn btn-sm" onclick="stepLightbox(1)">Vinyeta següent</button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const VIGNETTE_DATA = [
+      {
+        id: 1,
+        title: `Vinyeta 1`,
+        cue: `Al palau reial: els reis, la fada bona i la fada fosca davant del bressol.`,
+        desc: `Observa les cares dels reis i el gest de la fada fosca que assenyala el bressol amb el bastó.`
+      },
+      {
+        id: 2,
+        title: `Vinyeta 2`,
+        cue: `Al bosc: la princesa amb el cistell es troba amb el príncep i el seu cavall.`,
+        desc: `Fixa’t en la sorpresa de la trobada entre tots dos enmig dels arbres.`
+      },
+      {
+        id: 3,
+        title: `Vinyeta 3`,
+        cue: `A la cambra de la torre: la figura encaputxada mostra la filosa a la princesa.`,
+        desc: `Observa com la princesa allarga la mà cap al fus brillant mentre l’altra figura li parla.`
+      },
+      {
+        id: 4,
+        title: `Vinyeta 4`,
+        cue: `Al dormitori: la princesa dorm mentre les fades llancen l’encanteri de son.`,
+        desc: `Mira les estrelles de les varetes i les primeres espines que comencen a créixer.`
+      },
+      {
+        id: 5,
+        title: `Vinyeta 5`,
+        cue: `Davant del castell: el príncep s’obre pas entre les espines i s’enfronta al drac.`,
+        desc: `El príncep aixeca l’espasa i l’escut contra les flames del drac.`
+      },
+      {
+        id: 6,
+        title: `Vinyeta 6`,
+        cue: `El despertar: la princesa somriu al príncep i als reis al palau il·luminat.`,
+        desc: `Observa els gestos d’alegria i retrobament de tots els personatges.`
+      }
+    ];
+
+    const BASE_QUESTIONS = [
+      {
+        id: `base-q-1`,
+        type: `L`,
+        vignette: 3,
+        prompt: `Quin objecte important apareix al centre de la vinyeta 3 i cap on estira la mà la princesa?`
+      },
+      {
+        id: `base-q-2`,
+        type: `L`,
+        vignette: 5,
+        prompt: `Amb quins dos elements es protegeix i lluita el príncep a la vinyeta 5?`
+      },
+      {
+        id: `base-q-3`,
+        type: `I`,
+        vignette: 1,
+        prompt: `A la vinyeta 1, com creus que se senten els reis quan apareix la fada fosca? Quin detall de la imatge t’ho fa pensar?`
+      },
+      {
+        id: `base-q-4`,
+        type: `I`,
+        vignette: 4,
+        prompt: `Per què creus que les fades fan dormir tot el castell a la vinyeta 4 i apareixen espines al voltant?`
+      }
+    ];
+
+    let appState = {
+      schoolName: ``,
+      courseName: ``,
+      studentName: ``,
+      versionMode: `default`,
+      dialogues: { 1: ``, 2: ``, 3: ``, 4: ``, 5: ``, 6: `` },
+      answers: {},
+      manualQuestions: []
+    };
+
+    let currentLightboxView = 1;
+    let isZoomed = false;
+    let saveTimer = null;
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function getTypeBadgeLabel(type) {
+      return type === `I` ? `[I] Inferència indirecta` : `[L] Localització directa`;
+    }
+
+    function syncHeaderMeta() {
+      const schoolEl = document.getElementById('display-school');
+      const courseEl = document.getElementById('display-course');
+      const studentInput = document.getElementById('input-student-name');
+      const teacherSchool = document.getElementById('teacher-school-input');
+      const teacherCourse = document.getElementById('teacher-course-input');
+
+      if (schoolEl) {
+        const s = (appState.schoolName || ``).trim();
+        schoolEl.textContent = s ? s : `Espai per al centre educatiu`;
+        schoolEl.classList.toggle('is-empty', !s);
+      }
+      if (courseEl) {
+        const c = (appState.courseName || ``).trim();
+        courseEl.textContent = c ? c : `Espai per al curs`;
+        courseEl.classList.toggle('is-empty', !c);
+      }
+      if (studentInput && studentInput.value !== (appState.studentName || ``)) {
+        studentInput.value = appState.studentName || ``;
+      }
+      if (teacherSchool && teacherSchool.value !== (appState.schoolName || ``)) {
+        teacherSchool.value = appState.schoolName || ``;
+      }
+      if (teacherCourse && teacherCourse.value !== (appState.courseName || ``)) {
+        teacherCourse.value = appState.courseName || ``;
+      }
+    }
+
+    function syncVersionRadios() {
+      const modes = [`default`, `manual`, `mix`];
+      modes.forEach(function (mode) {
+        const opt = document.getElementById(`ver-opt-` + mode);
+        if (opt) {
+          opt.classList.toggle('is-active', appState.versionMode === mode);
+          const radio = opt.querySelector('input[type="radio"]');
+          if (radio) radio.checked = appState.versionMode === mode;
+        }
+      });
+    }
+
+    function renderManualQuestionsManager() {
+      const list = document.getElementById('manual-questions-list');
+      const countEl = document.getElementById('manual-count');
+      if (countEl) countEl.textContent = String(appState.manualQuestions.length);
+      if (!list) return;
+
+      if (appState.manualQuestions.length === 0) {
+        list.innerHTML = `<p class="dialogue-cue">Encara no s’ha afegit cap pregunta manual. Pots fer-ho individualment o en bloc amb [L] i [I].</p>`;
+        return;
+      }
+
+      list.innerHTML = appState.manualQuestions.map(function (q, index) {
+        const typeClass = q.type === `I` ? `tag tag--slate` : `tag`;
+        const vigText = Number(q.vignette) > 0 ? `Vinyeta ${q.vignette}` : `General`;
+        return `
+          <div class="manual-item">
+            <div class="manual-item-body">
+              <div class="manual-item-meta">
+                <span class="${typeClass}">${escapeHtml(getTypeBadgeLabel(q.type))}</span>
+                <span class="tag">${escapeHtml(vigText)}</span>
+              </div>
+              <div>${escapeHtml(q.prompt)}</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-danger" onclick="removeManualQuestion(${index})">Elimina</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderActivities() {
+      const container = document.getElementById('activities-container');
+      if (!container) return;
+
+      const mode = appState.versionMode || `default`;
+      const showBase = mode === `default` || mode === `mix`;
+      const showManual = mode === `manual` || mode === `mix`;
+
+      let html = ``;
+
+      if (showBase) {
+        html += `
+          <div class="panel">
+            <span class="label">Activitat 1 · Expressió escrita</span>
+            <h2 class="headline section-title" style="margin-bottom: var(--space-sm);">Observo i escric els <strong>diàlegs</strong></h2>
+            <p class="instruction-lead">Escriu als espais següents els diàlegs que et suggereixin les imatges de cada vinyeta.</p>
+            <div class="tip-note no-print">Consell d’escriptura: pots fer servir guions (—) per indicar qui parla i signes d’interrogació (?) o d’exclamació (!) per mostrar com se senten els personatges.</div>
+            <div class="dialogue-grid">
+              ${VIGNETTE_DATA.map(function (v) {
+                const val = appState.dialogues[v.id] || ``;
+                return `
+                  <div class="dialogue-card">
+                    <div class="dialogue-card-head">
+                      <label for="dialogue-v-${v.id}" class="field-label" style="margin: 0;">${escapeHtml(v.title)}</label>
+                      <button type="button" class="vignette-zoom-btn no-print" onclick="openLightbox(${v.id})">Veure vinyeta</button>
+                    </div>
+                    <p class="dialogue-cue">${escapeHtml(v.cue)}</p>
+                    <textarea
+                      id="dialogue-v-${v.id}"
+                      class="textarea"
+                      rows="4"
+                      placeholder="— Hola! Què fas aquí?…"
+                      oninput="updateDialogue(${v.id}, this.value)"
+                    >${escapeHtml(val)}</textarea>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        html += `
+          <div class="panel">
+            <span class="label">Activitat 2 · Comprensió i inferència</span>
+            <h2 class="headline section-title" style="margin-bottom: var(--space-sm);">Comprem-ne el <strong>sentit</strong></h2>
+            <p class="instruction-lead">Contesta les preguntes observant els detalls directes de les vinyetes [L] i deduint què pensen o senten els personatges [I].</p>
+            <div class="questions-stack">
+              ${BASE_QUESTIONS.map(function (q, idx) {
+                const ans = appState.answers[q.id] || ``;
+                const typeClass = q.type === `I` ? `tag tag--slate` : `tag`;
+                return `
+                  <div class="question-card">
+                    <div class="question-head">
+                      <label for="ans-${q.id}" class="question-prompt">${idx + 1}. ${escapeHtml(q.prompt)}</label>
+                      <div class="question-badges">
+                        <span class="${typeClass}">${escapeHtml(getTypeBadgeLabel(q.type))}</span>
+                        <button type="button" class="vignette-zoom-btn no-print" onclick="openLightbox(${q.vignette})">Vinyeta ${q.vignette}</button>
+                      </div>
+                    </div>
+                    <textarea
+                      id="ans-${q.id}"
+                      class="textarea"
+                      rows="3"
+                      placeholder="Escriu la teva resposta…"
+                      oninput="updateAnswer('${q.id}', this.value)"
+                    >${escapeHtml(ans)}</textarea>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (showManual) {
+        if (appState.manualQuestions.length > 0) {
+          html += `
+            <div class="panel">
+              <span class="label">${mode === `mix` ? `Activitats complementàries del docent` : `Activitats personalitzades`}</span>
+              <h2 class="headline section-title" style="margin-bottom: var(--space-sm);">Preguntes i indicacions <strong>proposades</strong></h2>
+              <div class="questions-stack">
+                ${appState.manualQuestions.map(function (q, idx) {
+                  const ans = appState.answers[q.id] || ``;
+                  const typeClass = q.type === `I` ? `tag tag--slate` : `tag`;
+                  const vigBtn = Number(q.vignette) > 0
+                    ? `<button type="button" class="vignette-zoom-btn no-print" onclick="openLightbox(${q.vignette})">Vinyeta ${q.vignette}</button>`
+                    : ``;
+                  return `
+                    <div class="question-card">
+                      <div class="question-head">
+                        <label for="ans-${q.id}" class="question-prompt">${idx + 1}. ${escapeHtml(q.prompt)}</label>
+                        <div class="question-badges">
+                          <span class="${typeClass}">${escapeHtml(getTypeBadgeLabel(q.type))}</span>
+                          ${vigBtn}
+                        </div>
+                      </div>
+                      <textarea
+                        id="ans-${q.id}"
+                        class="textarea"
+                        rows="3"
+                        placeholder="Escriu la teva resposta…"
+                        oninput="updateAnswer('${q.id}', this.value)"
+                      >${escapeHtml(ans)}</textarea>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        } else if (mode === `manual`) {
+          html += `
+            <div class="empty-state">
+              <h2 class="headline section-title">Mode manual <strong>sense preguntes</strong></h2>
+              <p class="instruction-lead" style="margin-bottom: 0;">Encara no hi ha cap pregunta manual configurada. Obre la configuració docent (icona d’engranatge a dalt a la dreta) per afegir preguntes o canviar a la versió Per defecte o Barreja.</p>
+              <button type="button" class="btn btn-primary btn-sm no-print" onclick="toggleTeacherPanel(true)">Obre la configuració docent</button>
+            </div>
+          `;
+        }
+      }
+
+      container.innerHTML = html;
+      updateProgressBadge();
+    }
+
+    function updateProgressBadge() {
+      const badge = document.getElementById('progress-badge');
+      if (!badge) return;
+
+      const mode = appState.versionMode || `default`;
+      const showBase = mode === `default` || mode === `mix`;
+      const showManual = mode === `manual` || mode === `mix`;
+
+      let total = 0;
+      let done = 0;
+
+      if (showBase) {
+        VIGNETTE_DATA.forEach(function (v) {
+          total += 1;
+          if ((appState.dialogues[v.id] || ``).trim().length > 0) done += 1;
+        });
+        BASE_QUESTIONS.forEach(function (q) {
+          total += 1;
+          if ((appState.answers[q.id] || ``).trim().length > 0) done += 1;
+        });
+      }
+
+      if (showManual) {
+        appState.manualQuestions.forEach(function (q) {
+          total += 1;
+          if ((appState.answers[q.id] || ``).trim().length > 0) done += 1;
+        });
+      }
+
+      badge.textContent = `${done} / ${total} activitats completades`;
+    }
+
+    function scheduleSave(labelText) {
+      const indicator = document.getElementById('save-indicator');
+      if (indicator) indicator.textContent = `Desant…`;
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(async function () {
+        await persistState();
+        if (indicator) indicator.textContent = labelText || `Desat automàticament`;
+      }, 250);
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        const indicator = document.getElementById('save-indicator');
+        if (indicator) indicator.textContent = `No s’ha pogut desar l’estat`;
+      }
+    }
+
+    function updateStudentName(val) {
+      appState.studentName = val;
+      scheduleSave();
+    }
+
+    function updateSchoolConfig(val) {
+      appState.schoolName = val;
+      syncHeaderMeta();
+      scheduleSave();
+    }
+
+    function updateCourseConfig(val) {
+      appState.courseName = val;
+      syncHeaderMeta();
+      scheduleSave();
+    }
+
+    function setVersionMode(mode) {
+      appState.versionMode = mode;
+      syncVersionRadios();
+      renderActivities();
+      scheduleSave();
+    }
+
+    function updateDialogue(vignetteId, val) {
+      appState.dialogues[vignetteId] = val;
+      updateProgressBadge();
+      scheduleSave();
+    }
+
+    function updateAnswer(questionId, val) {
+      appState.answers[questionId] = val;
+      updateProgressBadge();
+      scheduleSave();
+    }
+
+    function toggleTeacherPanel(forceOpen) {
+      const panel = document.getElementById('teacher-panel');
+      const btn = document.getElementById('btn-teacher-toggle');
+      if (!panel) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.hasAttribute('hidden');
+      if (shouldOpen) {
+        panel.removeAttribute('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+        syncHeaderMeta();
+        syncVersionRadios();
+        renderManualQuestionsManager();
+      } else {
+        panel.setAttribute('hidden', '');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function setTeacherStatus(msg, isError) {
+      const el = document.getElementById('teacher-status-msg');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle('is-error', Boolean(isError));
+    }
+
+    function addSingleQuestion() {
+      const typeEl = document.getElementById('manual-q-type');
+      const vigEl = document.getElementById('manual-q-vignette');
+      const textEl = document.getElementById('manual-q-text');
+      if (!typeEl || !vigEl || !textEl) return;
+
+      const prompt = textEl.value.trim();
+      if (!prompt) {
+        setTeacherStatus(`Escriu l’enunciat de la pregunta abans d’afegir-la.`, true);
+        textEl.focus();
+        return;
+      }
+
+      appState.manualQuestions.push({
+        id: `manual-` + Date.now() + `-` + Math.floor(Math.random() * 1000),
+        type: typeEl.value === `I` ? `I` : `L`,
+        vignette: Number(vigEl.value) || 0,
+        prompt: prompt
+      });
+
+      textEl.value = ``;
+      renderManualQuestionsManager();
+      renderActivities();
+      setTeacherStatus(`Pregunta afegida correctament.`, false);
+      scheduleSave();
+    }
+
+    function parseTaggedLine(rawLine) {
+      const line = rawLine.trim();
+      if (!line) return null;
+      const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+      if (match) {
+        return {
+          type: match[1].toUpperCase() === `I` ? `I` : `L`,
+          prompt: match[2].trim()
+        };
+      }
+      return {
+        type: `L`,
+        prompt: line
+      };
+    }
+
+    function addBulkQuestions() {
+      const bulkEl = document.getElementById('manual-bulk-text');
+      if (!bulkEl) return;
+
+      const lines = bulkEl.value.split('\n');
+      let addedCount = 0;
+
+      lines.forEach(function (line, i) {
+        const parsed = parseTaggedLine(line);
+        if (parsed && parsed.prompt) {
+          appState.manualQuestions.push({
+            id: `manual-` + Date.now() + `-` + i + `-` + Math.floor(Math.random() * 1000),
+            type: parsed.type,
+            vignette: 0,
+            prompt: parsed.prompt
+          });
+          addedCount += 1;
+        }
+      });
+
+      if (addedCount === 0) {
+        setTeacherStatus(`No s’ha trobat cap línia vàlida per importar.`, true);
+        bulkEl.focus();
+        return;
+      }
+
+      bulkEl.value = ``;
+      renderManualQuestionsManager();
+      renderActivities();
+      setTeacherStatus(`S’han importat ${addedCount} preguntes correctament.`, false);
+      scheduleSave();
+    }
+
+    function removeManualQuestion(index) {
+      if (index < 0 || index >= appState.manualQuestions.length) return;
+      const removed = appState.manualQuestions.splice(index, 1)[0];
+      if (removed && removed.id && appState.answers[removed.id]) {
+        delete appState.answers[removed.id];
+      }
+      renderManualQuestionsManager();
+      renderActivities();
+      setTeacherStatus(`Pregunta eliminada.`, false);
+      scheduleSave();
+    }
+
+    function clearManualQuestions(btn) {
+      if (appState.manualQuestions.length === 0) {
+        setTeacherStatus(`No hi ha cap pregunta manual per esborrar.`, true);
+        return;
+      }
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Torna a clicar per confirmar`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Esborra totes les manuals`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Esborra totes les manuals`;
+      }
+      appState.manualQuestions.forEach(function (q) {
+        if (q.id && appState.answers[q.id]) delete appState.answers[q.id];
+      });
+      appState.manualQuestions = [];
+      renderManualQuestionsManager();
+      renderActivities();
+      setTeacherStatus(`S’han esborrat totes les preguntes manuals.`, false);
+      scheduleSave();
+    }
+
+    async function saveTeacherSettings() {
+      await persistState();
+      setTeacherStatus(`Configuració desada al navegador correctament.`, false);
+      const indicator = document.getElementById('save-indicator');
+      if (indicator) indicator.textContent = `Configuració desada`;
+    }
+
+    function resetStudentAnswers(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Torna a clicar per esborrar`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Esborra les respostes`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Esborra les respostes`;
+      }
+      appState.dialogues = { 1: ``, 2: ``, 3: ``, 4: ``, 5: ``, 6: `` };
+      appState.answers = {};
+      renderActivities();
+      scheduleSave(`Respostes esborrades`);
+    }
+
+    function printWorksheet() {
+      const panel = document.getElementById('teacher-panel');
+      const btn = document.getElementById('btn-teacher-toggle');
+      if (panel && !panel.hasAttribute('hidden')) {
+        panel.setAttribute('hidden', '');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+      window.print();
+    }
+
+    /* Enlarged Lightbox Controls */
+    function openLightbox(target) {
+      const lb = document.getElementById('lightbox');
+      const titleEl = document.getElementById('lightbox-title');
+      const bodyEl = document.getElementById('lightbox-body');
+      const stageEl = document.getElementById('lightbox-stage');
+      const sideEl = document.getElementById('lightbox-side');
+      const descEl = document.getElementById('lightbox-scene-desc');
+      const inputEl = document.getElementById('lightbox-dialogue-input');
+      const dialogueBoxEl = document.getElementById('lightbox-dialogue-box');
+      const prevBtn = document.getElementById('btn-lb-prev');
+      const nextBtn = document.getElementById('btn-lb-next');
+      const zoomBtn = document.getElementById('btn-zoom-toggle');
+
+      if (!lb || !stageEl || !bodyEl) return;
+
+      currentLightboxView = target;
+      isZoomed = false;
+      stageEl.classList.remove('is-zoomed');
+      if (zoomBtn) zoomBtn.textContent = `Apropa (+35%)`;
+
+      const tabs = document.querySelectorAll('#lightbox-tabs button');
+      tabs.forEach(function (t) {
+        const isCurrent = t.getAttribute('data-tab') === String(target);
+        t.classList.toggle('btn-primary', isCurrent);
+      });
+
+      if (target === 'all') {
+        if (titleEl) titleEl.textContent = `Seqüència completa — La Bella Durmiente`;
+        bodyEl.classList.add('is-full-seq');
+        if (sideEl) sideEl.style.display = 'none';
+        if (prevBtn) prevBtn.disabled = true;
+        if (nextBtn) nextBtn.disabled = true;
+
+        const gridClone = document.getElementById('vignettes-grid');
+        if (gridClone) {
+          stageEl.innerHTML = ``;
+          const wrap = document.createElement('div');
+          wrap.style.display = 'grid';
+          wrap.style.gridTemplateColumns = 'repeat(3, minmax(0, 1fr))';
+          wrap.style.gap = 'var(--space-sm)';
+          const svgs = gridClone.querySelectorAll('.vignette-svg');
+          svgs.forEach(function (svg, idx) {
+            const box = document.createElement('div');
+            box.style.border = '1px solid var(--art-border)';
+            box.style.background = 'var(--surface-container-low)';
+            const clone = svg.cloneNode(true);
+            box.appendChild(clone);
+            const cap = document.createElement('div');
+            cap.style.padding = 'var(--space-xs) var(--space-sm)';
+            cap.style.fontSize = 'var(--label-size)';
+            cap.style.fontWeight = '600';
+            cap.textContent = `Vinyeta ` + (idx + 1);
+            box.appendChild(cap);
+            wrap.appendChild(box);
+          });
+          stageEl.appendChild(wrap);
+        }
+      } else {
+        const num = Number(target);
+        const info = VIGNETTE_DATA[num - 1];
+        if (titleEl) titleEl.textContent = info ? info.title : `Vinyeta ` + num;
+        bodyEl.classList.remove('is-full-seq');
+        if (sideEl) sideEl.style.display = 'grid';
+        if (descEl) descEl.textContent = info ? info.desc : ``;
+
+        const showBase = appState.versionMode === `default` || appState.versionMode === `mix`;
+        if (dialogueBoxEl) dialogueBoxEl.style.display = showBase ? 'block' : 'none';
+        if (inputEl && showBase) {
+          inputEl.value = appState.dialogues[num] || ``;
+        }
+
+        const sourceCards = document.querySelectorAll('#vignettes-grid .vignette-svg');
+        const targetSvg = sourceCards[num - 1];
+        if (targetSvg) {
+          stageEl.innerHTML = ``;
+          stageEl.appendChild(targetSvg.cloneNode(true));
+        }
+
+        if (prevBtn) prevBtn.disabled = num <= 1;
+        if (nextBtn) nextBtn.disabled = num >= VIGNETTE_DATA.length;
+      }
+
+      lb.removeAttribute('hidden');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      if (lb) lb.setAttribute('hidden', '');
+    }
+
+    function stepLightbox(delta) {
+      if (currentLightboxView === 'all') return;
+      const next = Number(currentLightboxView) + delta;
+      if (next >= 1 && next <= VIGNETTE_DATA.length) {
+        openLightbox(next);
+      }
+    }
+
+    function toggleDetailZoom() {
+      const stageEl = document.getElementById('lightbox-stage');
+      const zoomBtn = document.getElementById('btn-zoom-toggle');
+      if (!stageEl) return;
+      isZoomed = !isZoomed;
+      stageEl.classList.toggle('is-zoomed', isZoomed);
+      if (zoomBtn) zoomBtn.textContent = isZoomed ? `Vista normal` : `Apropa (+35%)`;
+    }
+
+    function syncDialogueFromLightbox(val) {
+      if (currentLightboxView === 'all') return;
+      const num = Number(currentLightboxView);
+      appState.dialogues[num] = val;
+      const mainTextarea = document.getElementById(`dialogue-v-` + num);
+      if (mainTextarea) mainTextarea.value = val;
+      updateProgressBadge();
+      scheduleSave();
+    }
+
+    document.addEventListener('keydown', function (ev) {
+      const lb = document.getElementById('lightbox');
+      if (!lb || lb.hasAttribute('hidden')) return;
+      if (ev.key === 'Escape') {
+        closeLightbox();
+      } else if (ev.key === 'ArrowLeft') {
+        stepLightbox(-1);
+      } else if (ev.key === 'ArrowRight') {
+        stepLightbox(1);
+      }
+    });
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState.schoolName = typeof saved.schoolName === 'string' ? saved.schoolName : ``;
+            appState.courseName = typeof saved.courseName === 'string' ? saved.courseName : ``;
+            appState.studentName = typeof saved.studentName === 'string' ? saved.studentName : ``;
+            if (saved.versionMode === `default` || saved.versionMode === `manual` || saved.versionMode === `mix`) {
+              appState.versionMode = saved.versionMode;
+            }
+            if (saved.dialogues && typeof saved.dialogues === 'object') {
+              for (let i = 1; i <= 6; i += 1) {
+                if (typeof saved.dialogues[i] === 'string') {
+                  appState.dialogues[i] = saved.dialogues[i];
+                }
+              }
+            }
+            if (saved.answers && typeof saved.answers === 'object') {
+              appState.answers = saved.answers;
+            }
+            if (Array.isArray(saved.manualQuestions)) {
+              appState.manualQuestions = saved.manualQuestions;
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback to default state cleanly
+      }
+
+      syncHeaderMeta();
+      syncVersionRadios();
+      renderManualQuestionsManager();
+      renderActivities();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

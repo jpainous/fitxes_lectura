@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Fitxa de lectura núm. 33 — La calefacció: consells pràctics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+      --error-container: #fde8e5;
+      --on-error-container: #941f0e;
+
+      /* Semantic */
+      --positive: #00703c;
+      --on-positive: #ffffff;
+      --positive-container: #e6f4ea;
+      --on-positive-container: #005a30;
+      --warning: #b85c00;
+      --warning-container: #fff3e0;
+      --on-warning-container: #7a3b00;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape (Handbook: square) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-positive: 5px solid var(--positive);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-warning: 5px solid var(--warning);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus: var(--primary);
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+      --overlay-backdrop: rgba(11, 12, 12, 0.72);
+
+      /* Type scale (Focused Tool + Reading Comfort) */
+      --display-size: clamp(1.85rem, 1.45rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top index header (Handbook treatment 1) */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-radius: var(--rounded);
+    }
+
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .status-tag--warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    /* Title block */
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+
+    /* Summary metrics strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .inset-stat {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .inset-stat--positive {
+      border-left-color: var(--positive);
+    }
+
+    .inset-stat__label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .inset-stat__value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .inset-stat__hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Main two-column workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Document column */
+    .doc-panel {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .doc-toolbar__title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    .doc-toolbar__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .doc-sheet {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .doc-sheet--large {
+      font-size: 1.15rem;
+      line-height: 1.65;
+    }
+
+    .doc-sheet__kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tertiary);
+    }
+
+    .doc-sheet__heading {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .doc-sheet__subheading {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .tips-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .tips-list__item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .tips-list__item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .tip-bullet {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+      min-width: 1.6rem;
+    }
+
+    .tip-text {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Buttons (Handbook treatment 3) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 0.6875rem var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      box-shadow: var(--button-ground);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .button:hover:not(:disabled) {
+      background: var(--tertiary);
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .button--compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Focus treatment (Handbook treatment 4) */
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    [tabindex]:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Questions section */
+    .questions-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--on-surface);
+    }
+
+    .filter-notice {
+      border-left: var(--inset-rule);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .question-card {
+      padding: var(--space-md) 0 var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .question-card__header {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .question-card__title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1;
+    }
+
+    .question-card__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .type-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .type-tag--L {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .type-tag--I {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .question-card__prompt {
+      margin: 0;
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-row:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .option-row.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .option-row.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+    }
+
+    .option-row.is-incorrect {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .option-row input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0;
+      border: 2px solid var(--outline);
+      background: var(--background);
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+    }
+
+    .option-row input[type="radio"]::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      background: var(--primary);
+      transform: scale(0);
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+
+    .option-row input[type="radio"]:checked::before {
+      transform: scale(1);
+    }
+
+    .option-letter {
+      font-weight: 800;
+      min-width: 1.4rem;
+      color: var(--on-surface);
+    }
+
+    .option-text {
+      flex: 1;
+      color: var(--on-surface);
+    }
+
+    .question-feedback {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .question-feedback--correct {
+      border-left: var(--inset-rule-positive);
+      background: var(--surface-container-low);
+    }
+
+    .question-feedback--incorrect {
+      border-left: var(--inset-rule-error);
+      background: var(--surface-container-low);
+    }
+
+    .feedback-status {
+      font-weight: 800;
+    }
+
+    .feedback-status--correct {
+      color: var(--positive);
+    }
+
+    .feedback-status--incorrect {
+      color: var(--error);
+    }
+
+    .feedback-justification {
+      color: var(--on-surface-variant);
+    }
+
+    /* Action bar */
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    .inline-message {
+      font-weight: 700;
+      color: var(--error);
+      border-left: var(--inset-rule-error);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+    }
+
+    /* Result summary panel */
+    .result-panel {
+      border-left: var(--inset-rule-positive);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .result-panel--needs-review {
+      border-left-color: var(--warning);
+    }
+
+    .result-panel__score {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Footer & discreet teacher access */
+    .page-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Hidden Teacher Panel */
+    .teacher-panel {
+      border: 2px solid var(--outline);
+      border-top: var(--top-index-rule);
+      background: var(--background);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .teacher-panel[hidden] {
+      display: none;
+    }
+
+    .teacher-panel__header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--on-surface);
+    }
+
+    .teacher-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .control-group {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .control-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .control-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .select-input {
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-sm);
+      min-height: 44px;
+      width: 100%;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      min-height: 44px;
+      padding: var(--space-xs) 0;
+      font-weight: 600;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Teacher Answer Key Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .key-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    .key-table th {
+      text-align: left;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 2px solid var(--on-surface);
+      color: var(--on-surface);
+    }
+
+    .key-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    .key-table td.num-col {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Expanded Document Overlay */
+    .doc-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--overlay-backdrop);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-y: auto;
+      padding: var(--space-lg);
+    }
+
+    .doc-overlay[hidden] {
+      display: none;
+    }
+
+    .doc-overlay__sheet {
+      width: 100%;
+      max-width: 920px;
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-top: var(--top-index-rule);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      margin: auto 0;
+    }
+
+    .doc-overlay__bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--on-surface);
+    }
+
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .doc-overlay__content {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .doc-overlay__content[data-zoom="100"] { font-size: 1.0625rem; line-height: 1.6; }
+    .doc-overlay__content[data-zoom="125"] { font-size: 1.25rem; line-height: 1.65; }
+    .doc-overlay__content[data-zoom="150"] { font-size: 1.45rem; line-height: 1.7; }
+
+    /* Responsive adjustments */
+    @media (max-width: 920px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .doc-panel,
+      .doc-sheet,
+      .doc-overlay__sheet,
+      .doc-overlay__content,
+      .teacher-panel {
+        padding: var(--space-md);
+      }
+      .doc-overlay {
+        padding: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Index Header (no original school branding) -->
+    <header class="index-header">
+      <span>Fitxa de lectura núm. 33 · Comprensió lectora</span>
+      <span id="header-progress-tag" class="status-tag">0 / 14 respostes</span>
+    </header>
+
+    <!-- Title Block -->
+    <section class="title-block" aria-labelledby="main-title">
+      <h1 id="main-title">La calefacció: consells pràctics per estalviar energia i diners</h1>
+      <p class="lede">
+        Llegeix amb atenció el document informatiu i respon les 14 preguntes de comprensió. Pots ampliar el document en qualsevol moment per llegir-lo en pantalla completa.
+      </p>
+    </section>
+
+    <!-- Summary Metrics Strip -->
+    <section class="summary-strip" aria-label="Estat del qüestionari">
+      <div class="inset-stat">
+        <span class="inset-stat__label">Progrés</span>
+        <span id="stat-progress" class="inset-stat__value">0 / 14</span>
+        <span id="stat-progress-hint" class="inset-stat__hint">Preguntes contestades</span>
+      </div>
+      <div id="stat-score-card" class="inset-stat">
+        <span class="inset-stat__label">Puntuació</span>
+        <span id="stat-score" class="inset-stat__value">—</span>
+        <span id="stat-score-hint" class="inset-stat__hint">Pendent de correcció</span>
+      </div>
+      <div class="inset-stat">
+        <span class="inset-stat__label">Modalitat</span>
+        <span id="stat-mode" class="inset-stat__value">Avaluació</span>
+        <span id="stat-mode-hint" class="inset-stat__hint">Correcció al final de la fitxa</span>
+      </div>
+      <div id="stat-li-card" class="inset-stat" hidden>
+        <span class="inset-stat__label">Desglossament [L] / [I]</span>
+        <span id="stat-li-value" class="inset-stat__value">—</span>
+        <span class="inset-stat__hint">Localització directa i inferència</span>
+      </div>
+    </section>
+
+    <!-- Main Split Workspace: Expandable Document + Questions -->
+    <main class="workspace-grid">
+      <!-- Left: Expandable Reading Document -->
+      <section class="doc-panel" aria-labelledby="doc-section-label">
+        <div class="doc-toolbar">
+          <span id="doc-section-label" class="doc-toolbar__title">Document de lectura</span>
+          <div class="doc-toolbar__actions">
+            <button type="button" id="btn-inline-size" class="button button--secondary button--compact" onclick="toggleInlineTextSize()">
+              Lletra gran
+            </button>
+            <button type="button" id="btn-expand-doc" class="button button--secondary button--compact" onclick="openDocOverlay()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+              </svg>
+              Amplia el document
+            </button>
+          </div>
+        </div>
+
+        <article id="inline-doc-sheet" class="doc-sheet" aria-label="Text principal de la fitxa núm. 33">
+          <span class="doc-sheet__kicker">Guia pràctica per a la llar</span>
+          <h2 class="doc-sheet__heading">La calefacció</h2>
+          <p class="doc-sheet__subheading">Consells pràctics per estalviar energia i diners en calefacció</p>
+          <ol id="inline-tips-list" class="tips-list"></ol>
+        </article>
+      </section>
+
+      <!-- Right: 14 Questions (10 [L] + 4 [I]) -->
+      <section class="questions-column" aria-labelledby="questions-heading">
+        <div class="section-header-row">
+          <h2 id="questions-heading">Observo i contesto</h2>
+          <span id="visible-count-hint" class="control-hint">14 preguntes</span>
+        </div>
+
+        <div id="filter-notice" class="filter-notice" hidden>
+          <span id="filter-notice-text">Filtre actiu</span>
+          <button type="button" class="button button--secondary button--compact" onclick="setQuestionFilter('all')">
+            Mostra totes les preguntes
+          </button>
+        </div>
+
+        <div id="questions-container" class="questions-list"></div>
+
+        <div id="validation-message" class="inline-message" role="alert" hidden></div>
+
+        <div id="result-panel" class="result-panel" hidden>
+          <span class="inset-stat__label">Resultat final</span>
+          <div id="result-score-big" class="result-panel__score">0 / 14</div>
+          <p id="result-summary-text" class="tip-text"></p>
+        </div>
+
+        <div class="actions-bar">
+          <button type="button" id="btn-grade-all" class="button" onclick="gradeAllQuestions()">
+            Comprova les respostes
+          </button>
+          <button type="button" id="btn-reset-quiz" class="button button--secondary" onclick="handleResetClick(this)">
+            Reinicia la fitxa
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer with discreet Teacher Configuration toggle -->
+    <footer class="page-footer">
+      <span>Font del text: Fitxa de lectura núm. 33 (Consells pràctics sobre la calefacció).</span>
+      <button type="button" id="btn-toggle-teacher" class="button button--secondary button--compact" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        Configuració docent
+      </button>
+    </footer>
+
+    <!-- Hidden Teacher Configuration Panel with [L] / [I] tagging -->
+    <aside id="teacher-panel" class="teacher-panel" aria-labelledby="teacher-panel-title" hidden>
+      <div class="teacher-panel__header">
+        <div>
+          <span class="status-tag">Ús docent</span>
+          <h2 id="teacher-panel-title">Panell de configuració docent i etiquetatge [L] / [I]</h2>
+        </div>
+        <button type="button" class="button button--secondary button--compact" onclick="toggleTeacherPanel()">
+          Amaga el panell
+        </button>
+      </div>
+
+      <div class="teacher-controls-grid">
+        <div class="control-group">
+          <span class="control-label">Etiquetatge pedagògic a l'alumnat</span>
+          <label class="checkbox-label" for="cfg-show-tags">
+            <input type="checkbox" id="cfg-show-tags" onchange="updateTeacherConfig()">
+            <span>Mostra les etiquetes [L] i [I] a les preguntes</span>
+          </label>
+          <span class="control-hint">Permet ocultar o fer visible si cada ítem és de localització directa [L] o inferència indirecta [I].</span>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="cfg-mode">Mode de correcció</label>
+          <select id="cfg-mode" class="select-input" onchange="updateTeacherConfig()">
+            <option value="exam">Avaluació (correcció al final)</option>
+            <option value="immediate">Correcció immediata (en marcar)</option>
+          </select>
+          <span class="control-hint">En mode avaluació l'alumnat respon tot abans de veure la correcció.</span>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="cfg-filter">Filtra per tipologia de pregunta</label>
+          <select id="cfg-filter" class="select-input" onchange="updateTeacherConfig()">
+            <option value="all">Totes les preguntes (10 [L] + 4 [I] = 14)</option>
+            <option value="L">Només localització directa [L] (10)</option>
+            <option value="I">Només inferència indirecta [I] (4)</option>
+          </select>
+          <span class="control-hint">Útil per practicar específicament un nivell de comprensió lectora.</span>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Retroacció i justificacions</span>
+          <label class="checkbox-label" for="cfg-show-explanations">
+            <input type="checkbox" id="cfg-show-explanations" checked onchange="updateTeacherConfig()">
+            <span>Mostra la justificació del text en corregir</span>
+          </label>
+          <span class="control-hint">Indica el fragment o raonament que justifica cada resposta correcta.</span>
+        </div>
+      </div>
+
+      <!-- Teacher Diagnostic Metrics ([L] vs [I]) -->
+      <div class="summary-strip" aria-label="Diagnòstic per tipologia">
+        <div class="inset-stat">
+          <span class="inset-stat__label">[L] Localització directa</span>
+          <span id="teacher-l-score" class="inset-stat__value">0 / 10</span>
+          <span class="inset-stat__hint">Informació explícita al document</span>
+        </div>
+        <div class="inset-stat">
+          <span class="inset-stat__label">[I] Inferència indirecta</span>
+          <span id="teacher-i-score" class="inset-stat__value">0 / 4</span>
+          <span class="inset-stat__hint">Deducció, càlcul i relació d'idees</span>
+        </div>
+        <div class="inset-stat inset-stat--positive">
+          <span class="inset-stat__label">Puntuació global</span>
+          <span id="teacher-total-score" class="inset-stat__value">0 / 14</span>
+          <span id="teacher-percent-hint" class="inset-stat__hint">0 % d'encerts</span>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <button type="button" class="button button--secondary button--compact" onclick="revealAllSolutions()">
+          Mostra el solucionari complet a la fitxa
+        </button>
+        <button type="button" class="button button--secondary button--compact" onclick="exportResultsCsv()">
+          Exporta els resultats (CSV)
+        </button>
+      </div>
+
+      <div>
+        <h3>Matriu de preguntes, etiquetatge [L] / [I] i clau de respostes</h3>
+        <div class="table-wrap">
+          <table class="key-table">
+            <thead>
+              <tr>
+                <th>Núm.</th>
+                <th>Tipus</th>
+                <th>Pregunta</th>
+                <th>Resposta correcta</th>
+                <th>Evidència o raonament</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-key-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Expanded Document Overlay -->
+  <div id="doc-overlay" class="doc-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-doc-title" hidden>
+    <div class="doc-overlay__sheet">
+      <div class="doc-overlay__bar">
+        <div>
+          <span class="status-tag">Lectura ampliada</span>
+        </div>
+        <div class="zoom-controls" role="group" aria-label="Control de mida del text">
+          <span class="control-hint">Mida del text:</span>
+          <button type="button" class="button button--secondary button--compact" data-zoom-btn="100" onclick="setOverlayZoom('100')">100 %</button>
+          <button type="button" class="button button--secondary button--compact" data-zoom-btn="125" onclick="setOverlayZoom('125')">125 %</button>
+          <button type="button" class="button button--secondary button--compact" data-zoom-btn="150" onclick="setOverlayZoom('150')">150 %</button>
+          <button type="button" id="btn-close-overlay" class="button button--compact" onclick="closeDocOverlay()">
+            Tanca l'ampliació
+          </button>
+        </div>
+      </div>
+
+      <article id="overlay-doc-content" class="doc-overlay__content" data-zoom="125">
+        <span class="doc-sheet__kicker">Fitxa de lectura núm. 33 · Guia pràctica</span>
+        <h2 id="overlay-doc-title" class="doc-sheet__heading">La calefacció</h2>
+        <p class="doc-sheet__subheading">Consells pràctics per estalviar energia i diners en calefacció</p>
+        <ol id="overlay-tips-list" class="tips-list"></ol>
+      </article>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const READING_TIPS = [
+      `Una temperatura de 20 °C és suficient per mantenir el confort en un habitatge. Als dormitoris es pot rebaixar la temperatura entre 3 i 5 °C.`,
+      `Apagueu la calefacció a la nit i al matí no l'encengueu fins després d'haver ventilat la casa i haver tancat les finestres.`,
+      `Les vàlvules termostàtiques en radiadors i els termòstats programables són solucions assequibles, fàcils de col·locar i que es poden amortitzar ràpidament pels importants estalvis d'energia (entre un 8 i un 13 %).`,
+      `Si us absenteu durant unes hores, reduïu la posició del termòstat a 15 °C (la posició «economia» d'alguns models correspon a aquesta temperatura).`,
+      `No espereu que s'espatlli l'equip: un manteniment adequat de la nostra caldera individual us estalviarà fins a un 15 % d'energia.`,
+      `L'aire contingut a l'interior dels radiadors dificulta la transmissió de calor des de l'aigua calenta cap a l'exterior. És convenient purgar aquest aire almenys una vegada a l'any, a l'inici de la temporada de calefacció. En el moment en què deixi de sortir aire i comenci a sortir només aigua, haurà acabat la purga.`,
+      `No cobriu ni col·loqueu cap objecte al costat dels radiadors. Això dificulta l'adequada difusió de l'aire calent.`,
+      `Per ventilar completament una habitació n'hi ha prou d'obrir les finestres al voltant de 10 minuts: no cal més temps per renovar l'aire.`,
+      `Tanqueu les persianes i cortines a la nit: evitareu importants pèrdues de calor.`,
+      `Recorda: un bon aïllament exterior redueix el consum d'energia.`
+    ];
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        type: `L`,
+        prompt: `De què parla principalment l'article que tens al davant?`,
+        options: [
+          `De com reparar una caldera individual avariada durant l'estiu.`,
+          `De consells pràctics per estalviar energia i diners en calefacció.`,
+          `De la normativa legal per instal·lar finestres i persianes noves.`,
+          `Dels tipus d'aire condicionat que consumeixen menys electricitat.`
+        ],
+        correct: 1,
+        justification: `Localització directa al títol i subtítol: «La calefacció. Consells pràctics per estalviar energia i diners en calefacció».`
+      },
+      {
+        id: 2,
+        type: `L`,
+        prompt: `Quina temperatura és suficient per mantenir el confort en un habitatge?`,
+        options: [
+          `15 °C`,
+          `18 °C`,
+          `20 °C`,
+          `23 °C`
+        ],
+        correct: 2,
+        justification: `Consell 1: «Una temperatura de 20 °C és suficient per mantenir el confort en un habitatge».`
+      },
+      {
+        id: 3,
+        type: `L`,
+        prompt: `Si ens absentem de l'habitatge durant unes hores, com hem d'actuar amb el termòstat?`,
+        options: [
+          `Cal apujar-lo fins als 22 °C perquè la casa no es refredi.`,
+          `Cal reduir-ne la posició fins a 15 °C.`,
+          `Cal purgar els radiadors abans de sortir de casa.`,
+          `Cal mantenir-lo fix a 20 °C durant tot el dia.`
+        ],
+        correct: 1,
+        justification: `Consell 4: «Si us absenteu durant unes hores, reduïu la posició del termòstat a 15 °C».`
+      },
+      {
+        id: 4,
+        type: `L`,
+        prompt: `A quina posició correspon la temperatura de 15 °C en alguns models de termòstat?`,
+        options: [
+          `A la posició «confort».`,
+          `A la posició «ventilació».`,
+          `A la posició «economia».`,
+          `A la posició «manteniment».`
+        ],
+        correct: 2,
+        justification: `Consell 4: «(la posició «economia» d'alguns models correspon a aquesta temperatura)».`
+      },
+      {
+        id: 5,
+        type: `I`,
+        prompt: `Segons les indicacions del text, entre quines temperatures és recomanable mantenir els dormitoris?`,
+        options: [
+          `Entre 10 °C i 12 °C.`,
+          `Entre 15 °C i 17 °C.`,
+          `Entre 18 °C i 20 °C.`,
+          `Entre 23 °C i 25 °C.`
+        ],
+        correct: 1,
+        justification: `Inferència numèrica (Consell 1): la temperatura de confort és 20 °C i als dormitoris es pot rebaixar entre 3 i 5 °C (20 − 5 = 15 °C; 20 − 3 = 17 °C).`
+      },
+      {
+        id: 6,
+        type: `L`,
+        prompt: `Quin percentatge d'energia es pot estalviar col·locant vàlvules termostàtiques en radiadors i termòstats programables?`,
+        options: [
+          `Entre un 3 % i un 5 %.`,
+          `Entre un 8 % i un 13 %.`,
+          `Un 15 % exacte.`,
+          `Un 20 % anual.`
+        ],
+        correct: 1,
+        justification: `Consell 3: «...es poden amortitzar ràpidament pels importants estalvis d'energia (entre un 8 i un 13 %)».`
+      },
+      {
+        id: 7,
+        type: `L`,
+        prompt: `Quan és convenient purgar l'aire acumulat a l'interior dels radiadors?`,
+        options: [
+          `Cada setmana durant els mesos d'hivern.`,
+          `Almenys una vegada a l'any, a l'inici de la temporada de calefacció.`,
+          `Només quan la caldera deixi d'escalfar l'aigua.`,
+          `Cada matí després d'obrir les finestres.`
+        ],
+        correct: 1,
+        justification: `Consell 6: «És convenient purgar aquest aire almenys una vegada a l'any, a l'inici de la temporada de calefacció».`
+      },
+      {
+        id: 8,
+        type: `I`,
+        prompt: `Per què el text recomana no encendre la calefacció al matí fins després d'haver ventilat i tancat les finestres?`,
+        options: [
+          `Perquè el vent del matí introdueix aire dins de les canonades dels radiadors.`,
+          `Perquè si s'encengués amb les finestres obertes, la calor s'escaparia fora i es malgastaria energia.`,
+          `Perquè els termòstats programables només funcionen quan totes les persianes són abaixades.`,
+          `Perquè la caldera necessita 10 minuts de repòs després de cada nit.`
+        ],
+        correct: 1,
+        justification: `Inferència causal (Consells 2 i 8): ventilar només 10 minuts i tancar les finestres abans d'encendre la calefacció evita que l'energia tèrmica es perdi cap a l'exterior.`
+      },
+      {
+        id: 9,
+        type: `L`,
+        prompt: `Com sabem que ha acabat correctament la purga d'un radiador?`,
+        options: [
+          `Quan el radiador deixa de fer soroll metàl·lic.`,
+          `Quan han passat exactament 10 minuts des de l'obertura.`,
+          `Quan deixa de sortir aire i comença a sortir només aigua.`,
+          `Quan el termòstat marca 20 °C de manera constant.`
+        ],
+        correct: 2,
+        justification: `Consell 6: «En el moment en què deixi de sortir aire i comenci a sortir només aigua, haurà acabat la purga».`
+      },
+      {
+        id: 10,
+        type: `L`,
+        prompt: `Quant de temps n'hi ha prou d'obrir les finestres per ventilar completament una habitació?`,
+        options: [
+          `Al voltant de 3 minuts.`,
+          `Al voltant de 10 minuts.`,
+          `Uns 30 minuts cada matí.`,
+          `Una hora sencera al migdia.`
+        ],
+        correct: 1,
+        justification: `Consell 8: «Per ventilar completament una habitació n'hi ha prou d'obrir les finestres al voltant de 10 minuts».`
+      },
+      {
+        id: 11,
+        type: `I`,
+        prompt: `Si posem roba mullada damunt d'un radiador o hi col·loquem un moble enganxat al davant, quina conseqüència tindrà segons el text?`,
+        options: [
+          `El radiador s'escalfarà més de pressa i consumirà menys.`,
+          `Dificultarà la difusió de l'aire calent per l'habitació.`,
+          `Farà baixar la temperatura del dormitori a 15 °C automàticament.`,
+          `Caldrà fer un manteniment d'urgència a la caldera individual.`
+        ],
+        correct: 1,
+        justification: `Inferència aplicada (Consell 7): el text adverteix que cobrir o posar objectes al costat dels radiadors dificulta l'adequada difusió de l'aire calent.`
+      },
+      {
+        id: 12,
+        type: `L`,
+        prompt: `Quina mesura ajuda a evitar importants pèrdues de calor durant la nit?`,
+        options: [
+          `Deixar les cortines recollides i les finestres entreobertes.`,
+          `Tancar les persianes i les cortines.`,
+          `Col·locar objectes davant dels radiadors per retenir l'escalfor.`,
+          `Mantenir la caldera engegada al màxim fins a la matinada.`
+        ],
+        correct: 1,
+        justification: `Consell 9: «Tanqueu les persianes i cortines a la nit: evitareu importants pèrdues de calor».`
+      },
+      {
+        id: 13,
+        type: `L`,
+        prompt: `Quina parella d'accions proposa el text per estalviar energia a la llar?`,
+        options: [
+          `Cobrir els radiadors i ventilar dues hores al dia.`,
+          `Apagar la calefacció a la nit i tenir un bon aïllament exterior.`,
+          `Deixar les finestres obertes mentre funciona la calefacció.`,
+          `Esperar que s'espatlli la caldera abans de revisar-la.`
+        ],
+        correct: 1,
+        justification: `Consells 2 i 10: apagar la calefacció a la nit i disposar d'un bon aïllament exterior redueix el consum d'energia.`
+      },
+      {
+        id: 14,
+        type: `I`,
+        prompt: `Comparant les xifres d'estalvi esmentades al text, quina actuació pot arribar a estalviar un percentatge més alt d'energia?`,
+        options: [
+          `Col·locar vàlvules termostàtiques als radiadors.`,
+          `Instal·lar un termòstat programable.`,
+          `Fer un manteniment adequat de la caldera individual.`,
+          `Rebaixar 3 °C la temperatura del menjador.`
+        ],
+        correct: 2,
+        justification: `Inferència comparativa (Consells 3 i 5): les vàlvules i termòstats estalvien entre un 8 i un 13 %, mentre que el manteniment de la caldera individual pot estalviar fins a un 15 %.`
+      }
+    ];
+
+    const LETTERS = [`A`, `B`, `C`, `D`];
+
+    let appState = {
+      answers: {},
+      graded: false,
+      inlineLargeText: false,
+      overlayZoom: `125`,
+      teacherConfig: {
+        showTags: false,
+        mode: `exam`,
+        filterType: `all`,
+        showExplanations: true
+      }
+    };
+
+    let teacherPanelOpen = false;
+    let lastFocusedBeforeOverlay = null;
+
+    function renderReadingTips() {
+      const inlineList = document.getElementById(`inline-tips-list`);
+      const overlayList = document.getElementById(`overlay-tips-list`);
+      const markup = READING_TIPS.map(function (tip, idx) {
+        const num = idx + 1;
+        const padded = num < 10 ? `0${num}` : `${num}`;
+        return `<li class="tips-list__item">
+          <span class="tip-bullet" aria-hidden="true">${padded}.</span>
+          <p class="tip-text">${tip}</p>
+        </li>`;
+      }).join(``);
+
+      if (inlineList) inlineList.innerHTML = markup;
+      if (overlayList) overlayList.innerHTML = markup;
+    }
+
+    function getFilteredQuestions() {
+      const filterType = appState.teacherConfig.filterType;
+      if (filterType === `L`) {
+        return QUESTIONS.filter(function (q) { return q.type === `L`; });
+      }
+      if (filterType === `I`) {
+        return QUESTIONS.filter(function (q) { return q.type === `I`; });
+      }
+      return QUESTIONS;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      const visibleQuestions = getFilteredQuestions();
+      const showTags = appState.teacherConfig.showTags;
+      const showExplanations = appState.teacherConfig.showExplanations;
+      const mode = appState.teacherConfig.mode;
+
+      const filterNotice = document.getElementById(`filter-notice`);
+      const filterNoticeText = document.getElementById(`filter-notice-text`);
+      const visibleCountHint = document.getElementById(`visible-count-hint`);
+
+      if (visibleCountHint) {
+        visibleCountHint.textContent = `${visibleQuestions.length} preguntes`;
+      }
+
+      if (filterNotice && filterNoticeText) {
+        if (appState.teacherConfig.filterType === `all`) {
+          filterNotice.hidden = true;
+        } else {
+          filterNotice.hidden = false;
+          filterNoticeText.textContent = appState.teacherConfig.filterType === `L`
+            ? `Mostrant només les 10 preguntes de localització directa [L].`
+            : `Mostrant només les 4 preguntes d'inferència indirecta [I].`;
+        }
+      }
+
+      const html = visibleQuestions.map(function (q) {
+        const selectedIdx = appState.answers[q.id];
+        const hasSelection = typeof selectedIdx === `number`;
+        const isChecked = appState.graded || (mode === `immediate` && hasSelection);
+        const isCorrect = hasSelection && selectedIdx === q.correct;
+
+        const tagHtml = showTags
+          ? `<span class="type-tag type-tag--${q.type}">${q.type === `L` ? `[L] Localització directa` : `[I] Inferència indirecta`}</span>`
+          : ``;
+
+        const optionsHtml = q.options.map(function (optText, optIdx) {
+          const isThisSelected = selectedIdx === optIdx;
+          const isThisRight = optIdx === q.correct;
+          let rowClass = `option-row`;
+          if (isChecked) {
+            if (isThisRight) {
+              rowClass += ` is-correct`;
+            } else if (isThisSelected && !isThisRight) {
+              rowClass += ` is-incorrect`;
+            }
+          } else if (isThisSelected) {
+            rowClass += ` is-selected`;
+          }
+
+          return `<label class="${rowClass}">
+            <input type="radio"
+                   name="q-${q.id}"
+                   value="${optIdx}"
+                   ${isThisSelected ? `checked` : ``}
+                   onchange="selectOption(${q.id}, ${optIdx})">
+            <span class="option-letter">${LETTERS[optIdx]}.</span>
+            <span class="option-text">${optText}</span>
+          </label>`;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (isChecked) {
+          const statusClass = isCorrect ? `question-feedback--correct` : `question-feedback--incorrect`;
+          const statusLabelClass = isCorrect ? `feedback-status--correct` : `feedback-status--incorrect`;
+          const statusText = isCorrect
+            ? `Resposta correcta.`
+            : hasSelection
+              ? `Resposta incorrecta. La correcta és la ${LETTERS[q.correct]}.`
+              : `Sense respondre. La resposta correcta és la ${LETTERS[q.correct]}.`;
+
+          const justificationHtml = showExplanations
+            ? `<span class="feedback-justification">${q.justification}</span>`
+            : ``;
+
+          feedbackHtml = `<div class="question-feedback ${statusClass}" role="status">
+            <span class="feedback-status ${statusLabelClass}">${statusText}</span>
+            ${justificationHtml}
+          </div>`;
+        }
+
+        return `<article class="question-card" id="question-card-${q.id}">
+          <div class="question-card__header">
+            <span class="step-badge">${q.id}</span>
+            <div class="question-card__title-wrap">
+              ${tagHtml ? `<div class="question-card__meta">${tagHtml}</div>` : ``}
+              <p class="question-card__prompt">${q.prompt}</p>
+            </div>
+          </div>
+          <fieldset class="options-group" aria-label="Opcions de la pregunta ${q.id}">
+            ${optionsHtml}
+          </fieldset>
+          ${feedbackHtml}
+        </article>`;
+      }).join(``);
+
+      container.innerHTML = html;
+    }
+
+    function renderTeacherKeyTable() {
+      const tbody = document.getElementById(`teacher-key-tbody`);
+      if (!tbody) return;
+
+      tbody.innerHTML = QUESTIONS.map(function (q) {
+        const typeLabel = q.type === `L` ? `[L] Localització` : `[I] Inferència`;
+        const tagClass = q.type === `L` ? `type-tag--L` : `type-tag--I`;
+        return `<tr>
+          <td class="num-col">${q.id}</td>
+          <td><span class="type-tag ${tagClass}">${typeLabel}</span></td>
+          <td>${q.prompt}</td>
+          <td><strong>${LETTERS[q.correct]}.</strong> ${q.options[q.correct]}</td>
+          <td>${q.justification}</td>
+        </tr>`;
+      }).join(``);
+    }
+
+    function computeStats() {
+      let totalAnswered = 0;
+      let totalCorrect = 0;
+      let lCorrect = 0;
+      let iCorrect = 0;
+
+      QUESTIONS.forEach(function (q) {
+        const ans = appState.answers[q.id];
+        if (typeof ans === `number`) {
+          totalAnswered += 1;
+          if (ans === q.correct) {
+            totalCorrect += 1;
+            if (q.type === `L`) lCorrect += 1;
+            if (q.type === `I`) iCorrect += 1;
+          }
+        }
+      });
+
+      return {
+        totalAnswered: totalAnswered,
+        totalCorrect: totalCorrect,
+        lCorrect: lCorrect,
+        iCorrect: iCorrect,
+        percent: Math.round((totalCorrect / QUESTIONS.length) * 100)
+      };
+    }
+
+    function updateSummaryUI() {
+      const stats = computeStats();
+      const mode = appState.teacherConfig.mode;
+      const showScore = appState.graded || (mode === `immediate` && stats.totalAnswered > 0);
+
+      const headerTag = document.getElementById(`header-progress-tag`);
+      if (headerTag) {
+        headerTag.textContent = `${stats.totalAnswered} / ${QUESTIONS.length} respostes`;
+        headerTag.className = stats.totalAnswered === QUESTIONS.length
+          ? `status-tag status-tag--positive`
+          : `status-tag`;
+      }
+
+      const statProgress = document.getElementById(`stat-progress`);
+      if (statProgress) statProgress.textContent = `${stats.totalAnswered} / ${QUESTIONS.length}`;
+
+      const statScore = document.getElementById(`stat-score`);
+      const statScoreHint = document.getElementById(`stat-score-hint`);
+      const statScoreCard = document.getElementById(`stat-score-card`);
+
+      if (statScore && statScoreHint && statScoreCard) {
+        if (showScore) {
+          statScore.textContent = `${stats.totalCorrect} / ${QUESTIONS.length}`;
+          statScoreHint.textContent = `${stats.percent} % d'encerts`;
+          statScoreCard.className = stats.totalCorrect >= 10
+            ? `inset-stat inset-stat--positive`
+            : `inset-stat`;
+        } else {
+          statScore.textContent = `—`;
+          statScoreHint.textContent = `Pendent de correcció`;
+          statScoreCard.className = `inset-stat`;
+        }
+      }
+
+      const statMode = document.getElementById(`stat-mode`);
+      const statModeHint = document.getElementById(`stat-mode-hint`);
+      if (statMode && statModeHint) {
+        if (mode === `immediate`) {
+          statMode.textContent = `Immediata`;
+          statModeHint.textContent = `Correcció en marcar cada resposta`;
+        } else {
+          statMode.textContent = `Avaluació`;
+          statModeHint.textContent = `Correcció al final de la fitxa`;
+        }
+      }
+
+      const statLiCard = document.getElementById(`stat-li-card`);
+      const statLiValue = document.getElementById(`stat-li-value`);
+      if (statLiCard && statLiValue) {
+        if (appState.teacherConfig.showTags && showScore) {
+          statLiCard.hidden = false;
+          statLiValue.textContent = `${stats.lCorrect}/10 · ${stats.iCorrect}/4`;
+        } else {
+          statLiCard.hidden = true;
+        }
+      }
+
+      /* Teacher diagnostic counters (always up to date inside teacher panel) */
+      const teacherL = document.getElementById(`teacher-l-score`);
+      const teacherI = document.getElementById(`teacher-i-score`);
+      const teacherTotal = document.getElementById(`teacher-total-score`);
+      const teacherPct = document.getElementById(`teacher-percent-hint`);
+      if (teacherL) teacherL.textContent = `${stats.lCorrect} / 10`;
+      if (teacherI) teacherI.textContent = `${stats.iCorrect} / 4`;
+      if (teacherTotal) teacherTotal.textContent = `${stats.totalCorrect} / ${QUESTIONS.length}`;
+      if (teacherPct) teacherPct.textContent = `${stats.percent} % d'encerts`;
+
+      /* Grade result panel */
+      const resultPanel = document.getElementById(`result-panel`);
+      const resultScoreBig = document.getElementById(`result-score-big`);
+      const resultSummaryText = document.getElementById(`result-summary-text`);
+      if (resultPanel && resultScoreBig && resultSummaryText) {
+        if (appState.graded) {
+          resultPanel.hidden = false;
+          resultScoreBig.textContent = `${stats.totalCorrect} / ${QUESTIONS.length} (${stats.percent} %)`;
+          if (stats.totalCorrect === QUESTIONS.length) {
+            resultPanel.className = `result-panel`;
+            resultSummaryText.textContent = `Excel·lent! Has encertat totes les preguntes de comprensió literal i inferencial sobre el text.`;
+          } else if (stats.totalCorrect >= 10) {
+            resultPanel.className = `result-panel`;
+            resultSummaryText.textContent = `Molt bona feina! Revisa les justificacions de les preguntes amb error per consolidar tots els detalls.`;
+          } else {
+            resultPanel.className = `result-panel result-panel--needs-review`;
+            resultSummaryText.textContent = `Convé tornar a llegir els deu consells pràctics del document amb calma i revisar les preguntes marcades.`;
+          }
+        } else {
+          resultPanel.hidden = true;
+        }
+      }
+
+      /* Update primary action button text */
+      const gradeBtn = document.getElementById(`btn-grade-all`);
+      if (gradeBtn) {
+        gradeBtn.textContent = appState.graded ? `Actualitza la correcció` : `Comprova les respostes`;
+      }
+    }
+
+    function syncTeacherInputsFromState() {
+      const cfgTags = document.getElementById(`cfg-show-tags`);
+      const cfgMode = document.getElementById(`cfg-mode`);
+      const cfgFilter = document.getElementById(`cfg-filter`);
+      const cfgExp = document.getElementById(`cfg-show-explanations`);
+
+      if (cfgTags) cfgTags.checked = Boolean(appState.teacherConfig.showTags);
+      if (cfgMode) cfgMode.value = appState.teacherConfig.mode || `exam`;
+      if (cfgFilter) cfgFilter.value = appState.teacherConfig.filterType || `all`;
+      if (cfgExp) cfgExp.checked = appState.teacherConfig.showExplanations !== false;
+    }
+
+    function syncInlineDocSizeUI() {
+      const sheet = document.getElementById(`inline-doc-sheet`);
+      const btn = document.getElementById(`btn-inline-size`);
+      if (sheet) {
+        if (appState.inlineLargeText) {
+          sheet.classList.add(`doc-sheet--large`);
+        } else {
+          sheet.classList.remove(`doc-sheet--large`);
+        }
+      }
+      if (btn) {
+        btn.textContent = appState.inlineLargeText ? `Lletra normal` : `Lletra gran`;
+      }
+    }
+
+    function syncOverlayZoomUI() {
+      const content = document.getElementById(`overlay-doc-content`);
+      if (content) content.setAttribute(`data-zoom`, appState.overlayZoom);
+      const btns = document.querySelectorAll(`[data-zoom-btn]`);
+      btns.forEach(function (btn) {
+        const z = btn.getAttribute(`data-zoom-btn`);
+        if (z === appState.overlayZoom) {
+          btn.classList.remove(`button--secondary`);
+        } else {
+          btn.classList.add(`button--secondary`);
+        }
+      });
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Ignore persistence errors in non-hosted preview */
+        }
+      }
+    }
+
+    function selectOption(questionId, optionIndex) {
+      appState.answers[questionId] = optionIndex;
+      const msg = document.getElementById(`validation-message`);
+      if (msg) msg.hidden = true;
+      renderQuestions();
+      updateSummaryUI();
+      persistState();
+    }
+
+    function gradeAllQuestions() {
+      const visible = getFilteredQuestions();
+      const missing = visible.filter(function (q) {
+        return typeof appState.answers[q.id] !== `number`;
+      });
+
+      const msg = document.getElementById(`validation-message`);
+      if (missing.length > 0) {
+        if (msg) {
+          msg.textContent = `Falten ${missing.length} preguntes per respondre (núm. ${missing.map(function (m) { return m.id; }).join(`, `)}). Respon-les totes abans de comprovar la fitxa.`;
+          msg.hidden = false;
+        }
+        const firstMissing = document.getElementById(`question-card-${missing[0].id}`);
+        if (firstMissing) firstMissing.scrollIntoView({ behavior: `smooth`, block: `center` });
+        return;
+      }
+
+      if (msg) msg.hidden = true;
+      appState.graded = true;
+      renderQuestions();
+      updateSummaryUI();
+      persistState();
+
+      const resultPanel = document.getElementById(`result-panel`);
+      if (resultPanel) resultPanel.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Prem una altra vegada per reiniciar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reinicia la fitxa`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reinicia la fitxa`;
+      appState.answers = {};
+      appState.graded = false;
+      const msg = document.getElementById(`validation-message`);
+      if (msg) msg.hidden = true;
+      renderQuestions();
+      updateSummaryUI();
+      persistState();
+    }
+
+    function toggleInlineTextSize() {
+      appState.inlineLargeText = !appState.inlineLargeText;
+      syncInlineDocSizeUI();
+      persistState();
+    }
+
+    function openDocOverlay() {
+      const overlay = document.getElementById(`doc-overlay`);
+      if (!overlay) return;
+      lastFocusedBeforeOverlay = document.activeElement;
+      syncOverlayZoomUI();
+      overlay.hidden = false;
+      const closeBtn = document.getElementById(`btn-close-overlay`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeDocOverlay() {
+      const overlay = document.getElementById(`doc-overlay`);
+      if (!overlay) return;
+      overlay.hidden = true;
+      if (lastFocusedBeforeOverlay && typeof lastFocusedBeforeOverlay.focus === `function`) {
+        lastFocusedBeforeOverlay.focus();
+      }
+    }
+
+    function setOverlayZoom(zoomLevel) {
+      appState.overlayZoom = zoomLevel;
+      syncOverlayZoomUI();
+      persistState();
+    }
+
+    function toggleTeacherPanel() {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (!panel) return;
+      teacherPanelOpen = !teacherPanelOpen;
+      panel.hidden = !teacherPanelOpen;
+      if (btn) btn.setAttribute(`aria-expanded`, teacherPanelOpen ? `true` : `false`);
+      if (teacherPanelOpen) {
+        panel.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function updateTeacherConfig() {
+      const cfgTags = document.getElementById(`cfg-show-tags`);
+      const cfgMode = document.getElementById(`cfg-mode`);
+      const cfgFilter = document.getElementById(`cfg-filter`);
+      const cfgExp = document.getElementById(`cfg-show-explanations`);
+
+      appState.teacherConfig.showTags = cfgTags ? cfgTags.checked : false;
+      appState.teacherConfig.mode = cfgMode ? cfgMode.value : `exam`;
+      appState.teacherConfig.filterType = cfgFilter ? cfgFilter.value : `all`;
+      appState.teacherConfig.showExplanations = cfgExp ? cfgExp.checked : true;
+
+      renderQuestions();
+      updateSummaryUI();
+      persistState();
+    }
+
+    function setQuestionFilter(filterType) {
+      appState.teacherConfig.filterType = filterType;
+      syncTeacherInputsFromState();
+      renderQuestions();
+      updateSummaryUI();
+      persistState();
+    }
+
+    function revealAllSolutions() {
+      QUESTIONS.forEach(function (q) {
+        appState.answers[q.id] = q.correct;
+      });
+      appState.graded = true;
+      const msg = document.getElementById(`validation-message`);
+      if (msg) msg.hidden = true;
+      renderQuestions();
+      updateSummaryUI();
+      persistState();
+    }
+
+    function exportResultsCsv() {
+      const rows = [`Pregunta;Tipus;Resposta_Alumnat;Resposta_Correcta;Estat`];
+      QUESTIONS.forEach(function (q) {
+        const ans = appState.answers[q.id];
+        const ansLetter = typeof ans === `number` ? LETTERS[ans] : `-`;
+        const corrLetter = LETTERS[q.correct];
+        const status = typeof ans === `number`
+          ? (ans === q.correct ? `Correcta` : `Incorrecta`)
+          : `No_resposta`;
+        rows.push(`${q.id};${q.type};${ansLetter};${corrLetter};${status}`);
+      });
+
+      const stats = computeStats();
+      rows.push(``);
+      rows.push(`Resum;Total:${stats.totalCorrect}/14;Localitzacio_[L]:${stats.lCorrect}/10;Inferencia_[I]:${stats.iCorrect}/4;Percentatge:${stats.percent}%`);
+
+      const csvContent = rows.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `fitxa_33_calefaccio_resultats.csv`
+        });
+      }
+    }
+
+    document.addEventListener(`keydown`, function (ev) {
+      if (ev.key === `Escape`) {
+        const overlay = document.getElementById(`doc-overlay`);
+        if (overlay && !overlay.hidden) {
+          closeDocOverlay();
+        }
+      }
+      if (ev.altKey && (ev.key === `d` || ev.key === `D`)) {
+        ev.preventDefault();
+        toggleTeacherPanel();
+      }
+    });
+
+    async function initApp() {
+      renderReadingTips();
+      renderTeacherKeyTable();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.answers && typeof saved.answers === `object`) {
+              appState.answers = saved.answers;
+            }
+            if (typeof saved.graded === `boolean`) {
+              appState.graded = saved.graded;
+            }
+            if (typeof saved.inlineLargeText === `boolean`) {
+              appState.inlineLargeText = saved.inlineLargeText;
+            }
+            if (typeof saved.overlayZoom === `string`) {
+              appState.overlayZoom = saved.overlayZoom;
+            }
+            if (saved.teacherConfig && typeof saved.teacherConfig === `object`) {
+              appState.teacherConfig = {
+                showTags: Boolean(saved.teacherConfig.showTags),
+                mode: saved.teacherConfig.mode === `immediate` ? `immediate` : `exam`,
+                filterType: [`all`, `L`, `I`].indexOf(saved.teacherConfig.filterType) !== -1
+                  ? saved.teacherConfig.filterType
+                  : `all`,
+                showExplanations: saved.teacherConfig.showExplanations !== false
+              };
+            }
+          }
+        } catch (err) {
+          /* Start with clean default state */
+        }
+      }
+
+      syncTeacherInputsFromState();
+      syncInlineDocSizeUI();
+      syncOverlayZoomUI();
+      renderQuestions();
+      updateSummaryUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Fitxa de lectura núm. 52 — Mapa de carreteres i distàncies quilomètriques</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fdece9;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6446;
+      --positive-soft: #e5f2eb;
+      --warning: #8f5b00;
+      --warning-soft: #fbf0d9;
+      --focus: #1f4e5f;
+
+      /* Data & Cartography tokens */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+      --map-ground: #f7f4eb;
+      --map-grid: #ebe6d8;
+      --map-water: #4b86a6;
+      --map-water-fill: #d4e6f0;
+      --map-road-nat: #b84a39;
+      --map-road-reg: #c88200;
+      --map-road-loc: #6f747a;
+      --map-peak: #5a5243;
+      --map-town-fill: #ffffff;
+      --map-town-ring: #17181a;
+      --map-highlight: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Title block */
+    .hero-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background-color: var(--secondary); border-color: var(--secondary); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+
+    .btn-compact {
+      min-height: 38px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8125rem;
+    }
+
+    .btn-teacher {
+      min-height: 40px;
+      padding: 0.35rem 0.8rem;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-teacher:hover,
+    .btn-teacher[aria-expanded="true"] {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .figure-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Hidden Teacher Panel */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-left: var(--card-border);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .teacher-panel[hidden] { display: none; }
+    .teacher-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .teacher-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+    }
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .teacher-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .teacher-card h3 {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--secondary);
+    }
+    .toggle-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .toggle-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .syntax-help {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.875rem;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+    .syntax-textarea {
+      width: 100%;
+      min-height: 210px;
+      padding: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      resize: vertical;
+    }
+    .teacher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      align-items: center;
+    }
+    .status-note {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+    .status-note.is-error { color: var(--error); }
+
+    /* Answer key drawer inside teacher panel */
+    .answer-key-box {
+      margin-top: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .answer-key-box[hidden] { display: none; }
+    .answer-key-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-sm) 0 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .answer-key-list li {
+      font-size: 0.8125rem;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    /* Main Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Map Document Card */
+    .map-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      position: sticky;
+      top: var(--space-md);
+    }
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: var(--heading-tracking);
+    }
+    .zoom-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      min-width: 48px;
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .map-stage {
+      position: relative;
+      width: 100%;
+      min-height: 460px;
+      height: 540px;
+      background-color: var(--map-ground);
+      background-image:
+        linear-gradient(var(--map-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--map-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+    .map-stage.is-panning { cursor: grabbing; }
+    .map-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .map-inspector {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.8125rem;
+    }
+    .map-inspector strong { color: var(--secondary); }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .legend-line {
+      width: 20px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .legend-line.nat { background: var(--map-road-nat); height: 4px; }
+    .legend-line.reg { background: var(--map-road-reg); }
+    .legend-line.loc { background: var(--map-road-loc); }
+    .legend-line.riv { background: var(--map-water); }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--map-town-ring);
+      background: var(--map-town-fill);
+      display: inline-block;
+    }
+    .legend-tri {
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 9px solid var(--map-peak);
+      display: inline-block;
+    }
+
+    /* SVG cartography classes using :root tokens */
+    .svg-river {
+      fill: none;
+      stroke: var(--map-water);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.85;
+    }
+    .svg-reservoir {
+      fill: var(--map-water-fill);
+      stroke: var(--map-water);
+      stroke-width: 1.5;
+    }
+    .svg-road {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity var(--dur-micro) var(--ease-out), stroke-width var(--dur-micro) var(--ease-out);
+    }
+    .svg-road-nat { stroke: var(--map-road-nat); stroke-width: 3.6; }
+    .svg-road-reg { stroke: var(--map-road-reg); stroke-width: 2.8; }
+    .svg-road-loc { stroke: var(--map-road-loc); stroke-width: 2.1; }
+    .svg-road.is-dimmed { opacity: 0.25; }
+    .svg-road.is-highlighted { stroke-width: 5.2; opacity: 1; }
+
+    .svg-km-pill rect {
+      fill: var(--surface-container-low);
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      rx: 3;
+      ry: 3;
+    }
+    .svg-km-pill.is-highlighted rect {
+      fill: var(--primary-container);
+      stroke: var(--outline);
+      stroke-width: 1.3;
+    }
+    .svg-km-pill text {
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      font-weight: 600;
+      fill: var(--on-surface);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .svg-route-badge rect {
+      rx: 2.5;
+      ry: 2.5;
+    }
+    .svg-route-badge.nat rect { fill: var(--map-road-nat); }
+    .svg-route-badge.reg rect { fill: var(--map-road-reg); }
+    .svg-route-badge.loc rect { fill: var(--map-road-loc); }
+    .svg-route-badge text {
+      font-family: var(--font-label);
+      font-size: 9px;
+      font-weight: 600;
+      fill: var(--on-primary);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .svg-town-node { cursor: pointer; }
+    .svg-town-node circle.town-ring {
+      fill: var(--map-town-fill);
+      stroke: var(--map-town-ring);
+      stroke-width: 2;
+      transition: transform var(--dur-micro) var(--ease-out), fill var(--dur-micro) var(--ease-out);
+    }
+    .svg-town-node:hover circle.town-ring,
+    .svg-town-node.is-selected circle.town-ring {
+      fill: var(--primary-container);
+      stroke: var(--secondary);
+      stroke-width: 2.6;
+    }
+    .svg-town-node text.town-name {
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 700;
+      fill: var(--on-surface);
+      paint-order: stroke;
+      stroke: var(--map-ground);
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+    .svg-town-node.is-major text.town-name {
+      font-size: 12.5px;
+    }
+    .svg-town-node.is-selected text.town-name {
+      fill: var(--secondary);
+    }
+
+    .svg-pass-marker polygon {
+      fill: var(--surface-container-low);
+      stroke: var(--secondary);
+      stroke-width: 1.5;
+    }
+    .svg-pass-marker text {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 600;
+      font-style: italic;
+      fill: var(--secondary);
+      paint-order: stroke;
+      stroke: var(--map-ground);
+      stroke-width: 3px;
+    }
+
+    .svg-peak polygon { fill: var(--map-peak); }
+    .svg-peak text {
+      font-family: var(--font-label);
+      font-size: 9.5px;
+      fill: var(--map-peak);
+      paint-order: stroke;
+      stroke: var(--map-ground);
+      stroke-width: 2.5px;
+    }
+    .svg-water-label {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 600;
+      font-style: italic;
+      fill: var(--map-water);
+      paint-order: stroke;
+      stroke: var(--map-ground);
+      stroke-width: 3px;
+    }
+    .svg-sierra-label {
+      font-family: var(--font-headline);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      fill: var(--on-surface-variant);
+      opacity: 0.72;
+    }
+    .svg-compass text {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--on-surface);
+      text-anchor: middle;
+    }
+
+    /* Questions Column */
+    .quiz-column {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-controls-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-chip {
+      min-height: 40px;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-chip:hover { border-color: var(--outline); }
+    .filter-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .quiz-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .question-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .q-card.is-correct {
+      border-left: 4px solid var(--positive);
+    }
+    .q-card.is-incorrect {
+      border-left: 4px solid var(--error);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .type-badge {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .type-badge.is-L {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .type-badge.is-I {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .type-badge[hidden] { display: none; }
+
+    .q-prompt {
+      font-weight: 600;
+      font-size: 0.96875rem;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .options-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .option-btn.is-selected {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      color: var(--on-surface);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+    .option-btn.is-correct-choice {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .option-btn.is-wrong-choice {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .option-btn.is-selected .option-letter {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-correct-choice .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong-choice .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .hint-btn {
+      background: transparent;
+      border: none;
+      padding: 0.25rem 0;
+      min-height: 36px;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .q-feedback {
+      font-size: 0.8125rem;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .q-feedback.is-positive {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .q-feedback.is-error {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .q-feedback[hidden] { display: none; }
+
+    /* Fullscreen Map Modal */
+    .map-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: var(--background);
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      padding: var(--space-md);
+      gap: var(--space-sm);
+    }
+    .map-modal[hidden] { display: none; }
+    .map-modal-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      background-color: var(--map-ground);
+      background-image:
+        linear-gradient(var(--map-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--map-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+    .map-modal-stage.is-panning { cursor: grabbing; }
+    .map-modal-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .source-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .map-card {
+        position: static;
+      }
+      .teacher-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .map-stage {
+        min-height: 360px;
+        height: 380px;
+      }
+      .q-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Dossier Header Bar -->
+    <header class="hero-head">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Fitxa núm. 52</span>
+          <span class="dossier-meta">Comprensió lectora · Cartografia viària · 14 qüestions</span>
+        </div>
+        <button
+          type="button"
+          id="btn-toggle-teacher"
+          class="btn-teacher"
+          aria-expanded="false"
+          aria-controls="teacher-panel"
+          onclick="toggleTeacherPanel()"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+          <span>Configuració docent</span>
+        </button>
+      </div>
+      <h1 class="title">Mapa de carreteres i distàncies quilomètriques</h1>
+      <p class="standfirst">Observa la xarxa viària entre poblacions, amplia el plànol per consultar cada tram i respon les 10 preguntes de localització directa i les 4 d’inferència indirecta.</p>
+    </header>
+
+    <!-- Hidden Teacher Configuration Panel -->
+    <section id="teacher-panel" class="aside-box teacher-panel" hidden aria-label="Configuració docent">
+      <div class="teacher-head">
+        <div>
+          <h2 class="teacher-title">Panell de configuració docent</h2>
+          <p class="figure-note">Aquest panell roman amagat a la vista inicial de l’alumnat. Permet gestionar el qüestionari amb la sintaxi <strong>[L] / [I]</strong>, mostrar el solucionari i ajustar les opcions pedagògiques.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-compact" onclick="toggleTeacherPanel()">Amaga el panell</button>
+      </div>
+
+      <div class="teacher-grid">
+        <div class="teacher-card">
+          <h3>Opcions de visualització i avaluació</h3>
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <input type="checkbox" id="chk-show-badges" onchange="updateTeacherOptions()">
+              <span>Mostra les etiquetes [L] / [I] a cada pregunta</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="chk-show-hints" onchange="updateTeacherOptions()">
+              <span>Permet mostrar pistes d’ajuda a l’alumnat</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="chk-instant-check" onchange="updateTeacherOptions()">
+              <span>Autocorrecció immediata en marcar una opció</span>
+            </label>
+          </div>
+
+          <div class="teacher-actions" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-toggle-key" onclick="toggleAnswerKey()">Mostra solucionari</button>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="exportResultsCsv()">Exporta resultats (CSV)</button>
+          </div>
+          <div id="teacher-counts-note" class="status-note"></div>
+        </div>
+
+        <div class="teacher-card">
+          <h3>Editor de preguntes amb sintaxi [L] / [I]</h3>
+          <div class="syntax-help">
+            Format per línia: <strong>[L]</strong> o <strong>[I]</strong> seguit de l’enunciat i camps separats per <code>|</code>. Marca la resposta correcta amb un asterisc <code>*</code> al final.<br>
+            Exemple: <code>[L] Distància Dos Torres–Añora? | 3 km* | 5 km | 8 km | 10 km | Mira el tram entre ambdós pobles.</code>
+          </div>
+          <label for="teacher-syntax-input" class="field-label">Banc de preguntes ([L] Localització directa · [I] Inferència indirecta)</label>
+          <textarea id="teacher-syntax-input" class="syntax-textarea" oninput="validateSyntaxPreview()"></textarea>
+          <div id="syntax-status" class="status-note"></div>
+          <div class="teacher-actions">
+            <button type="button" class="btn btn-compact" onclick="applyTeacherSyntax()">Aplica els canvis</button>
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-restore-defaults" onclick="restoreDefaultQuestions(this)">Restaura les 14 preguntes originals</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="answer-key-box" class="answer-key-box" hidden>
+        <strong style="color: var(--secondary);">Solucionari docent</strong>
+        <ul id="answer-key-list" class="answer-key-list"></ul>
+      </div>
+    </section>
+
+    <!-- Summary KPI Cards -->
+    <section class="kpi-grid" aria-label="Resum de progrés">
+      <article class="figure-card">
+        <div class="figure-label">Progrés total</div>
+        <div class="figure-value" id="kpi-progress">0 / 14</div>
+        <div class="figure-note" id="kpi-score-note">Pendent de comprovació</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </article>
+      <article class="figure-card">
+        <div class="figure-label">Localització directa [L]</div>
+        <div class="figure-value" id="kpi-direct">0 / 10</div>
+        <div class="figure-note">Dades explícites al mapa</div>
+      </article>
+      <article class="figure-card">
+        <div class="figure-label">Inferència indirecta [I]</div>
+        <div class="figure-value" id="kpi-infer">0 / 4</div>
+        <div class="figure-note">Càlcul i comparació de rutes</div>
+      </article>
+    </section>
+
+    <!-- Main Split Workspace -->
+    <section class="workspace-grid" aria-label="Document cartogràfic i qüestionari">
+      <!-- Left: Expandable Road Map Document -->
+      <article class="map-card">
+        <div class="section-header-row">
+          <h2 class="section-title">Document cartogràfic</h2>
+          <div class="zoom-toolbar" role="toolbar" aria-label="Controls d'ampliació del mapa">
+            <button type="button" class="btn btn-secondary btn-compact" onclick="adjustZoom(-0.25)" aria-label="Redueix el mapa">−</button>
+            <span class="zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="adjustZoom(0.25)" aria-label="Amplia el mapa">+</button>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="resetMapView()">Restablir</button>
+            <button type="button" class="btn btn-compact" onclick="openExpandedMap()">Ampliar mapa</button>
+          </div>
+        </div>
+
+        <div id="map-stage" class="map-stage" tabindex="0" aria-label="Mapa interactiu de carreteres i distàncies en quilòmetres. Arrossega per desplaçar o usa els botons per ampliar.">
+          <!-- Inline Vector Road Map SVG -->
+          <svg id="road-map-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 675" role="img" aria-label="Mapa de carreteres entre poblacions amb distàncies en quilòmetres, pics, rius i ports de muntanya">
+            <g id="map-viewport">
+              <!-- Mountain Ranges -->
+              <text class="svg-sierra-label" x="125" y="612">SIERRA DE GATA</text>
+              <text class="svg-sierra-label" x="395" y="656">SIERRA MORENA</text>
+              <text class="svg-sierra-label" x="715" y="616">SIERRA DEL CASTAÑO</text>
+              <text class="svg-sierra-label" x="775" y="512">SIERRA DEL SILLO</text>
+
+              <!-- Rivers & Reservoir -->
+              <path class="svg-reservoir" d="M 110 120 Q 135 104 166 118 Q 178 136 154 150 Q 124 152 108 136 Z"/>
+              <text class="svg-water-label" x="72" y="102">Presa del Arroyo Cascajoso</text>
+
+              <path class="svg-river" d="M 382 46 Q 402 72 414 96"/>
+              <text class="svg-water-label" x="315" y="68">Arroyo del Sotillo</text>
+
+              <path class="svg-river" d="M 88 432 Q 145 478 218 515 Q 290 554 365 568 Q 445 574 525 636"/>
+              <text class="svg-water-label" x="148" y="534">Río Guadiato</text>
+
+              <path class="svg-river" d="M 538 418 Q 572 456 604 510"/>
+              <text class="svg-water-label" x="530" y="458">Río Guadalbarbo</text>
+
+              <path class="svg-river" d="M 610 416 Q 710 436 870 430"/>
+              <text class="svg-water-label" x="742" y="418">Río Cuzna</text>
+
+              <!-- Road Network (rendered dynamically from JS data into this group) -->
+              <g id="map-roads-layer"></g>
+
+              <!-- Peaks -->
+              <g class="svg-peak" transform="translate(105,78)">
+                <polygon points="0,-7 6,5 -6,5"/>
+                <text x="10" y="3">Patuda 701 m</text>
+              </g>
+              <g class="svg-peak" transform="translate(78,185)">
+                <polygon points="0,-7 6,5 -6,5"/>
+                <text x="10" y="3">Cohete 639 m</text>
+              </g>
+              <g class="svg-peak" transform="translate(72,295)">
+                <polygon points="0,-7 6,5 -6,5"/>
+                <text x="10" y="3">Encinosa 633 m</text>
+              </g>
+              <g class="svg-peak" transform="translate(72,374)">
+                <polygon points="0,-7 6,5 -6,5"/>
+                <text x="10" y="3">Raya 559 m</text>
+              </g>
+              <g class="svg-peak" transform="translate(525,148)">
+                <polygon points="0,-7 6,5 -6,5"/>
+                <text x="9" y="3">Chaparroso 648 m</text>
+              </g>
+              <g class="svg-peak" transform="translate(168,342)">
+                <polygon points="0,-7 6,5 -6,5"/>
+                <text x="9" y="3">Castillejos 746 m</text>
+              </g>
+              <g class="svg-peak" transform="translate(316,368)">
+                <polygon points="0,-7 6,5 -6,5"/>
+                <text x="9" y="3">793 m</text>
+              </g>
+              <g class="svg-peak" transform="translate(394,418)">
+                <polygon points="0,-7 6,5 -6,5"/>
+                <text x="9" y="3">Cerro de las Víboras 738 m</text>
+              </g>
+              <g class="svg-peak" transform="translate(415,595)">
+                <polygon points="0,-7 6,5 -6,5"/>
+                <text x="9" y="3">Alcántara 878 m</text>
+              </g>
+              <g class="svg-peak" transform="translate(428,462)">
+                <polygon points="0,-7 6,5 -6,5"/>
+                <text x="9" y="3">Pelayo 935 m</text>
+              </g>
+              <g class="svg-peak" transform="translate(658,386)">
+                <polygon points="0,-7 6,5 -6,5"/>
+                <text x="9" y="3">Cuerno 704 m</text>
+              </g>
+              <g class="svg-peak" transform="translate(642,482)">
+                <polygon points="0,-7 6,5 -6,5"/>
+                <text x="9" y="3">Chimorra 959 m</text>
+              </g>
+
+              <!-- Distance Labels & Road Badges -->
+              <g id="map-labels-layer"></g>
+
+              <!-- Towns & Passes -->
+              <g id="map-towns-layer"></g>
+
+              <!-- Compass Rose -->
+              <g class="svg-compass" transform="translate(902,62)" aria-hidden="true">
+                <circle cx="0" cy="0" r="20" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+                <polygon points="0,-16 4,0 0,-3 -4,0" fill="var(--secondary)"/>
+                <polygon points="0,16 4,0 0,3 -4,0" fill="var(--outline-variant)"/>
+                <text x="0" y="-23">N</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="map-inspector" id="map-inspector" aria-live="polite">
+          <span>Fes clic en una població del mapa per ressaltar-ne les connexions directes.</span>
+          <button type="button" class="btn btn-secondary btn-compact" id="btn-clear-town" hidden onclick="selectTown(null)">Neteja selecció</button>
+        </div>
+
+        <div class="map-legend" aria-label="Llegenda del mapa">
+          <span class="legend-item"><span class="legend-line nat"></span> Carreteres nacionals (N-502, N-432)</span>
+          <span class="legend-item"><span class="legend-line reg"></span> Autonòmiques (A-420, A-449, A-430)</span>
+          <span class="legend-item"><span class="legend-line loc"></span> Comarcals i locals (CO-5056)</span>
+          <span class="legend-item"><span class="legend-dot"></span> Població</span>
+          <span class="legend-item"><span class="legend-tri"></span> Pic (altitud en m)</span>
+          <span class="legend-item"><span class="legend-line riv"></span> Rius i presa</span>
+        </div>
+      </article>
+
+      <!-- Right: 14 Questions (10 Direct + 4 Inference) -->
+      <section class="quiz-column" aria-label="Qüestionari de comprensió lectora">
+        <div class="quiz-controls-card">
+          <div class="filter-row" role="group" aria-label="Filtra les preguntes">
+            <button type="button" class="filter-chip" id="filter-all" aria-pressed="true" onclick="setFilter('all')">Totes (14)</button>
+            <button type="button" class="filter-chip" id="filter-L" aria-pressed="false" onclick="setFilter('L')">Localització directa (10)</button>
+            <button type="button" class="filter-chip" id="filter-I" aria-pressed="false" onclick="setFilter('I')">Inferència indirecta (4)</button>
+          </div>
+          <div class="quiz-action-row">
+            <button type="button" class="btn" onclick="checkAllAnswers()">Comprova les respostes</button>
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-reset-quiz" onclick="resetQuiz(this)">Reinicia el qüestionari</button>
+          </div>
+        </div>
+
+        <div id="question-list" class="question-list"></div>
+      </section>
+    </section>
+
+    <footer class="source-footer">
+      Document adaptat en català a partir de la Fitxa de lectura núm. 52 (mapa comarcal de carreteres, distàncies quilomètriques, hidrografia i relleu).
+    </footer>
+  </main>
+
+  <!-- Expanded Fullscreen Map Modal -->
+  <div id="map-modal" class="map-modal" hidden role="dialog" aria-modal="true" aria-label="Vista ampliada del mapa de carreteres">
+    <div class="section-header-row" style="margin-bottom: 0;">
+      <h2 class="section-title">Mapa ampliat — Xarxa viària i distàncies</h2>
+      <div class="zoom-toolbar">
+        <button type="button" class="btn btn-secondary btn-compact" onclick="adjustModalZoom(-0.25)" aria-label="Redueix el mapa ampliat">−</button>
+        <span class="zoom-readout" id="modal-zoom-readout">100%</span>
+        <button type="button" class="btn btn-secondary btn-compact" onclick="adjustModalZoom(0.25)" aria-label="Amplia el mapa ampliat">+</button>
+        <button type="button" class="btn btn-secondary btn-compact" onclick="resetModalView()">Restablir</button>
+        <button type="button" class="btn btn-compact" onclick="closeExpandedMap()">Tanca (Esc)</button>
+      </div>
+    </div>
+    <div id="map-modal-stage" class="map-modal-stage" tabindex="0"></div>
+    <div class="map-inspector" id="modal-inspector">
+      <span>Arrossega el mapa per desplaçar-te o fes servir + / − per ajustar el zoom.</span>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const TOWNS = [
+      { id: `hinojosa`, name: `Hinojosa del Duque`, x: 150, y: 235, dx: -12, dy: -16, anchor: `middle`, major: true },
+      { id: `el_viso`, name: `El Viso`, x: 435, y: 110, dx: 0, dy: -15, anchor: `middle`, major: true },
+      { id: `el_guijo`, name: `El Guijo`, x: 640, y: 110, dx: 12, dy: -14, anchor: `start`, major: false },
+      { id: `villaralto`, name: `Villaralto`, x: 410, y: 205, dx: -14, dy: -12, anchor: `end`, major: false },
+      { id: `dos_torres`, name: `Dos Torres`, x: 575, y: 195, dx: 14, dy: -12, anchor: `start`, major: true },
+      { id: `fuente_lancha`, name: `Fuente la Lancha`, x: 275, y: 240, dx: -10, dy: -15, anchor: `middle`, major: false },
+      { id: `villanueva_duque`, name: `Villanueva del Duque`, x: 380, y: 305, dx: -12, dy: 20, anchor: `end`, major: false },
+      { id: `alcaracejos`, name: `Alcaracejos`, x: 490, y: 295, dx: 12, dy: -12, anchor: `start`, major: true },
+      { id: `anora`, name: `Añora`, x: 605, y: 260, dx: 14, dy: -6, anchor: `start`, major: false },
+      { id: `pozoblanco`, name: `Pozoblanco`, x: 725, y: 295, dx: 14, dy: 4, anchor: `start`, major: true },
+      { id: `pedroche`, name: `Pedroche`, x: 825, y: 225, dx: 12, dy: -8, anchor: `start`, major: false },
+      { id: `alcornocosa`, name: `Alcornocosa`, x: 250, y: 370, dx: -12, dy: -12, anchor: `end`, major: false },
+      { id: `penarroya`, name: `Peñarroya-Pueblonuevo`, x: 140, y: 455, dx: -8, dy: 24, anchor: `middle`, major: true },
+      { id: `belmez`, name: `Bélmez`, x: 245, y: 500, dx: -12, dy: 20, anchor: `end`, major: true },
+      { id: `dona_rama`, name: `Doña Rama`, x: 350, y: 445, dx: 12, dy: -10, anchor: `start`, major: false },
+      { id: `posadilla`, name: `Posadilla`, x: 395, y: 505, dx: -12, dy: 16, anchor: `end`, major: false },
+      { id: `villanueva_rey`, name: `Villanueva del Rey`, x: 315, y: 575, dx: -12, dy: 18, anchor: `end`, major: false },
+      { id: `espiel`, name: `Espiel`, x: 495, y: 550, dx: 14, dy: 4, anchor: `start`, major: true },
+      { id: `villaharta`, name: `Villaharta`, x: 625, y: 610, dx: 0, dy: 20, anchor: `middle`, major: false },
+      { id: `la_ballesta`, name: `La Ballesta`, x: 705, y: 540, dx: 14, dy: 4, anchor: `start`, major: false },
+      { id: `puerto_calatraveno`, name: `Puerto Calatraveño`, x: 505, y: 395, dx: 14, dy: 4, anchor: `start`, isPass: true },
+      { id: `puerto_espiel`, name: `Puerto de Espiel`, x: 505, y: 480, dx: 14, dy: 4, anchor: `start`, isPass: true }
+    ];
+
+    const ROADS = [
+      { id: `r1`, from: `hinojosa`, to: `el_viso`, km: 16, code: `A-420`, cls: `reg`, lx: 290, ly: 162, bx: 245, by: 192 },
+      { id: `r2`, from: `hinojosa`, to: `fuente_lancha`, km: 12, code: `A-449`, cls: `reg`, lx: 212, ly: 238, bx: null },
+      { id: `r3`, from: `hinojosa`, to: `penarroya`, km: 35, code: `A-449`, cls: `reg`, path: `M 150 235 Q 108 345 140 455`, lx: 118, ly: 345, bx: 120, by: 395 },
+      { id: `r4`, from: `el_viso`, to: `el_guijo`, km: 11, code: `CO-5056`, cls: `loc`, lx: 538, ly: 108, bx: 538, by: 86 },
+      { id: `r5`, from: `el_guijo`, to: `dos_torres`, km: 10, code: `CO-5056`, cls: `loc`, lx: 608, ly: 152, bx: null },
+      { id: `r6`, from: `el_viso`, to: `villaralto`, km: 7, code: `N-502`, cls: `nat`, lx: 422, ly: 158, bx: 454, by: 158 },
+      { id: `r7`, from: `villaralto`, to: `dos_torres`, km: 5, code: ``, cls: `loc`, lx: 492, ly: 200, bx: null },
+      { id: `r8`, from: `villaralto`, to: `fuente_lancha`, km: 5, code: ``, cls: `loc`, lx: 342, ly: 222, bx: null },
+      { id: `r9`, from: `villaralto`, to: `alcaracejos`, km: 5, code: `N-502`, cls: `nat`, lx: 450, ly: 250, bx: null },
+      { id: `r10`, from: `fuente_lancha`, to: `villanueva_duque`, km: 5, code: ``, cls: `loc`, lx: 324, ly: 274, bx: null },
+      { id: `r11`, from: `villanueva_duque`, to: `alcaracejos`, km: 3, code: ``, cls: `loc`, lx: 435, ly: 302, bx: null },
+      { id: `r12`, from: `dos_torres`, to: `anora`, km: 3, code: ``, cls: `loc`, lx: 590, ly: 228, bx: null },
+      { id: `r13`, from: `dos_torres`, to: `pedroche`, km: 11, code: ``, cls: `loc`, lx: 702, ly: 208, bx: null },
+      { id: `r14`, from: `anora`, to: `alcaracejos`, km: 5, code: ``, cls: `loc`, lx: 548, ly: 278, bx: null },
+      { id: `r15`, from: `anora`, to: `pozoblanco`, km: 5, code: ``, cls: `loc`, lx: 665, ly: 276, bx: null },
+      { id: `r16`, from: `alcaracejos`, to: `pozoblanco`, km: 12, code: `A-420`, cls: `reg`, path: `M 490 295 Q 608 332 725 295`, lx: 608, ly: 318, bx: 656, by: 314 },
+      { id: `r17`, from: `pozoblanco`, to: `pedroche`, km: 8, code: ``, cls: `loc`, lx: 778, ly: 258, bx: null },
+      { id: `r18`, from: `penarroya`, to: `alcornocosa`, km: 13, code: `A-430`, cls: `reg`, lx: 195, ly: 412, bx: 218, by: 392 },
+      { id: `r19`, from: `alcornocosa`, to: `villanueva_duque`, km: 17, code: `A-430`, cls: `reg`, lx: 315, ly: 336, bx: null },
+      { id: `r20`, from: `penarroya`, to: `belmez`, km: 8, code: `N-432`, cls: `nat`, lx: 192, ly: 478, bx: 174, by: 498 },
+      { id: `r21`, from: `belmez`, to: `dona_rama`, km: 10, code: ``, cls: `loc`, lx: 298, ly: 472, bx: null },
+      { id: `r22`, from: `dona_rama`, to: `alcornocosa`, km: 11, code: ``, cls: `loc`, lx: 300, ly: 408, bx: null },
+      { id: `r23`, from: `dona_rama`, to: `posadilla`, km: 4, code: ``, cls: `loc`, lx: 374, ly: 475, bx: null },
+      { id: `r24`, from: `posadilla`, to: `espiel`, km: 11, code: ``, cls: `loc`, lx: 445, ly: 528, bx: null },
+      { id: `r25`, from: `belmez`, to: `villanueva_rey`, km: 13, code: `N-432`, cls: `nat`, lx: 280, ly: 538, bx: null },
+      { id: `r26`, from: `villanueva_rey`, to: `espiel`, km: 7, code: `N-432`, cls: `nat`, lx: 405, ly: 562, bx: 365, by: 582 },
+      { id: `r27`, from: `alcaracejos`, to: `puerto_calatraveno`, km: 13, code: `N-502`, cls: `nat`, lx: 498, ly: 345, bx: 465, by: 345 },
+      { id: `r28`, from: `puerto_calatraveno`, to: `pozoblanco`, km: 14, code: ``, cls: `loc`, lx: 616, ly: 348, bx: null },
+      { id: `r29`, from: `puerto_calatraveno`, to: `puerto_espiel`, km: 11, code: `N-502`, cls: `nat`, lx: 505, ly: 438, bx: 474, by: 438 },
+      { id: `r30`, from: `puerto_espiel`, to: `espiel`, km: 10, code: `N-502`, cls: `nat`, lx: 500, ly: 515, bx: null },
+      { id: `r31`, from: `espiel`, to: `villaharta`, km: 10, code: `N-432`, cls: `nat`, lx: 560, ly: 582, bx: 590, by: 572 },
+      { id: `r32`, from: `villaharta`, to: `la_ballesta`, km: 5, code: ``, cls: `loc`, lx: 665, ly: 575, bx: null },
+      { id: `r33`, from: `la_ballesta`, to: `pozoblanco`, km: 24, code: ``, cls: `loc`, path: `M 705 540 Q 752 420 725 295`, lx: 738, ly: 454, bx: null }
+    ];
+
+    const DEFAULT_SYNTAX = `[L] Quina carretera uneix directament Hinojosa del Duque amb El Viso? | A-420* | N-502 | A-449 | CO-5056 | Fixa't en l'etiqueta de la carretera que va d'Hinojosa del Duque a El Viso.
+[L] Quina distància en quilòmetres separa Dos Torres d'Añora? | 3 km* | 5 km | 8 km | 10 km | Localitza Dos Torres i baixa lleugerament fins a Añora.
+[L] Quina és la distància directa entre Pozoblanco i Pedroche? | 8 km* | 5 km | 11 km | 12 km | Busca Pedroche a l'est de Pozoblanco.
+[L] Quin embassament apareix situat al nord-oest d'Hinojosa del Duque? | Presa del Arroyo Cascajoso* | Presa del Guadiato | Presa de Sierra Morena | Presa del Sotillo | Mira la zona superior esquerra del mapa, damunt d'Hinojosa del Duque.
+[L] Quin pic té l'altitud més elevada de tot el mapa? | Chimorra (959 m)* | Pelayo (935 m) | Alcántara (878 m) | Patuda (701 m) | Compara les altituds marcades amb triangles negres (▲).
+[L] Quins dos ports de muntanya hi ha entre Alcaracejos i Espiel seguint la carretera N-502? | Puerto Calatraveño i Puerto de Espiel* | Puerto de Gata i Puerto de Pelayo | Puerto del Cuerno i Puerto de Chimorra | Puerto del Sotillo i Puerto de Cascajoso | Ressegueix en vertical la línia vermella N-502 cap al sud d'Alcaracejos.
+[L] Quin riu passa pel costat de Peñarroya-Pueblonuevo, Bélmez i Villanueva del Rey? | Río Guadiato* | Río Cuzna | Río Guadalbarbo | Arroyo del Sotillo | Observa el curs d'aigua blau al sector sud-oest del mapa.
+[L] Quants quilòmetres hi ha entre Peñarroya-Pueblonuevo i Bélmez? | 8 km* | 10 km | 13 km | 17 km | Mira el tram curt de la N-432 entre aquestes dues poblacions.
+[L] Quina població es troba exactament a 3 km a l'oest d'Alcaracejos? | Villanueva del Duque* | Fuente la Lancha | Villaralto | Añora | Situa't a Alcaracejos i mira el tram immediat cap a l'esquerra.
+[L] Quina serralada apareix retolada al sud de Peñarroya-Pueblonuevo i Bélmez? | Sierra de Gata* | Sierra del Castaño | Sierra del Sillo | Sierra de Patuda | Llegeix els noms de serralades a la franja inferior esquerra.
+[I] Per anar de Dos Torres a Fuente la Lancha, de quants quilòmetres serà el recorregut més curt? | 10 km* | 12 km | 16 km | 18 km | Compara la ruta passant per Villaralto (5 + 5) amb la ruta pel sud via Añora i Alcaracejos.
+[I] Quin és el recorregut més curt en quilòmetres per anar de Peñarroya-Pueblonuevo a Pozoblanco? | 43 km* | 45 km | 63 km | 68 km | Suma els trams per Alcornocosa, Villanueva del Duque, Alcaracejos i Añora (13 + 17 + 3 + 5 + 5).
+[I] Quin itinerari entre Alcaracejos i Pozoblanco és més curt, i quants quilòmetres s'estalvien respecte a l'altra opció? | Passant per Añora (10 km); s'estalvien 2 km respecte a l'A-420* | Directe per l'A-420 (12 km); s'estalvien 3 km | Passant per Villaralto i Dos Torres (13 km); s'estalvien 1 km | Passant per Puerto Calatraveño (27 km); no s'estalvia res | Compara la suma per Añora (5 + 5) amb el tram directe de l'A-420 (12 km).
+[I] Un ciclista surt d'El Viso cap a Hinojosa del Duque per l'A-420 i torna passant per Fuente la Lancha i Villaralto. Quants quilòmetres farà en total? | 40 km* | 32 km | 38 km | 44 km | Suma l'anada directa (16 km) més els tres trams de tornada (12 + 5 + 7).`;
+
+    const APP_STATE = {
+      questions: [],
+      syntaxText: DEFAULT_SYNTAX,
+      answers: {},
+      checked: false,
+      filter: `all`,
+      selectedTown: null,
+      showBadges: true,
+      showHints: true,
+      instantCheck: false,
+      teacherOpen: false,
+      showKey: false,
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      modalZoom: 1,
+      modalPanX: 0,
+      modalPanY: 0
+    };
+
+    const LETTERS = [`A`, `B`, `C`, `D`, `E`, `F`];
+
+    function parseSyntax(raw) {
+      const lines = raw.split(`\n`).map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+      const errors = [];
+
+      lines.forEach((line, idx) => {
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) {
+          errors.push(`Línia ${idx + 1}: ha de començar per [L] o [I].`);
+          return;
+        }
+        const type = match[1].toUpperCase();
+        const parts = match[2].split(`|`).map(p => p.trim());
+        if (parts.length < 3) {
+          errors.push(`Línia ${idx + 1}: calen l'enunciat i com a mínim dues opcions separades per "|".`);
+          return;
+        }
+        const prompt = parts[0];
+        let hint = ``;
+        let optionRaw = parts.slice(1);
+        if (optionRaw.length >= 4 && !optionRaw[optionRaw.length - 1].endsWith(`*`)) {
+          // If last segment looks like a hint (at least 4 segments after prompt, or explicit 5th+ item)
+          if (optionRaw.length >= 5) {
+            hint = optionRaw.pop();
+          }
+        }
+        let correctIdx = -1;
+        const options = optionRaw.map((opt, oIdx) => {
+          if (opt.endsWith(`*`)) {
+            correctIdx = oIdx;
+            return opt.slice(0, -1).trim();
+          }
+          return opt;
+        });
+        if (correctIdx === -1) {
+          correctIdx = 0;
+          errors.push(`Línia ${idx + 1}: cap opció marcada amb *, s'ha pres la primera.`);
+        }
+        parsed.push({
+          id: `q_${idx + 1}`,
+          num: idx + 1,
+          type,
+          prompt,
+          options,
+          correctIdx,
+          hint
+        });
+      });
+
+      return { parsed, errors };
+    }
+
+    function getTownById(id) {
+      return TOWNS.find(t => t.id === id) || null;
+    }
+
+    function renderMapInto(svgElement) {
+      if (!svgElement) return;
+      const roadsLayer = svgElement.querySelector(`#map-roads-layer`);
+      const labelsLayer = svgElement.querySelector(`#map-labels-layer`);
+      const townsLayer = svgElement.querySelector(`#map-towns-layer`);
+      if (!roadsLayer || !labelsLayer || !townsLayer) return;
+
+      roadsLayer.innerHTML = ``;
+      labelsLayer.innerHTML = ``;
+      townsLayer.innerHTML = ``;
+
+      const ns = `http://www.w3.org/2000/svg`;
+
+      ROADS.forEach(r => {
+        const t1 = getTownById(r.from);
+        const t2 = getTownById(r.to);
+        if (!t1 || !t2) return;
+
+        const isConnected = APP_STATE.selectedTown && (r.from === APP_STATE.selectedTown || r.to === APP_STATE.selectedTown);
+        const isDimmed = APP_STATE.selectedTown && !isConnected;
+
+        const pathEl = document.createElementNS(ns, `path`);
+        const d = r.path ? r.path : `M ${t1.x} ${t1.y} L ${t2.x} ${t2.y}`;
+        pathEl.setAttribute(`d`, d);
+        pathEl.setAttribute(`class`, `svg-road svg-road-${r.cls}${isConnected ? ` is-highlighted` : ``}${isDimmed ? ` is-dimmed` : ``}`);
+        roadsLayer.appendChild(pathEl);
+
+        // Km pill
+        const pillG = document.createElementNS(ns, `g`);
+        pillG.setAttribute(`class`, `svg-km-pill${isConnected ? ` is-highlighted` : ``}`);
+        const pillW = r.km >= 10 ? 24 : 18;
+        const rect = document.createElementNS(ns, `rect`);
+        rect.setAttribute(`x`, String(r.lx - pillW / 2));
+        rect.setAttribute(`y`, String(r.ly - 9));
+        rect.setAttribute(`width`, String(pillW));
+        rect.setAttribute(`height`, `18`);
+        const txt = document.createElementNS(ns, `text`);
+        txt.setAttribute(`x`, String(r.lx));
+        txt.setAttribute(`y`, String(r.ly));
+        txt.textContent = String(r.km);
+        pillG.appendChild(rect);
+        pillG.appendChild(txt);
+        labelsLayer.appendChild(pillG);
+
+        // Road code badge
+        if (r.code && r.bx !== null && r.by !== null) {
+          const badgeG = document.createElementNS(ns, `g`);
+          badgeG.setAttribute(`class`, `svg-route-badge ${r.cls}`);
+          const bw = r.code.length > 5 ? 48 : 38;
+          const brect = document.createElementNS(ns, `rect`);
+          brect.setAttribute(`x`, String(r.bx - bw / 2));
+          brect.setAttribute(`y`, String(r.by - 8));
+          brect.setAttribute(`width`, String(bw));
+          brect.setAttribute(`height`, `16`);
+          const btxt = document.createElementNS(ns, `text`);
+          btxt.setAttribute(`x`, String(r.bx));
+          btxt.setAttribute(`y`, String(r.by));
+          btxt.textContent = r.code;
+          badgeG.appendChild(brect);
+          badgeG.appendChild(btxt);
+          labelsLayer.appendChild(badgeG);
+        }
+      });
+
+      TOWNS.forEach(t => {
+        if (t.isPass) {
+          const g = document.createElementNS(ns, `g`);
+          g.setAttribute(`class`, `svg-pass-marker`);
+          g.setAttribute(`transform`, `translate(${t.x}, ${t.y})`);
+          const poly = document.createElementNS(ns, `polygon`);
+          poly.setAttribute(`points`, `0,-6 6,0 0,6 -6,0`);
+          const txt = document.createElementNS(ns, `text`);
+          txt.setAttribute(`x`, String(t.dx));
+          txt.setAttribute(`y`, String(t.dy));
+          txt.setAttribute(`text-anchor`, t.anchor);
+          txt.textContent = t.name;
+          g.appendChild(poly);
+          g.appendChild(txt);
+          townsLayer.appendChild(g);
+          return;
+        }
+
+        const g = document.createElementNS(ns, `g`);
+        const isSel = APP_STATE.selectedTown === t.id;
+        g.setAttribute(`class`, `svg-town-node${t.major ? ` is-major` : ``}${isSel ? ` is-selected` : ``}`);
+        g.setAttribute(`transform`, `translate(${t.x}, ${t.y})`);
+        g.setAttribute(`tabindex`, `0`);
+        g.setAttribute(`role`, `button`);
+        g.setAttribute(`aria-label`, `Selecciona ${t.name}`);
+        g.addEventListener(`click`, function (ev) {
+          ev.stopPropagation();
+          selectTown(t.id === APP_STATE.selectedTown ? null : t.id);
+        });
+        g.addEventListener(`keydown`, function (ev) {
+          if (ev.key === `Enter` || ev.key === ` `) {
+            ev.preventDefault();
+            selectTown(t.id === APP_STATE.selectedTown ? null : t.id);
+          }
+        });
+
+        const ring = document.createElementNS(ns, `circle`);
+        ring.setAttribute(`class`, `town-ring`);
+        ring.setAttribute(`r`, t.major ? `6.5` : `5`);
+
+        const txt = document.createElementNS(ns, `text`);
+        txt.setAttribute(`class`, `town-name`);
+        txt.setAttribute(`x`, String(t.dx));
+        txt.setAttribute(`y`, String(t.dy));
+        txt.setAttribute(`text-anchor`, t.anchor);
+        txt.textContent = t.name;
+
+        g.appendChild(ring);
+        g.appendChild(txt);
+        townsLayer.appendChild(g);
+      });
+    }
+
+    function selectTown(townId) {
+      APP_STATE.selectedTown = townId;
+      renderAllMaps();
+      updateInspectorText();
+      saveState();
+    }
+
+    function updateInspectorText() {
+      const insp = document.getElementById(`map-inspector`);
+      const modalInsp = document.getElementById(`modal-inspector`);
+      const clearBtn = document.getElementById(`btn-clear-town`);
+
+      let html = `<span>Fes clic en una població del mapa per ressaltar-ne les connexions directes.</span>`;
+      if (APP_STATE.selectedTown) {
+        const town = getTownById(APP_STATE.selectedTown);
+        if (town) {
+          const conns = ROADS.filter(r => r.from === town.id || r.to === town.id).map(r => {
+            const otherId = r.from === town.id ? r.to : r.from;
+            const other = getTownById(otherId);
+            const roadTag = r.code ? ` (${r.code})` : ``;
+            return `${other ? other.name : otherId}: ${r.km} km${roadTag}`;
+          });
+          html = `<span><strong>${town.name}</strong> · Connexions directes: ${conns.join(` · `)}</span>`;
+        }
+        if (clearBtn) clearBtn.hidden = false;
+      } else {
+        if (clearBtn) clearBtn.hidden = true;
+      }
+
+      if (insp) {
+        const firstSpan = insp.querySelector(`span`);
+        if (firstSpan) firstSpan.outerHTML = html;
+      }
+      if (modalInsp) modalInsp.innerHTML = html;
+    }
+
+    function applySvgTransform(svgElement, zoom, panX, panY) {
+      if (!svgElement) return;
+      const vp = svgElement.querySelector(`#map-viewport`);
+      if (!vp) return;
+      vp.setAttribute(`transform`, `translate(${panX}, ${panY}) scale(${zoom})`);
+    }
+
+    function renderAllMaps() {
+      const mainSvg = document.getElementById(`road-map-svg`);
+      renderMapInto(mainSvg);
+      applySvgTransform(mainSvg, APP_STATE.zoom, APP_STATE.panX, APP_STATE.panY);
+
+      const modal = document.getElementById(`map-modal`);
+      if (modal && !modal.hidden) {
+        const modalSvg = modal.querySelector(`svg`);
+        if (modalSvg) {
+          renderMapInto(modalSvg);
+          applySvgTransform(modalSvg, APP_STATE.modalZoom, APP_STATE.modalPanX, APP_STATE.modalPanY);
+        }
+      }
+    }
+
+    function adjustZoom(delta) {
+      const next = Math.min(2.75, Math.max(1, APP_STATE.zoom + delta));
+      if (next === 1) {
+        APP_STATE.panX = 0;
+        APP_STATE.panY = 0;
+      } else {
+        const cx = 480;
+        const cy = 337;
+        const factor = next / APP_STATE.zoom;
+        APP_STATE.panX = cx - (cx - APP_STATE.panX) * factor;
+        APP_STATE.panY = cy - (cy - APP_STATE.panY) * factor;
+      }
+      APP_STATE.zoom = next;
+      const ro = document.getElementById(`zoom-readout`);
+      if (ro) ro.textContent = `${Math.round(next * 100)}%`;
+      applySvgTransform(document.getElementById(`road-map-svg`), APP_STATE.zoom, APP_STATE.panX, APP_STATE.panY);
+    }
+
+    function resetMapView() {
+      APP_STATE.zoom = 1;
+      APP_STATE.panX = 0;
+      APP_STATE.panY = 0;
+      const ro = document.getElementById(`zoom-readout`);
+      if (ro) ro.textContent = `100%`;
+      applySvgTransform(document.getElementById(`road-map-svg`), 1, 0, 0);
+    }
+
+    function openExpandedMap() {
+      const modal = document.getElementById(`map-modal`);
+      const modalStage = document.getElementById(`map-modal-stage`);
+      const mainSvg = document.getElementById(`road-map-svg`);
+      if (!modal || !modalStage || !mainSvg) return;
+
+      modalStage.innerHTML = ``;
+      const cloned = mainSvg.cloneNode(true);
+      cloned.id = `road-map-svg-modal`;
+      modalStage.appendChild(cloned);
+
+      APP_STATE.modalZoom = 1;
+      APP_STATE.modalPanX = 0;
+      APP_STATE.modalPanY = 0;
+      const mro = document.getElementById(`modal-zoom-readout`);
+      if (mro) mro.textContent = `100%`;
+
+      modal.hidden = false;
+      renderAllMaps();
+      updateInspectorText();
+    }
+
+    function closeExpandedMap() {
+      const modal = document.getElementById(`map-modal`);
+      if (modal) modal.hidden = true;
+    }
+
+    function adjustModalZoom(delta) {
+      const next = Math.min(3, Math.max(1, APP_STATE.modalZoom + delta));
+      if (next === 1) {
+        APP_STATE.modalPanX = 0;
+        APP_STATE.modalPanY = 0;
+      } else {
+        const cx = 480;
+        const cy = 337;
+        const factor = next / APP_STATE.modalZoom;
+        APP_STATE.modalPanX = cx - (cx - APP_STATE.modalPanX) * factor;
+        APP_STATE.modalPanY = cy - (cy - APP_STATE.modalPanY) * factor;
+      }
+      APP_STATE.modalZoom = next;
+      const mro = document.getElementById(`modal-zoom-readout`);
+      if (mro) mro.textContent = `${Math.round(next * 100)}%`;
+      const modalSvg = document.getElementById(`road-map-svg-modal`);
+      applySvgTransform(modalSvg, APP_STATE.modalZoom, APP_STATE.modalPanX, APP_STATE.modalPanY);
+    }
+
+    function resetModalView() {
+      APP_STATE.modalZoom = 1;
+      APP_STATE.modalPanX = 0;
+      APP_STATE.modalPanY = 0;
+      const mro = document.getElementById(`modal-zoom-readout`);
+      if (mro) mro.textContent = `100%`;
+      const modalSvg = document.getElementById(`road-map-svg-modal`);
+      applySvgTransform(modalSvg, 1, 0, 0);
+    }
+
+    function setupPanDrag(stageId, isModal) {
+      const stage = document.getElementById(stageId);
+      if (!stage) return;
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let origPanX = 0;
+      let origPanY = 0;
+
+      stage.addEventListener(`pointerdown`, function (ev) {
+        if (ev.target.closest(`.svg-town-node`)) return;
+        dragging = true;
+        startX = ev.clientX;
+        startY = ev.clientY;
+        origPanX = isModal ? APP_STATE.modalPanX : APP_STATE.panX;
+        origPanY = isModal ? APP_STATE.modalPanY : APP_STATE.panY;
+        stage.classList.add(`is-panning`);
+        stage.setPointerCapture(ev.pointerId);
+      });
+
+      stage.addEventListener(`pointermove`, function (ev) {
+        if (!dragging) return;
+        const rect = stage.getBoundingClientRect();
+        const scaleX = 960 / Math.max(rect.width, 1);
+        const scaleY = 675 / Math.max(rect.height, 1);
+        const dx = (ev.clientX - startX) * scaleX;
+        const dy = (ev.clientY - startY) * scaleY;
+        if (isModal) {
+          APP_STATE.modalPanX = origPanX + dx;
+          APP_STATE.modalPanY = origPanY + dy;
+          applySvgTransform(document.getElementById(`road-map-svg-modal`), APP_STATE.modalZoom, APP_STATE.modalPanX, APP_STATE.modalPanY);
+        } else {
+          APP_STATE.panX = origPanX + dx;
+          APP_STATE.panY = origPanY + dy;
+          applySvgTransform(document.getElementById(`road-map-svg`), APP_STATE.zoom, APP_STATE.panX, APP_STATE.panY);
+        }
+      });
+
+      function stopDrag(ev) {
+        if (!dragging) return;
+        dragging = false;
+        stage.classList.remove(`is-panning`);
+        try { stage.releasePointerCapture(ev.pointerId); } catch (e) {}
+      }
+      stage.addEventListener(`pointerup`, stopDrag);
+      stage.addEventListener(`pointercancel`, stopDrag);
+    }
+
+    function renderQuestions() {
+      const listEl = document.getElementById(`question-list`);
+      if (!listEl) return;
+      listEl.innerHTML = ``;
+
+      const filtered = APP_STATE.questions.filter(q => APP_STATE.filter === `all` || q.type === APP_STATE.filter);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="figure-card"><p class="figure-note">No hi ha preguntes en aquesta categoria. Revisa el filtre o l'editor docent.</p></div>`;
+        return;
+      }
+
+      filtered.forEach(q => {
+        const selectedIdx = APP_STATE.answers[q.id];
+        const isEvaluated = APP_STATE.checked || (APP_STATE.instantCheck && selectedIdx !== undefined);
+        const isCorrect = isEvaluated && selectedIdx === q.correctIdx;
+        const isIncorrect = isEvaluated && selectedIdx !== undefined && selectedIdx !== q.correctIdx;
+
+        const card = document.createElement(`article`);
+        card.className = `q-card${isCorrect ? ` is-correct` : ``}${isIncorrect ? ` is-incorrect` : ``}`;
+
+        const meta = document.createElement(`div`);
+        meta.className = `q-meta`;
+
+        const metaLeft = document.createElement(`div`);
+        metaLeft.className = `q-meta-left`;
+
+        const idxBadge = document.createElement(`span`);
+        idxBadge.className = `index-num`;
+        idxBadge.textContent = String(q.num).padStart(2, `0`);
+        metaLeft.appendChild(idxBadge);
+
+        const typeBadge = document.createElement(`span`);
+        typeBadge.className = `type-badge is-${q.type}`;
+        typeBadge.hidden = !APP_STATE.showBadges;
+        typeBadge.textContent = q.type === `L` ? `[L] Localització directa` : `[I] Inferència indirecta`;
+        metaLeft.appendChild(typeBadge);
+
+        meta.appendChild(metaLeft);
+        card.appendChild(meta);
+
+        const promptP = document.createElement(`p`);
+        promptP.className = `q-prompt`;
+        promptP.textContent = q.prompt;
+        card.appendChild(promptP);
+
+        const optsDiv = document.createElement(`div`);
+        optsDiv.className = `options-group`;
+        optsDiv.setAttribute(`role`, `radiogroup`);
+        optsDiv.setAttribute(`aria-label`, `Opcions per a la pregunta ${q.num}`);
+
+        q.options.forEach((optText, oIdx) => {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          let cls = `option-btn`;
+          const isChosen = selectedIdx === oIdx;
+          if (isChosen) cls += ` is-selected`;
+          if (isEvaluated) {
+            if (oIdx === q.correctIdx) cls += ` is-correct-choice`;
+            else if (isChosen && oIdx !== q.correctIdx) cls += ` is-wrong-choice`;
+          }
+          btn.className = cls;
+          btn.setAttribute(`role`, `radio`);
+          btn.setAttribute(`aria-checked`, isChosen ? `true` : `false`);
+          btn.onclick = function () { selectAnswer(q.id, oIdx); };
+
+          const letterSpan = document.createElement(`span`);
+          letterSpan.className = `option-letter`;
+          letterSpan.textContent = LETTERS[oIdx] || String(oIdx + 1);
+
+          const textSpan = document.createElement(`span`);
+          textSpan.textContent = optText;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          optsDiv.appendChild(btn);
+        });
+        card.appendChild(optsDiv);
+
+        if (APP_STATE.showHints && q.hint) {
+          const footer = document.createElement(`div`);
+          footer.className = `q-footer`;
+          const hintBtn = document.createElement(`button`);
+          hintBtn.type = `button`;
+          hintBtn.className = `hint-btn`;
+          hintBtn.textContent = `Mostra pista`;
+          const hintBox = document.createElement(`div`);
+          hintBox.className = `q-feedback`;
+          hintBox.hidden = true;
+          hintBox.textContent = q.hint;
+
+          hintBtn.onclick = function () {
+            hintBox.hidden = !hintBox.hidden;
+            hintBtn.textContent = hintBox.hidden ? `Mostra pista` : `Amaga pista`;
+          };
+          footer.appendChild(hintBtn);
+          card.appendChild(footer);
+          card.appendChild(hintBox);
+        }
+
+        if (isEvaluated) {
+          const fb = document.createElement(`div`);
+          if (selectedIdx === undefined) {
+            fb.className = `q-feedback is-error`;
+            fb.textContent = `Sense resposta. La resposta correcta és: ${q.options[q.correctIdx]}.`;
+          } else if (selectedIdx === q.correctIdx) {
+            fb.className = `q-feedback is-positive`;
+            fb.textContent = `Correcte.${q.hint ? ` ${q.hint}` : ``}`;
+          } else {
+            fb.className = `q-feedback is-error`;
+            fb.textContent = `Incorrecte. Resposta correcta: ${q.options[q.correctIdx]}.${q.hint ? ` (${q.hint})` : ``}`;
+          }
+          card.appendChild(fb);
+        }
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function selectAnswer(qId, optionIdx) {
+      APP_STATE.answers[qId] = optionIdx;
+      updateKPIs();
+      renderQuestions();
+      saveState();
+    }
+
+    function checkAllAnswers() {
+      APP_STATE.checked = true;
+      updateKPIs();
+      renderQuestions();
+      saveState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica de nou per confirmar`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reinicia el qüestionari`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reinicia el qüestionari`;
+      }
+      APP_STATE.answers = {};
+      APP_STATE.checked = false;
+      updateKPIs();
+      renderQuestions();
+      saveState();
+    }
+
+    function setFilter(mode) {
+      APP_STATE.filter = mode;
+      const allBtn = document.getElementById(`filter-all`);
+      const lBtn = document.getElementById(`filter-L`);
+      const iBtn = document.getElementById(`filter-I`);
+      if (allBtn) allBtn.setAttribute(`aria-pressed`, mode === `all` ? `true` : `false`);
+      if (lBtn) lBtn.setAttribute(`aria-pressed`, mode === `L` ? `true` : `false`);
+      if (iBtn) iBtn.setAttribute(`aria-pressed`, mode === `I` ? `true` : `false`);
+      renderQuestions();
+      saveState();
+    }
+
+    function updateKPIs() {
+      const total = APP_STATE.questions.length;
+      const lQs = APP_STATE.questions.filter(q => q.type === `L`);
+      const iQs = APP_STATE.questions.filter(q => q.type === `I`);
+
+      let answeredCount = 0;
+      let totalCorrect = 0;
+      let lCorrect = 0;
+      let iCorrect = 0;
+
+      APP_STATE.questions.forEach(q => {
+        const ans = APP_STATE.answers[q.id];
+        if (ans !== undefined) answeredCount++;
+        const isEval = APP_STATE.checked || (APP_STATE.instantCheck && ans !== undefined);
+        if (isEval && ans === q.correctIdx) {
+          totalCorrect++;
+          if (q.type === `L`) lCorrect++;
+          if (q.type === `I`) iCorrect++;
+        }
+      });
+
+      const kpiProg = document.getElementById(`kpi-progress`);
+      const kpiNote = document.getElementById(`kpi-score-note`);
+      const fill = document.getElementById(`progress-fill`);
+      const kpiL = document.getElementById(`kpi-direct`);
+      const kpiI = document.getElementById(`kpi-infer`);
+
+      if (kpiProg) kpiProg.textContent = `${answeredCount} / ${total}`;
+      if (fill) fill.style.width = `${total > 0 ? Math.round((answeredCount / total) * 100) : 0}%`;
+
+      if (kpiNote) {
+        if (APP_STATE.checked || (APP_STATE.instantCheck && answeredCount > 0)) {
+          const pct = total > 0 ? Math.round((totalCorrect / total) * 100) : 0;
+          kpiNote.textContent = `Encerts: ${totalCorrect} de ${total} (${pct}%)`;
+        } else {
+          kpiNote.textContent = `Pendent de comprovació`;
+        }
+      }
+
+      if (kpiL) kpiL.textContent = `${lCorrect} / ${lQs.length}`;
+      if (kpiI) kpiI.textContent = `${iCorrect} / ${iQs.length}`;
+
+      const fAll = document.getElementById(`filter-all`);
+      const fL = document.getElementById(`filter-L`);
+      const fI = document.getElementById(`filter-I`);
+      if (fAll) fAll.textContent = `Totes (${total})`;
+      if (fL) fL.textContent = `Localització directa (${lQs.length})`;
+      if (fI) fI.textContent = `Inferència indirecta (${iQs.length})`;
+
+      const teacherNote = document.getElementById(`teacher-counts-note`);
+      if (teacherNote) {
+        teacherNote.textContent = `Qüestionari actiu: ${lQs.length} preguntes [L] i ${iQs.length} preguntes [I].`;
+      }
+    }
+
+    function toggleTeacherPanel() {
+      APP_STATE.teacherOpen = !APP_STATE.teacherOpen;
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (panel) panel.hidden = !APP_STATE.teacherOpen;
+      if (btn) btn.setAttribute(`aria-expanded`, APP_STATE.teacherOpen ? `true` : `false`);
+    }
+
+    function updateTeacherOptions() {
+      const cBadges = document.getElementById(`chk-show-badges`);
+      const cHints = document.getElementById(`chk-show-hints`);
+      const cInstant = document.getElementById(`chk-instant-check`);
+
+      APP_STATE.showBadges = cBadges ? cBadges.checked : true;
+      APP_STATE.showHints = cHints ? cHints.checked : true;
+      APP_STATE.instantCheck = cInstant ? cInstant.checked : false;
+
+      updateKPIs();
+      renderQuestions();
+      saveState();
+    }
+
+    function validateSyntaxPreview() {
+      const ta = document.getElementById(`teacher-syntax-input`);
+      const status = document.getElementById(`syntax-status`);
+      if (!ta || !status) return;
+      const { parsed, errors } = parseSyntax(ta.value);
+      const lCount = parsed.filter(q => q.type === `L`).length;
+      const iCount = parsed.filter(q => q.type === `I`).length;
+
+      if (errors.length > 0) {
+        status.className = `status-note is-error`;
+        status.textContent = `${errors[0]} (${lCount} [L] · ${iCount} [I] vàlides)`;
+      } else {
+        status.className = `status-note`;
+        status.textContent = `Sintaxi correcta: ${lCount} preguntes [L] i ${iCount} preguntes [I] detectades.`;
+      }
+    }
+
+    function applyTeacherSyntax() {
+      const ta = document.getElementById(`teacher-syntax-input`);
+      const status = document.getElementById(`syntax-status`);
+      if (!ta) return;
+      const { parsed, errors } = parseSyntax(ta.value);
+      if (parsed.length === 0) {
+        if (status) {
+          status.className = `status-note is-error`;
+          status.textContent = `No s'ha pogut aplicar: afegeix almenys una línia amb sintaxi [L] o [I].`;
+        }
+        return;
+      }
+      APP_STATE.syntaxText = ta.value;
+      APP_STATE.questions = parsed;
+      APP_STATE.answers = {};
+      APP_STATE.checked = false;
+      updateKPIs();
+      renderQuestions();
+      renderAnswerKey();
+      saveState();
+      if (status) {
+        status.className = errors.length ? `status-note is-error` : `status-note`;
+        status.textContent = errors.length
+          ? `Aplicat amb avisos: ${errors[0]}`
+          : `Canvis aplicats correctament (${parsed.length} preguntes actives).`;
+      }
+    }
+
+    function restoreDefaultQuestions(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma restaurar originals`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Restaura les 14 preguntes originals`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Restaura les 14 preguntes originals`;
+      }
+      APP_STATE.syntaxText = DEFAULT_SYNTAX;
+      const ta = document.getElementById(`teacher-syntax-input`);
+      if (ta) ta.value = DEFAULT_SYNTAX;
+      const { parsed } = parseSyntax(DEFAULT_SYNTAX);
+      APP_STATE.questions = parsed;
+      APP_STATE.answers = {};
+      APP_STATE.checked = false;
+      validateSyntaxPreview();
+      updateKPIs();
+      renderQuestions();
+      renderAnswerKey();
+      saveState();
+    }
+
+    function toggleAnswerKey() {
+      APP_STATE.showKey = !APP_STATE.showKey;
+      const box = document.getElementById(`answer-key-box`);
+      const btn = document.getElementById(`btn-toggle-key`);
+      if (box) box.hidden = !APP_STATE.showKey;
+      if (btn) btn.textContent = APP_STATE.showKey ? `Amaga solucionari` : `Mostra solucionari`;
+      renderAnswerKey();
+    }
+
+    function renderAnswerKey() {
+      const list = document.getElementById(`answer-key-list`);
+      if (!list) return;
+      list.innerHTML = ``;
+      APP_STATE.questions.forEach(q => {
+        const li = document.createElement(`li`);
+        li.innerHTML = `<strong>${String(q.num).padStart(2, `0`)} [${q.type}]</strong> ${escapeHtml(q.options[q.correctIdx])}`;
+        list.appendChild(li);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function exportResultsCsv() {
+      const rows = [`Num,Tipus,Pregunta,Resposta alumne,Resposta correcta,Estat`];
+      APP_STATE.questions.forEach(q => {
+        const ansIdx = APP_STATE.answers[q.id];
+        const ansText = ansIdx !== undefined ? q.options[ansIdx] : `Sense resposta`;
+        const corrText = q.options[q.correctIdx];
+        const status = ansIdx === undefined ? `Pendent` : (ansIdx === q.correctIdx ? `Correcte` : `Incorrecte`);
+        rows.push([
+          q.num,
+          q.type,
+          `"${q.prompt.replace(/"/g, `""`)}"`,
+          `"${ansText.replace(/"/g, `""`)}"`,
+          `"${corrText.replace(/"/g, `""`)}"`,
+          status
+        ].join(`,`));
+      });
+      const csvContent = rows.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `fitxa_52_resultats.csv`
+        });
+      }
+    }
+
+    async function saveState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          syntaxText: APP_STATE.syntaxText,
+          answers: APP_STATE.answers,
+          checked: APP_STATE.checked,
+          filter: APP_STATE.filter,
+          selectedTown: APP_STATE.selectedTown,
+          showBadges: APP_STATE.showBadges,
+          showHints: APP_STATE.showHints,
+          instantCheck: APP_STATE.instantCheck
+        });
+      } catch (e) {}
+    }
+
+    async function initApp() {
+      let saved = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          saved = await window.notebookAppApi.getAppState();
+        } catch (e) {}
+      }
+
+      if (saved && typeof saved === `object`) {
+        if (typeof saved.syntaxText === `string` && saved.syntaxText.trim()) {
+          APP_STATE.syntaxText = saved.syntaxText;
+        }
+        if (saved.answers && typeof saved.answers === `object`) {
+          APP_STATE.answers = saved.answers;
+        }
+        if (typeof saved.checked === `boolean`) APP_STATE.checked = saved.checked;
+        if (typeof saved.filter === `string`) APP_STATE.filter = saved.filter;
+        if (saved.selectedTown !== undefined) APP_STATE.selectedTown = saved.selectedTown;
+        if (typeof saved.showBadges === `boolean`) APP_STATE.showBadges = saved.showBadges;
+        if (typeof saved.showHints === `boolean`) APP_STATE.showHints = saved.showHints;
+        if (typeof saved.instantCheck === `boolean`) APP_STATE.instantCheck = saved.instantCheck;
+      }
+
+      const { parsed } = parseSyntax(APP_STATE.syntaxText);
+      APP_STATE.questions = parsed.length > 0 ? parsed : parseSyntax(DEFAULT_SYNTAX).parsed;
+
+      const ta = document.getElementById(`teacher-syntax-input`);
+      if (ta) ta.value = APP_STATE.syntaxText;
+
+      const cBadges = document.getElementById(`chk-show-badges`);
+      const cHints = document.getElementById(`chk-show-hints`);
+      const cInstant = document.getElementById(`chk-instant-check`);
+      if (cBadges) cBadges.checked = APP_STATE.showBadges;
+      if (cHints) cHints.checked = APP_STATE.showHints;
+      if (cInstant) cInstant.checked = APP_STATE.instantCheck;
+
+      setFilter(APP_STATE.filter);
+      validateSyntaxPreview();
+      updateKPIs();
+      renderAllMaps();
+      updateInspectorText();
+      renderAnswerKey();
+
+      setupPanDrag(`map-stage`, false);
+      setupPanDrag(`map-modal-stage`, true);
+
+      const mainStage = document.getElementById(`map-stage`);
+      if (mainStage) {
+        mainStage.addEventListener(`click`, function (ev) {
+          if (!ev.target.closest(`.svg-town-node`)) {
+            if (APP_STATE.selectedTown) selectTown(null);
+          }
+        });
+      }
+
+      document.addEventListener(`keydown`, function (ev) {
+        if (ev.key === `Escape`) {
+          const modal = document.getElementById(`map-modal`);
+          if (modal && !modal.hidden) closeExpandedMap();
+        }
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

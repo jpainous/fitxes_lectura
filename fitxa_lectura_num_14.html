@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Fitxa de lectura núm. 14 — Cartell de manifestació</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Poster tokens (harmonized, high-contrast) */
+      --poster-paper: #faf7ef;
+      --poster-ink: #0b0c0c;
+      --poster-banner: #162e51;
+      --poster-on-banner: #ffffff;
+      --poster-alert: #9b2214;
+      --poster-on-alert: #ffffff;
+      --poster-route-bg: #e7eff8;
+      --poster-footer-bg: #ece8dc;
+      --backdrop-scrim: rgba(11, 12, 12, 0.72);
+      --drawer-shadow: -6px 0 24px rgba(11, 12, 12, 0.16);
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-inference: 5px solid var(--secondary);
+      --inset-rule-error: 5px solid var(--error);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Shared semantic tokens */
+      --positive: #00703c;
+      --positive-bg: #e6f4ec;
+      --warning: #b55400;
+      --warning-bg: #fef3e6;
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Discrete teacher settings button in top-right corner */
+    .teacher-gear-btn {
+      position: fixed;
+      top: var(--space-md);
+      right: var(--space-md);
+      z-index: 40;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      opacity: 0.72;
+      transition: opacity var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .teacher-gear-btn:hover {
+      opacity: 1;
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .teacher-gear-btn:focus-visible {
+      opacity: 1;
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Header: neutral & adaptable worksheet masthead */
+    .worksheet-header {
+      border-top: var(--top-index-rule);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 2px solid var(--on-surface);
+      padding-right: 3.5rem;
+    }
+
+    .index-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+
+    .ficha-kicker {
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      display: inline-block;
+    }
+
+    .meta-status-pill {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .worksheet-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .worksheet-subtitle {
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--subhead-size);
+    }
+
+    /* Student / school metadata fields */
+    .student-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md);
+    }
+
+    .meta-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .meta-field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+
+    .meta-static-value {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .meta-static-value--blank {
+      color: var(--on-surface-variant);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .field-input:focus-visible,
+    .field-textarea:focus-visible,
+    .field-select:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Main two-column workspace: Poster + Questions */
+    .workspace-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Section headings */
+    .section-heading-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--on-surface);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-hint {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Buttons (Handbook grounded ledge) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+    .btn:hover {
+      background: var(--on-primary-container);
+    }
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .btn:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .btn--secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .btn--danger {
+      background: var(--background);
+      color: var(--error);
+      border: 2px solid var(--error);
+      box-shadow: none;
+    }
+    .btn--danger:hover {
+      background: var(--surface-container-low);
+    }
+
+    .btn--compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    /* Poster toolbar & viewport */
+    .poster-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .poster-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-left: var(--inset-rule);
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      min-width: 3.5rem;
+      text-align: center;
+      color: var(--on-surface);
+    }
+
+    .poster-viewport {
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      overflow: auto;
+      max-height: 78vh;
+    }
+
+    .poster-scale-wrapper {
+      transform-origin: top left;
+      transition: transform var(--dur-short) var(--ease-out);
+      width: 100%;
+    }
+
+    /* Authentic Spanish Protest Poster (FICHA 14) */
+    .poster-sheet {
+      background: var(--poster-paper);
+      color: var(--poster-ink);
+      border: 3px solid var(--poster-ink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .poster-main-title {
+      background: var(--poster-banner);
+      color: var(--poster-on-banner);
+      padding: var(--space-md) var(--space-sm);
+      text-align: center;
+      font-weight: 900;
+      font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.2rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0;
+      line-height: 1.05;
+    }
+
+    .poster-datetime-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      border-top: 2px solid var(--poster-ink);
+      border-bottom: 2px solid var(--poster-ink);
+      padding: var(--space-sm) 0;
+      text-align: center;
+      font-weight: 800;
+      font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .poster-datetime-cell {
+      padding: var(--space-xs);
+    }
+
+    .poster-datetime-cell + .poster-datetime-cell {
+      border-left: 2px solid var(--poster-ink);
+    }
+
+    .poster-route-box {
+      background: var(--poster-route-bg);
+      border: 2px solid var(--poster-ink);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      text-align: center;
+    }
+
+    .poster-route-point {
+      font-weight: 800;
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    .poster-route-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--poster-banner);
+    }
+
+    .poster-slogans {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      text-align: center;
+    }
+
+    .poster-slogan-primary {
+      font-weight: 800;
+      font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--poster-ink);
+    }
+
+    .poster-slogan-secondary {
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.3;
+      margin: 0;
+      padding: var(--space-sm);
+      border-top: 1px dashed var(--poster-ink);
+      border-bottom: 1px dashed var(--poster-ink);
+    }
+
+    .poster-slogan-alert {
+      background: var(--poster-alert);
+      color: var(--poster-on-alert);
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1.3;
+      padding: var(--space-sm) var(--space-md);
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .poster-graphic-mark {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: var(--space-xs) 0;
+      color: var(--poster-banner);
+    }
+
+    .poster-footer {
+      background: var(--poster-footer-bg);
+      border-top: 3px solid var(--poster-ink);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+
+    .poster-source-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Questions column */
+    .questions-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .question-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .block-banner {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .block-banner--inference {
+      border-left: var(--inset-rule-inference);
+    }
+
+    .block-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .block-desc {
+      margin: var(--space-xs) 0 0 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .type-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .type-tag--inference {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .question-card {
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-badge--inference {
+      background: var(--secondary);
+    }
+
+    .question-label {
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.4;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .question-meta-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-left: var(--space-sm);
+      vertical-align: middle;
+    }
+
+    .field-textarea {
+      width: 100%;
+      min-height: 68px;
+      padding: var(--space-sm);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .field-textarea--tall {
+      min-height: 88px;
+    }
+
+    .print-answer-box {
+      display: none;
+    }
+
+    /* Student bottom summary/actions bar */
+    .student-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .progress-summary {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .action-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Empty state */
+    .empty-state-box {
+      border-left: var(--inset-rule-error);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+
+    /* Lightbox modal for enlarged poster view */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--backdrop-scrim);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+
+    .lightbox-overlay.is-open {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      background: var(--background);
+      border: 3px solid var(--outline);
+      width: min(760px, 100%);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lightbox-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: 2px solid var(--outline);
+    }
+
+    .lightbox-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .lightbox-body {
+      padding: var(--space-md);
+      overflow: auto;
+      background: var(--surface-container);
+    }
+
+    .lightbox-scale-wrap {
+      transform-origin: top center;
+      transition: transform var(--dur-short) var(--ease-out);
+      margin: 0 auto;
+    }
+
+    /* Teacher Configuration Drawer */
+    .teacher-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: var(--backdrop-scrim);
+      display: none;
+    }
+    .teacher-backdrop.is-open {
+      display: block;
+    }
+
+    .teacher-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      width: min(560px, 100%);
+      background: var(--background);
+      border-left: 3px solid var(--outline);
+      box-shadow: var(--drawer-shadow);
+      display: none;
+      flex-direction: column;
+    }
+    .teacher-drawer.is-open {
+      display: flex;
+    }
+
+    .drawer-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 2px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+    }
+
+    .drawer-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      margin: 0;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .drawer-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .drawer-section:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .drawer-section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .form-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .form-hint {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .mode-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .mode-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border: 2px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+    }
+
+    .mode-option.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    .mode-option input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .mode-option-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .mode-option-desc {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .checklist-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-height: 260px;
+      overflow-y: auto;
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .checklist-item.is-disabled-mode {
+      opacity: 0.65;
+    }
+
+    .custom-q-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .custom-q-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+    }
+
+    .custom-q-item--inference {
+      border-left: var(--inset-rule-inference);
+    }
+
+    .custom-q-actions {
+      display: flex;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .inline-feedback {
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: var(--space-sm);
+      display: none;
+    }
+    .inline-feedback.is-visible {
+      display: block;
+    }
+    .inline-feedback--success {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+    .inline-feedback--error {
+      background: var(--background);
+      color: var(--error);
+      border-left: var(--inset-rule-error);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+    }
+
+    .drawer-footer {
+      border-top: 2px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-row-end {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .workspace-columns {
+        grid-template-columns: 1fr;
+      }
+      .poster-viewport {
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-sm);
+      }
+      .student-meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .poster-datetime-band {
+        grid-template-columns: 1fr;
+      }
+      .poster-datetime-cell + .poster-datetime-cell {
+        border-left: 0;
+        border-top: 2px solid var(--poster-ink);
+      }
+      .worksheet-header {
+        padding-right: 0;
+      }
+      .teacher-gear-btn {
+        top: var(--space-sm);
+        right: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print / PDF export rules: hide teacher controls & interactive chrome */
+    @media print {
+      @page {
+        margin: 14mm;
+      }
+      body {
+        background: var(--background);
+        color: var(--on-surface);
+        font-size: 11pt;
+      }
+      .teacher-gear-btn,
+      .teacher-backdrop,
+      .teacher-drawer,
+      .poster-toolbar,
+      .student-actions-bar,
+      .lightbox-overlay,
+      .meta-status-pill {
+        display: none !important;
+      }
+      .page-grid {
+        padding: 0;
+        max-width: 100%;
+        gap: var(--space-md);
+      }
+      .worksheet-header {
+        padding-right: 0;
+        padding-top: var(--space-sm);
+      }
+      .student-meta-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-left: 3px solid var(--primary);
+        padding: var(--space-sm);
+      }
+      .workspace-columns {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      .poster-viewport {
+        border: 0;
+        padding: 0;
+        max-height: none;
+        overflow: visible;
+        background: var(--background);
+      }
+      .poster-scale-wrapper {
+        transform: none !important;
+        width: 100% !important;
+      }
+      .poster-sheet {
+        max-width: 560px;
+        margin: 0 auto;
+        break-inside: avoid;
+      }
+      .question-card {
+        break-inside: avoid;
+      }
+      .field-textarea {
+        display: none !important;
+      }
+      .print-answer-box {
+        display: block;
+        margin-top: var(--space-xs);
+      }
+      .print-answer-text {
+        border: 1px solid var(--outline-variant);
+        padding: var(--space-sm);
+        white-space: pre-wrap;
+        min-height: 2.2rem;
+      }
+      .print-lines {
+        display: flex;
+        flex-direction: column;
+        gap: 1.45rem;
+        padding-top: 0.75rem;
+      }
+      .print-line {
+        border-bottom: 1px solid var(--outline-variant);
+        height: 1px;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Discrete teacher configuration button -->
+  <button
+    type="button"
+    id="teacher-gear-btn"
+    class="teacher-gear-btn"
+    aria-label="Obre la configuració docent"
+    title="Configuració docent"
+    onclick="openTeacherDrawer()"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+
+  <main class="page-grid">
+    <!-- Neutral & adaptable header -->
+    <header class="worksheet-header">
+      <div class="index-row">
+        <span class="ficha-kicker">Fitxa de lectura núm. 14</span>
+        <span id="header-mode-pill" class="meta-status-pill">Mode: Per defecte (14 preguntes)</span>
+      </div>
+
+      <h1 class="worksheet-title">Comprensió lectora: Cartell d'una manifestació</h1>
+      <p class="worksheet-subtitle">
+        Observa amb atenció el cartell original, amplia'l si necessites veure'n millor els detalls i respon les preguntes.
+      </p>
+
+      <div class="student-meta-grid">
+        <div class="meta-field">
+          <span class="meta-field-label">Nom del centre</span>
+          <div id="display-school" class="meta-static-value meta-static-value--blank">Centre educatiu (configurable)</div>
+        </div>
+        <div class="meta-field">
+          <span class="meta-field-label">Curs</span>
+          <div id="display-course" class="meta-static-value meta-static-value--blank">Curs (configurable)</div>
+        </div>
+        <div class="meta-field">
+          <label for="student-name-input" class="meta-field-label">Nom de l'alumne/a</label>
+          <input
+            type="text"
+            id="student-name-input"
+            class="field-input"
+            placeholder="Escriu el teu nom i cognoms"
+            oninput="updateStudentName(this.value)"
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Main workspace -->
+    <div class="workspace-columns">
+      <!-- Left: Poster document -->
+      <section class="poster-column" aria-labelledby="heading-poster">
+        <div class="section-heading-row">
+          <h2 id="heading-poster" class="section-heading">Observo el cartell</h2>
+        </div>
+
+        <div class="poster-toolbar">
+          <div class="zoom-controls" role="group" aria-label="Controls d'ampliació del cartell">
+            <button type="button" class="btn btn--secondary btn--compact" onclick="adjustPosterZoom(-0.15)" aria-label="Redueix la mida del cartell">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+            <span id="poster-zoom-readout" class="zoom-readout">100%</span>
+            <button type="button" class="btn btn--secondary btn--compact" onclick="adjustPosterZoom(0.15)" aria-label="Augmenta la mida del cartell">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+            <button type="button" class="btn btn--secondary btn--compact" onclick="resetPosterZoom()">100%</button>
+          </div>
+          <button type="button" class="btn btn--compact" onclick="openPosterLightbox()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="11" y1="8" x2="11" y2="14"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+            Amplia el cartell
+          </button>
+        </div>
+
+        <div class="poster-viewport" id="poster-viewport">
+          <div class="poster-scale-wrapper" id="poster-scale-wrapper">
+            <article class="poster-sheet" id="poster-original-content" lang="es" aria-label="Cartell original en castellà">
+              <h3 class="poster-main-title">MANIFESTACIÓN</h3>
+
+              <div class="poster-datetime-band">
+                <div class="poster-datetime-cell">10 de mayo</div>
+                <div class="poster-datetime-cell">19 horas</div>
+              </div>
+
+              <div class="poster-route-box">
+                <div class="poster-route-point">Plaza de Colón</div>
+                <div class="poster-route-arrow" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="4" x2="12" y2="20"></line>
+                    <polyline points="6 14 12 20 18 14"></polyline>
+                  </svg>
+                </div>
+                <div class="poster-route-point">Alcalá, 32 (Consejería de Educación)</div>
+              </div>
+
+              <div class="poster-slogans">
+                <p class="poster-slogan-primary">
+                  Por una enseñanza pública de calidad en la Comunidad de Madrid
+                </p>
+                <p class="poster-slogan-secondary">
+                  El suelo público para la escuela pública
+                </p>
+                <p class="poster-slogan-alert">
+                  No a la privatización del Servicio Público Educativo
+                </p>
+              </div>
+
+              <div class="poster-graphic-mark" aria-hidden="true">
+                <svg width="56" height="44" viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 20 L28 6 L50 20"></path>
+                  <rect x="12" y="20" width="32" height="18"></rect>
+                  <rect x="24" y="27" width="8" height="11"></rect>
+                  <circle cx="28" cy="14" r="2.2"></circle>
+                </svg>
+              </div>
+
+              <div class="poster-footer">
+                Plataforma Regional por la Escuela Pública: (UGT, CCOO, ANPE, CSIF)
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <p class="poster-source-note">
+          Document original mantingut en castellà per preservar l'autenticitat de la lectura (Fitxa de lectura núm. 14).
+        </p>
+      </section>
+
+      <!-- Right: Questions & Student Work -->
+      <section class="questions-column" aria-labelledby="heading-questions">
+        <div>
+          <div class="section-heading-row">
+            <h2 id="heading-questions" class="section-heading">Contesto les preguntes</h2>
+          </div>
+          <p class="section-hint">
+            Escriu les respostes amb frases completes. Pots consultar el cartell tantes vegades com calgui.
+          </p>
+        </div>
+
+        <div id="questions-container"></div>
+
+        <div class="student-actions-bar">
+          <div>
+            <div id="progress-summary" class="progress-summary">0 de 14 preguntes respostes</div>
+            <div class="progress-sub">Les respostes es desen automàticament en aquesta sessió.</div>
+          </div>
+          <div class="action-btn-group">
+            <button type="button" id="clear-answers-btn" class="btn btn--secondary btn--compact" onclick="clearStudentAnswers(this)">
+              Esborra les respostes
+            </button>
+            <button type="button" class="btn btn--compact" onclick="printWorksheet()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              Imprimeix / PDF
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Enlarged poster inspection modal -->
+  <div id="poster-lightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" onclick="handleLightboxBackdrop(event)">
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <h2 id="lightbox-title" class="lightbox-title">Vista ampliada del cartell original</h2>
+        <div class="action-btn-group">
+          <button type="button" class="btn btn--secondary btn--compact" onclick="adjustLightboxZoom(-0.15)" aria-label="Redueix la vista ampliada">−</button>
+          <span id="lightbox-zoom-readout" class="zoom-readout">125%</span>
+          <button type="button" class="btn btn--secondary btn--compact" onclick="adjustLightboxZoom(0.15)" aria-label="Augmenta la vista ampliada">+</button>
+          <button type="button" class="btn btn--compact" onclick="closePosterLightbox()">Tanca (Esc)</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <div id="lightbox-scale-wrap" class="lightbox-scale-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Teacher Configuration Drawer -->
+  <div id="teacher-backdrop" class="teacher-backdrop" onclick="closeTeacherDrawer()"></div>
+  <aside id="teacher-drawer" class="teacher-drawer" role="dialog" aria-modal="true" aria-labelledby="teacher-drawer-title">
+    <div class="drawer-header">
+      <h2 id="teacher-drawer-title" class="drawer-title">Configuració docent</h2>
+      <button type="button" class="btn btn--secondary btn--compact" onclick="closeTeacherDrawer()">Tanca</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="teacher-feedback" class="inline-feedback" role="status" aria-live="polite"></div>
+
+      <!-- 1. School & Course -->
+      <section class="drawer-section" aria-labelledby="sec-header-cfg">
+        <h3 id="sec-header-cfg" class="drawer-section-title">1. Capçalera de la fitxa</h3>
+        <div class="form-group">
+          <label for="cfg-school-input" class="form-label">Nom del centre</label>
+          <input
+            type="text"
+            id="cfg-school-input"
+            class="field-input"
+            placeholder="Ex.: Escola Joan Maragall o Institut Montserrat"
+            oninput="updateTeacherHeaderMeta()"
+          >
+        </div>
+        <div class="form-group">
+          <label for="cfg-course-input" class="form-label">Curs</label>
+          <input
+            type="text"
+            id="cfg-course-input"
+            class="field-input"
+            placeholder="Ex.: 4t de Primària / 1r d'ESO"
+            oninput="updateTeacherHeaderMeta()"
+          >
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="cfg-show-badges" onchange="toggleTypeBadges(this.checked)">
+          <span>Mostra les etiquetes <strong>[L]</strong> i <strong>[I]</strong> al costat de cada pregunta</span>
+        </label>
+      </section>
+
+      <!-- 2. Version Mode -->
+      <section class="drawer-section" aria-labelledby="sec-mode-cfg">
+        <h3 id="sec-mode-cfg" class="drawer-section-title">2. Mode de versió de les preguntes</h3>
+        <div class="mode-options" role="radiogroup" aria-label="Mode de versió">
+          <label class="mode-option" id="mode-card-default">
+            <input type="radio" name="version-mode" value="default" onchange="setVersionMode('default')">
+            <span>
+              <span class="mode-option-title">Per defecte</span>
+              <span class="mode-option-desc">Mostra totes les 14 preguntes base (10 de localització directa + 4 d'inferència indirecta).</span>
+            </span>
+          </label>
+          <label class="mode-option" id="mode-card-manual">
+            <input type="radio" name="version-mode" value="manual" onchange="setVersionMode('manual')">
+            <span>
+              <span class="mode-option-title">Manual</span>
+              <span class="mode-option-desc">Mostra únicament les preguntes noves que hagis afegit manualment.</span>
+            </span>
+          </label>
+          <label class="mode-option" id="mode-card-mix">
+            <input type="radio" name="version-mode" value="mix" onchange="setVersionMode('mix')">
+            <span>
+              <span class="mode-option-title">Barreja</span>
+              <span class="mode-option-desc">Combina les preguntes base actives amb les preguntes manuals, i permet desactivar preguntes base.</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="form-group" id="base-toggle-panel">
+          <div class="form-row-end" style="justify-content: space-between;">
+            <span class="form-label">Preguntes base (activar / desactivar en mode Barreja)</span>
+            <div class="action-btn-group">
+              <button type="button" class="btn btn--secondary btn--compact" onclick="setAllBaseQuestions(true)">Activa totes</button>
+              <button type="button" class="btn btn--secondary btn--compact" onclick="setAllBaseQuestions(false)">Desactiva totes</button>
+            </div>
+          </div>
+          <p id="base-toggle-note" class="form-hint">
+            Selecciona el mode «Barreja» per poder activar o desactivar preguntes base individualment.
+          </p>
+          <div id="base-questions-checklist" class="checklist-box"></div>
+        </div>
+      </section>
+
+      <!-- 3. Add manual questions (one by one) -->
+      <section class="drawer-section" aria-labelledby="sec-add-single">
+        <h3 id="sec-add-single" class="drawer-section-title">3. Afegeix preguntes noves (una per una)</h3>
+        <div class="form-group">
+          <label for="single-q-type" class="form-label">Tipus de pregunta</label>
+          <select id="single-q-type" class="field-select">
+            <option value="L">[L] Localització directa</option>
+            <option value="I">[I] Inferència indirecta</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="single-q-text" class="form-label">Enunciat de la pregunta</label>
+          <textarea
+            id="single-q-text"
+            class="field-textarea"
+            placeholder="Escriu aquí l'enunciat en català…"
+          ></textarea>
+        </div>
+        <div>
+          <button type="button" class="btn btn--compact" onclick="addSingleQuestion()">Afegeix la pregunta</button>
+        </div>
+      </section>
+
+      <!-- 4. Add manual questions (bulk) -->
+      <section class="drawer-section" aria-labelledby="sec-add-bulk">
+        <h3 id="sec-add-bulk" class="drawer-section-title">4. Afegeix preguntes en bloc</h3>
+        <p class="form-hint">
+          Escriu una pregunta per línia començant amb <strong>[L]</strong> per a localització directa o <strong>[I]</strong> per a inferència indirecta.
+        </p>
+        <div class="form-group">
+          <label for="bulk-q-text" class="form-label">Bloc de preguntes amb sintaxi [L] / [I]</label>
+          <textarea
+            id="bulk-q-text"
+            class="field-textarea field-textarea--tall"
+            placeholder="[L] A quin número del carrer Alcalá acaba la manifestació?&#10;[I] Qui creus que es beneficiaria si s'aprovés el que denuncia el cartell?"
+          ></textarea>
+        </div>
+        <div>
+          <button type="button" class="btn btn--compact" onclick="addBulkQuestions()">Importa el bloc</button>
+        </div>
+      </section>
+
+      <!-- 5. Custom questions list -->
+      <section class="drawer-section" aria-labelledby="sec-custom-list">
+        <div class="form-row-end" style="justify-content: space-between;">
+          <h3 id="sec-custom-list" class="drawer-section-title">5. Preguntes manuals afegides (<span id="custom-q-count">0</span>)</h3>
+          <button type="button" id="delete-all-custom-btn" class="btn btn--danger btn--compact" onclick="deleteAllCustomQuestions(this)">Elimina totes</button>
+        </div>
+        <div id="custom-questions-list" class="custom-q-list"></div>
+      </section>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" id="reset-teacher-btn" class="btn btn--danger btn--compact" onclick="resetTeacherConfig(this)">
+        Restableix tot
+      </button>
+      <div class="action-btn-group">
+        <button type="button" class="btn btn--secondary btn--compact" onclick="printFromTeacherPanel()">
+          Imprimeix / PDF
+        </button>
+        <button type="button" class="btn btn--compact" onclick="saveTeacherConfig()">
+          Desa la configuració
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <api-shim></api-shim>
+  <script>
+    const BASE_QUESTIONS = [
+      { id: `base-l1`, type: `L`, text: `Quin tipus de mobilització o acte anuncia el cartell?` },
+      { id: `base-l2`, type: `L`, text: `Quin dia se celebra la manifestació?` },
+      { id: `base-l3`, type: `L`, text: `A quina hora comença la convocatòria?` },
+      { id: `base-l4`, type: `L`, text: `En quina plaça s'inicia el recorregut de la manifestació?` },
+      { id: `base-l5`, type: `L`, text: `Quin és el nom del carrer i el número on acaba el recorregut?` },
+      { id: `base-l6`, type: `L`, text: `Quin organisme oficial es troba a l'adreça de destí?` },
+      { id: `base-l7`, type: `L`, text: `A quina comunitat autònoma fa referència el cartell?` },
+      { id: `base-l8`, type: `L`, text: `Quin lema del cartell reclama una educació pública en bones condicions?` },
+      { id: `base-l9`, type: `L`, text: `Quina frase del cartell rebutja que el servei educatiu passi a mans privades?` },
+      { id: `base-l10`, type: `L`, text: `Qui convoca la manifestació i quines quatre sigles apareixen entre parèntesis al peu del cartell?` },
+      { id: `base-i1`, type: `I`, text: `Per què creus que la manifestació acaba justament davant de la Consejería de Educación?` },
+      { id: `base-i2`, type: `I`, text: `Què vol expressar la frase «El suelo público para la escuela pública» respecte a l'ús dels terrenys públics?` },
+      { id: `base-i3`, type: `I`, text: `Per què penses que s'ha triat les 19 hores (a la tarda-vespre) i no el migdia per fer la manifestació?` },
+      { id: `base-i4`, type: `I`, text: `Quin motiu creus que porta quatre sindicats diferents (UGT, CCOO, ANPE, CSIF) a convocar junts aquesta protesta dins d'una mateixa plataforma?` }
+    ];
+
+    const DEFAULT_STATE = {
+      schoolName: ``,
+      courseName: ``,
+      studentName: ``,
+      versionMode: `default`,
+      disabledBaseIds: [],
+      customQuestions: [],
+      answers: {},
+      showTypeBadges: true,
+      posterZoom: 1,
+      lightboxZoom: 1.25
+    };
+
+    let appState = cloneDefaultState();
+    let lastFocusedBeforeModal = null;
+
+    function cloneDefaultState() {
+      return {
+        schoolName: ``,
+        courseName: ``,
+        studentName: ``,
+        versionMode: `default`,
+        disabledBaseIds: [],
+        customQuestions: [],
+        answers: {},
+        showTypeBadges: true,
+        posterZoom: 1,
+        lightboxZoom: 1.25
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Keep running gracefully if host rejects transient write
+        }
+      }
+    }
+
+    function getActiveQuestions() {
+      let pool = [];
+      if (appState.versionMode === `default`) {
+        pool = BASE_QUESTIONS.slice();
+      } else if (appState.versionMode === `manual`) {
+        pool = appState.customQuestions.slice();
+      } else {
+        const disabled = new Set(appState.disabledBaseIds || []);
+        const activeBase = BASE_QUESTIONS.filter(function (q) {
+          return !disabled.has(q.id);
+        });
+        pool = activeBase.concat(appState.customQuestions || []);
+      }
+      return pool;
+    }
+
+    function renderHeaderMeta() {
+      const schoolEl = document.getElementById(`display-school`);
+      const courseEl = document.getElementById(`display-course`);
+      const studentInput = document.getElementById(`student-name-input`);
+      const pillEl = document.getElementById(`header-mode-pill`);
+
+      if (schoolEl) {
+        const val = (appState.schoolName || ``).trim();
+        if (val) {
+          schoolEl.textContent = val;
+          schoolEl.classList.remove(`meta-static-value--blank`);
+        } else {
+          schoolEl.textContent = `Espai per al nom del centre`;
+          schoolEl.classList.add(`meta-static-value--blank`);
+        }
+      }
+
+      if (courseEl) {
+        const val = (appState.courseName || ``).trim();
+        if (val) {
+          courseEl.textContent = val;
+          courseEl.classList.remove(`meta-static-value--blank`);
+        } else {
+          courseEl.textContent = `Espai per al curs`;
+          courseEl.classList.add(`meta-static-value--blank`);
+        }
+      }
+
+      if (studentInput && studentInput.value !== (appState.studentName || ``)) {
+        studentInput.value = appState.studentName || ``;
+      }
+
+      if (pillEl) {
+        const activeCount = getActiveQuestions().length;
+        let label = `Per defecte`;
+        if (appState.versionMode === `manual`) label = `Manual`;
+        if (appState.versionMode === `mix`) label = `Barreja`;
+        pillEl.textContent = `Mode: ` + label + ` (` + activeCount + ` preguntes)`;
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      const active = getActiveQuestions();
+      const locQuestions = active.filter(function (q) { return q.type === `L`; });
+      const infQuestions = active.filter(function (q) { return q.type === `I`; });
+
+      if (active.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <strong>No hi ha cap pregunta activa en aquest moment.</strong>
+            <span>Pots obrir la configuració docent (icona d'engranatge a dalt a la dreta) per afegir preguntes manuals o activar preguntes base.</span>
+            <button type="button" class="btn btn--compact" onclick="openTeacherDrawer()">Obre la configuració docent</button>
+          </div>
+        `;
+        updateProgressSummary();
+        return;
+      }
+
+      let html = ``;
+      let runningIndex = 1;
+
+      if (locQuestions.length > 0) {
+        html += `
+          <div class="question-block">
+            <div class="block-banner">
+              <div>
+                <h3 class="block-title">Bloc 1 · Localització directa</h3>
+                <p class="block-desc">Busca les dades exactes que apareixen escrites al cartell.</p>
+              </div>
+              <span class="type-tag">` + locQuestions.length + ` preguntes [L]</span>
+            </div>
+            <div class="questions-list">
+        `;
+        for (let i = 0; i < locQuestions.length; i++) {
+          const q = locQuestions[i];
+          const answer = (appState.answers && appState.answers[q.id]) ? appState.answers[q.id] : ``;
+          const badgeHtml = appState.showTypeBadges
+            ? `<span class="question-meta-inline"><span class="type-tag">[L] Localització</span></span>`
+            : ``;
+          html += renderQuestionCardHtml(q, runningIndex, answer, badgeHtml, false);
+          runningIndex++;
+        }
+        html += `</div></div>`;
+      }
+
+      if (infQuestions.length > 0) {
+        html += `
+          <div class="question-block">
+            <div class="block-banner block-banner--inference">
+              <div>
+                <h3 class="block-title">Bloc 2 · Inferència indirecta</h3>
+                <p class="block-desc">Pensa i dedueix a partir del que diu el cartell i del seu propòsit.</p>
+              </div>
+              <span class="type-tag type-tag--inference">` + infQuestions.length + ` preguntes [I]</span>
+            </div>
+            <div class="questions-list">
+        `;
+        for (let j = 0; j < infQuestions.length; j++) {
+          const q = infQuestions[j];
+          const answer = (appState.answers && appState.answers[q.id]) ? appState.answers[q.id] : ``;
+          const badgeHtml = appState.showTypeBadges
+            ? `<span class="question-meta-inline"><span class="type-tag type-tag--inference">[I] Inferència</span></span>`
+            : ``;
+          html += renderQuestionCardHtml(q, runningIndex, answer, badgeHtml, true);
+          runningIndex++;
+        }
+        html += `</div></div>`;
+      }
+
+      container.innerHTML = html;
+      updateProgressSummary();
+    }
+
+    function renderQuestionCardHtml(q, num, answer, badgeHtml, isInference) {
+      const safeId = escapeHtml(q.id);
+      const safeText = escapeHtml(q.text);
+      const safeAnswer = escapeHtml(answer);
+      const badgeCls = isInference ? `step-badge step-badge--inference` : `step-badge`;
+      const textareaCls = isInference ? `field-textarea field-textarea--tall` : `field-textarea`;
+      const hasAnswer = answer.trim().length > 0;
+      const printBoxHtml = hasAnswer
+        ? `<div class="print-answer-text">` + safeAnswer + `</div>`
+        : `<div class="print-lines"><div class="print-line"></div><div class="print-line"></div><div class="print-line"></div></div>`;
+
+      return `
+        <div class="question-card">
+          <div class="question-header">
+            <span class="` + badgeCls + `">` + num + `</span>
+            <label for="ans-` + safeId + `" class="question-label">
+              ` + safeText + badgeHtml + `
+            </label>
+          </div>
+          <textarea
+            id="ans-` + safeId + `"
+            class="` + textareaCls + `"
+            placeholder="Escriu la teva resposta…"
+            oninput="updateAnswer('` + safeId + `', this.value)"
+          >` + safeAnswer + `</textarea>
+          <div id="print-ans-` + safeId + `" class="print-answer-box">` + printBoxHtml + `</div>
+        </div>
+      `;
+    }
+
+    function updateAnswer(qId, value) {
+      if (!appState.answers) appState.answers = {};
+      appState.answers[qId] = value;
+
+      const printEl = document.getElementById(`print-ans-` + qId);
+      if (printEl) {
+        if (value.trim().length > 0) {
+          printEl.innerHTML = `<div class="print-answer-text">` + escapeHtml(value) + `</div>`;
+        } else {
+          printEl.innerHTML = `<div class="print-lines"><div class="print-line"></div><div class="print-line"></div><div class="print-line"></div></div>`;
+        }
+      }
+
+      updateProgressSummary();
+      persistState();
+    }
+
+    function updateProgressSummary() {
+      const summaryEl = document.getElementById(`progress-summary`);
+      if (!summaryEl) return;
+
+      const active = getActiveQuestions();
+      let answered = 0;
+      for (let i = 0; i < active.length; i++) {
+        const q = active[i];
+        if (appState.answers && appState.answers[q.id] && appState.answers[q.id].trim().length > 0) {
+          answered++;
+        }
+      }
+      summaryEl.textContent = answered + ` de ` + active.length + ` preguntes respostes`;
+    }
+
+    function updateStudentName(val) {
+      appState.studentName = val;
+      persistState();
+    }
+
+    function clearStudentAnswers(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica un altre cop per esborrar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Esborra les respostes`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Esborra les respostes`;
+      appState.answers = {};
+      renderQuestions();
+      persistState();
+    }
+
+    /* Poster zoom & Lightbox */
+    function applyPosterZoom() {
+      const wrapper = document.getElementById(`poster-scale-wrapper`);
+      const readout = document.getElementById(`poster-zoom-readout`);
+      const z = Math.min(1.6, Math.max(0.75, Number(appState.posterZoom) || 1));
+      appState.posterZoom = z;
+
+      if (wrapper) {
+        wrapper.style.transform = `scale(` + z + `)`;
+        wrapper.style.width = (100 / z) + `%`;
+      }
+      if (readout) {
+        readout.textContent = Math.round(z * 100) + `%`;
+      }
+    }
+
+    function adjustPosterZoom(delta) {
+      appState.posterZoom = Math.min(1.6, Math.max(0.75, (Number(appState.posterZoom) || 1) + delta));
+      applyPosterZoom();
+      persistState();
+    }
+
+    function resetPosterZoom() {
+      appState.posterZoom = 1;
+      applyPosterZoom();
+      persistState();
+    }
+
+    function applyLightboxZoom() {
+      const wrap = document.getElementById(`lightbox-scale-wrap`);
+      const readout = document.getElementById(`lightbox-zoom-readout`);
+      const z = Math.min(1.75, Math.max(0.85, Number(appState.lightboxZoom) || 1.25));
+      appState.lightboxZoom = z;
+
+      if (wrap) {
+        wrap.style.transform = `scale(` + z + `)`;
+        wrap.style.maxWidth = `560px`;
+      }
+      if (readout) {
+        readout.textContent = Math.round(z * 100) + `%`;
+      }
+    }
+
+    function adjustLightboxZoom(delta) {
+      appState.lightboxZoom = Math.min(1.75, Math.max(0.85, (Number(appState.lightboxZoom) || 1.25) + delta));
+      applyLightboxZoom();
+      persistState();
+    }
+
+    function openPosterLightbox() {
+      const overlay = document.getElementById(`poster-lightbox`);
+      const wrap = document.getElementById(`lightbox-scale-wrap`);
+      const source = document.getElementById(`poster-original-content`);
+      if (!overlay || !wrap || !source) return;
+
+      lastFocusedBeforeModal = document.activeElement;
+      wrap.innerHTML = source.outerHTML;
+      const cloned = wrap.querySelector(`#poster-original-content`);
+      if (cloned) cloned.removeAttribute(`id`);
+
+      applyLightboxZoom();
+      overlay.classList.add(`is-open`);
+      const closeBtn = overlay.querySelector(`button:last-of-type`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closePosterLightbox() {
+      const overlay = document.getElementById(`poster-lightbox`);
+      if (overlay) overlay.classList.remove(`is-open`);
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === `function`) {
+        lastFocusedBeforeModal.focus();
+      }
+    }
+
+    function handleLightboxBackdrop(e) {
+      const overlay = document.getElementById(`poster-lightbox`);
+      if (e && overlay && e.target === overlay) {
+        closePosterLightbox();
+      }
+    }
+
+    /* Teacher Drawer */
+    function openTeacherDrawer() {
+      const drawer = document.getElementById(`teacher-drawer`);
+      const backdrop = document.getElementById(`teacher-backdrop`);
+      if (!drawer || !backdrop) return;
+
+      lastFocusedBeforeModal = document.activeElement;
+      syncTeacherControlsFromState();
+      backdrop.classList.add(`is-open`);
+      drawer.classList.add(`is-open`);
+
+      const schoolInput = document.getElementById(`cfg-school-input`);
+      if (schoolInput) schoolInput.focus();
+    }
+
+    function closeTeacherDrawer() {
+      const drawer = document.getElementById(`teacher-drawer`);
+      const backdrop = document.getElementById(`teacher-backdrop`);
+      if (drawer) drawer.classList.remove(`is-open`);
+      if (backdrop) backdrop.classList.remove(`is-open`);
+
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === `function`) {
+        lastFocusedBeforeModal.focus();
+      }
+    }
+
+    function syncTeacherControlsFromState() {
+      const schoolInput = document.getElementById(`cfg-school-input`);
+      const courseInput = document.getElementById(`cfg-course-input`);
+      const badgesCheck = document.getElementById(`cfg-show-badges`);
+
+      if (schoolInput) schoolInput.value = appState.schoolName || ``;
+      if (courseInput) courseInput.value = appState.courseName || ``;
+      if (badgesCheck) badgesCheck.checked = appState.showTypeBadges !== false;
+
+      const modes = [`default`, `manual`, `mix`];
+      for (let i = 0; i < modes.length; i++) {
+        const m = modes[i];
+        const card = document.getElementById(`mode-card-` + m);
+        const radio = document.querySelector(`input[name="version-mode"][value="` + m + `"]`);
+        if (radio) radio.checked = (appState.versionMode === m);
+        if (card) {
+          if (appState.versionMode === m) card.classList.add(`is-selected`);
+          else card.classList.remove(`is-selected`);
+        }
+      }
+
+      renderBaseChecklist();
+      renderCustomQuestionsList();
+    }
+
+    function renderBaseChecklist() {
+      const listEl = document.getElementById(`base-questions-checklist`);
+      const noteEl = document.getElementById(`base-toggle-note`);
+      if (!listEl) return;
+
+      const isMix = (appState.versionMode === `mix`);
+      const disabledSet = new Set(appState.disabledBaseIds || []);
+
+      if (noteEl) {
+        if (isMix) {
+          noteEl.textContent = `Desmarca qualsevol pregunta base per amagar-la en el mode Barreja.`;
+        } else if (appState.versionMode === `default`) {
+          noteEl.textContent = `En el mode Per defecte totes les preguntes base estan actives. Tria «Barreja» per desactivar-ne alguna.`;
+        } else {
+          noteEl.textContent = `En el mode Manual només es mostren les preguntes creades per tu.`;
+        }
+      }
+
+      let html = ``;
+      for (let i = 0; i < BASE_QUESTIONS.length; i++) {
+        const q = BASE_QUESTIONS[i];
+        const isChecked = !disabledSet.has(q.id);
+        const itemCls = isMix ? `checklist-item` : `checklist-item is-disabled-mode`;
+        const disabledAttr = isMix ? `` : `disabled`;
+        const tagCls = q.type === `I` ? `type-tag type-tag--inference` : `type-tag`;
+
+        html += `
+          <label class="` + itemCls + `">
+            <input
+              type="checkbox"
+              ` + (isChecked ? `checked` : ``) + `
+              ` + disabledAttr + `
+              onchange="toggleBaseQuestion('` + escapeHtml(q.id) + `', this.checked)"
+            >
+            <span>
+              <span class="` + tagCls + `">[` + q.type + `]</span>
+              <span>` + escapeHtml(q.text) + `</span>
+            </span>
+          </label>
+        `;
+      }
+      listEl.innerHTML = html;
+    }
+
+    function renderCustomQuestionsList() {
+      const listEl = document.getElementById(`custom-questions-list`);
+      const countEl = document.getElementById(`custom-q-count`);
+      const customs = appState.customQuestions || [];
+
+      if (countEl) countEl.textContent = String(customs.length);
+      if (!listEl) return;
+
+      if (customs.length === 0) {
+        listEl.innerHTML = `<p class="form-hint">Encara no has afegit cap pregunta manual.</p>`;
+        return;
+      }
+
+      let html = ``;
+      for (let i = 0; i < customs.length; i++) {
+        const q = customs[i];
+        const itemCls = q.type === `I` ? `custom-q-item custom-q-item--inference` : `custom-q-item`;
+        const tagCls = q.type === `I` ? `type-tag type-tag--inference` : `type-tag`;
+
+        html += `
+          <div class="` + itemCls + `">
+            <div>
+              <span class="` + tagCls + `">[` + q.type + `]</span>
+              <span>` + escapeHtml(q.text) + `</span>
+            </div>
+            <div class="custom-q-actions">
+              <button type="button" class="btn btn--secondary btn--compact" onclick="moveCustomQuestion(` + i + `, -1)" aria-label="Mou amunt">↑</button>
+              <button type="button" class="btn btn--secondary btn--compact" onclick="moveCustomQuestion(` + i + `, 1)" aria-label="Mou avall">↓</button>
+              <button type="button" class="btn btn--danger btn--compact" onclick="deleteCustomQuestion('` + escapeHtml(q.id) + `')">Elimina</button>
+            </div>
+          </div>
+        `;
+      }
+      listEl.innerHTML = html;
+    }
+
+    function showTeacherFeedback(msg, isError) {
+      const el = document.getElementById(`teacher-feedback`);
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `inline-feedback is-visible ` + (isError ? `inline-feedback--error` : `inline-feedback--success`);
+    }
+
+    function clearTeacherFeedback() {
+      const el = document.getElementById(`teacher-feedback`);
+      if (!el) return;
+      el.className = `inline-feedback`;
+      el.textContent = ``;
+    }
+
+    function updateTeacherHeaderMeta() {
+      const schoolInput = document.getElementById(`cfg-school-input`);
+      const courseInput = document.getElementById(`cfg-course-input`);
+      if (schoolInput) appState.schoolName = schoolInput.value;
+      if (courseInput) appState.courseName = courseInput.value;
+      renderHeaderMeta();
+      persistState();
+    }
+
+    function toggleTypeBadges(checked) {
+      appState.showTypeBadges = Boolean(checked);
+      renderQuestions();
+      persistState();
+    }
+
+    function setVersionMode(mode) {
+      appState.versionMode = mode;
+      syncTeacherControlsFromState();
+      renderHeaderMeta();
+      renderQuestions();
+      persistState();
+    }
+
+    function toggleBaseQuestion(qId, enabled) {
+      const set = new Set(appState.disabledBaseIds || []);
+      if (enabled) set.delete(qId);
+      else set.add(qId);
+      appState.disabledBaseIds = Array.from(set);
+      renderHeaderMeta();
+      renderQuestions();
+      persistState();
+    }
+
+    function setAllBaseQuestions(enabled) {
+      if (appState.versionMode !== `mix`) {
+        appState.versionMode = `mix`;
+      }
+      if (enabled) {
+        appState.disabledBaseIds = [];
+      } else {
+        appState.disabledBaseIds = BASE_QUESTIONS.map(function (q) { return q.id; });
+      }
+      syncTeacherControlsFromState();
+      renderHeaderMeta();
+      renderQuestions();
+      persistState();
+    }
+
+    function generateCustomId() {
+      return `custom-` + Date.now() + `-` + Math.floor(Math.random() * 10000);
+    }
+
+    function addSingleQuestion() {
+      const typeEl = document.getElementById(`single-q-type`);
+      const textEl = document.getElementById(`single-q-text`);
+      if (!typeEl || !textEl) return;
+
+      const text = textEl.value.trim();
+      if (!text) {
+        showTeacherFeedback(`Escriu l'enunciat de la pregunta abans d'afegir-la.`, true);
+        textEl.focus();
+        return;
+      }
+
+      const type = typeEl.value === `I` ? `I` : `L`;
+      appState.customQuestions.push({
+        id: generateCustomId(),
+        type: type,
+        text: text
+      });
+
+      textEl.value = ``;
+      if (appState.versionMode === `default`) {
+        appState.versionMode = `mix`;
+      }
+      syncTeacherControlsFromState();
+      renderHeaderMeta();
+      renderQuestions();
+      persistState();
+      showTeacherFeedback(`Pregunta [` + type + `] afegida correctament.`, false);
+    }
+
+    function addBulkQuestions() {
+      const bulkEl = document.getElementById(`bulk-q-text`);
+      if (!bulkEl) return;
+
+      const raw = bulkEl.value.trim();
+      if (!raw) {
+        showTeacherFeedback(`Enganxa o escriu almenys una línia amb [L] o [I] per importar en bloc.`, true);
+        bulkEl.focus();
+        return;
+      }
+
+      const lines = raw.split(/\r?\n/);
+      const added = [];
+      const invalidLines = [];
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+
+        const match = line.match(/^\[(L|I|l|i)\]\s*(.+)$/);
+        if (match && match[2].trim().length > 0) {
+          added.push({
+            id: generateCustomId() + `-` + i,
+            type: match[1].toUpperCase(),
+            text: match[2].trim()
+          });
+        } else {
+          invalidLines.push(i + 1);
+        }
+      }
+
+      if (added.length === 0) {
+        showTeacherFeedback(`Cap línia vàlida detectada. Recorda començar cada línia amb [L] o [I] seguit de la pregunta.`, true);
+        return;
+      }
+
+      appState.customQuestions = appState.customQuestions.concat(added);
+      if (appState.versionMode === `default`) {
+        appState.versionMode = `mix`;
+      }
+      bulkEl.value = ``;
+
+      syncTeacherControlsFromState();
+      renderHeaderMeta();
+      renderQuestions();
+      persistState();
+
+      if (invalidLines.length > 0) {
+        showTeacherFeedback(`S'han importat ` + added.length + ` preguntes. Línies ignorades per format incorrecte: ` + invalidLines.join(`, `) + `.`, false);
+      } else {
+        showTeacherFeedback(`S'han importat ` + added.length + ` preguntes correctament.`, false);
+      }
+    }
+
+    function moveCustomQuestion(index, delta) {
+      const list = appState.customQuestions || [];
+      const target = index + delta;
+      if (target < 0 || target >= list.length) return;
+      const temp = list[index];
+      list[index] = list[target];
+      list[target] = temp;
+      renderCustomQuestionsList();
+      renderQuestions();
+      persistState();
+    }
+
+    function deleteCustomQuestion(qId) {
+      appState.customQuestions = (appState.customQuestions || []).filter(function (q) {
+        return q.id !== qId;
+      });
+      renderCustomQuestionsList();
+      renderHeaderMeta();
+      renderQuestions();
+      persistState();
+    }
+
+    function deleteAllCustomQuestions(btn) {
+      if (!appState.customQuestions || appState.customQuestions.length === 0) return;
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma eliminació`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Elimina totes`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Elimina totes`;
+      appState.customQuestions = [];
+      renderCustomQuestionsList();
+      renderHeaderMeta();
+      renderQuestions();
+      persistState();
+      showTeacherFeedback(`S'han eliminat totes les preguntes manuals.`, false);
+    }
+
+    async function saveTeacherConfig() {
+      await persistState();
+      showTeacherFeedback(`Configuració docent desada correctament.`, false);
+    }
+
+    function resetTeacherConfig(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica un altre cop per restablir`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Restableix tot`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Restableix tot`;
+
+      const keptAnswers = appState.answers || {};
+      const keptStudent = appState.studentName || ``;
+      appState = cloneDefaultState();
+      appState.answers = keptAnswers;
+      appState.studentName = keptStudent;
+
+      syncTeacherControlsFromState();
+      renderHeaderMeta();
+      renderQuestions();
+      applyPosterZoom();
+      persistState();
+      showTeacherFeedback(`S'ha restablert la configuració docent per defecte.`, false);
+    }
+
+    function printWorksheet() {
+      window.print();
+    }
+
+    function printFromTeacherPanel() {
+      closeTeacherDrawer();
+      setTimeout(function () {
+        window.print();
+      }, 150);
+    }
+
+    document.addEventListener(`keydown`, function (e) {
+      if (e.key === `Escape`) {
+        const lightbox = document.getElementById(`poster-lightbox`);
+        const drawer = document.getElementById(`teacher-drawer`);
+        if (lightbox && lightbox.classList.contains(`is-open`)) {
+          closePosterLightbox();
+        } else if (drawer && drawer.classList.contains(`is-open`)) {
+          closeTeacherDrawer();
+        }
+      }
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneDefaultState(), saved);
+            if (!Array.isArray(appState.disabledBaseIds)) appState.disabledBaseIds = [];
+            if (!Array.isArray(appState.customQuestions)) appState.customQuestions = [];
+            if (!appState.answers || typeof appState.answers !== `object`) appState.answers = {};
+          }
+        } catch (err) {
+          appState = cloneDefaultState();
+        }
+      }
+
+      renderHeaderMeta();
+      renderQuestions();
+      applyPosterZoom();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

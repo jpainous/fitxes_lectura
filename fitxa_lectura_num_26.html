@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="broadsheet">
+  <title>Fitxa de lectura núm. 26 · Notícies de premsa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --primary-hover: #7a0c30;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+      --error-container: #f8e2e0;
+      --on-error-container: #7c1913;
+
+      /* Semantic */
+      --positive: #1c6b47;
+      --positive-container: #dfece5;
+      --on-positive-container: #134a31;
+      --warning: #9a6312;
+
+      /* Focus */
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Document zoom variable */
+      --doc-scale: 1;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: var(--rounded);
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography */
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Masthead */
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+    }
+
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+    }
+
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Key figures ruled columns */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.45rem;
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .figure-delta {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn:active:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      border-color: var(--outline-variant);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .btn-active {
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+
+    .btn-active:hover:not(:disabled) {
+      background-color: var(--outline);
+      color: var(--background);
+    }
+
+    .btn-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .btn-armed:hover:not(:disabled) {
+      background-color: var(--on-error-container);
+    }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Section headers */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-sm);
+    }
+
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    .tag-claret {
+      color: var(--primary);
+    }
+
+    .tag-ink {
+      color: var(--on-surface);
+    }
+
+    /* Teacher configuration panel (hidden by default) */
+    .teacher-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      border-left: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+
+    .teacher-panel[hidden] {
+      display: none;
+    }
+
+    .teacher-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-column);
+      margin-bottom: var(--space-md);
+    }
+
+    .teacher-controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      margin: 0;
+      cursor: pointer;
+    }
+
+    select.input-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    textarea.syntax-editor {
+      width: 100%;
+      min-height: 280px;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      resize: vertical;
+    }
+
+    textarea.syntax-editor:focus {
+      border-color: var(--primary);
+    }
+
+    .syntax-legend {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .syntax-legend code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background-color: var(--surface-container-low);
+      padding: 0.1rem 0.35rem;
+      color: var(--on-surface);
+    }
+
+    .teacher-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .teacher-status {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--on-surface);
+    }
+
+    .teacher-status.is-error {
+      color: var(--error);
+    }
+
+    .teacher-status.is-success {
+      color: var(--positive);
+    }
+
+    /* Main workspace split / expanded */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .workspace-grid.is-expanded {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Document panel */
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-ink);
+      margin-bottom: var(--space-md);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      min-width: 3.4rem;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+    }
+
+    .clippings-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .workspace-grid.is-expanded .clippings-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: var(--rule-column);
+    }
+
+    .clipping-card {
+      padding: var(--space-md) 0 var(--space-lg) 0;
+      border-bottom: var(--rule-column);
+      transition: background-color var(--dur-short) var(--ease-out);
+      scroll-margin-top: var(--space-md);
+    }
+
+    .workspace-grid.is-expanded .clipping-card {
+      padding: var(--space-lg);
+      border-left: var(--rule-column);
+    }
+
+    .workspace-grid.is-expanded .clipping-card:nth-child(odd) {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .workspace-grid.is-expanded .clipping-card.is-single {
+      grid-column: 1 / -1;
+      border-left: 0;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .clipping-card.is-highlighted {
+      background-color: var(--primary-container);
+      padding-left: var(--space-md);
+      padding-right: var(--space-md);
+      border-left: 3px solid var(--primary);
+    }
+
+    .workspace-grid.is-expanded .clipping-card.is-highlighted {
+      padding-left: var(--space-lg);
+      padding-right: var(--space-lg);
+    }
+
+    .clipping-card[hidden] {
+      display: none;
+    }
+
+    .clipping-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .clipping-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: calc(1.22rem * var(--doc-scale));
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .clipping-body {
+      font-family: var(--font-body);
+      font-size: calc(0.97rem * var(--doc-scale));
+      line-height: 1.62;
+      color: var(--on-surface);
+    }
+
+    .clipping-body p {
+      margin-bottom: var(--space-sm);
+    }
+
+    .clipping-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .clipping-lang-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Broadsheet table for Guangzhou */
+    .news-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--space-md) 0;
+      font-family: var(--font-body);
+      font-size: calc(0.92rem * var(--doc-scale));
+    }
+
+    .news-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface);
+    }
+
+    .news-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+    }
+
+    .news-table tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+
+    /* Quiz panel */
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-ink);
+      margin-bottom: var(--space-md);
+    }
+
+    .quiz-summary-banner {
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .quiz-summary-banner[hidden] {
+      display: none;
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .question-item {
+      padding: var(--space-md) 0 var(--space-lg) 0;
+      border-bottom: var(--rule-column);
+      container-type: inline-size;
+    }
+
+    .question-item[hidden] {
+      display: none;
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .question-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .question-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .question-prompt {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      line-height: 1.28;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    @container (min-width: 560px) {
+      .options-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      min-width: 1.4rem;
+      padding-top: 0.15rem;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-selected {
+      background-color: var(--surface-container);
+      border-color: var(--on-surface);
+      box-shadow: inset 3px 0 0 var(--on-surface);
+    }
+
+    .option-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+
+    .option-btn.is-correct .option-letter {
+      color: var(--on-positive-container);
+    }
+
+    .option-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+
+    .option-btn.is-wrong .option-letter {
+      color: var(--on-error-container);
+    }
+
+    .question-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--outline);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .question-feedback.is-correct {
+      border-left-color: var(--positive);
+    }
+
+    .question-feedback.is-wrong {
+      border-left-color: var(--error);
+    }
+
+    .question-feedback[hidden] {
+      display: none;
+    }
+
+    .feedback-verdict {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .question-feedback.is-correct .feedback-verdict {
+      color: var(--positive);
+    }
+
+    .question-feedback.is-wrong .feedback-verdict {
+      color: var(--error);
+    }
+
+    .empty-state {
+      padding: var(--space-xl) var(--space-md);
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      text-align: left;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .workspace-grid.is-expanded .clippings-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .workspace-grid.is-expanded .clipping-card {
+        border-left: 0;
+        padding-left: 0;
+        padding-right: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-sm) 0;
+      }
+      .columns > * {
+        padding: var(--space-xs) var(--space-md);
+      }
+      .columns > :nth-child(odd) {
+        border-left: 0;
+        padding-left: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-line">
+        <div class="masthead-meta">
+          <span>Fitxa de lectura núm. 26</span>
+          <span>Recull de premsa · 4 notícies</span>
+        </div>
+        <div class="masthead-actions">
+          <button type="button" class="btn btn-compact btn-ghost" id="btn-toggle-teacher" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Configuració docent</span>
+          </button>
+          <button type="button" class="btn btn-compact btn-ghost" onclick="exportResultsCsv()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Exporta CSV</span>
+          </button>
+          <button type="button" class="btn btn-compact btn-ghost" id="btn-reset-quiz" onclick="handleResetProgress(this)">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            <span>Reinicia</span>
+          </button>
+        </div>
+      </div>
+
+      <h1>Comprensió lectora sobre notícies de premsa</h1>
+      <p class="lede">
+        Llegeix amb atenció els quatre retalls periodístics originals —Telde, Londres, Guangzhou i Margaret Thatcher— i respon les catorze qüestions proposades per distingir entre la localització directa de dades i la inferència indirecta.
+      </p>
+
+      <div class="columns" aria-live="polite">
+        <div>
+          <span class="figure-label">Progrés total</span>
+          <span class="figure-value" id="stat-answered">0 / 14</span>
+          <span class="figure-delta" id="stat-pending">14 pendents</span>
+        </div>
+        <div>
+          <span class="figure-label">Encerts globals</span>
+          <span class="figure-value" id="stat-score">0%</span>
+          <span class="figure-delta" id="stat-score-detail">0 de 14 correctes</span>
+        </div>
+        <div>
+          <span class="figure-label">Localització [L]</span>
+          <span class="figure-value" id="stat-loc">0 / 10</span>
+          <span class="figure-delta" id="stat-loc-detail">Dades explícites</span>
+        </div>
+        <div>
+          <span class="figure-label">Inferència [I]</span>
+          <span class="figure-value" id="stat-inf">0 / 4</span>
+          <span class="figure-delta" id="stat-inf-detail">Deducció del text</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HIDDEN TEACHER CONFIGURATION PANEL -->
+    <section class="teacher-panel" id="teacher-panel" hidden aria-label="Panell de configuració docent">
+      <div class="teacher-header">
+        <div>
+          <span class="section-label">Configuració docent</span>
+          <h2>Editor de qüestions amb sintaxi [L] / [I] i paràmetres</h2>
+        </div>
+        <button type="button" class="btn btn-compact" onclick="toggleTeacherPanel()">Tanca el panell</button>
+      </div>
+
+      <div class="teacher-controls-row">
+        <div class="field-group">
+          <span class="field-label">Visibilitat per a l'alumnat</span>
+          <label class="checkbox-row" for="chk-show-badges">
+            <input type="checkbox" id="chk-show-badges" onchange="updateTeacherDisplayOptions()">
+            <span>Mostra les etiquetes [L] i [I] a cada pregunta</span>
+          </label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sel-eval-mode">Mode de correcció</label>
+          <select class="input-select" id="sel-eval-mode" onchange="updateTeacherDisplayOptions()">
+            <option value="immediate">Correcció immediata en respondre</option>
+            <option value="deferred">Avaluació en finalitzar (comprova tot)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="teacher-syntax-input">Banc de preguntes (una línia per pregunta)</label>
+        <div class="syntax-legend">
+          <strong>Sintaxi:</strong>
+          <code>[L] Enunciat | Opció A | *Opció B | Opció C | Opció D | Justificació</code>
+          <span class="field-hint">
+            — Inicia cada línia amb <code>[L]</code> (localització directa) o <code>[I]</code> (inferència indirecta). Marca l'opció correcta posant un asterisc <code>*</code> al davant. Opcionalment pots afegir <code>| N1</code>..<code>N4</code> al final per vincular la notícia.
+          </span>
+        </div>
+        <textarea class="syntax-editor" id="teacher-syntax-input" spellcheck="false" oninput="previewSyntaxCount()"></textarea>
+      </div>
+
+      <div class="teacher-footer">
+        <div class="teacher-status" id="teacher-status" aria-live="polite">
+          Detectades: 10 [L] · 4 [I]
+        </div>
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-compact" id="btn-restore-defaults" onclick="handleRestoreDefaults(this)">Restaura originals</button>
+          <button type="button" class="btn btn-compact btn-primary" onclick="applyTeacherSyntax()">Aplica els canvis</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace-grid" id="workspace-grid">
+      <!-- DOCUMENT PRINCIPAL AMPLIABLE -->
+      <section class="section-open" id="document-panel" aria-label="Document original">
+        <span class="section-label">Document principal · Textos originals</span>
+        <div class="doc-toolbar">
+          <div class="toolbar-group" role="group" aria-label="Filtre de notícies">
+            <button type="button" class="btn btn-compact btn-active" data-news-filter="all" onclick="setNewsFilter('all')">Totes (4)</button>
+            <button type="button" class="btn btn-compact" data-news-filter="1" onclick="setNewsFilter('1')">1. Telde</button>
+            <button type="button" class="btn btn-compact" data-news-filter="2" onclick="setNewsFilter('2')">2. Londres</button>
+            <button type="button" class="btn btn-compact" data-news-filter="3" onclick="setNewsFilter('3')">3. Guangzhou</button>
+            <button type="button" class="btn btn-compact" data-news-filter="4" onclick="setNewsFilter('4')">4. Thatcher</button>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-compact" id="btn-zoom-out" aria-label="Redueix la mida del text" onclick="stepDocZoom(-1)">A−</button>
+            <span class="zoom-readout" id="zoom-readout" aria-live="polite">100%</span>
+            <button type="button" class="btn btn-compact" id="btn-zoom-in" aria-label="Augmenta la mida del text" onclick="stepDocZoom(1)">A+</button>
+            <button type="button" class="btn btn-compact btn-primary" id="btn-expand-doc" aria-pressed="false" onclick="toggleExpandDoc()">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"/>
+                <polyline points="9 21 3 21 3 15"/>
+                <line x1="21" y1="3" x2="14" y2="10"/>
+                <line x1="3" y1="21" x2="10" y2="14"/>
+              </svg>
+              <span id="expand-doc-label">Ampliar document</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="clippings-grid" id="clippings-grid">
+          <!-- NOTICIA 1 -->
+          <article class="clipping-card" id="news-card-1" data-news-id="1">
+            <div class="clipping-header">
+              <span class="tag">Notícia 1 · Successos</span>
+              <span class="clipping-lang-note">Text original</span>
+            </div>
+            <h2 class="clipping-title">Desaparecido un joven bañista al que buscan sin éxito en una playa de Telde</h2>
+            <div class="clipping-body" lang="es">
+              <p>Un joven bañista fue dado por desaparecido esta tarde en aguas de la Playa de Ojos de Garza del municipio grancanario de Telde, donde le han buscado sin éxito durante horas efectivos del 112, de Cruz Roja y de Salvamento Marítimo, informaron a Efe fuentes de esta sociedad estatal.</p>
+              <p>Dos helicópteros, uno del 112 (Centro Coordinador de Emergencias y Seguridad regional) y otro de Salvamento Marítimo, así como una embarcación de rescate de la sociedad estatal y personal de Cruz Roja que rastreó desde tierra, participaron en las tareas de búsqueda, suspendidas por falta de visibilidad al caer la noche y que se prevé reanudar con el nuevo día.</p>
+              <p>Las fuentes de Salvamento Marítimo precisaron que el bañista, de unos 25 años, fue dado por desaparecido poco antes de las cuatro de la tarde, cuando se alertó al 112 y éste movilizó los medios referidos.</p>
+            </div>
+          </article>
+
+          <!-- NOTICIA 2 -->
+          <article class="clipping-card" id="news-card-2" data-news-id="2">
+            <div class="clipping-header">
+              <span class="tag">Notícia 2 · Internacional</span>
+              <span class="clipping-lang-note">Text original</span>
+            </div>
+            <h2 class="clipping-title">Atentados del 7 de julio de 2005 en Londres</h2>
+            <div class="clipping-body" lang="es">
+              <p>El jueves 7 de julio de 2005, cuatro explosiones paralizaron el sistema de transporte público de Londres en plena hora punta matinal. A las 8.50, explotaron tres bombas con una diferencia de 50 s entre sí en tres vagones del metro de Londres. Una cuarta bomba explotó en un autobús a las 9.47 en la Plaza Tavistock. Las bombas provocaron una interrupción severa en el transporte de la ciudad y la infraestructura de telecomunicaciones.</p>
+              <p>Fallecieron cincuenta y seis personas en los ataques, incluidos los cuatro terroristas sospechosos, y 700 heridos. Este atentado fue el acto de terrorismo más sangriento en el Reino Unido desde que murieran 270 personas en el atentado de Lockerbie (Escocia) en 1988, y el atentado más mortífero en Londres desde la Segunda Guerra Mundial.</p>
+            </div>
+          </article>
+
+          <!-- NOTICIA 3 -->
+          <article class="clipping-card" id="news-card-3" data-news-id="3">
+            <div class="clipping-header">
+              <span class="tag">Notícia 3 · Esports</span>
+              <span class="clipping-lang-note">Text original</span>
+            </div>
+            <h2 class="clipping-title">Campeonatos del mundo equipos Guangzhou 2008</h2>
+            <div class="clipping-body" lang="es">
+              <p>Durante los días 24 de Febrero al 2 de Marzo de 2008, tendrán lugar en Guangzhou (R. P. China), los Campeonatos del Mundo por Equipos, al que acudirán las selecciones españolas absolutas masculina y femenina. A propuesta del Seleccionador Nacional, Mr. Zhang Dongping, han sido seleccionados los siguientes jugadores/as:</p>
+              <table class="news-table" aria-label="Jugadors i jugadores seleccionats per a Guangzhou 2008">
+                <thead>
+                  <tr>
+                    <th scope="col">Equipo Masculino</th>
+                    <th scope="col">Equipo Femenino</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>He Zhiwen</td>
+                    <td>Zhu Fang</td>
+                  </tr>
+                  <tr>
+                    <td>Carlos Machado</td>
+                    <td>Sara Ramírez</td>
+                  </tr>
+                  <tr>
+                    <td>Alfredo Carneros</td>
+                    <td>Galia Dvorak</td>
+                  </tr>
+                  <tr>
+                    <td>Marc Durán</td>
+                    <td>Anna Badosa</td>
+                  </tr>
+                  <tr>
+                    <td>Víctor Sánchez</td>
+                    <td>—</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>Previamente, los jugadores y entrenadores citados realizarán una concentración en Guangzhou, Centro de Alto Rendimiento de Cantón, en la que participarán spárrings y jugadores de alto nivel de otras selecciones, con objeto de lograr su mejor preparación.</p>
+            </div>
+          </article>
+
+          <!-- NOTICIA 4 -->
+          <article class="clipping-card" id="news-card-4" data-news-id="4">
+            <div class="clipping-header">
+              <span class="tag">Notícia 4 · Crònica</span>
+              <span class="clipping-lang-note">Text original</span>
+            </div>
+            <h2 class="clipping-title">Margaret Thatcher sale del hospital</h2>
+            <div class="clipping-body" lang="es">
+              <p>La ex primera ministra del Reino Unido Margaret Thatcher fue dada de alta el sábado de un hospital del sur de Londres, dijo su portavoz.</p>
+              <p>Cadenas de televisión mostraron a Thatcher, de 82 años, saludando desde su hogar de Belgravia, en el centro de Londres, luego de abandonar el hospital St. Thomas, donde fue sometida a exámenes preventivos.</p>
+              <p>Thatcher fue llevada el viernes a un hospital al sur de Londres después de haberse sentido mal durante una cena en la Cámara de los Lores.</p>
+              <p>«Ella se estaba sintiendo un poco débil y mareada, y cuando salió a tomar aire, sus piernas se le doblaron», dijo la portavoz.</p>
+              <p>«Decidimos que era mejor prevenir que curar. Ella se está sintiendo bien y contenta de haber regresado a casa», agregó.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- QUESTION WORKSPACE -->
+      <section class="section-open" id="quiz-panel" aria-label="Qüestionari de comprensió lectora">
+        <span class="section-label">Qüestionari · Observo i contesto</span>
+        <div class="quiz-toolbar">
+          <div class="toolbar-group" role="group" aria-label="Filtre de preguntes">
+            <button type="button" class="btn btn-compact btn-active" data-q-filter="all" onclick="setQuestionFilter('all')" id="qfilter-all">Totes (14)</button>
+            <button type="button" class="btn btn-compact" data-q-filter="L" onclick="setQuestionFilter('L')" id="qfilter-L">Localització (10)</button>
+            <button type="button" class="btn btn-compact" data-q-filter="I" onclick="setQuestionFilter('I')" id="qfilter-I">Inferència (4)</button>
+            <button type="button" class="btn btn-compact" data-q-filter="pending" onclick="setQuestionFilter('pending')" id="qfilter-pending">Pendents</button>
+          </div>
+          <div class="toolbar-group" id="deferred-actions" hidden>
+            <button type="button" class="btn btn-compact btn-primary" onclick="submitAllDeferred()">Comprova totes</button>
+          </div>
+        </div>
+
+        <div class="quiz-summary-banner" id="quiz-summary-banner" hidden aria-live="polite">
+          <div>
+            <span class="section-label">Resultat final de la fitxa</span>
+            <strong id="summary-headline">Has completat totes les qüestions.</strong>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-compact" onclick="exportResultsCsv()">Descarrega informe CSV</button>
+          </div>
+        </div>
+
+        <div class="questions-list" id="questions-list"></div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Fitxa de lectura núm. 26 · Model interactiu de comprensió lectora en català (10 ítems de localització directa i 4 d'inferència indirecta).</span>
+      <span>Fonts: recull de quatre notícies de premsa escrita (Telde, Londres, Guangzhou 2008 i Margaret Thatcher).</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DEFAULT_QUESTIONS = [
+      {
+        id: `q1`,
+        type: `L`,
+        newsId: `1`,
+        prompt: `Quants helicòpters van participar en les tasques de recerca del jove banyista a Telde?`,
+        options: [
+          `Un helicòpter de la Creu Roja`,
+          `Dos helicòpters, un del 112 i un altre de Salvamento Marítimo`,
+          `Tres helicòpters mobilitzats des de terra`,
+          `Cap helicòpter, només una embarcació de rescat`
+        ],
+        correctIndex: 1,
+        explanation: `La notícia especifica que hi van participar «dos helicòpters, un del 112 i un altre de Salvamento Marítimo».`
+      },
+      {
+        id: `q2`,
+        type: `L`,
+        newsId: `1`,
+        prompt: `Quina edat aproximada tenia el banyista desaparegut i cap a quina hora es va donar l'avís al 112?`,
+        options: [
+          `Uns 20 anys, pels volts de les dues del migdia`,
+          `Uns 25 anys, poc abans de les quatre de la tarda`,
+          `Uns 30 anys, en caure la nit`,
+          `Uns 25 anys, a primera hora del matí`
+        ],
+        correctIndex: 1,
+        explanation: `L'últim paràgraf precisa que el banyista tenia «uns 25 anys» i que va desaparèixer «poc abans de les quatre de la tarde».`
+      },
+      {
+        id: `q3`,
+        type: `L`,
+        newsId: `2`,
+        prompt: `A quina hora van explotar les tres bombes al metro de Londres i amb quina diferència de temps entre si?`,
+        options: [
+          `A les 9.47 h, amb una diferència de 50 minuts`,
+          `A les 8.50 h, amb una diferència de 50 segons entre si`,
+          `A les 8.50 h, totes tres exactament al mateix segon`,
+          `A les 7.07 h, amb deu minuts de marge entre cada vagó`
+        ],
+        correctIndex: 1,
+        explanation: `El text indica que «a las 8.50, explotaron tres bombas con una diferencia de 50 s entre sí en tres vagones del metro de Londres».`
+      },
+      {
+        id: `q4`,
+        type: `L`,
+        newsId: `2`,
+        prompt: `Quantes persones van morir i quantes van resultar ferides en els atemptats del 7 de juliol de 2005?`,
+        options: [
+          `56 persones mortes (inclosos els quatre terroristes sospitosos) i 700 ferides`,
+          `270 persones mortes i 700 ferides`,
+          `52 persones mortes i 500 ferides`,
+          `60 persones mortes i 270 ferides`
+        ],
+        correctIndex: 0,
+        explanation: `Segons el segon paràgraf, «fallecieron cincuenta y seis personas en los ataques, incluidos los cuatro terroristas sospechosos, y 700 heridos».`
+      },
+      {
+        id: `q5`,
+        type: `L`,
+        newsId: `2`,
+        prompt: `On i a quina hora va esclatar la quarta bomba durant els atemptats de Londres?`,
+        options: [
+          `En un quart vagó del metro a les 8.50 h`,
+          `En un autobús a la Plaza Tavistock a les 9.47 h`,
+          `A l'estació de Lockerbie a les 9.47 h`,
+          `En un autobús al barri de Belgravia a les 8.50 h`
+        ],
+        correctIndex: 1,
+        explanation: `La notícia assenyala literalment: «Una cuarta bomba explotó en un autobús a las 9.47 en la Plaza Tavistock».`
+      },
+      {
+        id: `q6`,
+        type: `L`,
+        newsId: `3`,
+        prompt: `Entre quines dates se celebraran els Campionats del Món per Equips de Guangzhou 2008?`,
+        options: [
+          `Del 24 de gener al 2 de febrer de 2008`,
+          `Del 24 de febrer al 2 de març de 2008`,
+          `Del 2 de febrer al 24 de març de 2008`,
+          `Del 7 al 15 de juliol de 2008`
+        ],
+        correctIndex: 1,
+        explanation: `El primer paràgraf indica que tindran lloc «durante los días 24 de Febrero al 2 de Marzo de 2008».`
+      },
+      {
+        id: `q7`,
+        type: `L`,
+        newsId: `3`,
+        prompt: `Qui és el seleccionador nacional que ha proposat els jugadors i jugadores convocats per al campionat?`,
+        options: [
+          `Carlos Machado`,
+          `He Zhiwen`,
+          `Mr. Zhang Dongping`,
+          `Marc Durán`
+        ],
+        correctIndex: 2,
+        explanation: `La convocatòria s'anuncia «a propuesta del Seleccionador Nacional, Mr. Zhang Dongping».`
+      },
+      {
+        id: `q8`,
+        type: `L`,
+        newsId: `3`,
+        prompt: `Quantes esportistes formen l'equip femení espanyol segons la taula de convocatòria?`,
+        options: [
+          `Cinc jugadores`,
+          `Quatre jugadores (Zhu Fang, Sara Ramírez, Galia Dvorak i Anna Badosa)`,
+          `Sis jugadores`,
+          `Tres jugadores`
+        ],
+        correctIndex: 1,
+        explanation: `A la columna «Equipo Femenino» de la taula apareixen quatre jugadores: Zhu Fang, Sara Ramírez, Galia Dvorak i Anna Badosa.`
+      },
+      {
+        id: `q9`,
+        type: `L`,
+        newsId: `4`,
+        prompt: `Per quin motiu va ser portada Margaret Thatcher a l'hospital el divendres?`,
+        options: [
+          `Per una caiguda al carrer quan sortia del seu domicili`,
+          `Perquè es va sentir malament (dèbil, marejada i li van flaquejar les cames) durant un sopar a la Cambra dels Lords`,
+          `Per sotmetre's a una operació quirúrgica programada mesos abans`,
+          `Per fer-se una revisió anual sense haver tingut cap molèstia prèvia`
+        ],
+        correctIndex: 1,
+        explanation: `El text explica que es va trobar malament durant un sopar a la Cámara de los Lores: «se estaba sintiendo un poco débil y mareada, y cuando salió a tomar aire, sus piernas se le doblaron».`
+      },
+      {
+        id: `q10`,
+        type: `L`,
+        newsId: `4`,
+        prompt: `Com es diu l'hospital on va ser atesa Thatcher i en quin barri londinenc té la llar?`,
+        options: [
+          `Hospital Belgravia (al sud de Londres) i casa seva a Tavistock`,
+          `Hospital St. Thomas (al sud de Londres) i casa seva a Belgravia, al centre de Londres`,
+          `Hospital St. Thomas (al centre de Londres) i casa seva a Lockerbie`,
+          `Hospital de la Cambra dels Lords i casa seva al sud de Londres`
+        ],
+        correctIndex: 1,
+        explanation: `Va rebre l'alta de l'hospital St. Thomas, situat al sud de Londres, i va saludar des del seu domicili de Belgravia, al centre de Londres.`
+      },
+      {
+        id: `q11`,
+        type: `I`,
+        newsId: `1`,
+        prompt: `Què es pot deduir sobre la durada de l'operatiu de recerca a la platja d'Ojos de Garza?`,
+        options: [
+          `Que va durar diverses hores seguides fins que la falta de llum nocturna va obligar a aturar-lo`,
+          `Que va acabar en menys de trenta minuts abans de les quatre de la tarda`,
+          `Que es va mantenir actiu durant tota la matinada amb focus marítims`,
+          `Que els equips d'emergència no van sortir fins al matí següent`
+        ],
+        correctIndex: 0,
+        explanation: `Com que l'alerta al 112 va arribar poc abans de les quatre de la tarda i les tasques es van suspendre en caure la nit per manca de visibilitat, se n'infereix que la recerca es va prolongar durant hores.`
+      },
+      {
+        id: `q12`,
+        type: `I`,
+        newsId: `2`,
+        prompt: `Quina intenció es desprèn del moment i els llocs escollits per als atemptats del 7 de juliol a Londres?`,
+        options: [
+          `Evitar danys humans atacant línies fora de servei`,
+          `Maximitzar l'impacte i col·lapsar la ciutat colpejant el transport públic en plena hora punta matinal`,
+          `Interrompre únicament les connexions ferroviàries amb Escòcia`,
+          `Limitar l'afectació a un sol barri residencial`
+        ],
+        correctIndex: 1,
+        explanation: `Detonar artefactes en tres vagons de metro i un autobús entre les 8.50 h i les 9.47 h («en plena hora punta matinal») cercava paralitzar la mobilitat urbana i multiplicar el nombre de víctimes.`
+      },
+      {
+        id: `q13`,
+        type: `I`,
+        newsId: `3`,
+        prompt: `Per què la selecció espanyola s'entrena prèviament al Centre d'Alt Rendiment de Cantó amb «spárrings» estrangers?`,
+        options: [
+          `Per allargar l'estada turística un cop acabat el campionat`,
+          `Per adaptar-se a la seu del torneig i mesurar-se amb jugadors d'alt nivell abans de competir`,
+          `Per substituir tots els esportistes espanyols per jugadors locals`,
+          `Per evitar haver de viatjar fins a Guangzhou abans del mes de març`
+        ],
+        correctIndex: 1,
+        explanation: `Cantó (Guangzhou) és la ciutat on es disputa el Mundial; concentrar-s'hi abans amb spárrings d'elit permet aclimatar-se i assolir la millor preparació esportiva.`
+      },
+      {
+        id: `q14`,
+        type: `I`,
+        newsId: `4`,
+        prompt: `Què suggereix l'expressió de la portaveu «era mejor prevenir que curar» sobre l'estat de salut de Margaret Thatcher?`,
+        options: [
+          `Que patia una malaltia crítica i va quedar ingressada indefinidament`,
+          `Que l'ingrés va ser una mesura de prudència mèdica per fer-li proves, atesa la seva edat (82 anys), però sense gravetat`,
+          `Que es va negar a fer-se cap examen mèdic fins que la van donar d'alta`,
+          `Que el mareig va obligar a tancar la Cambra dels Lords durant tot el cap de setmana`
+        ],
+        correctIndex: 1,
+        explanation: `Amb 82 anys i un episodi sobtat de debilitat, ingressar-la el divendres per fer exàmens preventius i donar-la d'alta l'endemà indica precaució clínica davant d'un ensurt lleu.`
+      }
+    ];
+
+    const ZOOM_STEPS = [0.9, 1.0, 1.15, 1.3, 1.45];
+
+    const appState = {
+      questions: cloneQuestions(DEFAULT_QUESTIONS),
+      answers: {},
+      deferredSubmitted: false,
+      showBadges: true,
+      evalMode: `immediate`,
+      newsFilter: `all`,
+      questionFilter: `all`,
+      docZoomIndex: 1,
+      docExpanded: false,
+      highlightedNewsId: null,
+      teacherOpen: false
+    };
+
+    function cloneQuestions(list) {
+      return list.map(function (q) {
+        return {
+          id: q.id,
+          type: q.type,
+          newsId: q.newsId || `1`,
+          prompt: q.prompt,
+          options: q.options.slice(),
+          correctIndex: q.correctIndex,
+          explanation: q.explanation || ``
+        };
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function formatQuestionsToSyntax(questions) {
+      return questions.map(function (q) {
+        const opts = q.options.map(function (opt, idx) {
+          return idx === q.correctIndex ? `*` + opt : opt;
+        });
+        const parts = [
+          `[` + q.type + `] ` + q.prompt,
+          opts[0] || ``,
+          opts[1] || ``,
+          opts[2] || ``,
+          opts[3] || ``,
+          q.explanation || ``,
+          `N` + (q.newsId || `1`)
+        ];
+        return parts.join(` | `);
+      }).join(`\n`);
+    }
+
+    function parseSyntaxToQuestions(rawText) {
+      const lines = rawText.split(/\r?\n/);
+      const parsed = [];
+      const errors = [];
+
+      lines.forEach(function (rawLine, idx) {
+        const line = rawLine.trim();
+        if (!line) return;
+
+        const tagMatch = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!tagMatch) {
+          errors.push(`Línia ` + (idx + 1) + `: cal començar amb [L] o [I].`);
+          return;
+        }
+
+        const qType = tagMatch[1].toUpperCase();
+        const body = tagMatch[2];
+        const parts = body.split(`|`).map(function (p) { return p.trim(); });
+
+        if (parts.length < 3) {
+          errors.push(`Línia ` + (idx + 1) + `: cal l'enunciat i com a mínim dues opcions separades per "|".`);
+          return;
+        }
+
+        const prompt = parts[0];
+        let newsId = `1`;
+        let explanation = ``;
+        let optionCandidates = parts.slice(1);
+
+        // Check if last part is news reference N1..N4
+        if (optionCandidates.length > 2) {
+          const lastItem = optionCandidates[optionCandidates.length - 1];
+          const newsMatch = lastItem.match(/^N([1-4])$/i);
+          if (newsMatch) {
+            newsId = newsMatch[1];
+            optionCandidates = optionCandidates.slice(0, -1);
+          }
+        }
+
+        // If more than 4 option candidates or last candidate has no * and there are >= 5 items, treat last as explanation
+        if (optionCandidates.length >= 5) {
+          explanation = optionCandidates[optionCandidates.length - 1];
+          optionCandidates = optionCandidates.slice(0, -1);
+        }
+
+        let correctIndex = -1;
+        const cleanOptions = [];
+        optionCandidates.forEach(function (opt, oIdx) {
+          if (!opt) return;
+          if (opt.charAt(0) === `*`) {
+            if (correctIndex === -1) correctIndex = cleanOptions.length;
+            cleanOptions.push(opt.slice(1).trim());
+          } else {
+            cleanOptions.push(opt);
+          }
+        });
+
+        if (!prompt) {
+          errors.push(`Línia ` + (idx + 1) + `: falta l'enunciat.`);
+          return;
+        }
+
+        if (cleanOptions.length < 2) {
+          errors.push(`Línia ` + (idx + 1) + `: calen com a mínim dues opcions.`);
+          return;
+        }
+
+        if (correctIndex === -1) {
+          errors.push(`Línia ` + (idx + 1) + `: marca l'opció correcta amb * al davant.`);
+          return;
+        }
+
+        parsed.push({
+          id: `q` + (parsed.length + 1),
+          type: qType,
+          newsId: newsId,
+          prompt: prompt,
+          options: cleanOptions,
+          correctIndex: correctIndex,
+          explanation: explanation
+        });
+      });
+
+      return { parsed: parsed, errors: errors };
+    }
+
+    function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      const payload = {
+        questions: appState.questions,
+        answers: appState.answers,
+        deferredSubmitted: appState.deferredSubmitted,
+        showBadges: appState.showBadges,
+        evalMode: appState.evalMode,
+        newsFilter: appState.newsFilter,
+        questionFilter: appState.questionFilter,
+        docZoomIndex: appState.docZoomIndex,
+        docExpanded: appState.docExpanded
+      };
+      try {
+        window.notebookAppApi.setAppState(payload);
+      } catch (e) {
+        // Ignore persistence errors in non-host environments
+      }
+    }
+
+    function applyStateFromStorage(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (Array.isArray(saved.questions) && saved.questions.length > 0) {
+        appState.questions = cloneQuestions(saved.questions);
+      }
+      if (saved.answers && typeof saved.answers === `object`) {
+        appState.answers = Object.assign({}, saved.answers);
+      }
+      if (typeof saved.deferredSubmitted === `boolean`) {
+        appState.deferredSubmitted = saved.deferredSubmitted;
+      }
+      if (typeof saved.showBadges === `boolean`) {
+        appState.showBadges = saved.showBadges;
+      }
+      if (saved.evalMode === `immediate` || saved.evalMode === `deferred`) {
+        appState.evalMode = saved.evalMode;
+      }
+      if (typeof saved.newsFilter === `string`) {
+        appState.newsFilter = saved.newsFilter;
+      }
+      if (typeof saved.questionFilter === `string`) {
+        appState.questionFilter = saved.questionFilter;
+      }
+      if (typeof saved.docZoomIndex === `number` && saved.docZoomIndex >= 0 && saved.docZoomIndex < ZOOM_STEPS.length) {
+        appState.docZoomIndex = saved.docZoomIndex;
+      }
+      if (typeof saved.docExpanded === `boolean`) {
+        appState.docExpanded = saved.docExpanded;
+      }
+    }
+
+    function updateDocumentControlsUI() {
+      const scale = ZOOM_STEPS[appState.docZoomIndex] || 1;
+      document.documentElement.style.setProperty(`--doc-scale`, String(scale));
+
+      const zoomReadout = document.getElementById(`zoom-readout`);
+      if (zoomReadout) {
+        zoomReadout.textContent = Math.round(scale * 100) + `%`;
+      }
+
+      const btnZoomOut = document.getElementById(`btn-zoom-out`);
+      if (btnZoomOut) btnZoomOut.disabled = appState.docZoomIndex <= 0;
+
+      const btnZoomIn = document.getElementById(`btn-zoom-in`);
+      if (btnZoomIn) btnZoomIn.disabled = appState.docZoomIndex >= ZOOM_STEPS.length - 1;
+
+      const workspace = document.getElementById(`workspace-grid`);
+      const btnExpand = document.getElementById(`btn-expand-doc`);
+      const expandLabel = document.getElementById(`expand-doc-label`);
+      if (workspace) {
+        workspace.classList.toggle(`is-expanded`, appState.docExpanded);
+      }
+      if (btnExpand) {
+        btnExpand.setAttribute(`aria-pressed`, appState.docExpanded ? `true` : `false`);
+      }
+      if (expandLabel) {
+        expandLabel.textContent = appState.docExpanded ? `Vista dividida` : `Ampliar document`;
+      }
+
+      // News filter buttons & clipping cards
+      const filterBtns = document.querySelectorAll(`[data-news-filter]`);
+      filterBtns.forEach(function (btn) {
+        btn.classList.toggle(`btn-active`, btn.getAttribute(`data-news-filter`) === appState.newsFilter);
+      });
+
+      const cards = document.querySelectorAll(`.clipping-card`);
+      cards.forEach(function (card) {
+        const nid = card.getAttribute(`data-news-id`);
+        const isVisible = appState.newsFilter === `all` || appState.newsFilter === nid;
+        card.hidden = !isVisible;
+        card.classList.toggle(`is-single`, appState.newsFilter !== `all`);
+        card.classList.toggle(`is-highlighted`, appState.highlightedNewsId === nid);
+      });
+    }
+
+    function computeStats() {
+      const total = appState.questions.length;
+      let answered = 0;
+      let correct = 0;
+      let locTotal = 0;
+      let locCorrect = 0;
+      let infTotal = 0;
+      let infCorrect = 0;
+
+      const canGrade = appState.evalMode === `immediate` || appState.deferredSubmitted;
+
+      appState.questions.forEach(function (q) {
+        if (q.type === `L`) locTotal++;
+        else infTotal++;
+
+        const chosen = appState.answers[q.id];
+        const hasChosen = typeof chosen === `number`;
+        if (hasChosen) {
+          answered++;
+          if (canGrade && chosen === q.correctIndex) {
+            correct++;
+            if (q.type === `L`) locCorrect++;
+            else infCorrect++;
+          }
+        }
+      });
+
+      return {
+        total: total,
+        answered: answered,
+        pending: total - answered,
+        correct: correct,
+        canGrade: canGrade,
+        locTotal: locTotal,
+        locCorrect: locCorrect,
+        infTotal: infTotal,
+        infCorrect: infCorrect
+      };
+    }
+
+    function renderStatsAndFilters() {
+      const s = computeStats();
+
+      const elAnswered = document.getElementById(`stat-answered`);
+      if (elAnswered) elAnswered.textContent = s.answered + ` / ` + s.total;
+
+      const elPending = document.getElementById(`stat-pending`);
+      if (elPending) {
+        elPending.textContent = s.pending === 0 ? `Fitxa completada` : s.pending + ` pendents`;
+      }
+
+      const elScore = document.getElementById(`stat-score`);
+      const elScoreDetail = document.getElementById(`stat-score-detail`);
+      if (s.canGrade) {
+        const pct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+        if (elScore) elScore.textContent = pct + `%`;
+        if (elScoreDetail) elScoreDetail.textContent = s.correct + ` de ` + s.total + ` correctes`;
+      } else {
+        if (elScore) elScore.textContent = `Pendent`;
+        if (elScoreDetail) elScoreDetail.textContent = `Prem «Comprova totes»`;
+      }
+
+      const elLoc = document.getElementById(`stat-loc`);
+      if (elLoc) elLoc.textContent = (s.canGrade ? s.locCorrect : 0) + ` / ` + s.locTotal;
+
+      const elInf = document.getElementById(`stat-inf`);
+      if (elInf) elInf.textContent = (s.canGrade ? s.infCorrect : 0) + ` / ` + s.infTotal;
+
+      const btnAll = document.getElementById(`qfilter-all`);
+      if (btnAll) btnAll.textContent = `Totes (` + s.total + `)`;
+
+      const btnL = document.getElementById(`qfilter-L`);
+      if (btnL) btnL.textContent = `Localització (` + s.locTotal + `)`;
+
+      const btnI = document.getElementById(`qfilter-I`);
+      if (btnI) btnI.textContent = `Inferència (` + s.infTotal + `)`;
+
+      const btnPend = document.getElementById(`qfilter-pending`);
+      if (btnPend) btnPend.textContent = `Pendents (` + s.pending + `)`;
+
+      const qFilterBtns = document.querySelectorAll(`[data-q-filter]`);
+      qFilterBtns.forEach(function (btn) {
+        btn.classList.toggle(`btn-active`, btn.getAttribute(`data-q-filter`) === appState.questionFilter);
+      });
+
+      const deferredBox = document.getElementById(`deferred-actions`);
+      if (deferredBox) {
+        deferredBox.hidden = appState.evalMode !== `deferred` || appState.deferredSubmitted;
+      }
+
+      const summaryBanner = document.getElementById(`quiz-summary-banner`);
+      const summaryHeadline = document.getElementById(`summary-headline`);
+      if (summaryBanner && summaryHeadline) {
+        const showSummary = (s.answered === s.total && s.total > 0) && s.canGrade;
+        summaryBanner.hidden = !showSummary;
+        if (showSummary) {
+          summaryHeadline.textContent = `Has encertat ` + s.correct + ` de ` + s.total + ` qüestions (` + s.locCorrect + `/` + s.locTotal + ` de localització i ` + s.infCorrect + `/` + s.infTotal + ` d'inferència).`;
+        }
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-list`);
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const canGrade = appState.evalMode === `immediate` || appState.deferredSubmitted;
+      let visibleCount = 0;
+
+      const htmlParts = appState.questions.map(function (q, qIndex) {
+        const chosen = appState.answers[q.id];
+        const hasChosen = typeof chosen === `number`;
+
+        let visible = true;
+        if (appState.questionFilter === `L`) visible = q.type === `L`;
+        else if (appState.questionFilter === `I`) visible = q.type === `I`;
+        else if (appState.questionFilter === `pending`) visible = !hasChosen;
+
+        if (visible) visibleCount++;
+
+        const badgeHtml = appState.showBadges
+          ? (q.type === `L`
+            ? `<span class="tag tag-claret">[L] Localització directa</span>`
+            : `<span class="tag">[I] Inferència indirecta</span>`)
+          : ``;
+
+        const isEvaluated = canGrade && (appState.evalMode === `deferred` || hasChosen);
+        const isCorrect = hasChosen && chosen === q.correctIndex;
+
+        const optionsHtml = q.options.map(function (optText, optIdx) {
+          let cls = `option-btn`;
+          if (isEvaluated) {
+            if (optIdx === q.correctIndex) {
+              cls += ` is-correct`;
+            } else if (hasChosen && chosen === optIdx) {
+              cls += ` is-wrong`;
+            }
+          } else if (hasChosen && chosen === optIdx) {
+            cls += ` is-selected`;
+          }
+
+          const disabledAttr = (appState.evalMode === `deferred` && appState.deferredSubmitted) ? `disabled` : ``;
+          return `<button type="button" class="` + cls + `" ` + disabledAttr + ` onclick="selectOption('` + escapeHtml(q.id) + `', ` + optIdx + `)">` +
+            `<span class="option-letter">` + (letters[optIdx] || String(optIdx + 1)) + `</span>` +
+            `<span>` + escapeHtml(optText) + `</span>` +
+          `</button>`;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (isEvaluated && (hasChosen || appState.deferredSubmitted)) {
+          const verdictText = isCorrect
+            ? `Resposta correcta`
+            : (hasChosen ? `Resposta incorrecta · Opció correcta: ` + (letters[q.correctIndex] || String(q.correctIndex + 1)) : `Sense resposta · Opció correcta: ` + (letters[q.correctIndex] || String(q.correctIndex + 1)));
+          const expl = q.explanation ? escapeHtml(q.explanation) : ``;
+          feedbackHtml = `<div class="question-feedback ` + (isCorrect ? `is-correct` : `is-wrong`) + `">` +
+            `<span class="feedback-verdict">` + verdictText + `</span>` +
+            (expl ? `<span>` + expl + `</span>` : ``) +
+          `</div>`;
+        }
+
+        const numLabel = String(qIndex + 1).padStart(2, `0`);
+        const newsNum = q.newsId || `1`;
+
+        return `<article class="question-item" ` + (visible ? `` : `hidden`) + `>` +
+          `<div class="question-meta">` +
+            `<div class="question-badges">` +
+              `<span class="question-num">Pregunta ` + numLabel + `</span>` +
+              badgeHtml +
+            `</div>` +
+            `<button type="button" class="btn btn-compact btn-ghost" onclick="locateNews('` + escapeHtml(newsNum) + `')">` +
+              `Notícia ` + escapeHtml(newsNum) +
+            `</button>` +
+          `</div>` +
+          `<h3 class="question-prompt">` + escapeHtml(q.prompt) + `</h3>` +
+          `<div class="options-grid">` + optionsHtml + `</div>` +
+          feedbackHtml +
+        `</article>`;
+      });
+
+      if (visibleCount === 0) {
+        container.innerHTML = `<div class="empty-state">` +
+          `<p><strong>Cap pregunta coincideix amb aquest filtre.</strong></p>` +
+          `<p>Torna a mostrar totes les qüestions per revisar el qüestionari complet.</p>` +
+          `<button type="button" class="btn btn-compact" onclick="setQuestionFilter('all')">Mostra totes les preguntes</button>` +
+        `</div>`;
+      } else {
+        container.innerHTML = htmlParts.join(``);
+      }
+    }
+
+    function syncTeacherInputs() {
+      const chk = document.getElementById(`chk-show-badges`);
+      if (chk) chk.checked = appState.showBadges;
+
+      const sel = document.getElementById(`sel-eval-mode`);
+      if (sel) sel.value = appState.evalMode;
+
+      const ta = document.getElementById(`teacher-syntax-input`);
+      if (ta) {
+        ta.value = formatQuestionsToSyntax(appState.questions);
+        previewSyntaxCount();
+      }
+    }
+
+    function previewSyntaxCount() {
+      const ta = document.getElementById(`teacher-syntax-input`);
+      const status = document.getElementById(`teacher-status`);
+      if (!ta || !status) return;
+
+      const result = parseSyntaxToQuestions(ta.value);
+      const lCount = result.parsed.filter(function (q) { return q.type === `L`; }).length;
+      const iCount = result.parsed.filter(function (q) { return q.type === `I`; }).length;
+
+      status.classList.remove(`is-error`, `is-success`);
+      if (result.errors.length > 0) {
+        status.classList.add(`is-error`);
+        status.textContent = result.errors[0] + ` (` + result.errors.length + ` avís/os)`;
+      } else {
+        status.textContent = `Detectades: ` + lCount + ` [L] · ` + iCount + ` [I] · Total ` + result.parsed.length;
+      }
+    }
+
+    function renderAll() {
+      updateDocumentControlsUI();
+      renderStatsAndFilters();
+      renderQuestions();
+    }
+
+    /* Interactive handlers (hoisted function declarations) */
+    function selectOption(questionId, optionIndex) {
+      if (appState.evalMode === `deferred` && appState.deferredSubmitted) return;
+      appState.answers[questionId] = optionIndex;
+      renderStatsAndFilters();
+      renderQuestions();
+      persistState();
+    }
+
+    function submitAllDeferred() {
+      appState.deferredSubmitted = true;
+      renderStatsAndFilters();
+      renderQuestions();
+      persistState();
+    }
+
+    function setNewsFilter(filterVal) {
+      appState.newsFilter = filterVal;
+      appState.highlightedNewsId = filterVal === `all` ? null : filterVal;
+      updateDocumentControlsUI();
+      persistState();
+    }
+
+    function setQuestionFilter(filterVal) {
+      appState.questionFilter = filterVal;
+      renderStatsAndFilters();
+      renderQuestions();
+      persistState();
+    }
+
+    function stepDocZoom(delta) {
+      const next = Math.max(0, Math.min(ZOOM_STEPS.length - 1, appState.docZoomIndex + delta));
+      if (next === appState.docZoomIndex) return;
+      appState.docZoomIndex = next;
+      updateDocumentControlsUI();
+      persistState();
+    }
+
+    function toggleExpandDoc() {
+      appState.docExpanded = !appState.docExpanded;
+      updateDocumentControlsUI();
+      persistState();
+    }
+
+    function locateNews(newsId) {
+      if (appState.newsFilter !== `all` && appState.newsFilter !== newsId) {
+        appState.newsFilter = `all`;
+      }
+      appState.highlightedNewsId = newsId;
+      updateDocumentControlsUI();
+      const target = document.getElementById(`news-card-` + newsId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function toggleTeacherPanel() {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (!panel || !btn) return;
+      appState.teacherOpen = !appState.teacherOpen;
+      panel.hidden = !appState.teacherOpen;
+      btn.setAttribute(`aria-expanded`, appState.teacherOpen ? `true` : `false`);
+      if (appState.teacherOpen) {
+        syncTeacherInputs();
+      }
+    }
+
+    function updateTeacherDisplayOptions() {
+      const chk = document.getElementById(`chk-show-badges`);
+      const sel = document.getElementById(`sel-eval-mode`);
+      if (chk) appState.showBadges = chk.checked;
+      if (sel) {
+        appState.evalMode = sel.value === `deferred` ? `deferred` : `immediate`;
+        if (appState.evalMode === `immediate`) {
+          appState.deferredSubmitted = false;
+        }
+      }
+      renderAll();
+      persistState();
+    }
+
+    function applyTeacherSyntax() {
+      const ta = document.getElementById(`teacher-syntax-input`);
+      const status = document.getElementById(`teacher-status`);
+      if (!ta || !status) return;
+
+      const result = parseSyntaxToQuestions(ta.value);
+      if (result.errors.length > 0 || result.parsed.length === 0) {
+        status.classList.remove(`is-success`);
+        status.classList.add(`is-error`);
+        status.textContent = result.errors.length > 0
+          ? result.errors[0]
+          : `Cal introduir almenys una pregunta vàlida amb sintaxi [L] o [I].`;
+        return;
+      }
+
+      appState.questions = result.parsed;
+      appState.answers = {};
+      appState.deferredSubmitted = false;
+      appState.questionFilter = `all`;
+      renderAll();
+      persistState();
+
+      const lCount = result.parsed.filter(function (q) { return q.type === `L`; }).length;
+      const iCount = result.parsed.filter(function (q) { return q.type === `I`; }).length;
+      status.classList.remove(`is-error`);
+      status.classList.add(`is-success`);
+      status.textContent = `Canvis aplicats correctament: ` + lCount + ` [L] i ` + iCount + ` [I].`;
+    }
+
+    function handleRestoreDefaults(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-armed`);
+        btn.textContent = `Confirma restauració`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-armed`);
+            btn.textContent = `Restaura originals`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-armed`);
+      btn.textContent = `Restaura originals`;
+
+      appState.questions = cloneQuestions(DEFAULT_QUESTIONS);
+      appState.answers = {};
+      appState.deferredSubmitted = false;
+      syncTeacherInputs();
+      renderAll();
+      persistState();
+
+      const status = document.getElementById(`teacher-status`);
+      if (status) {
+        status.classList.remove(`is-error`);
+        status.classList.add(`is-success`);
+        status.textContent = `S'han restaurat les 14 preguntes originals (10 [L] · 4 [I]).`;
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      const labelSpan = btn.querySelector(`span`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-armed`);
+        if (labelSpan) labelSpan.textContent = `Confirma reinici`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-armed`);
+            if (labelSpan) labelSpan.textContent = `Reinicia`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-armed`);
+      if (labelSpan) labelSpan.textContent = `Reinicia`;
+
+      appState.answers = {};
+      appState.deferredSubmitted = false;
+      appState.highlightedNewsId = null;
+      renderAll();
+      persistState();
+    }
+
+    function exportResultsCsv() {
+      const letters = [`A`, `B`, `C`, `D`];
+      const rows = [
+        [`Núm.`, `Tipus`, `Notícia`, `Enunciat`, `Resposta alumnat`, `Resposta correcta`, `Resultat`]
+      ];
+
+      appState.questions.forEach(function (q, idx) {
+        const chosen = appState.answers[q.id];
+        const hasChosen = typeof chosen === `number`;
+        const chosenText = hasChosen ? (letters[chosen] + ` · ` + q.options[chosen]) : `Sense resposta`;
+        const correctText = letters[q.correctIndex] + ` · ` + q.options[q.correctIndex];
+        const outcome = !hasChosen ? `Pendent` : (chosen === q.correctIndex ? `Correcta` : `Incorrecta`);
+        rows.push([
+          String(idx + 1),
+          q.type === `L` ? `[L] Localització` : `[I] Inferència`,
+          `Notícia ` + (q.newsId || `1`),
+          q.prompt,
+          chosenText,
+          correctText,
+          outcome
+        ]);
+      });
+
+      const csvContent = rows.map(function (row) {
+        return row.map(function (cell) {
+          return `"` + String(cell).replace(/"/g, `""`) + `"`;
+        }).join(`,`);
+      }).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: `\uFEFF` + csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `fitxa_26_comprensio_lectora.csv`
+        });
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          applyStateFromStorage(saved);
+        }
+      } catch (e) {
+        // Proceed with defaults if no saved state
+      }
+
+      syncTeacherInputs();
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

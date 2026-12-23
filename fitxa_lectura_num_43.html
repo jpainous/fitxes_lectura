@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Fitxa de lectura núm. 43 — Butlletí de comanda (Librería Rubinos)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Style: Briefing */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Semantic & domain tokens */
+      --positive: #2b6e52;
+      --positive-bg: #ebf5f0;
+      --warning: #9a5706;
+      --warning-bg: #fdf4e3;
+      --error-bg: #fef0ee;
+      --tag-amber-bg: #f5e6c4;
+      --tag-slate-bg: #e5eef1;
+      --doc-highlight-bg: #fff3c4;
+      --doc-highlight-ring: #d99000;
+      --btn-secondary-border: #c8c4b8;
+      --paper-shadow: 0 2px 10px rgba(23, 24, 26, 0.06);
+      --focus: #1f4e5f;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier Header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 68ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--btn-secondary-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--secondary);
+      border-color: var(--outline-variant);
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .btn-compact {
+      min-height: 38px;
+      padding: 0 var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.625rem;
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Hidden Teacher Panel */
+    .teacher-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-left: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .teacher-panel[hidden] { display: none; }
+    .teacher-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .teacher-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+    }
+    .teacher-desc {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .teacher-settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .setting-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .setting-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 36px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .select-control {
+      min-height: 40px;
+      padding: 0 2rem 0 var(--space-sm);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .syntax-help {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .syntax-help code {
+      font-family: var(--font-label);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: 0.1rem 0.3rem;
+      border-radius: var(--badge-radius);
+    }
+    .teacher-textarea-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-bottom: var(--space-xs);
+    }
+    .teacher-textarea {
+      width: 100%;
+      min-height: 230px;
+      padding: var(--space-md);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .teacher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .teacher-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .teacher-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .teacher-feedback {
+      margin-top: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--positive);
+      min-height: 1.25em;
+    }
+    .teacher-feedback.is-error { color: var(--error); }
+
+    /* Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .workspace-grid.doc-expanded {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Expandable Document Panel */
+    .doc-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      position: sticky;
+      top: var(--space-md);
+      container-type: inline-size;
+    }
+    .workspace-grid.doc-expanded .doc-panel {
+      position: static;
+      border-color: var(--outline);
+      box-shadow: var(--paper-shadow);
+    }
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .doc-toolbar-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .doc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .zoom-pill {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      min-width: 44px;
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+    .doc-viewport {
+      padding: var(--space-md);
+      background: var(--surface-container-high);
+      overflow-x: auto;
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+    .workspace-grid.doc-expanded .doc-viewport {
+      max-height: none;
+      padding: var(--space-xl);
+    }
+
+    /* Authentic Order Bulletin */
+    .bulletin-canvas {
+      transform-origin: top left;
+      transition: transform var(--dur-short) var(--ease-out);
+      width: 100%;
+    }
+    .bulletin-paper {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      padding: var(--space-lg);
+      box-shadow: var(--paper-shadow);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      transition: font-size var(--dur-short) var(--ease-out);
+    }
+    .workspace-grid.doc-expanded .bulletin-paper {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: var(--space-xl);
+      font-size: 1rem;
+    }
+
+    /* Zoom levels via clean font scaling inside bulletin */
+    .bulletin-paper.zoom-125 {
+      font-size: 1.05rem;
+    }
+    .bulletin-paper.zoom-150 {
+      font-size: 1.2rem;
+    }
+
+    .doc-zone {
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+      margin: calc(var(--space-xs) * -1);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .doc-zone.is-highlighted {
+      background-color: var(--doc-highlight-bg);
+      box-shadow: inset 0 0 0 2px var(--doc-highlight-ring);
+    }
+
+    .bulletin-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: 2px solid var(--outline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .bulletin-order-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.2em;
+      margin: 0;
+    }
+    .bulletin-date {
+      font-family: var(--font-label);
+      font-size: 0.88em;
+    }
+    .bulletin-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .bulletin-field-label {
+      font-family: var(--font-label);
+      font-size: 0.78em;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .bulletin-field-val {
+      font-weight: 700;
+      display: block;
+      margin-top: 2px;
+    }
+    .bulletin-address {
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    .bulletin-status-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+    .blank-line {
+      display: inline-block;
+      min-width: 72px;
+      border-bottom: 1px dashed var(--on-surface-variant);
+      height: 1em;
+      vertical-align: bottom;
+    }
+
+    .bulletin-table-wrap {
+      overflow-x: auto;
+      margin-bottom: var(--space-md);
+    }
+    .bulletin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9em;
+      font-variant-numeric: tabular-nums;
+    }
+    .bulletin-table th {
+      font-family: var(--font-label);
+      font-size: 0.82em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 0.45rem 0.4rem;
+      border-top: 1.5px solid var(--outline);
+      border-bottom: 1.5px solid var(--outline);
+      background: var(--surface-container);
+    }
+    .bulletin-table td {
+      padding: 0.45rem 0.4rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .bulletin-table .num {
+      text-align: right;
+      white-space: nowrap;
+      font-family: var(--font-label);
+    }
+    .bulletin-table tr.total-row td {
+      border-top: 1.5px solid var(--outline);
+      border-bottom: 1.5px solid var(--outline);
+      font-weight: 700;
+      background: var(--surface-container);
+    }
+
+    .bulletin-cut-line {
+      border-top: 1.5px dashed var(--on-surface-variant);
+      margin: var(--space-md) 0 var(--space-sm) 0;
+      padding-top: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.72em;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .bulletin-send-box {
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-sm);
+      font-size: 0.88em;
+    }
+    .bulletin-fineprint {
+      font-size: 0.82em;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .bulletin-fineprint p { margin: 0; }
+    .highlight-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--doc-highlight-bg);
+      border-top: 1px solid var(--doc-highlight-ring);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+    .highlight-banner.is-visible { display: flex; }
+
+    /* Questions Column */
+    .questions-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--section-rule);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-btn {
+      min-height: 40px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover { background: var(--surface-container); }
+    .filter-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .question-card.state-correct {
+      border-left: 4px solid var(--positive);
+    }
+    .question-card.state-wrong {
+      border-left: 4px solid var(--error);
+    }
+    .question-card.state-answered {
+      border-left: 4px solid var(--secondary);
+    }
+
+    .question-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .question-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .type-tag {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .type-tag.tag-l {
+      background: var(--tag-slate-bg);
+      color: var(--secondary);
+    }
+    .type-tag.tag-i {
+      background: var(--tag-amber-bg);
+      color: var(--tertiary);
+    }
+
+    .question-prompt {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      min-width: 1.5rem;
+      padding-top: 0.08rem;
+    }
+    .option-btn.is-selected {
+      background: var(--tag-slate-bg);
+      border-color: var(--secondary);
+      font-weight: 600;
+    }
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .option-btn.is-correct .option-letter { color: var(--positive); }
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .option-btn.is-wrong .option-letter { color: var(--error); }
+
+    /* Open answer input */
+    .open-answer-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .open-answer-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .open-answer-input {
+      width: 100%;
+      min-height: 76px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      resize: vertical;
+    }
+    .open-answer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      border-left: 3px solid var(--secondary);
+      background: var(--surface-container);
+    }
+    .feedback-box.is-correct {
+      background: var(--positive-bg);
+      border-left-color: var(--positive);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-bg);
+      border-left-color: var(--error);
+    }
+    .feedback-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .feedback-box.is-correct .feedback-title { color: var(--positive); }
+    .feedback-box.is-wrong .feedback-title { color: var(--error); }
+
+    .question-footer {
+      margin-top: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--space-xs);
+    }
+
+    /* Completion Banner */
+    .summary-banner {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-left: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: none;
+    }
+    .summary-banner.is-visible { display: block; }
+    .summary-banner h3 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .summary-banner p { margin: 0 0 var(--space-md) 0; color: var(--on-surface-variant); }
+
+    .footer-note {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .doc-panel {
+        position: static;
+      }
+      .doc-viewport {
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .bulletin-paper {
+        padding: var(--space-md);
+      }
+      .question-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Fitxa de lectura núm. 43</span>
+          <span class="dossier-meta">Comprensió lectora · Text discontinu · Butlletí de comanda</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-compact" id="btn-toggle-teacher" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Configuració docent
+        </button>
+      </div>
+      <h1 class="title">Butlletí de comanda de llibres — Librería Rubinos</h1>
+      <p class="standfirst">Llegeix amb atenció la comanda núm. 21 a nom de Joaquín Ramos García i respon les 14 qüestions de localització directa i inferència indirecta.</p>
+    </header>
+
+    <!-- Hidden Teacher Configuration Panel -->
+    <section id="teacher-panel" class="teacher-panel" hidden aria-label="Configuració docent">
+      <div class="teacher-header">
+        <div>
+          <h2 class="teacher-title">Panell de configuració docent</h2>
+          <p class="teacher-desc">Personalitza el comportament de la fitxa i edita el banc de preguntes mitjançant la sintaxi <strong>[L]</strong> (localització directa) i <strong>[I]</strong> (inferència indirecta).</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-compact" onclick="toggleTeacherPanel()">Amaga el panell</button>
+      </div>
+
+      <div class="teacher-settings-grid">
+        <div class="setting-box">
+          <span class="setting-label">Etiquetes i pistes</span>
+          <label class="checkbox-row" for="cfg-show-badges">
+            <input type="checkbox" id="cfg-show-badges" onchange="onTeacherSettingChange()">
+            Mostra les etiquetes [L] i [I] a l’alumnat
+          </label>
+          <label class="checkbox-row" for="cfg-show-locator">
+            <input type="checkbox" id="cfg-show-locator" onchange="onTeacherSettingChange()">
+            Mostra el botó «Localitza al butlletí»
+          </label>
+        </div>
+
+        <div class="setting-box">
+          <label class="setting-label" for="cfg-answer-mode">Format de resposta</label>
+          <select id="cfg-answer-mode" class="select-control" onchange="onTeacherSettingChange()">
+            <option value="choice">Opció múltiple (test)</option>
+            <option value="open">Resposta escrita (oberta)</option>
+          </select>
+          <label class="checkbox-row" for="cfg-instant-check">
+            <input type="checkbox" id="cfg-instant-check" onchange="onTeacherSettingChange()">
+            Correcció immediata en marcar opció
+          </label>
+        </div>
+      </div>
+
+      <div class="syntax-help">
+        <strong>Guia de sintaxi [L] / [I]:</strong> escriu una pregunta per línia començant per <code>[L]</code> (localització directa) o <code>[I]</code> (inferència indirecta).
+        Per a preguntes d’opció múltiple, separa amb <code>|</code> i marca la resposta correcta amb un asterisc <code>*</code> (o posa-la en segona posició):
+        <code>[L] Pregunta? | Resposta correcta* | Opció 2 | Opció 3 | Opció 4</code>.
+        Si no inclous barres <code>|</code>, es mostrarà com a pregunta de resposta escrita oberta.
+      </div>
+
+      <label class="teacher-textarea-label" for="teacher-script">Editor de preguntes (sintaxi [L] / [I])</label>
+      <textarea id="teacher-script" class="teacher-textarea" oninput="updateSyntaxCounter()"></textarea>
+
+      <div class="teacher-actions">
+        <div class="teacher-btn-group">
+          <button type="button" class="btn btn-primary btn-compact" onclick="applyTeacherScript()">Aplica els canvis</button>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="insertTemplateLine('L')">+ Afegeix [L]</button>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="insertTemplateLine('I')">+ Afegeix [I]</button>
+          <button type="button" class="btn btn-secondary btn-compact" id="btn-restore-default" onclick="restoreDefaultScript(this)">Restaura les 14 originals</button>
+        </div>
+        <span id="syntax-counter" class="teacher-status">Detectades: 10 [L] · 4 [I] (Total: 14)</span>
+      </div>
+      <div id="teacher-feedback" class="teacher-feedback" aria-live="polite"></div>
+    </section>
+
+    <!-- Summary KPI Strip -->
+    <section class="kpi-grid" aria-label="Resum del progrés">
+      <div class="figure-card">
+        <span class="figure-label">Progrés completat</span>
+        <span class="figure-value" id="kpi-progress">0 / 14</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">Localització directa [L]</span>
+        <span class="figure-value" id="kpi-l-score">0 / 10</span>
+        <span class="figure-sub" id="kpi-l-sub">0 pendents de comprovar</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">Inferència indirecta [I]</span>
+        <span class="figure-value" id="kpi-i-score">0 / 4</span>
+        <span class="figure-sub" id="kpi-i-sub">0 pendents de comprovar</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">Qualificació global</span>
+        <span class="figure-value" id="kpi-grade">—</span>
+        <span class="figure-sub" id="kpi-grade-sub">Comprova les respostes per veure la nota</span>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <main id="workspace-grid" class="workspace-grid">
+      <!-- Document Panel -->
+      <section class="doc-panel" id="doc-panel" aria-label="Document de lectura: Butlletí de comanda">
+        <div class="doc-toolbar">
+          <div class="doc-toolbar-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <span>Butlletí de comanda núm. 21</span>
+          </div>
+          <div class="doc-controls">
+            <button type="button" class="btn btn-ghost" onclick="changeZoom(-1)" aria-label="Redueix la mida del document" title="Redueix la lletra">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+            <span class="zoom-pill" id="zoom-label">100%</span>
+            <button type="button" class="btn btn-ghost" onclick="changeZoom(1)" aria-label="Augmenta la mida del document" title="Augmenta la lletra">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-expand-doc" onclick="toggleExpandDoc()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              <span id="expand-btn-text">Amplia el document</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="highlight-banner" id="highlight-banner">
+          <span id="highlight-banner-text">Zona destacada al document</span>
+          <button type="button" class="btn btn-ghost" onclick="clearHighlight()">Neteja ressaltat</button>
+        </div>
+
+        <div class="doc-viewport">
+          <div class="bulletin-canvas">
+            <article class="bulletin-paper" id="bulletin-paper" aria-label="Butlletí de comanda de Librería Rubinos">
+              <div class="doc-zone" data-zone="zone-header">
+                <div class="bulletin-top">
+                  <h2 class="bulletin-order-num">Comanda núm. 21</h2>
+                  <span class="bulletin-date">Data de la comanda: <strong>19/03/2008</strong></span>
+                </div>
+              </div>
+
+              <div class="doc-zone" data-zone="zone-buyer">
+                <div class="bulletin-meta-grid">
+                  <div>
+                    <span class="bulletin-field-label">Comprador</span>
+                    <span class="bulletin-field-val">JOAQUÍN RAMOS GARCÍA</span>
+                  </div>
+                  <div>
+                    <span class="bulletin-field-label">Adreça de lliurament</span>
+                    <div class="bulletin-address">
+                      C/ Rojas Marcos, 12<br>
+                      41530 Morón de la Frontera<br>
+                      <strong>SEVILLA</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="doc-zone" data-zone="zone-status">
+                <div class="bulletin-status-row">
+                  <div>
+                    <span class="bulletin-field-label">Mitjà de pagament</span>
+                    <span class="bulletin-field-val">Contrareemborsament</span>
+                  </div>
+                  <div>
+                    <span class="bulletin-field-label">Estat de la comanda</span>
+                    <span class="bulletin-field-val">en espera d’existències</span>
+                  </div>
+                  <div>
+                    <span class="bulletin-field-label">Data d’enviament</span>
+                    <span class="blank-line" aria-label="En blanc"></span>
+                  </div>
+                  <div>
+                    <span class="bulletin-field-label">Ref.</span>
+                    <span class="blank-line" aria-label="En blanc"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="doc-zone" data-zone="zone-table">
+                <div class="bulletin-table-wrap">
+                  <table class="bulletin-table">
+                    <thead>
+                      <tr>
+                        <th>Producte</th>
+                        <th class="num">REF.</th>
+                        <th class="num">Preu</th>
+                        <th class="num">IVA</th>
+                        <th class="num">Unit.</th>
+                        <th class="num">Imp. IVA</th>
+                        <th class="num">Total</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>MOMO (Michel Ende)</td>
+                        <td class="num">263</td>
+                        <td class="num">4,50 €</td>
+                        <td class="num">4%</td>
+                        <td class="num">1</td>
+                        <td class="num">0,18 €</td>
+                        <td class="num">4,68 €</td>
+                      </tr>
+                      <tr>
+                        <td>CUENTOS POR TELÉFONO (G. Rodari)</td>
+                        <td class="num">437</td>
+                        <td class="num">8,20 €</td>
+                        <td class="num">4%</td>
+                        <td class="num">1</td>
+                        <td class="num">0,33 €</td>
+                        <td class="num">8,53 €</td>
+                      </tr>
+                      <tr>
+                        <td>MAFALDA - Tomo 7 (Quino)</td>
+                        <td class="num">68</td>
+                        <td class="num">3,90 €</td>
+                        <td class="num">4%</td>
+                        <td class="num">1</td>
+                        <td class="num">0,16 €</td>
+                        <td class="num">4,06 €</td>
+                      </tr>
+                      <tr class="total-row">
+                        <td>Total compra:</td>
+                        <td class="num"></td>
+                        <td class="num">16,6 €</td>
+                        <td class="num"></td>
+                        <td class="num"></td>
+                        <td class="num">0,67 €</td>
+                        <td class="num">17,27 €</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="bulletin-cut-line">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                <span>Retalleu per aquesta línia</span>
+              </div>
+
+              <div class="doc-zone" data-zone="zone-destination">
+                <div class="bulletin-send-box">
+                  Empleneu, retalleu i envieu aquest butlletí dins d’un sobre a <strong>LIBRERÍA RUBINOS. Alcalá, 98 - 28009 - Madrid</strong>
+                </div>
+              </div>
+
+              <div class="doc-zone" data-zone="zone-shipping">
+                <div class="bulletin-fineprint">
+                  <p><strong>DESPESES D’ENVIAMENT:</strong> Les despeses per a l’estranger pugen a 3 €. En comandes superiors a 30 €, el 10% de l’import de la comanda.</p>
+                  <p><strong>FORMA D’ENVIAMENT. ESPANYA I ESTRANGER:</strong> Per correu certificat via terrestre o marítima, i els paquets viatgen per compte i risc del comprador.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Questions Panel -->
+      <section class="questions-panel" aria-label="Qüestionari de comprensió lectora">
+        <div class="controls-bar">
+          <div class="filter-group" role="group" aria-label="Filtra les preguntes per tipus">
+            <button type="button" class="filter-btn is-active" id="filter-all" onclick="setFilter('all')">Totes (<span id="count-all">14</span>)</button>
+            <button type="button" class="filter-btn" id="filter-L" onclick="setFilter('L')">Localització [L] (<span id="count-l">10</span>)</button>
+            <button type="button" class="filter-btn" id="filter-I" onclick="setFilter('I')">Inferència [I] (<span id="count-i">4</span>)</button>
+          </div>
+
+          <div class="action-group">
+            <button type="button" class="btn btn-primary btn-compact" onclick="checkAllQuestions()">Comprova-ho tot</button>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="exportResultsCsv()">Exporta CSV</button>
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-reset-quiz" onclick="resetQuiz(this)">Reinicia</button>
+          </div>
+        </div>
+
+        <div class="summary-banner" id="summary-banner" aria-live="polite">
+          <h3 id="summary-title">Resultat de la fitxa</h3>
+          <p id="summary-desc"></p>
+        </div>
+
+        <div class="question-list" id="question-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      <span>Fitxa de lectura interactiva núm. 43 · Text adaptat al català a partir del butlletí de comanda núm. 21 de la Librería Rubinos.</span>
+      <span>El progrés i la configuració docent es desen automàticament en aquesta sessió.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DEFAULT_QUESTIONS_DATA = [
+      {
+        id: 'q1',
+        type: 'L',
+        zone: 'zone-destination',
+        zoneLabel: `Adreça d’enviament del butlletí`,
+        prompt: `A quina adreça postal s’ha d’enviar aquest butlletí de comanda dins d’un sobre?`,
+        options: [
+          `C/ Rojas Marcos, 12, 41530 Morón de la Frontera (Sevilla)`,
+          `Alcalá, 98, 28009 Madrid (Librería Rubinos)`,
+          `Alcalá, 12, 28009 Barcelona (Librería Rubinos)`,
+          `C/ Rubinos, 98, 41530 Madrid`
+        ],
+        correctIndex: 1,
+        explanation: `A la instrucció inferior del butlletí s’hi indica literalment: «Empleneu, retalleu i envieu aquest butlletí dins d’un sobre a LIBRERÍA RUBINOS. Alcalá, 98 - 28009 - Madrid».`,
+        sampleAnswer: `LIBRERÍA RUBINOS, carrer Alcalá, 98, 28009 Madrid.`
+      },
+      {
+        id: 'q2',
+        type: 'L',
+        zone: 'zone-buyer',
+        zoneLabel: `Dades del comprador`,
+        prompt: `Com es diu el senyor que ha fet aquesta comanda de llibres?`,
+        options: [
+          `Joaquín Ramos García`,
+          `Miguel Ángel Rubinos`,
+          `Michel Ende García`,
+          `Rojas Marcos Ramos`
+        ],
+        correctIndex: 0,
+        explanation: `A l’apartat «Comprador» de la part superior esquerra hi consta el nom complet: JOAQUÍN RAMOS GARCÍA.`,
+        sampleAnswer: `Joaquín Ramos García.`
+      },
+      {
+        id: 'q3',
+        type: 'L',
+        zone: 'zone-table',
+        zoneLabel: `Taula de productes`,
+        prompt: `Quants llibres vol comprar en total?`,
+        options: [
+          `1 llibre`,
+          `4 llibres`,
+          `3 llibres`,
+          `7 llibres`
+        ],
+        correctIndex: 2,
+        explanation: `A la taula hi apareixen 3 títols diferents i a la columna «Unit.» s’indica 1 unitat de cada títol (1 + 1 + 1 = 3 llibres).`,
+        sampleAnswer: `3 llibres (1 unitat de cadascun dels 3 títols).`
+      },
+      {
+        id: 'q4',
+        type: 'L',
+        zone: 'zone-table',
+        zoneLabel: `Taula de productes`,
+        prompt: `Dels llibres que ha demanat, quin és el més car?`,
+        options: [
+          `MOMO (Michel Ende)`,
+          `MAFALDA - Tomo 7 (Quino)`,
+          `Tots tres tenen el mateix preu`,
+          `CUENTOS POR TELÉFONO (G. Rodari)`
+        ],
+        correctIndex: 3,
+        explanation: `Segons la taula, CUENTOS POR TELÉFONO costa 8,20 € sense IVA (8,53 € amb IVA), més que MOMO (4,50 € / 4,68 €) i que MAFALDA - Tomo 7 (3,90 € / 4,06 €).`,
+        sampleAnswer: `CUENTOS POR TELÉFONO (G. Rodari).`
+      },
+      {
+        id: 'q5',
+        type: 'L',
+        zone: 'zone-table',
+        zoneLabel: `Taula de productes`,
+        prompt: `Quin llibre de Michel Ende ha demanat en Joaquín?`,
+        options: [
+          `CUENTOS POR TELÉFONO`,
+          `MOMO`,
+          `MAFALDA - Tomo 7`,
+          `La història interminable`
+        ],
+        correctIndex: 1,
+        explanation: `A la primera fila de la taula de productes hi figura «MOMO (Michel Ende)», amb referència 263.`,
+        sampleAnswer: `MOMO.`
+      },
+      {
+        id: 'q6',
+        type: 'L',
+        zone: 'zone-table',
+        zoneLabel: `Total de la compra`,
+        prompt: `Quant li costaran els tres llibres en total (amb l’IVA inclòs)?`,
+        options: [
+          `16,60 €`,
+          `0,67 €`,
+          `17,27 €`,
+          `20,27 €`
+        ],
+        correctIndex: 2,
+        explanation: `A la fila «Total compra» s’hi suma la base de 16,6 € i l’IVA de 0,67 €, la qual cosa dona un import total de 17,27 €.`,
+        sampleAnswer: `17,27 €.`
+      },
+      {
+        id: 'q7',
+        type: 'L',
+        zone: 'zone-status',
+        zoneLabel: `Condicions de la comanda`,
+        prompt: `Quin és el mitjà de pagament indicat al butlletí?`,
+        options: [
+          `Transferència bancària`,
+          `Targeta de crèdit`,
+          `Giro postal anticipat`,
+          `Contrareemborsament`
+        ],
+        correctIndex: 3,
+        explanation: `Sota l’adreça del comprador hi figura clarament: «Mitjà de pagament: Contrareemborsament».`,
+        sampleAnswer: `Contrareemborsament.`
+      },
+      {
+        id: 'q8',
+        type: 'L',
+        zone: 'zone-header',
+        zoneLabel: `Capçalera del butlletí`,
+        prompt: `En quina data es va fer la comanda núm. 21?`,
+        options: [
+          `19/03/2008`,
+          `21/03/2008`,
+          `19/04/2008`,
+          `28/09/2008`
+        ],
+        correctIndex: 0,
+        explanation: `A la part superior dreta del document s’hi llegeix: «Data de la comanda: 19/03/2008».`,
+        sampleAnswer: `El 19/03/2008 (19 de març de 2008).`
+      },
+      {
+        id: 'q9',
+        type: 'L',
+        zone: 'zone-buyer',
+        zoneLabel: `Adreça de lliurament`,
+        prompt: `A quina població i província s’ha de lliurar el paquet?`,
+        options: [
+          `Alcalá (Madrid)`,
+          `Morón de la Frontera (Sevilla)`,
+          `Morón de la Frontera (Madrid)`,
+          `Sevilla capital (Sevilla)`
+        ],
+        correctIndex: 1,
+        explanation: `A l’adreça de lliurament hi consta «C/ Rojas Marcos, 12 · 41530 Morón de la Frontera · SEVILLA».`,
+        sampleAnswer: `A Morón de la Frontera (Sevilla).`
+      },
+      {
+        id: 'q10',
+        type: 'L',
+        zone: 'zone-table',
+        zoneLabel: `Columna d’IVA`,
+        prompt: `Quin percentatge d’IVA s’aplica a cadascun dels tres llibres?`,
+        options: [
+          `10%`,
+          `16%`,
+          `4%`,
+          `21%`
+        ],
+        correctIndex: 2,
+        explanation: `A la columna «IVA» de la taula, totes tres files mostren un percentatge del 4%.`,
+        sampleAnswer: `Un 4%.`
+      },
+      {
+        id: 'q11',
+        type: 'I',
+        zone: 'zone-status',
+        zoneLabel: `Estat i enviament`,
+        prompt: `Per què creus que els apartats «Data d’enviament» i «Ref.» encara apareixen en blanc al document?`,
+        options: [
+          `Perquè el comprador va oblidar escriure-hi les dades abans d’enviar el sobre`,
+          `Perquè la comanda està «en espera d’existències» i encara no s’ha enviat`,
+          `Perquè les comandes contrareemborsament no porten mai data d’enviament`,
+          `Perquè la llibreria només envia paquets superiors a 30 €`
+        ],
+        correctIndex: 1,
+        explanation: `L’estat indica «en espera d’existències», la qual cosa permet deduir que la llibreria encara no ha pogut trametre el paquet i, per això, no hi consten ni data ni referència d’enviament.`,
+        sampleAnswer: `Perquè la comanda està en espera d’existències i encara no s’ha enviat.`
+      },
+      {
+        id: 'q12',
+        type: 'I',
+        zone: 'zone-shipping',
+        zoneLabel: `Despeses d’enviament`,
+        prompt: `Segons les condicions de despeses d’enviament del peu del butlletí, quant haurà de pagar en Joaquín per aquest concepte?`,
+        options: [
+          `3 €, perquè viatja des de Madrid fins a Andalusia`,
+          `1,73 €, que corresponen al 10% de 17,27 €`,
+          `0 € (no se li aplica cap dels dos recàrrecs indicats)`,
+          `30 €, que és l’import fix de les trameses per correu certificat`
+        ],
+        correctIndex: 2,
+        explanation: `Els 3 € són només per a l’estranger (Sevilla és dins d’Espanya) i el 10% s’aplica en comandes superiors a 30 € (aquesta puja a 17,27 €). Per tant, no se li aplica cap dels dos recàrrecs.`,
+        sampleAnswer: `0 €: ni és a l’estranger (3 €) ni supera els 30 € (10%).`
+      },
+      {
+        id: 'q13',
+        type: 'I',
+        zone: 'zone-status',
+        zoneLabel: `Mitjà de pagament`,
+        prompt: `Tenint en compte que el pagament és «Contrareemborsament», quan i com pagarà en Joaquín els 17,27 €?`,
+        options: [
+          `En el moment que rebi el paquet per correu certificat, abonant l’import al lliurament`,
+          `Ficant els diners en efectiu dins del sobre juntament amb el butlletí retallat`,
+          `Abans que la llibreria disposi d’existències dels llibres`,
+          `Només en cas que el paquet es perdi pel camí`
+        ],
+        correctIndex: 0,
+        explanation: `El pagament contrareemborsament implica abonar l’import al servei de correus en l’instant en què es lliura el paquet a l’adreça del comprador.`,
+        sampleAnswer: `Quan li lliurin el paquet a casa per correu certificat.`
+      },
+      {
+        id: 'q14',
+        type: 'I',
+        zone: 'zone-shipping',
+        zoneLabel: `Forma d’enviament`,
+        prompt: `Si el paquet es perdés o patís desperfectes durant el transport de Madrid a Sevilla, qui n’assumiria la responsabilitat segons el text?`,
+        options: [
+          `La Librería Rubinos, perquè és qui envia el paquet`,
+          `Les editorials dels tres llibres`,
+          `El mateix comprador (Joaquín Ramos García)`,
+          `Ningú, perquè el correu certificat ho impedeix legalment`
+        ],
+        correctIndex: 2,
+        explanation: `A l’apartat «FORMA D’ENVIAMENT» s’especifica que els paquets viatgen «per compte i risc del comprador».`,
+        sampleAnswer: `El comprador (Joaquín Ramos García), perquè viatgen pel seu compte i risc.`
+      }
+    ];
+
+    function buildDefaultScript() {
+      return DEFAULT_QUESTIONS_DATA.map(function (q) {
+        var opts = q.options.map(function (opt, idx) {
+          return idx === q.correctIndex ? opt + `*` : opt;
+        });
+        return `[` + q.type + `] ` + q.prompt + ` | ` + opts.join(` | `);
+      }).join(`\n`);
+    }
+
+    var appState = {
+      questions: JSON.parse(JSON.stringify(DEFAULT_QUESTIONS_DATA)),
+      answers: {},       // { [id]: number } for choice
+      openAnswers: {},   // { [id]: string } for open mode
+      checked: {},       // { [id]: boolean }
+      selfAssess: {},    // { [id]: 'correct' | 'wrong' } for open mode
+      filter: 'all',
+      zoomLevel: 100,
+      isExpanded: false,
+      activeHighlightZone: null,
+      teacherConfig: {
+        showBadges: true,
+        showLocator: true,
+        answerMode: 'choice',
+        instantCheck: true,
+        rawScript: buildDefaultScript()
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function hashString(str) {
+      var h = 0;
+      for (var i = 0; i < str.length; i++) {
+        h = ((h << 5) - h) + str.charCodeAt(i);
+        h |= 0;
+      }
+      return Math.abs(h);
+    }
+
+    function parseScriptToQuestions(rawText) {
+      var lines = rawText.split(/\r?\n/);
+      var parsed = [];
+      var errors = [];
+      var defaultByPrompt = {};
+      DEFAULT_QUESTIONS_DATA.forEach(function (dq) {
+        defaultByPrompt[dq.prompt.trim().toLowerCase()] = dq;
+      });
+
+      lines.forEach(function (rawLine, idx) {
+        var line = rawLine.trim();
+        if (!line) return;
+        var match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) {
+          errors.push(`Línia ` + (idx + 1) + `: ha de començar per [L] o [I].`);
+          return;
+        }
+        var type = match[1].toUpperCase();
+        var body = match[2].trim();
+        var parts = body.split(`|`).map(function (p) { return p.trim(); }).filter(function (p) { return p.length > 0; });
+        var prompt = parts[0] || ``;
+        if (!prompt) {
+          errors.push(`Línia ` + (idx + 1) + `: falta l’enunciat de la pregunta.`);
+          return;
+        }
+
+        var matchedDefault = defaultByPrompt[prompt.toLowerCase()];
+        var qId = matchedDefault ? matchedDefault.id : `custom_` + (parsed.length + 1) + `_` + hashString(prompt);
+
+        if (parts.length > 1) {
+          var rawOpts = parts.slice(1);
+          var correctIdx = -1;
+          var cleanOpts = rawOpts.map(function (opt, oIdx) {
+            if (/\*$/.test(opt)) {
+              if (correctIdx === -1) correctIdx = oIdx;
+              return opt.replace(/\*+$/, ``).trim();
+            }
+            return opt;
+          });
+          if (correctIdx === -1) correctIdx = 0;
+
+          // Keep original order if it matches default options exactly, else keep user's order
+          parsed.push({
+            id: qId,
+            type: type,
+            zone: matchedDefault ? matchedDefault.zone : null,
+            zoneLabel: matchedDefault ? matchedDefault.zoneLabel : ``,
+            prompt: prompt,
+            options: cleanOpts,
+            correctIndex: correctIdx,
+            explanation: matchedDefault ? matchedDefault.explanation : `Resposta correcta marcada a la configuració docent: «` + cleanOpts[correctIdx] + `».`,
+            sampleAnswer: cleanOpts[correctIdx]
+          });
+        } else {
+          parsed.push({
+            id: qId,
+            type: type,
+            zone: matchedDefault ? matchedDefault.zone : null,
+            zoneLabel: matchedDefault ? matchedDefault.zoneLabel : ``,
+            prompt: prompt,
+            options: [],
+            correctIndex: -1,
+            explanation: matchedDefault ? matchedDefault.explanation : `Pregunta oberta configurada pel docent.`,
+            sampleAnswer: matchedDefault ? matchedDefault.sampleAnswer : ``
+          });
+        }
+      });
+
+      return { questions: parsed, errors: errors };
+    }
+
+    async function saveState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          answers: appState.answers,
+          openAnswers: appState.openAnswers,
+          checked: appState.checked,
+          selfAssess: appState.selfAssess,
+          filter: appState.filter,
+          zoomLevel: appState.zoomLevel,
+          isExpanded: appState.isExpanded,
+          teacherConfig: appState.teacherConfig
+        });
+      } catch (e) {
+        // Ignore persistence errors silently in offline preview
+      }
+    }
+
+    function applyZoomUI() {
+      var paper = document.getElementById(`bulletin-paper`);
+      var label = document.getElementById(`zoom-label`);
+      if (!paper || !label) return;
+      paper.classList.remove(`zoom-125`, `zoom-150`);
+      if (appState.zoomLevel === 125) paper.classList.add(`zoom-125`);
+      if (appState.zoomLevel === 150) paper.classList.add(`zoom-150`);
+      label.textContent = appState.zoomLevel + `%`;
+    }
+
+    function applyExpandUI() {
+      var grid = document.getElementById(`workspace-grid`);
+      var btnText = document.getElementById(`expand-btn-text`);
+      if (!grid || !btnText) return;
+      if (appState.isExpanded) {
+        grid.classList.add(`doc-expanded`);
+        btnText.textContent = `Redueix el document`;
+      } else {
+        grid.classList.remove(`doc-expanded`);
+        btnText.textContent = `Amplia el document`;
+      }
+    }
+
+    function changeZoom(delta) {
+      var steps = [100, 125, 150];
+      var idx = steps.indexOf(appState.zoomLevel);
+      if (idx === -1) idx = 0;
+      var nextIdx = Math.max(0, Math.min(steps.length - 1, idx + delta));
+      appState.zoomLevel = steps[nextIdx];
+      applyZoomUI();
+      saveState();
+    }
+
+    function toggleExpandDoc() {
+      appState.isExpanded = !appState.isExpanded;
+      applyExpandUI();
+      saveState();
+    }
+
+    function highlightZone(zoneName, labelText) {
+      var zones = document.querySelectorAll(`.doc-zone`);
+      zones.forEach(function (z) { z.classList.remove(`is-highlighted`); });
+      var target = document.querySelector(`.doc-zone[data-zone="` + zoneName + `"]`);
+      var banner = document.getElementById(`highlight-banner`);
+      var bannerText = document.getElementById(`highlight-banner-text`);
+      if (target) {
+        target.classList.add(`is-highlighted`);
+        target.scrollIntoView({ behavior: `smooth`, block: `center` });
+        appState.activeHighlightZone = zoneName;
+        if (banner && bannerText) {
+          bannerText.textContent = `Zona destacada: ` + (labelText || `Butlletí`);
+          banner.classList.add(`is-visible`);
+        }
+      }
+    }
+
+    function clearHighlight() {
+      document.querySelectorAll(`.doc-zone`).forEach(function (z) {
+        z.classList.remove(`is-highlighted`);
+      });
+      appState.activeHighlightZone = null;
+      var banner = document.getElementById(`highlight-banner`);
+      if (banner) banner.classList.remove(`is-visible`);
+    }
+
+    function setFilter(nextFilter) {
+      appState.filter = nextFilter;
+      [`all`, `L`, `I`].forEach(function (f) {
+        var btn = document.getElementById(`filter-` + f);
+        if (btn) btn.classList.toggle(`is-active`, f === nextFilter);
+      });
+      renderQuestions();
+      saveState();
+    }
+
+    function isQuestionOpenMode(q) {
+      return appState.teacherConfig.answerMode === `open` || !q.options || q.options.length === 0;
+    }
+
+    function selectOption(qId, optIdx) {
+      appState.answers[qId] = optIdx;
+      if (appState.teacherConfig.instantCheck) {
+        appState.checked[qId] = true;
+      }
+      renderQuestions();
+      updateKPIs();
+      saveState();
+    }
+
+    function updateOpenAnswer(qId, val) {
+      appState.openAnswers[qId] = val;
+      saveState();
+    }
+
+    function checkSingleOpen(qId) {
+      appState.checked[qId] = true;
+      renderQuestions();
+      updateKPIs();
+      saveState();
+    }
+
+    function setSelfAssess(qId, verdict) {
+      appState.selfAssess[qId] = verdict;
+      appState.checked[qId] = true;
+      renderQuestions();
+      updateKPIs();
+      saveState();
+    }
+
+    function checkAllQuestions() {
+      appState.questions.forEach(function (q) {
+        if (isQuestionOpenMode(q)) {
+          if ((appState.openAnswers[q.id] || ``).trim().length > 0) {
+            appState.checked[q.id] = true;
+          }
+        } else {
+          if (typeof appState.answers[q.id] === `number`) {
+            appState.checked[q.id] = true;
+          }
+        }
+      });
+      renderQuestions();
+      updateKPIs();
+      saveState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `Clica per confirmar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.textContent = `Reinicia`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.classList.remove(`btn-danger-armed`);
+        btn.textContent = `Reinicia`;
+      }
+      appState.answers = {};
+      appState.openAnswers = {};
+      appState.checked = {};
+      appState.selfAssess = {};
+      clearHighlight();
+      renderQuestions();
+      updateKPIs();
+      saveState();
+    }
+
+    function isQuestionCorrect(q) {
+      if (!appState.checked[q.id]) return null;
+      if (isQuestionOpenMode(q)) {
+        return appState.selfAssess[q.id] || null;
+      }
+      if (typeof appState.answers[q.id] !== `number`) return null;
+      return appState.answers[q.id] === q.correctIndex ? `correct` : `wrong`;
+    }
+
+    function renderQuestions() {
+      var listEl = document.getElementById(`question-list`);
+      if (!listEl) return;
+
+      var allCount = appState.questions.length;
+      var lCount = appState.questions.filter(function (q) { return q.type === `L`; }).length;
+      var iCount = appState.questions.filter(function (q) { return q.type === `I`; }).length;
+      var cAll = document.getElementById(`count-all`);
+      var cL = document.getElementById(`count-l`);
+      var cI = document.getElementById(`count-i`);
+      if (cAll) cAll.textContent = allCount;
+      if (cL) cL.textContent = lCount;
+      if (cI) cI.textContent = iCount;
+
+      var visible = appState.questions.filter(function (q) {
+        if (appState.filter === `all`) return true;
+        return q.type === appState.filter;
+      });
+
+      if (visible.length === 0) {
+        listEl.innerHTML = `<div class="question-card"><p class="question-prompt">No hi ha cap pregunta en aquest filtre.</p></div>`;
+        return;
+      }
+
+      var letters = [`A`, `B`, `C`, `D`, `E`, `F`];
+      var html = visible.map(function (q) {
+        var globalNum = appState.questions.indexOf(q) + 1;
+        var numStr = globalNum < 10 ? `0` + globalNum : String(globalNum);
+        var verdict = isQuestionCorrect(q);
+        var openMode = isQuestionOpenMode(q);
+
+        var cardClass = `question-card`;
+        if (verdict === `correct`) cardClass += ` state-correct`;
+        else if (verdict === `wrong`) cardClass += ` state-wrong`;
+        else if (typeof appState.answers[q.id] === `number` || (appState.openAnswers[q.id] || ``).trim()) {
+          cardClass += ` state-answered`;
+        }
+
+        var badgeHtml = ``;
+        if (appState.teacherConfig.showBadges) {
+          var typeLabel = q.type === `L` ? `[L] Localització directa` : `[I] Inferència indirecta`;
+          var typeCls = q.type === `L` ? `type-tag tag-l` : `type-tag tag-i`;
+          badgeHtml = `<span class="` + typeCls + `">` + typeLabel + `</span>`;
+        }
+
+        var locatorBtnHtml = ``;
+        if (appState.teacherConfig.showLocator && q.zone) {
+          locatorBtnHtml = `<button type="button" class="btn btn-ghost" onclick="highlightZone('` + q.zone + `', '` + escapeHtml(q.zoneLabel) + `')">` +
+            `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>` +
+            `Localitza al butlletí</button>`;
+        }
+
+        var bodyHtml = ``;
+        if (openMode) {
+          var savedText = appState.openAnswers[q.id] || ``;
+          var isChecked = !!appState.checked[q.id];
+          bodyHtml = `<div class="open-answer-wrap">` +
+            `<label class="open-answer-label" for="open-` + q.id + `">La teva resposta</label>` +
+            `<textarea id="open-` + q.id + `" class="open-answer-input" oninput="updateOpenAnswer('` + q.id + `', this.value)" placeholder="Escriu aquí la teva resposta a partir del butlletí...">` + escapeHtml(savedText) + `</textarea>` +
+            `<div class="open-answer-actions">` +
+              `<button type="button" class="btn btn-secondary btn-compact" onclick="checkSingleOpen('` + q.id + `')">Mostra resposta model</button>` +
+              (isChecked ? (
+                `<button type="button" class="btn btn-ghost" onclick="setSelfAssess('` + q.id + `', 'correct')">` +
+                (appState.selfAssess[q.id] === `correct` ? `✓ Marcada correcta` : `Marca com a correcta`) + `</button>` +
+                `<button type="button" class="btn btn-ghost" onclick="setSelfAssess('` + q.id + `', 'wrong')">` +
+                (appState.selfAssess[q.id] === `wrong` ? `✗ Marcada a revisar` : `Marca per revisar`) + `</button>`
+              ) : ``) +
+            `</div>` +
+          `</div>`;
+        } else {
+          var selectedIdx = appState.answers[q.id];
+          var isCheckedChoice = !!appState.checked[q.id];
+          bodyHtml = `<div class="options-list" role="radiogroup" aria-label="Opcions de la pregunta ` + globalNum + `">` +
+            q.options.map(function (opt, oIdx) {
+              var optClass = `option-btn`;
+              if (isCheckedChoice) {
+                if (oIdx === q.correctIndex) optClass += ` is-correct`;
+                else if (oIdx === selectedIdx && selectedIdx !== q.correctIndex) optClass += ` is-wrong`;
+              } else if (oIdx === selectedIdx) {
+                optClass += ` is-selected`;
+              }
+              return `<button type="button" class="` + optClass + `" role="radio" aria-checked="` + (oIdx === selectedIdx ? `true` : `false`) + `" onclick="selectOption('` + q.id + `', ` + oIdx + `)">` +
+                `<span class="option-letter">` + (letters[oIdx] || (oIdx + 1)) + `</span>` +
+                `<span>` + escapeHtml(opt) + `</span>` +
+              `</button>`;
+            }).join(``) +
+          `</div>`;
+        }
+
+        var feedbackHtml = ``;
+        if (appState.checked[q.id]) {
+          var fbClass = `feedback-box`;
+          var fbTitle = `Resposta orientativa`;
+          if (verdict === `correct`) {
+            fbClass += ` is-correct`;
+            fbTitle = `Molt bé! Resposta correcta`;
+          } else if (verdict === `wrong`) {
+            fbClass += ` is-wrong`;
+            fbTitle = `Revisa el document`;
+          }
+          var modelLine = openMode && q.sampleAnswer ? `<strong>Resposta model:</strong> ` + escapeHtml(q.sampleAnswer) + `<br>` : ``;
+          feedbackHtml = `<div class="` + fbClass + `">` +
+            `<span class="feedback-title">` + fbTitle + `</span>` +
+            modelLine + escapeHtml(q.explanation) +
+          `</div>`;
+        }
+
+        return `<article class="` + cardClass + `">` +
+          `<div class="question-top">` +
+            `<div class="question-badges">` +
+              `<span class="index-num">` + numStr + `</span>` +
+              badgeHtml +
+            `</div>` +
+            locatorBtnHtml +
+          `</div>` +
+          `<h3 class="question-prompt">` + escapeHtml(q.prompt) + `</h3>` +
+          bodyHtml +
+          feedbackHtml +
+        `</article>`;
+      }).join(``);
+
+      listEl.innerHTML = html;
+    }
+
+    function updateKPIs() {
+      var total = appState.questions.length;
+      var answered = 0;
+      var checkedCount = 0;
+      var correctTotal = 0;
+
+      var lTotal = 0, lCorrect = 0, lPending = 0;
+      var iTotal = 0, iCorrect = 0, iPending = 0;
+
+      appState.questions.forEach(function (q) {
+        var openMode = isQuestionOpenMode(q);
+        var hasAns = openMode
+          ? (appState.openAnswers[q.id] || ``).trim().length > 0
+          : typeof appState.answers[q.id] === `number`;
+        if (hasAns) answered++;
+
+        var v = isQuestionCorrect(q);
+        if (v !== null) checkedCount++;
+        if (v === `correct`) correctTotal++;
+
+        if (q.type === `L`) {
+          lTotal++;
+          if (v === `correct`) lCorrect++;
+          else if (v === null) lPending++;
+        } else {
+          iTotal++;
+          if (v === `correct`) iCorrect++;
+          else if (v === null) iPending++;
+        }
+      });
+
+      var kpiProg = document.getElementById(`kpi-progress`);
+      var progFill = document.getElementById(`progress-fill`);
+      var kpiL = document.getElementById(`kpi-l-score`);
+      var kpiLSub = document.getElementById(`kpi-l-sub`);
+      var kpiI = document.getElementById(`kpi-i-score`);
+      var kpiISub = document.getElementById(`kpi-i-sub`);
+      var kpiGrade = document.getElementById(`kpi-grade`);
+      var kpiGradeSub = document.getElementById(`kpi-grade-sub`);
+      var summaryBanner = document.getElementById(`summary-banner`);
+      var summaryTitle = document.getElementById(`summary-title`);
+      var summaryDesc = document.getElementById(`summary-desc`);
+
+      if (kpiProg) kpiProg.textContent = answered + ` / ` + total;
+      if (progFill) progFill.style.width = (total > 0 ? Math.round((answered / total) * 100) : 0) + `%`;
+      if (kpiL) kpiL.textContent = lCorrect + ` / ` + lTotal;
+      if (kpiLSub) kpiLSub.textContent = lPending + ` pendents de comprovar`;
+      if (kpiI) kpiI.textContent = iCorrect + ` / ` + iTotal;
+      if (kpiISub) kpiISub.textContent = iPending + ` pendents de comprovar`;
+
+      if (kpiGrade && kpiGradeSub) {
+        if (checkedCount === 0 || total === 0) {
+          kpiGrade.textContent = `—`;
+          kpiGradeSub.textContent = `Comprova les respostes per veure la nota`;
+        } else {
+          var score10 = ((correctTotal / total) * 10).toFixed(1).replace(`.`, `,`);
+          kpiGrade.textContent = score10 + ` / 10`;
+          kpiGradeSub.textContent = correctTotal + ` encerts de ` + checkedCount + ` comprovades`;
+        }
+      }
+
+      if (summaryBanner && summaryTitle && summaryDesc) {
+        if (checkedCount === total && total > 0) {
+          var pct = Math.round((correctTotal / total) * 100);
+          summaryBanner.classList.add(`is-visible`);
+          summaryTitle.textContent = `Fitxa completada: ` + correctTotal + ` de ` + total + ` encerts (` + pct + `%)`;
+          summaryDesc.textContent = `Has assolit ` + lCorrect + `/` + lTotal + ` en localització directa [L] i ` + iCorrect + `/` + iTotal + ` en inferència indirecta [I]. Pots exportar els resultats en CSV o revisar qualsevol qüestió al butlletí.`;
+        } else {
+          summaryBanner.classList.remove(`is-visible`);
+        }
+      }
+    }
+
+    function exportResultsCsv() {
+      var rows = [
+        [`Numero`, `Tipus`, `Pregunta`, `Resposta alumne`, `Resultat`]
+      ];
+      appState.questions.forEach(function (q, idx) {
+        var openMode = isQuestionOpenMode(q);
+        var ansText = ``;
+        if (openMode) {
+          ansText = (appState.openAnswers[q.id] || ``).replace(/\r?\n/g, ` `);
+        } else if (typeof appState.answers[q.id] === `number`) {
+          ansText = q.options[appState.answers[q.id]] || ``;
+        }
+        var v = isQuestionCorrect(q);
+        var resText = v === `correct` ? `Correcta` : (v === `wrong` ? `Incorrecta` : `Pendent`);
+        rows.push([
+          String(idx + 1),
+          q.type,
+          q.prompt,
+          ansText,
+          resText
+        ]);
+      });
+
+      var csvContent = rows.map(function (r) {
+        return r.map(function (cell) {
+          return `"` + String(cell).replace(/"/g, `""`) + `"`;
+        }).join(`,`);
+      }).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `fitxa_43_libreria_rubinos.csv`
+        });
+      }
+    }
+
+    /* Teacher Panel Functions */
+    function toggleTeacherPanel() {
+      var panel = document.getElementById(`teacher-panel`);
+      var btn = document.getElementById(`btn-toggle-teacher`);
+      if (!panel || !btn) return;
+      var willShow = panel.hasAttribute(`hidden`);
+      if (willShow) {
+        panel.removeAttribute(`hidden`);
+        btn.setAttribute(`aria-expanded`, `true`);
+      } else {
+        panel.setAttribute(`hidden`, ``);
+        btn.setAttribute(`aria-expanded`, `false`);
+      }
+    }
+
+    function syncTeacherInputsFromState() {
+      var elBadges = document.getElementById(`cfg-show-badges`);
+      var elLocator = document.getElementById(`cfg-show-locator`);
+      var elMode = document.getElementById(`cfg-answer-mode`);
+      var elInstant = document.getElementById(`cfg-instant-check`);
+      var elScript = document.getElementById(`teacher-script`);
+      if (elBadges) elBadges.checked = !!appState.teacherConfig.showBadges;
+      if (elLocator) elLocator.checked = !!appState.teacherConfig.showLocator;
+      if (elMode) elMode.value = appState.teacherConfig.answerMode || `choice`;
+      if (elInstant) elInstant.checked = !!appState.teacherConfig.instantCheck;
+      if (elScript) elScript.value = appState.teacherConfig.rawScript || buildDefaultScript();
+      updateSyntaxCounter();
+    }
+
+    function onTeacherSettingChange() {
+      var elBadges = document.getElementById(`cfg-show-badges`);
+      var elLocator = document.getElementById(`cfg-show-locator`);
+      var elMode = document.getElementById(`cfg-answer-mode`);
+      var elInstant = document.getElementById(`cfg-instant-check`);
+      if (elBadges) appState.teacherConfig.showBadges = elBadges.checked;
+      if (elLocator) appState.teacherConfig.showLocator = elLocator.checked;
+      if (elMode) appState.teacherConfig.answerMode = elMode.value;
+      if (elInstant) appState.teacherConfig.instantCheck = elInstant.checked;
+      renderQuestions();
+      updateKPIs();
+      saveState();
+    }
+
+    function updateSyntaxCounter() {
+      var elScript = document.getElementById(`teacher-script`);
+      var counter = document.getElementById(`syntax-counter`);
+      if (!elScript || !counter) return;
+      var res = parseScriptToQuestions(elScript.value);
+      var lCount = res.questions.filter(function (q) { return q.type === `L`; }).length;
+      var iCount = res.questions.filter(function (q) { return q.type === `I`; }).length;
+      var txt = `Detectades: ` + lCount + ` [L] · ` + iCount + ` [I] (Total: ` + res.questions.length + `)`;
+      if (res.errors.length > 0) {
+        txt += ` · ` + res.errors.length + ` avisos de sintaxi`;
+      }
+      counter.textContent = txt;
+    }
+
+    function insertTemplateLine(type) {
+      var elScript = document.getElementById(`teacher-script`);
+      if (!elScript) return;
+      var snippet = type === `L`
+        ? `[L] Nova pregunta de localització directa? | Resposta correcta* | Distractor 1 | Distractor 2 | Distractor 3`
+        : `[I] Nova pregunta d’inferència indirecta? | Resposta correcta* | Distractor 1 | Distractor 2 | Distractor 3`;
+      var cur = elScript.value.trimEnd();
+      elScript.value = cur ? cur + `\n` + snippet : snippet;
+      updateSyntaxCounter();
+      elScript.focus();
+    }
+
+    function applyTeacherScript() {
+      var elScript = document.getElementById(`teacher-script`);
+      var fb = document.getElementById(`teacher-feedback`);
+      if (!elScript || !fb) return;
+      var res = parseScriptToQuestions(elScript.value);
+      if (res.errors.length > 0) {
+        fb.classList.add(`is-error`);
+        fb.textContent = `Revisa la sintaxi abans d’aplicar: ` + res.errors[0];
+        return;
+      }
+      if (res.questions.length === 0) {
+        fb.classList.add(`is-error`);
+        fb.textContent = `Cal incloure almenys una pregunta vàlida amb el prefix [L] o [I].`;
+        return;
+      }
+      appState.teacherConfig.rawScript = elScript.value;
+      appState.questions = res.questions;
+      fb.classList.remove(`is-error`);
+      fb.textContent = `S’han aplicat ` + res.questions.length + ` preguntes correctament.`;
+      renderQuestions();
+      updateKPIs();
+      saveState();
+    }
+
+    function restoreDefaultScript(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `Clica per restaurar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.textContent = `Restaura les 14 originals`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.classList.remove(`btn-danger-armed`);
+        btn.textContent = `Restaura les 14 originals`;
+      }
+      var defScript = buildDefaultScript();
+      appState.teacherConfig.rawScript = defScript;
+      appState.questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS_DATA));
+      var elScript = document.getElementById(`teacher-script`);
+      var fb = document.getElementById(`teacher-feedback`);
+      if (elScript) elScript.value = defScript;
+      if (fb) {
+        fb.classList.remove(`is-error`);
+        fb.textContent = `S’han restaurat les 14 preguntes originals (10 [L] i 4 [I]).`;
+      }
+      updateSyntaxCounter();
+      renderQuestions();
+      updateKPIs();
+      saveState();
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+      if (saved.openAnswers && typeof saved.openAnswers === `object`) appState.openAnswers = saved.openAnswers;
+      if (saved.checked && typeof saved.checked === `object`) appState.checked = saved.checked;
+      if (saved.selfAssess && typeof saved.selfAssess === `object`) appState.selfAssess = saved.selfAssess;
+      if (saved.filter === `all` || saved.filter === `L` || saved.filter === `I`) appState.filter = saved.filter;
+      if (saved.zoomLevel === 100 || saved.zoomLevel === 125 || saved.zoomLevel === 150) appState.zoomLevel = saved.zoomLevel;
+      if (typeof saved.isExpanded === `boolean`) appState.isExpanded = saved.isExpanded;
+      if (saved.teacherConfig && typeof saved.teacherConfig === `object`) {
+        appState.teacherConfig.showBadges = typeof saved.teacherConfig.showBadges === `boolean` ? saved.teacherConfig.showBadges : true;
+        appState.teacherConfig.showLocator = typeof saved.teacherConfig.showLocator === `boolean` ? saved.teacherConfig.showLocator : true;
+        appState.teacherConfig.answerMode = saved.teacherConfig.answerMode === `open` ? `open` : `choice`;
+        appState.teacherConfig.instantCheck = typeof saved.teacherConfig.instantCheck === `boolean` ? saved.teacherConfig.instantCheck : true;
+        if (typeof saved.teacherConfig.rawScript === `string` && saved.teacherConfig.rawScript.trim()) {
+          var res = parseScriptToQuestions(saved.teacherConfig.rawScript);
+          if (res.errors.length === 0 && res.questions.length > 0) {
+            appState.teacherConfig.rawScript = saved.teacherConfig.rawScript;
+            appState.questions = res.questions;
+          }
+        }
+      }
+    }
+
+    document.addEventListener(`keydown`, function (e) {
+      if (e.altKey && e.shiftKey && (e.key === `d` || e.key === `D`)) {
+        e.preventDefault();
+        toggleTeacherPanel();
+      }
+    });
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          var savedState = await window.notebookAppApi.getAppState();
+          if (savedState) {
+            restoreFromState(savedState);
+          }
+        }
+      } catch (e) {
+        // Fallback cleanly to defaults
+      }
+
+      syncTeacherInputsFromState();
+      applyZoomUI();
+      applyExpandUI();
+      setFilter(appState.filter);
+      updateKPIs();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

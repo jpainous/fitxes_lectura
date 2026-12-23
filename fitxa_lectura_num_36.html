@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Fitxa de lectura núm. 36 — Butlleta i resguard de La Primitiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Handbook style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-success: 5px solid var(--positive);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-warn: 5px solid var(--warning);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* 2. Authentic La Primitiva document facsimile tokens */
+      --ticket-paper: #fafaf7;
+      --ticket-green: #146c43;
+      --ticket-green-dark: #0c4a2d;
+      --ticket-green-tint: #e8f3ed;
+      --ticket-green-border: #8ab89f;
+      --receipt-paper: #f7f7f2;
+      --receipt-ink: #1b1e23;
+      --mark-ink: #102a5c;
+      --bombo-bg: #162e51;
+      --bombo-fg: #ffffff;
+      --badge-l-bg: #d2e2f1;
+      --badge-l-fg: #0c2d4a;
+      --badge-i-bg: #ede7f6;
+      --badge-i-fg: #3b1d78;
+      --overlay-scrim: #0b0c0c;
+
+      /* 3. Shared tokens */
+      --positive: #00703c;
+      --positive-container: #e6f4ec;
+      --warning: #b54708;
+      --warning-container: #fef3c7;
+      --error-container: #fde8e5;
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top index header */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .tag-l {
+      background: var(--badge-l-bg);
+      color: var(--badge-l-fg);
+    }
+
+    .tag-i {
+      background: var(--badge-i-bg);
+      color: var(--badge-i-fg);
+    }
+
+    .title-block {
+      padding-top: var(--space-xs);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+
+    /* Buttons (Handbook grounded ledge) */
+    .button {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 0.625rem var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      box-shadow: var(--button-ground);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .button:hover:not(:disabled) {
+      background: var(--tertiary);
+    }
+
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .button--compact {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    .button--active-filter {
+      background: var(--on-surface);
+      color: var(--background);
+      box-shadow: var(--button-ground);
+    }
+
+    .button--active-filter:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Progress & metrics strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+
+    .inset-kpi {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .inset-kpi__label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .inset-kpi__value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+
+    .inset-kpi__caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Document Viewer Section */
+    .doc-section {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+    }
+
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .zoom-readout {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 0 var(--space-sm);
+      min-width: 56px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .doc-viewport {
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      overflow-x: auto;
+      overflow-y: auto;
+      max-height: 78vh;
+    }
+
+    .doc-canvas {
+      transform-origin: top left;
+      transition: transform var(--dur-short) var(--ease-out);
+      width: 100%;
+    }
+
+    .doc-sheet {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.36fr) minmax(560px, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      min-width: 820px;
+    }
+
+    /* Receipt (Resguard) */
+    .receipt-card {
+      background: var(--receipt-paper);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      color: var(--receipt-ink);
+    }
+
+    .receipt-logos {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      border-bottom: 2px solid var(--receipt-ink);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .receipt-logo-pill {
+      padding: 2px 4px;
+      border: 1px solid var(--receipt-ink);
+    }
+
+    .receipt-logo-pill--active {
+      background: var(--ticket-green);
+      color: var(--on-primary);
+      border-color: var(--ticket-green-dark);
+    }
+
+    .receipt-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-xs);
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 700;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .receipt-sep {
+      border: 0;
+      border-top: 2px dashed var(--receipt-ink);
+      margin: var(--space-sm) 0;
+    }
+
+    .receipt-code {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      margin-top: var(--space-xs);
+    }
+
+    /* Official Slip (Butlleta) */
+    .boleto-card {
+      background: var(--ticket-paper);
+      border: 2px solid var(--ticket-green);
+      padding: var(--space-md);
+      color: var(--ticket-green-dark);
+    }
+
+    .boleto-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 3px solid var(--ticket-green);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+
+    .boleto-org {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--ticket-green-dark);
+    }
+
+    .boleto-brand {
+      background: var(--ticket-green);
+      color: var(--on-primary);
+      font-size: 0.9375rem;
+      font-weight: 800;
+      padding: 2px var(--space-sm);
+      letter-spacing: 0.03em;
+    }
+
+    .boleto-note {
+      font-size: 0.6875rem;
+      line-height: 1.3;
+      color: var(--ticket-green-dark);
+      margin: 0 0 var(--space-sm) 0;
+      font-weight: 600;
+    }
+
+    .boleto-blocks {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .prim-block {
+      border: 1px solid var(--ticket-green-border);
+      background: var(--background);
+      padding: 3px;
+    }
+
+    .prim-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1px;
+    }
+
+    .prim-cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      font-weight: 600;
+      line-height: 1;
+      height: 17px;
+      color: var(--ticket-green-dark);
+      background: var(--ticket-paper);
+      border: 1px solid var(--ticket-green-tint);
+      font-variant-numeric: tabular-nums;
+      user-select: text;
+    }
+
+    .prim-cell--head {
+      background: var(--ticket-green);
+      color: var(--on-primary);
+      font-weight: 800;
+      border-color: var(--ticket-green-dark);
+    }
+
+    .prim-cell--marked {
+      background: var(--ticket-green-tint);
+      font-weight: 700;
+    }
+
+    .prim-x {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      color: var(--mark-ink);
+    }
+
+    .boleto-footer {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 2px solid var(--ticket-green);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      font-size: 0.6875rem;
+      line-height: 1.35;
+    }
+
+    .multiples-box {
+      border: 1px solid var(--ticket-green-border);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--ticket-green-tint);
+    }
+
+    .multiples-title {
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    .multiples-nums {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .mult-chip {
+      border: 1px solid var(--ticket-green);
+      background: var(--background);
+      padding: 1px 5px;
+    }
+
+    .marking-guide {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .mark-examples {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .example-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 18px;
+      border: 1px solid var(--ticket-green);
+      background: var(--background);
+      color: var(--mark-ink);
+      font-weight: 800;
+    }
+
+    /* Bombo (Draw result strip) */
+    .bombo-strip {
+      margin-top: var(--space-md);
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .bombo-balls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .bombo-ball {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 40px;
+      padding: 0 var(--space-xs);
+      background: var(--bombo-bg);
+      color: var(--bombo-fg);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Questions Section */
+    .questions-section {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+    }
+
+    .questions-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .questions-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .q-card {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0;
+    }
+
+    .q-card--correct {
+      border-left: var(--inset-rule-success);
+      padding-left: var(--space-md);
+      background: var(--positive-container);
+    }
+
+    .q-card--incorrect {
+      border-left: var(--inset-rule-error);
+      padding-left: var(--space-md);
+      background: var(--error-container);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .q-prompt {
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 72ch;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-label:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .option-label input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    .text-input-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .field-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .handbook-input {
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 0.5rem 0.625rem;
+      min-height: 44px;
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      min-width: 140px;
+    }
+
+    .handbook-input--narrow {
+      width: 100px;
+      min-width: 90px;
+    }
+
+    .handbook-textarea {
+      width: 100%;
+      min-height: 260px;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      padding: var(--space-sm);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      resize: vertical;
+    }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-feedback {
+      margin-top: var(--space-sm);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .q-feedback--ok {
+      color: var(--positive);
+    }
+
+    .q-feedback--err {
+      color: var(--error);
+    }
+
+    .q-answer-reveal {
+      margin-top: var(--space-xs);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Fullscreen Zoom Overlay */
+    .doc-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-md);
+      gap: var(--space-md);
+    }
+
+    .doc-modal[hidden] {
+      display: none;
+    }
+
+    .doc-modal__bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-sm);
+    }
+
+    .doc-modal__body {
+      flex: 1;
+      overflow: auto;
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    /* Hidden Teacher Configuration Panel */
+    .teacher-panel {
+      border-top: 4px solid var(--primary);
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .teacher-panel[hidden] {
+      display: none;
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .teacher-options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 600;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+    }
+
+    .syntax-guide {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .syntax-guide code {
+      font-family: var(--font-mono);
+      background: var(--surface-container-low);
+      padding: 1px 4px;
+    }
+
+    .inline-notice {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      min-height: 1.4em;
+      color: var(--primary);
+    }
+
+    .inline-notice--error {
+      color: var(--error);
+    }
+
+    .actions-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Container queries for component adaptation */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    @container (max-width: 520px) {
+      .q-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .metrics-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .boleto-footer {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="index-header">
+      <span>Fitxa de lectura núm. 36 · Comprensió lectora</span>
+      <div class="header-meta">
+        <span class="status-tag" id="header-counts-tag">14 preguntes (10 [L] · 4 [I])</span>
+        <button type="button" class="button button--secondary button--compact" id="btn-toggle-teacher" onclick="toggleTeacherPanel()" aria-expanded="false" aria-controls="teacher-panel">
+          Configuració docent
+        </button>
+      </div>
+    </header>
+
+    <section class="title-block">
+      <h1>Butlleta i resguard de La Primitiva</h1>
+      <p class="lede">
+        Observa amb atenció els dos documents reals —el resguard imprès del terminal i la butlleta marcada manualment— juntament amb la combinació guanyadora del bombo, i respon les preguntes de localització directa i d’inferència indirecta.
+      </p>
+    </section>
+
+    <section class="metrics-strip" aria-label="Resum de progrés">
+      <div class="inset-kpi">
+        <span class="inset-kpi__label">Progrés total</span>
+        <span class="inset-kpi__value" id="kpi-answered">0 / 14</span>
+        <span class="inset-kpi__caption">Preguntes contestades</span>
+      </div>
+      <div class="inset-kpi">
+        <span class="inset-kpi__label">Puntuació</span>
+        <span class="inset-kpi__value" id="kpi-score">0 / 14</span>
+        <span class="inset-kpi__caption">Respostes correctes</span>
+      </div>
+      <div class="inset-kpi">
+        <span class="inset-kpi__label">Localització [L]</span>
+        <span class="inset-kpi__value" id="kpi-l">0 / 10</span>
+        <span class="inset-kpi__caption">Dades explícites al text</span>
+      </div>
+      <div class="inset-kpi">
+        <span class="inset-kpi__label">Inferència [I]</span>
+        <span class="inset-kpi__value" id="kpi-i">0 / 4</span>
+        <span class="inset-kpi__caption">Deduccions i càlculs</span>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <!-- Primary Expandable Document -->
+      <section class="doc-section" aria-labelledby="doc-heading">
+        <div class="doc-toolbar">
+          <div>
+            <h2 id="doc-heading">Document principal ampliable</h2>
+            <p class="field-hint">Pots ampliar el zoom o obrir el document a pantalla completa per llegir tots els nombres dels 8 blocs amb comoditat.</p>
+          </div>
+          <div class="zoom-controls" role="group" aria-label="Controls d’ampliació del document">
+            <button type="button" class="button button--secondary button--compact" onclick="adjustZoom(-0.2)" aria-label="Reduir zoom">− Reduir</button>
+            <span class="zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="button button--secondary button--compact" onclick="adjustZoom(0.2)" aria-label="Augmentar zoom">+ Ampliar</button>
+            <button type="button" class="button button--secondary button--compact" onclick="resetZoom()">100%</button>
+            <button type="button" class="button button--compact" onclick="openFullscreenDoc()">Pantalla completa</button>
+          </div>
+        </div>
+
+        <div class="doc-viewport" id="doc-viewport">
+          <div class="doc-canvas" id="doc-canvas">
+            <!-- Rendered dynamically by renderDocumentHTML() -->
+          </div>
+        </div>
+
+        <div class="bombo-strip" aria-label="Combinació guanyadora del sorteig">
+          <div>
+            <h3>Nombres que han sortit al bombo</h3>
+            <p class="field-hint">Utilitza aquesta combinació per comprovar els encerts de cada bloc.</p>
+          </div>
+          <div class="bombo-balls" id="bombo-balls">
+            <span class="bombo-ball">8</span>
+            <span class="bombo-ball">16</span>
+            <span class="bombo-ball">23</span>
+            <span class="bombo-ball">31</span>
+            <span class="bombo-ball">42</span>
+            <span class="bombo-ball">48</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Questions Section -->
+      <section class="questions-section" aria-labelledby="questions-heading">
+        <div class="questions-toolbar">
+          <div>
+            <h2 id="questions-heading">Observo i contesto</h2>
+            <p class="field-hint">Contesta cada pregunta i prem «Comprovar» per rebre retorn immediat, o comprova-les totes al final.</p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filtrar preguntes per tipus">
+            <button type="button" class="button button--compact button--active-filter" id="filter-all" onclick="setQuestionFilter('all')">Totes</button>
+            <button type="button" class="button button--secondary button--compact" id="filter-L" onclick="setQuestionFilter('L')">Localització directa [L]</button>
+            <button type="button" class="button button--secondary button--compact" id="filter-I" onclick="setQuestionFilter('I')">Inferència indirecta [I]</button>
+          </div>
+        </div>
+
+        <div class="questions-list" id="questions-list"></div>
+
+        <div class="actions-footer">
+          <button type="button" class="button" onclick="checkAllQuestions()">Comprovar totes les respostes</button>
+          <button type="button" class="button button--secondary" id="btn-reset-quiz" onclick="resetQuiz(this)">Reiniciar la fitxa</button>
+          <button type="button" class="button button--secondary" onclick="exportStudentResults()">Exportar resultats (CSV)</button>
+          <span class="inline-notice" id="quiz-global-msg" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <!-- Hidden Teacher Configuration Panel -->
+      <section class="teacher-panel" id="teacher-panel" hidden aria-labelledby="teacher-heading">
+        <div class="teacher-grid">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <h2 id="teacher-heading" style="margin:0;">Panell de configuració docent [L] / [I]</h2>
+            <button type="button" class="button button--secondary button--compact" onclick="toggleTeacherPanel()">Tancar panell</button>
+          </div>
+
+          <div class="teacher-options-row">
+            <label class="check-label">
+              <input type="checkbox" id="chk-teacher-solutions" onchange="toggleTeacherSolutions(this.checked)">
+              Mostrar solucionari i explicacions a les preguntes
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="chk-immediate-feedback" checked onchange="toggleImmediateFeedback(this.checked)">
+              Permetre comprovació pregunta a pregunta
+            </label>
+          </div>
+
+          <div class="syntax-guide">
+            <strong>Sintaxi docent de les preguntes:</strong> Cada línia comença per <code>[L]</code> (localització directa) o <code>[I]</code> (inferència indirecta), seguida de l’enunciat, la resposta correcta i els distractors separats per <code>|</code> i <code>;</code>:
+            <br>
+            <code>[L] Enunciat de la pregunta | Resposta correcta | Distractor 1 ; Distractor 2 ; Distractor 3</code>
+            <br>
+            Si no s’indiquen distractors després del segon <code>|</code>, la pregunta es mostra com a resposta escrita directa. Per a la pregunta especial d’encerts per bloc, utilitza la sintaxi <code>Bloc 1: 2, Bloc 2: 4, Bloc 3: 3</code> (o edita-la com a text lliure).
+          </div>
+
+          <div class="field-col">
+            <label class="field-label" for="teacher-editor">Banc de preguntes en sintaxi [L] / [I]</label>
+            <textarea class="handbook-textarea" id="teacher-editor"></textarea>
+          </div>
+
+          <div class="actions-footer" style="border-top:0; padding-top:0;">
+            <button type="button" class="button" onclick="applyTeacherQuestions()">Aplicar canvis al qüestionari</button>
+            <button type="button" class="button button--secondary" id="btn-restore-defaults" onclick="restoreDefaultQuestions(this)">Restaurar les 14 preguntes originals</button>
+            <span class="inline-notice" id="teacher-msg" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fullscreen Expandable Document Overlay -->
+  <div class="doc-modal" id="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+    <div class="doc-modal__bar">
+      <h2 id="doc-modal-title" style="margin:0;">Vista ampliada — Butlleta i resguard de La Primitiva</h2>
+      <div class="zoom-controls">
+        <button type="button" class="button button--secondary button--compact" onclick="adjustModalZoom(-0.2)">− Reduir</button>
+        <span class="zoom-readout" id="modal-zoom-readout">120%</span>
+        <button type="button" class="button button--secondary button--compact" onclick="adjustModalZoom(0.2)">+ Ampliar</button>
+        <button type="button" class="button button--compact" onclick="closeFullscreenDoc()">Tancar vista ampliada (Esc)</button>
+      </div>
+    </div>
+    <div class="doc-modal__body">
+      <div class="doc-canvas" id="modal-doc-canvas"></div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const BLOCK_MARKS = {
+      1: [1, 16, 20, 25, 42, 47],
+      2: [16, 31, 34, 42, 43, 48],
+      3: [8, 14, 23, 26, 38, 48],
+      4: [],
+      5: [],
+      6: [],
+      7: [],
+      8: []
+    };
+
+    const DEFAULT_QUESTIONS = [
+      // 10 Preguntes de localització directa [L]
+      {
+        id: 'q1',
+        type: 'L',
+        mode: 'choice',
+        prompt: `Quins són els sis nombres marcats al Bloc 1 de la butlleta i impresos al resguard?`,
+        answer: `01, 16, 20, 25, 42, 47`,
+        options: [
+          `01, 16, 20, 25, 42, 47`,
+          `08, 16, 23, 31, 42, 48`,
+          `16, 31, 34, 42, 43, 48`,
+          `01, 14, 20, 26, 42, 47`
+        ],
+        explanation: `Tant a la línia del resguard («1  01 16 20 25 42 47») com a les creus marcades del Bloc 1 hi figuren exactament aquests sis nombres.`
+      },
+      {
+        id: 'q2',
+        type: 'L',
+        mode: 'choice',
+        prompt: `En quina data es va validar el resguard o es va realitzar el sorteig que apareix imprès?`,
+        answer: `06 OCT 07 (6 d’octubre de 2007)`,
+        options: [
+          `06 OCT 07 (6 d’octubre de 2007)`,
+          `07 OCT 06 (7 d’octubre de 2006)`,
+          `06 NOV 07 (6 de novembre de 2007)`,
+          `01 JUN 07 (1 de juny de 2007)`
+        ],
+        explanation: `Sota la línia de guions del resguard hi apareix literalment la data «06 OCT 07».`
+      },
+      {
+        id: 'q3',
+        type: 'L',
+        mode: 'text',
+        prompt: `Quin import en euros consta imprès a la part dreta del resguard?`,
+        answer: `1,00 EUR`,
+        accept: [`1,00 EUR`, `1,00€`, `1,00`, `1 EUR`, `1€`, `1`, `1 euro`, `1,00 euros`],
+        hint: `Escriu la quantitat tal com apareix al resguard (p. ex. 1,00 EUR).`,
+        explanation: `Al costat de la data «06 OCT 07» el resguard indica «1,00 EUR».`
+      },
+      {
+        id: 'q4',
+        type: 'L',
+        mode: 'text',
+        prompt: `Quin número apareix a l’apartat «REINTEGRO» del resguard?`,
+        answer: `0`,
+        accept: [`0`, `zero`],
+        hint: `Introdueix només la xifra.`,
+        explanation: `Just sota la combinació jugada, el resguard indica «REINTEGRO: 0».`
+      },
+      {
+        id: 'q5',
+        type: 'L',
+        mode: 'choice',
+        prompt: `Quina entitat o organisme figura a la capçalera superior de la butlleta oficial?`,
+        answer: `Loterías y Apuestas del Estado`,
+        options: [
+          `Loterías y Apuestas del Estado`,
+          `Organización Nacional de Ciegos (ONCE)`,
+          `Loteria de Catalunya`,
+          `La Quiniela Nacional`
+        ],
+        explanation: `A la part superior esquerra de la butlleta hi posa «LOTERÍAS Y APUESTAS DEL ESTADO».`
+      },
+      {
+        id: 'q6',
+        type: 'L',
+        mode: 'text',
+        prompt: `Quants blocs de la butlleta s’han quedat completament en blanc?`,
+        answer: `5`,
+        accept: [`5`, `cinc`, `5 blocs`],
+        hint: `Compta els blocs del 4 al 8 que no tenen cap casella marcada.`,
+        explanation: `La butlleta té 8 blocs en total; els blocs 1, 2 i 3 estan marcats i els blocs 4, 5, 6, 7 i 8 (5 blocs) han quedat en blanc.`
+      },
+      {
+        id: 'q7',
+        type: 'L',
+        mode: 'choice',
+        prompt: `De quin color o colors indica la instrucció inferior que s’han de marcar els nombres elegits?`,
+        answer: `En blau o negre`,
+        options: [
+          `En blau o negre`,
+          `Només en vermell`,
+          `En verd o groc`,
+          `Amb llapis de qualsevol color`
+        ],
+        explanation: `La indicació impresa a la part inferior diu textualment: «MARQUE CON X, EN AZUL O NEGRO, LOS NÚMEROS ELEGIDOS».`
+      },
+      {
+        id: 'q8',
+        type: 'L',
+        mode: 'choice',
+        prompt: `Segons els requadres «BIEN» i «MAL» del peu de la butlleta, com s’ha de marcar correctament una casella?`,
+        answer: `Amb una X centrada dins la casella`,
+        options: [
+          `Amb una X centrada dins la casella`,
+          `Encerclant el número complet`,
+          `Pintant tota la casella amb un punt gros`,
+          `Posant un tic de verificació fora del quadre`
+        ],
+        explanation: `L’exemple etiquetat com a «BIEN» mostra una «X» centrada dins el requadre.`
+      },
+      {
+        id: 'q9',
+        type: 'L',
+        mode: 'choice',
+        prompt: `Quins sis nombres estan marcats amb una X al Bloc 2 de la butlleta?`,
+        answer: `16, 31, 34, 42, 43, 48`,
+        options: [
+          `16, 31, 34, 42, 43, 48`,
+          `08, 14, 23, 26, 38, 48`,
+          `01, 16, 20, 25, 42, 47`,
+          `11, 21, 31, 41, 43, 48`
+        ],
+        explanation: `Observant les creus del Bloc 2 una per una s’hi llegeixen els nombres 16, 31, 34, 42, 43 i 48.`
+      },
+      {
+        id: 'q10',
+        type: 'L',
+        mode: 'choice',
+        prompt: `Quina recomanació de cura dona la butlleta si el jugador vol tornar a utilitzar-la més vegades per fer les mateixes apostes?`,
+        answer: `No doblegar, arrugar ni trencar la butlleta`,
+        options: [
+          `No doblegar, arrugar ni trencar la butlleta`,
+          `Retallar els blocs que no s’hagin fet servir`,
+          `Plastificar la butlleta abans de lliurar-la`,
+          `Escriure la data al revers amb retolador`
+        ],
+        explanation: `Al peu de la butlleta s’adverteix: «Si desea jugar más veces las mismas apuestas no doble, arrugue ni rompa este boleto».`
+      },
+
+      // 4 Preguntes d'inferència indirecta [I]
+      {
+        id: 'q11',
+        type: 'I',
+        mode: 'blocks3',
+        prompt: `Els nombres que han sortit al bombo són 8 - 16 - 23 - 31 - 42 - 48. Quants encerts té el jugador en cadascun dels tres blocs marcats?`,
+        answer: `Bloc 1: 2, Bloc 2: 4, Bloc 3: 3`,
+        blocksAnswer: [2, 4, 3],
+        explanation: `Al Bloc 1 (01, 16, 20, 25, 42, 47) encerta el 16 i el 42 (2 encerts). Al Bloc 2 (16, 31, 34, 42, 43, 48) encerta el 16, 31, 42 i 48 (4 encerts). Al Bloc 3 (08, 14, 23, 26, 38, 48) encerta el 8, 23 i 48 (3 encerts).`
+      },
+      {
+        id: 'q12',
+        type: 'I',
+        mode: 'choice',
+        prompt: `Si cada bloc senzill costa 1 €, quants diners costaria validar tots els blocs marcats en aquesta butlleta i què ens indica això respecte al resguard?`,
+        answer: `3 € pels 3 blocs marcats; el resguard (1,00 EUR) correspon només a la validació d’1 aposta (Bloc 1)`,
+        options: [
+          `3 € pels 3 blocs marcats; el resguard (1,00 EUR) correspon només a la validació d’1 aposta (Bloc 1)`,
+          `8 € perquè tota butlleta té 8 blocs impresos i s’han de pagar tots`,
+          `5 € perquè es paguen els blocs que han quedat sense marcar`,
+          `1 € pels tres blocs junts perquè totes les apostes d’una mateixa butlleta tenen tarifa plana`
+        ],
+        explanation: `Hi ha 3 blocs marcats (3 × 1 € = 3 €). Com que al resguard només figura «1,00 EUR» i una sola línia de nombres (els del Bloc 1), deduïm que el resguard correspon a una validació parcial o independent d’un sol bloc.`
+      },
+      {
+        id: 'q13',
+        type: 'I',
+        mode: 'choice',
+        prompt: `El jugador ha fet una aposta «múltiple» o apostes «senzilles»? Com ho pots deduir a partir de la butlleta?`,
+        answer: `Apostes senzilles, perquè ha omplert 3 blocs de 6 nombres i no ha marcat cap casella de l’apartat «MÚLTIPLES»`,
+        options: [
+          `Apostes senzilles, perquè ha omplert 3 blocs de 6 nombres i no ha marcat cap casella de l’apartat «MÚLTIPLES»`,
+          `Una aposta múltiple de 44 apostes, perquè hi ha més d’un bloc marcat`,
+          `Una aposta múltiple de 84 apostes, perquè s’han deixat 5 blocs en blanc`,
+          `No es pot saber perquè el resguard no indica quants nombres té el Bloc 1`
+        ],
+        explanation: `La butlleta especifica que per a les múltiples s’han d’utilitzar només els pronòstics al Bloc 1 i marcar la quantitat a la casella de «MÚLTIPLES» (44, 7, 28, 84, 210, 462). Cap d’aquestes caselles està marcada i hi ha 3 blocs independents de 6 nombres.`
+      },
+      {
+        id: 'q14',
+        type: 'I',
+        mode: 'choice',
+        prompt: `A partir del text sobre la funció del terminal, per què és tan important no doblegar, arrugar ni trencar la butlleta?`,
+        answer: `Perquè la màquina del terminal la llegeix òpticament per enviar les apostes a l’ordinador central i el paper malmès impediria la lectura`,
+        options: [
+          `Perquè la màquina del terminal la llegeix òpticament per enviar les apostes a l’ordinador central i el paper malmès impediria la lectura`,
+          `Perquè la butlleta de paper és el comprovant únic per cobrar un premi si es perd el resguard`,
+          `Perquè la tinta blava o negra s’esborra si el paper es plega pel mig`,
+          `Perquè el sorteig utilitza la mateixa butlleta física dins del bombo`
+        ],
+        explanation: `El text inicial indica que la butlleta serveix únicament per a la lectura d’apostes per un terminal en línia amb un ordinador central; per tant, el lector automàtic necessita que el full estigui llis i íntegre.`
+      }
+    ];
+
+    let appState = {
+      zoom: 1,
+      modalZoom: 1.2,
+      filter: 'all',
+      teacherOpen: false,
+      showTeacherSolutions: false,
+      immediateFeedback: true,
+      questions: JSON.parse(JSON.stringify(DEFAULT_QUESTIONS)),
+      answers: {},
+      checked: {}
+    };
+
+    function createXMarkSVG() {
+      return `<svg class="prim-x" viewBox="0 0 24 20" aria-hidden="true"><line x1="4" y1="3" x2="20" y2="17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="20" y1="3" x2="4" y2="17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+    }
+
+    function buildBlockHTML(blockNum) {
+      const marks = BLOCK_MARKS[blockNum] || [];
+      let cellsHTML = '';
+      // Row 0: Block header, 10, 20, 30, 40
+      const row0 = [null, 10, 20, 30, 40];
+      for (let c = 0; c < 5; c++) {
+        if (c === 0) {
+          cellsHTML += `<div class="prim-cell prim-cell--head">${blockNum}</div>`;
+        } else {
+          const n = row0[c];
+          const isMarked = marks.indexOf(n) !== -1;
+          cellsHTML += `<div class="prim-cell ${isMarked ? 'prim-cell--marked' : ''}">${n}${isMarked ? createXMarkSVG() : ''}</div>`;
+        }
+      }
+      // Rows 1..9: r, r+10, r+20, r+30, r+40
+      for (let r = 1; r <= 9; r++) {
+        for (let c = 0; c < 5; c++) {
+          const n = r + c * 10;
+          const isMarked = marks.indexOf(n) !== -1;
+          cellsHTML += `<div class="prim-cell ${isMarked ? 'prim-cell--marked' : ''}">${n}${isMarked ? createXMarkSVG() : ''}</div>`;
+        }
+      }
+      return `<div class="prim-block" aria-label="Bloc ${blockNum}"><div class="prim-grid">${cellsHTML}</div></div>`;
+    }
+
+    function renderDocumentHTML() {
+      let blocksHTML = '';
+      for (let b = 1; b <= 8; b++) {
+        blocksHTML += buildBlockHTML(b);
+      }
+
+      return `
+        <div class="doc-sheet">
+          <aside class="receipt-card" aria-label="Resguard imprès de La Primitiva">
+            <div class="receipt-logos">
+              <span class="receipt-logo-pill">La Quiniela</span>
+              <span class="receipt-logo-pill receipt-logo-pill--active">La Primitiva</span>
+              <span class="receipt-logo-pill">Bonoloto</span>
+            </div>
+            <div class="receipt-title">APUESTA(S)</div>
+            <div class="receipt-row">
+              <span>1</span>
+              <span>01 16 20 25 42 47</span>
+            </div>
+            <div class="receipt-row" style="margin-top: var(--space-sm);">
+              <span>REINTEGRO:</span>
+              <span>0</span>
+            </div>
+            <hr class="receipt-sep">
+            <div class="receipt-row">
+              <span>06 OCT 07</span>
+              <span>1,00 EUR</span>
+            </div>
+            <div class="receipt-code">
+              <span>60925-0</span>
+              <span>01-5981</span>
+            </div>
+          </aside>
+
+          <div class="boleto-card" aria-label="Butlleta oficial de La Primitiva">
+            <div class="boleto-top">
+              <span class="boleto-org">LOTERÍAS Y APUESTAS DEL ESTADO</span>
+              <span class="boleto-brand">La Primitiva</span>
+            </div>
+            <p class="boleto-note">
+              Este boleto sirve únicamente para la lectura de apuestas por un terminal en línea con un ordenador central
+            </p>
+            <div class="boleto-blocks">
+              ${blocksHTML}
+            </div>
+            <div class="boleto-footer">
+              <div class="multiples-box">
+                <div class="multiples-title">MÚLTIPLES</div>
+                <div>Los pronósticos en bloque 1 y las apuestas en su casilla</div>
+                <div class="multiples-nums">
+                  <span class="mult-chip">44</span>
+                  <span class="mult-chip">7</span>
+                  <span class="mult-chip">28</span>
+                  <span class="mult-chip">84</span>
+                  <span class="mult-chip">210</span>
+                  <span class="mult-chip">462</span>
+                </div>
+              </div>
+              <div class="marking-guide">
+                <div><strong>MARQUE CON X, EN AZUL O NEGRO, LOS NÚMEROS ELEGIDOS</strong></div>
+                <div>Si desea jugar más veces las mismas apuestas no doble, arrugue ni rompa este boleto</div>
+                <div class="mark-examples">
+                  <span>BIEN</span>
+                  <span class="example-box">X</span>
+                  <span>MAL</span>
+                  <span class="example-box">✓</span>
+                  <span class="example-box">●</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function mountDocuments() {
+      const html = renderDocumentHTML();
+      const canvas = document.getElementById('doc-canvas');
+      const modalCanvas = document.getElementById('modal-doc-canvas');
+      if (canvas) canvas.innerHTML = html;
+      if (modalCanvas) modalCanvas.innerHTML = html;
+      applyZoomVisuals();
+    }
+
+    function applyZoomVisuals() {
+      const canvas = document.getElementById('doc-canvas');
+      const readout = document.getElementById('zoom-readout');
+      if (canvas) {
+        canvas.style.transform = `scale(${appState.zoom})`;
+        canvas.style.width = `${100 / appState.zoom}%`;
+      }
+      if (readout) {
+        readout.textContent = `${Math.round(appState.zoom * 100)}%`;
+      }
+
+      const modalCanvas = document.getElementById('modal-doc-canvas');
+      const modalReadout = document.getElementById('modal-zoom-readout');
+      if (modalCanvas) {
+        modalCanvas.style.transform = `scale(${appState.modalZoom})`;
+        modalCanvas.style.width = `${100 / appState.modalZoom}%`;
+      }
+      if (modalReadout) {
+        modalReadout.textContent = `${Math.round(appState.modalZoom * 100)}%`;
+      }
+    }
+
+    function adjustZoom(delta) {
+      appState.zoom = Math.min(2.2, Math.max(0.8, Math.round((appState.zoom + delta) * 10) / 10));
+      applyZoomVisuals();
+      saveAppState();
+    }
+
+    function resetZoom() {
+      appState.zoom = 1;
+      applyZoomVisuals();
+      saveAppState();
+    }
+
+    function adjustModalZoom(delta) {
+      appState.modalZoom = Math.min(2.4, Math.max(0.8, Math.round((appState.modalZoom + delta) * 10) / 10));
+      applyZoomVisuals();
+      saveAppState();
+    }
+
+    function openFullscreenDoc() {
+      const modal = document.getElementById('doc-modal');
+      if (!modal) return;
+      modal.hidden = false;
+      applyZoomVisuals();
+    }
+
+    function closeFullscreenDoc() {
+      const modal = document.getElementById('doc-modal');
+      if (!modal) return;
+      modal.hidden = true;
+    }
+
+    function normalizeText(val) {
+      return String(val || '')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ' ');
+    }
+
+    function isQuestionAnswered(q) {
+      const val = appState.answers[q.id];
+      if (q.mode === 'blocks3') {
+        return Array.isArray(val) && val.some(function(v) { return String(v || '').trim() !== ''; });
+      }
+      return val !== undefined && String(val).trim() !== '';
+    }
+
+    function isQuestionCorrect(q) {
+      const val = appState.answers[q.id];
+      if (!isQuestionAnswered(q)) return false;
+      if (q.mode === 'blocks3') {
+        if (!Array.isArray(val) || val.length < 3) return false;
+        return Number(val[0]) === q.blocksAnswer[0] &&
+               Number(val[1]) === q.blocksAnswer[1] &&
+               Number(val[2]) === q.blocksAnswer[2];
+      }
+      if (q.mode === 'text' && Array.isArray(q.accept) && q.accept.length > 0) {
+        const norm = normalizeText(val);
+        return q.accept.some(function(a) { return normalizeText(a) === norm; });
+      }
+      return normalizeText(val) === normalizeText(q.answer);
+    }
+
+    function updateMetrics() {
+      const questions = appState.questions;
+      const total = questions.length;
+      let answered = 0;
+      let correct = 0;
+      let totalL = 0;
+      let correctL = 0;
+      let totalI = 0;
+      let correctI = 0;
+
+      for (let i = 0; i < questions.length; i++) {
+        const q = questions[i];
+        const isL = q.type === 'L';
+        if (isL) totalL++; else totalI++;
+
+        if (isQuestionAnswered(q)) answered++;
+        if (appState.checked[q.id] && isQuestionCorrect(q)) {
+          correct++;
+          if (isL) correctL++; else correctI++;
+        }
+      }
+
+      const elAns = document.getElementById('kpi-answered');
+      const elScore = document.getElementById('kpi-score');
+      const elL = document.getElementById('kpi-l');
+      const elI = document.getElementById('kpi-i');
+      const elTag = document.getElementById('header-counts-tag');
+
+      if (elAns) elAns.textContent = `${answered} / ${total}`;
+      if (elScore) elScore.textContent = `${correct} / ${total}`;
+      if (elL) elL.textContent = `${correctL} / ${totalL}`;
+      if (elI) elI.textContent = `${correctI} / ${totalI}`;
+      if (elTag) elTag.textContent = `${total} preguntes (${totalL} [L] · ${totalI} [I])`;
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderQuestions() {
+      const listEl = document.getElementById('questions-list');
+      if (!listEl) return;
+
+      const filtered = appState.questions.filter(function(q) {
+        if (appState.filter === 'all') return true;
+        return q.type === appState.filter;
+      });
+
+      let html = '';
+      for (let i = 0; i < filtered.length; i++) {
+        const q = filtered[i];
+        const globalIdx = appState.questions.findIndex(function(item) { return item.id === q.id; }) + 1;
+        const isChecked = !!appState.checked[q.id];
+        const isOk = isChecked && isQuestionCorrect(q);
+        const cardClass = isChecked ? (isOk ? 'q-card q-card--correct' : 'q-card q-card--incorrect') : 'q-card';
+        const typeTagClass = q.type === 'L' ? 'status-tag tag-l' : 'status-tag tag-i';
+        const typeTagText = q.type === 'L' ? '[L] Localització directa' : '[I] Inferència indirecta';
+
+        let inputHTML = '';
+        if (q.mode === 'choice' && Array.isArray(q.options)) {
+          inputHTML += `<div class="options-list" role="radiogroup" aria-labelledby="prompt-${q.id}">`;
+          for (let o = 0; o < q.options.length; o++) {
+            const optVal = q.options[o];
+            const isSelected = appState.answers[q.id] === optVal;
+            const optId = `${q.id}_opt_${o}`;
+            inputHTML += `
+              <label class="option-label" for="${optId}">
+                <input type="radio" id="${optId}" name="ans_${q.id}" value="${escapeHTML(optVal)}" ${isSelected ? 'checked' : ''} onchange="setChoiceAnswer('${q.id}', this.value)">
+                <span>${escapeHTML(optVal)}</span>
+              </label>
+            `;
+          }
+          inputHTML += `</div>`;
+        } else if (q.mode === 'blocks3') {
+          const vals = Array.isArray(appState.answers[q.id]) ? appState.answers[q.id] : ['', '', ''];
+          inputHTML += `
+            <div class="text-input-group">
+              <div class="field-col">
+                <label class="field-label" for="${q.id}_b1">Encerts Bloc 1</label>
+                <input type="number" min="0" max="6" class="handbook-input handbook-input--narrow" id="${q.id}_b1" value="${escapeHTML(vals[0])}" oninput="setBlockAnswer('${q.id}', 0, this.value)">
+              </div>
+              <div class="field-col">
+                <label class="field-label" for="${q.id}_b2">Encerts Bloc 2</label>
+                <input type="number" min="0" max="6" class="handbook-input handbook-input--narrow" id="${q.id}_b2" value="${escapeHTML(vals[1])}" oninput="setBlockAnswer('${q.id}', 1, this.value)">
+              </div>
+              <div class="field-col">
+                <label class="field-label" for="${q.id}_b3">Encerts Bloc 3</label>
+                <input type="number" min="0" max="6" class="handbook-input handbook-input--narrow" id="${q.id}_b3" value="${escapeHTML(vals[2])}" oninput="setBlockAnswer('${q.id}', 2, this.value)">
+              </div>
+            </div>
+          `;
+        } else {
+          const curVal = appState.answers[q.id] || '';
+          inputHTML += `
+            <div class="text-input-group">
+              <div class="field-col" style="flex:1; min-width:220px;">
+                <label class="field-label" for="input-${q.id}">La teva resposta</label>
+                ${q.hint ? `<span class="field-hint">${escapeHTML(q.hint)}</span>` : ''}
+                <input type="text" class="handbook-input" id="input-${q.id}" value="${escapeHTML(curVal)}" oninput="setTextAnswer('${q.id}', this.value)">
+              </div>
+            </div>
+          `;
+        }
+
+        let feedbackHTML = '';
+        if (isChecked) {
+          if (isOk) {
+            feedbackHTML = `<div class="q-feedback q-feedback--ok">Correcte! ${escapeHTML(q.explanation || '')}</div>`;
+          } else {
+            feedbackHTML = `<div class="q-feedback q-feedback--err">Revisa la dada al document. Torna-ho a provar!</div>`;
+          }
+        }
+
+        let teacherRevealHTML = '';
+        if (appState.showTeacherSolutions) {
+          teacherRevealHTML = `
+            <div class="q-answer-reveal">
+              <strong>Resposta docent:</strong> ${escapeHTML(q.answer)}
+              ${q.explanation ? `<br><span>${escapeHTML(q.explanation)}</span>` : ''}
+            </div>
+          `;
+        }
+
+        const checkBtnHTML = appState.immediateFeedback
+          ? `<button type="button" class="button button--secondary button--compact" onclick="checkSingleQuestion('${q.id}')">Comprovar</button>`
+          : '';
+
+        html += `
+          <article class="card-wrapper ${cardClass}" id="card-${q.id}">
+            <div class="q-header">
+              <span class="step-badge">${globalIdx}</span>
+              <span class="${typeTagClass}">${typeTagText}</span>
+            </div>
+            <p class="q-prompt" id="prompt-${q.id}">${escapeHTML(q.prompt)}</p>
+            ${inputHTML}
+            <div class="q-actions">
+              ${checkBtnHTML}
+            </div>
+            ${feedbackHTML}
+            ${teacherRevealHTML}
+          </article>
+        `;
+      }
+
+      if (filtered.length === 0) {
+        html = `<div class="inset-kpi"><span class="inset-kpi__value">Cap pregunta en aquest filtre</span><span class="inset-kpi__caption">Canvia el filtre o afegeix preguntes al panell docent.</span></div>`;
+      }
+
+      listEl.innerHTML = html;
+      updateMetrics();
+    }
+
+    function setChoiceAnswer(qid, value) {
+      appState.answers[qid] = value;
+      appState.checked[qid] = false;
+      updateMetrics();
+      saveAppState();
+    }
+
+    function setTextAnswer(qid, value) {
+      appState.answers[qid] = value;
+      appState.checked[qid] = false;
+      updateMetrics();
+      saveAppState();
+    }
+
+    function setBlockAnswer(qid, index, value) {
+      if (!Array.isArray(appState.answers[qid])) {
+        appState.answers[qid] = ['', '', ''];
+      }
+      appState.answers[qid][index] = value;
+      appState.checked[qid] = false;
+      updateMetrics();
+      saveAppState();
+    }
+
+    function checkSingleQuestion(qid) {
+      appState.checked[qid] = true;
+      renderQuestions();
+      saveAppState();
+    }
+
+    function checkAllQuestions() {
+      for (let i = 0; i < appState.questions.length; i++) {
+        appState.checked[appState.questions[i].id] = true;
+      }
+      renderQuestions();
+      updateMetrics();
+      saveAppState();
+
+      const msg = document.getElementById('quiz-global-msg');
+      if (msg) {
+        let okCount = 0;
+        for (let i = 0; i < appState.questions.length; i++) {
+          if (isQuestionCorrect(appState.questions[i])) okCount++;
+        }
+        msg.textContent = `Has encertat ${okCount} de ${appState.questions.length} preguntes.`;
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Clica un altre cop per confirmar';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Reiniciar la fitxa';
+      }
+      appState.answers = {};
+      appState.checked = {};
+      const msg = document.getElementById('quiz-global-msg');
+      if (msg) msg.textContent = 'Fitxa reiniciada.';
+      renderQuestions();
+      saveAppState();
+    }
+
+    function setQuestionFilter(type) {
+      appState.filter = type;
+      const btnAll = document.getElementById('filter-all');
+      const btnL = document.getElementById('filter-L');
+      const btnI = document.getElementById('filter-I');
+      const buttons = [
+        { el: btnAll, key: 'all' },
+        { el: btnL, key: 'L' },
+        { el: btnI, key: 'I' }
+      ];
+      for (let i = 0; i < buttons.length; i++) {
+        const b = buttons[i];
+        if (!b.el) continue;
+        if (b.key === type) {
+          b.el.className = 'button button--compact button--active-filter';
+        } else {
+          b.el.className = 'button button--secondary button--compact';
+        }
+      }
+      renderQuestions();
+      saveAppState();
+    }
+
+    function serializeQuestionsToSyntax(questions) {
+      return questions.map(function(q) {
+        const tag = `[${q.type}]`;
+        if (q.mode === 'choice' && Array.isArray(q.options)) {
+          const distractors = q.options.filter(function(opt) {
+            return normalizeText(opt) !== normalizeText(q.answer);
+          });
+          return `${tag} ${q.prompt} | ${q.answer} | ${distractors.join(' ; ')}`;
+        }
+        return `${tag} ${q.prompt} | ${q.answer}`;
+      }).join('\n');
+    }
+
+    function parseTeacherSyntax(rawText) {
+      const lines = String(rawText || '').split('\n');
+      const parsed = [];
+      let counter = 1;
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) {
+          return { error: `Error a la línia ${i + 1}: ha de començar per [L] o [I].` };
+        }
+
+        const qType = match[1].toUpperCase();
+        const body = match[2];
+        const parts = body.split('|');
+        if (parts.length < 2) {
+          return { error: `Error a la línia ${i + 1}: falta el separador «|» entre l’enunciat i la resposta.` };
+        }
+
+        const prompt = parts[0].trim();
+        const answer = parts[1].trim();
+        if (!prompt || !answer) {
+          return { error: `Error a la línia ${i + 1}: l’enunciat i la resposta no poden estar buits.` };
+        }
+
+        const qId = `q${counter}`;
+        counter++;
+
+        if (parts.length >= 3 && parts[2].trim() !== '') {
+          const distractors = parts[2].split(';').map(function(s) { return s.trim(); }).filter(Boolean);
+          const options = [answer].concat(distractors);
+          parsed.push({
+            id: qId,
+            type: qType,
+            mode: 'choice',
+            prompt: prompt,
+            answer: answer,
+            options: options,
+            explanation: ''
+          });
+        } else if (normalizeText(answer) === normalizeText('Bloc 1: 2, Bloc 2: 4, Bloc 3: 3')) {
+          parsed.push({
+            id: qId,
+            type: qType,
+            mode: 'blocks3',
+            prompt: prompt,
+            answer: answer,
+            blocksAnswer: [2, 4, 3],
+            explanation: `Bloc 1: 2 encerts (16, 42) · Bloc 2: 4 encerts (16, 31, 42, 48) · Bloc 3: 3 encerts (8, 23, 48).`
+          });
+        } else {
+          // Preserve accept variants if it matches a default question
+          const matchingDefault = DEFAULT_QUESTIONS.find(function(dq) {
+            return normalizeText(dq.answer) === normalizeText(answer);
+          });
+          parsed.push({
+            id: qId,
+            type: qType,
+            mode: 'text',
+            prompt: prompt,
+            answer: answer,
+            accept: matchingDefault && matchingDefault.accept ? matchingDefault.accept : [answer],
+            hint: matchingDefault && matchingDefault.hint ? matchingDefault.hint : '',
+            explanation: matchingDefault && matchingDefault.explanation ? matchingDefault.explanation : ''
+          });
+        }
+      }
+
+      if (parsed.length === 0) {
+        return { error: `Cal escriure almenys una pregunta amb sintaxi [L] o [I].` };
+      }
+
+      return { questions: parsed };
+    }
+
+    function syncTeacherEditor() {
+      const editor = document.getElementById('teacher-editor');
+      if (editor) {
+        editor.value = serializeQuestionsToSyntax(appState.questions);
+      }
+      const chkSol = document.getElementById('chk-teacher-solutions');
+      if (chkSol) chkSol.checked = !!appState.showTeacherSolutions;
+      const chkImm = document.getElementById('chk-immediate-feedback');
+      if (chkImm) chkImm.checked = !!appState.immediateFeedback;
+    }
+
+    function toggleTeacherPanel() {
+      const panel = document.getElementById('teacher-panel');
+      const btn = document.getElementById('btn-toggle-teacher');
+      if (!panel) return;
+      appState.teacherOpen = !appState.teacherOpen;
+      panel.hidden = !appState.teacherOpen;
+      if (btn) btn.setAttribute('aria-expanded', appState.teacherOpen ? 'true' : 'false');
+      if (appState.teacherOpen) {
+        syncTeacherEditor();
+      }
+      saveAppState();
+    }
+
+    function toggleTeacherSolutions(checked) {
+      appState.showTeacherSolutions = !!checked;
+      renderQuestions();
+      saveAppState();
+    }
+
+    function toggleImmediateFeedback(checked) {
+      appState.immediateFeedback = !!checked;
+      renderQuestions();
+      saveAppState();
+    }
+
+    function applyTeacherQuestions() {
+      const editor = document.getElementById('teacher-editor');
+      const msg = document.getElementById('teacher-msg');
+      if (!editor) return;
+
+      const res = parseTeacherSyntax(editor.value);
+      if (res.error) {
+        if (msg) {
+          msg.textContent = res.error;
+          msg.className = 'inline-notice inline-notice--error';
+        }
+        return;
+      }
+
+      appState.questions = res.questions;
+      appState.answers = {};
+      appState.checked = {};
+      if (msg) {
+        msg.textContent = `S’han aplicat ${res.questions.length} preguntes correctament.`;
+        msg.className = 'inline-notice';
+      }
+      renderQuestions();
+      saveAppState();
+    }
+
+    function restoreDefaultQuestions(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Clica un altre cop per restaurar';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Restaurar les 14 preguntes originals';
+      }
+      appState.questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+      appState.answers = {};
+      appState.checked = {};
+      syncTeacherEditor();
+      const msg = document.getElementById('teacher-msg');
+      if (msg) {
+        msg.textContent = `S’han restaurat les 14 preguntes originals (10 [L] i 4 [I]).`;
+        msg.className = 'inline-notice';
+      }
+      renderQuestions();
+      saveAppState();
+    }
+
+    function exportStudentResults() {
+      const rows = ['Numero,Tipus,Pregunta,Resposta alumne,Correcta'];
+      for (let i = 0; i < appState.questions.length; i++) {
+        const q = appState.questions[i];
+        const rawAns = Array.isArray(appState.answers[q.id])
+          ? `Bloc 1: ${appState.answers[q.id][0] || '-'} | Bloc 2: ${appState.answers[q.id][1] || '-'} | Bloc 3: ${appState.answers[q.id][2] || '-'}`
+          : (appState.answers[q.id] || '');
+        const ok = isQuestionCorrect(q) ? 'Si' : 'No';
+        const cleanPrompt = String(q.prompt).replace(/"/g, '""');
+        const cleanAns = String(rawAns).replace(/"/g, '""');
+        rows.push(`${i + 1},[${q.type}],"${cleanPrompt}","${cleanAns}",${ok}`);
+      }
+      const csv = rows.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'fitxa_36_primitiva_resultats.csv'
+        });
+      }
+    }
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            zoom: appState.zoom,
+            modalZoom: appState.modalZoom,
+            filter: appState.filter,
+            teacherOpen: appState.teacherOpen,
+            showTeacherSolutions: appState.showTeacherSolutions,
+            immediateFeedback: appState.immediateFeedback,
+            questions: appState.questions,
+            answers: appState.answers,
+            checked: appState.checked
+          });
+        } catch (err) {
+          // Ignore transient persistence errors cleanly
+        }
+      }
+    }
+
+    async function initApp() {
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          closeFullscreenDoc();
+        }
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'd') {
+          e.preventDefault();
+          toggleTeacherPanel();
+        }
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.zoom === 'number') appState.zoom = saved.zoom;
+            if (typeof saved.modalZoom === 'number') appState.modalZoom = saved.modalZoom;
+            if (typeof saved.filter === 'string') appState.filter = saved.filter;
+            if (typeof saved.teacherOpen === 'boolean') appState.teacherOpen = saved.teacherOpen;
+            if (typeof saved.showTeacherSolutions === 'boolean') appState.showTeacherSolutions = saved.showTeacherSolutions;
+            if (typeof saved.immediateFeedback === 'boolean') appState.immediateFeedback = saved.immediateFeedback;
+            if (Array.isArray(saved.questions) && saved.questions.length > 0) appState.questions = saved.questions;
+            if (saved.answers && typeof saved.answers === 'object') appState.answers = saved.answers;
+            if (saved.checked && typeof saved.checked === 'object') appState.checked = saved.checked;
+          }
+        } catch (err) {
+          // Fall back to default state
+        }
+      }
+
+      mountDocuments();
+      const panel = document.getElementById('teacher-panel');
+      const btn = document.getElementById('btn-toggle-teacher');
+      if (panel) panel.hidden = !appState.teacherOpen;
+      if (btn) btn.setAttribute('aria-expanded', appState.teacherOpen ? 'true' : 'false');
+      syncTeacherEditor();
+      setQuestionFilter(appState.filter);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

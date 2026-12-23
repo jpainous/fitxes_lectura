@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Fitxa núm. 11 · Comprensió lectora · Toy Story</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-hover: #0b636e;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects & tokens */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+      --modal-backdrop: rgb(27 43 51 / 0.48);
+      --chip-ok-bg: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      --chip-alert-bg: color-mix(in srgb, var(--error) 10%, var(--background));
+      --chip-infer-bg: color-mix(in srgb, var(--data-4) 12%, var(--background));
+      --infer-text: #41448f;
+      --focus-ring-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 26%, transparent);
+      --doc-paper: #fafcfd;
+      --doc-cover-tint: #eef5f6;
+      --doc-rule: #b8c7ca;
+
+      /* Semantic */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.96875rem, 0.93rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Main Worksheet Surface with Vitals 6px Top Bar */
+    .worksheet-shell {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: var(--top-bar);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    /* Worksheet Header */
+    .sheet-header {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .sheet-header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .header-title-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .header-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--chip-ok-bg);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="infer"] {
+      background: var(--chip-infer-bg);
+      color: var(--infer-text);
+    }
+    .chip[data-status="alert"] {
+      background: var(--chip-alert-bg);
+      color: var(--error);
+    }
+    .chip-uppercase {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Discreet Teacher Gear & Header Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .icon-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+    .icon-btn:active {
+      background: var(--surface-container);
+    }
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Adaptive School & Student Metadata Bar */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr) minmax(0, 1.5fr) minmax(0, 0.7fr);
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .meta-static-item {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .meta-static-item .field-label {
+      margin-bottom: 0;
+    }
+
+    .meta-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px dashed var(--outline);
+    }
+    .meta-value.is-empty {
+      color: var(--on-surface-variant);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 0;
+    }
+
+    .input-control,
+    .textarea-control,
+    .select-control {
+      width: 100%;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.625rem 0.875rem;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.5;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .input-control {
+      min-height: 44px;
+    }
+    .select-control {
+      min-height: 44px;
+      padding-right: 2.25rem;
+      cursor: pointer;
+    }
+    .input-control:focus,
+    .textarea-control:focus,
+    .select-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring-shadow);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+
+    .btn-subtle {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-subtle:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-danger-outline {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--chip-alert-bg);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-subtitle {
+      font-size: 0.96875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+
+    /* Full-Width Reading Document (Toy Story Original Facsimile in Spanish) */
+    .document-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .document-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .leaflet-spread {
+      background: var(--doc-paper);
+      border: 1px solid var(--doc-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: stretch;
+      box-shadow: var(--card-lift);
+    }
+
+    .leaflet-main {
+      display: grid;
+      gap: var(--space-lg);
+      align-content: start;
+      padding-right: var(--space-lg);
+      border-right: 1px dashed var(--doc-rule);
+    }
+
+    .leaflet-title-band {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-sm);
+    }
+
+    .leaflet-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: 0.02em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .leaflet-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .leaflet-synopsis {
+      display: grid;
+      gap: var(--space-md);
+      font-size: 1.03125rem;
+      line-height: 1.62;
+      color: var(--on-surface);
+    }
+    .leaflet-synopsis p {
+      margin: 0;
+    }
+
+    .leaflet-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      background: var(--doc-cover-tint);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .spec-box {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .spec-heading {
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-primary-container);
+      margin: 0;
+    }
+
+    .spec-list {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .spec-text {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .leaflet-meta-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+    }
+
+    .award-quote {
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-md);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .rating-pill {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--on-surface);
+      border-radius: 0.25rem;
+      color: var(--on-surface);
+      background: var(--background);
+    }
+
+    /* Right Cover Panel of the Original Leaflet */
+    .leaflet-cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      background: var(--doc-cover-tint);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .cover-top {
+      display: grid;
+      gap: var(--space-sm);
+      text-align: center;
+      padding-top: var(--space-sm);
+    }
+
+    .cover-presenter {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .cover-logo-box {
+      border: 2px solid var(--on-surface);
+      border-radius: var(--rounded);
+      background: var(--background);
+      padding: var(--space-md) var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .cover-main-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+      line-height: 1.02;
+      letter-spacing: 0.02em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .cover-subtitle {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.14em;
+      color: var(--on-primary-container);
+      margin: 0;
+    }
+
+    .cover-emblem {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: var(--space-sm) 0;
+      color: var(--primary);
+    }
+
+    .cover-bottom {
+      display: grid;
+      gap: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+
+    .brand-marks {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .barcode-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: 0.25rem;
+      padding: var(--space-sm);
+      display: grid;
+      justify-items: center;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .barcode-caption {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+
+    /* Activities Section */
+    .activities-header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .questions-group {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .group-heading-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .group-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .questions-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Vitals Status Accent Bar Treatment on Question Cards */
+    .question-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      transition: border-left-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .question-card[data-qtype="I"] {
+      border-left-color: var(--data-4);
+    }
+    .question-card[data-answered="true"] {
+      border-left-color: var(--tertiary);
+    }
+
+    .question-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .question-label {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .question-num {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .question-card[data-qtype="I"] .question-num {
+      color: var(--infer-text);
+    }
+
+    .question-badges {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .answer-textarea {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.6875rem 0.875rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .answer-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring-shadow);
+    }
+
+    .empty-state-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--data-3);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .empty-state-box p {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Bottom Student Toolbar */
+    .worksheet-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .status-feedback {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 1.25rem;
+    }
+    .status-feedback.is-error {
+      color: var(--error);
+    }
+
+    /* Modals (Zoom Detail & Teacher Configuration Drawer) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      z-index: 1000;
+      overflow-y: auto;
+    }
+    .modal-overlay.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: var(--top-bar);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      width: 100%;
+      max-width: 980px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalFadeIn var(--dur-short) var(--ease-out);
+    }
+    .modal-dialog.teacher-dialog {
+      max-width: 820px;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+
+    .modal-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .modal-body {
+      padding: var(--space-lg);
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+
+    /* Zoom Document Controls */
+    .zoom-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .zoom-btn-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .zoom-btn-group .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .zoom-canvas {
+      transition: font-size var(--dur-micro) var(--ease-out);
+    }
+    .zoom-canvas[data-zoom="125"] .leaflet-synopsis { font-size: 1.22rem; }
+    .zoom-canvas[data-zoom="125"] .spec-list,
+    .zoom-canvas[data-zoom="125"] .spec-text { font-size: 1.08rem; }
+    .zoom-canvas[data-zoom="150"] .leaflet-synopsis { font-size: 1.4rem; line-height: 1.68; }
+    .zoom-canvas[data-zoom="150"] .spec-list,
+    .zoom-canvas[data-zoom="150"] .spec-text { font-size: 1.2rem; }
+    .zoom-canvas[data-zoom="150"] .leaflet-spread { grid-template-columns: minmax(0, 1fr); }
+    .zoom-canvas[data-zoom="150"] .leaflet-main { border-right: none; padding-right: 0; border-bottom: 1px dashed var(--doc-rule); padding-bottom: var(--space-lg); }
+
+    /* Teacher Panel Sections */
+    .teacher-panel-section {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .teacher-section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .teacher-form-row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .version-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .version-option {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .version-option:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .version-option.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .version-option-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .version-option.is-selected .version-option-title {
+      color: var(--on-primary-container);
+    }
+    .version-option-desc {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .toggle-check-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      padding: var(--space-xs) 0;
+    }
+    .toggle-check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .base-q-list {
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 260px;
+      overflow-y: auto;
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+
+    .base-q-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .base-q-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+    .base-q-item-text {
+      flex: 1;
+      line-height: 1.4;
+    }
+
+    .manual-add-row {
+      display: grid;
+      grid-template-columns: minmax(0, 190px) minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .custom-q-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+    }
+
+    .custom-q-left {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      flex: 1;
+    }
+
+    .bulk-help-callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-primary-container);
+    }
+    .bulk-help-callout code {
+      font-weight: 700;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 900px) {
+      .meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .leaflet-spread {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .leaflet-main {
+        padding-right: 0;
+        border-right: none;
+        padding-bottom: var(--space-lg);
+        border-bottom: 1px dashed var(--doc-rule);
+      }
+      .teacher-form-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .manual-add-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .version-selector-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-sm);
+      }
+      .worksheet-shell {
+        padding: var(--space-md);
+      }
+      .meta-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .leaflet-specs-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .leaflet-spread {
+        padding: var(--space-md);
+      }
+      .document-stage {
+        padding: var(--space-sm);
+      }
+      .modal-overlay {
+        padding: var(--space-xs);
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print / Export PDF Styles */
+    @media print {
+      @page {
+        margin: 14mm;
+        size: A4 portrait;
+      }
+      html, body {
+        background: var(--background) !important;
+        color: var(--on-surface) !important;
+      }
+      .no-print,
+      .modal-overlay {
+        display: none !important;
+      }
+      .page-grid {
+        max-width: none;
+        padding: 0;
+        margin: 0;
+      }
+      .worksheet-shell {
+        box-shadow: none;
+        border: none;
+        border-top: var(--top-bar);
+        border-radius: 0;
+        padding: var(--space-md) 0;
+        gap: var(--space-lg);
+      }
+      .document-stage {
+        background: var(--background);
+        border: none;
+        padding: 0;
+      }
+      .leaflet-spread {
+        box-shadow: none;
+        padding: var(--space-md);
+        break-inside: avoid;
+      }
+      .question-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+      .answer-textarea {
+        border: 1px solid var(--outline);
+        min-height: 68px;
+        resize: none;
+      }
+      .input-control {
+        border: none;
+        border-bottom: 1px solid var(--outline);
+        border-radius: 0;
+        padding-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <main class="worksheet-shell" id="worksheet-main">
+      <!-- Adaptable Header -->
+      <header class="sheet-header">
+        <div class="sheet-header-top">
+          <div class="header-title-block">
+            <div class="header-kicker-row">
+              <span class="chip chip-uppercase" data-status="info" id="badge-ficha-num">Fitxa núm. 11</span>
+              <span class="chip" id="badge-activity-mode">Comprensió lectora</span>
+            </div>
+            <h1 class="title">Toy Story · Lectura i comprensió</h1>
+            <p class="lede">Observa i llegeix amb atenció el document promocional original de la pel·lícula i contesta les preguntes en català.</p>
+          </div>
+          <div class="header-actions no-print">
+            <button type="button" class="icon-btn" id="btn-header-print" onclick="printWorksheet()" title="Imprimeix o exporta a PDF" aria-label="Imprimeix o exporta a PDF">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" id="btn-open-teacher" onclick="openTeacherModal()" title="Configuració docent" aria-label="Obre la configuració docent">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Adaptive School, Grade & Student Info -->
+        <div class="meta-grid" aria-label="Dades del centre i de l'alumne">
+          <div class="meta-static-item">
+            <span class="field-label">Centre educatiu</span>
+            <div class="meta-value" id="display-school-name">Centre educatiu</div>
+          </div>
+          <div class="meta-static-item">
+            <span class="field-label">Curs</span>
+            <div class="meta-value" id="display-course-name">Primària / ESO</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="input-student-name">Nom i cognoms de l’alumne/a</label>
+            <input type="text" id="input-student-name" class="input-control" placeholder="Escriu el teu nom complet" oninput="onStudentMetaChange()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="input-student-date">Data</label>
+            <input type="text" id="input-student-date" class="input-control" placeholder="dd/mm/aaaa" oninput="onStudentMetaChange()">
+          </div>
+        </div>
+      </header>
+
+      <!-- Full-Width Original Reading Document (Spanish Original Preserved) -->
+      <section class="section-block" aria-labelledby="doc-section-title">
+        <div class="section-header-bar">
+          <div>
+            <h2 class="section-title" id="doc-section-title">Document de lectura</h2>
+            <p class="section-subtitle">Text original en castellà de la caràtula i sinopsi promocional de la pel·lícula.</p>
+          </div>
+          <button type="button" class="btn btn-secondary no-print" id="btn-open-zoom" onclick="openZoomModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="11" y1="8" x2="11" y2="14"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+            Amplia el document
+          </button>
+        </div>
+
+        <div class="document-stage">
+          <div class="document-toolbar no-print">
+            <span class="chip chip-uppercase" data-status="info">Document original · Castellà</span>
+            <span class="section-subtitle" style="margin:0;">Fes clic a «Amplia el document» per llegir tots els detalls amb lletra més gran.</span>
+          </div>
+
+          <!-- Template container rendered identically in main view and zoom modal -->
+          <div id="reading-document-host"></div>
+        </div>
+      </section>
+
+      <!-- Activities Block -->
+      <section class="section-block" aria-labelledby="activities-section-title">
+        <div class="section-header-bar">
+          <div>
+            <h2 class="section-title" id="activities-section-title">Activitats: observo i contesto</h2>
+            <p class="section-subtitle">Respon cada pregunta amb frases clares i completes a partir del text original.</p>
+          </div>
+          <div class="activities-header-meta">
+            <span class="chip" id="progress-chip">Respostes: 0 / 14</span>
+          </div>
+        </div>
+
+        <div id="questions-container" class="questions-list"></div>
+
+        <div class="worksheet-footer-actions no-print">
+          <div class="status-feedback" id="student-status-msg" role="status" aria-live="polite"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+            <button type="button" class="btn btn-subtle" id="btn-clear-answers" onclick="handleClearAnswers(this)">Neteja les respostes</button>
+            <button type="button" class="btn btn-subtle" onclick="exportAnswersText()">Exporta respostes (.txt)</button>
+            <button type="button" class="btn btn-primary" onclick="printWorksheet()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              Imprimeix / Desa en PDF
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Zoom / Detail Modal -->
+  <div class="modal-overlay no-print" id="zoom-modal" role="dialog" aria-modal="true" aria-labelledby="zoom-modal-title" onclick="onBackdropClick(event, 'zoom-modal')">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="zoom-modal-title">Lectura ampliada · Document original</h2>
+        <button type="button" class="icon-btn" onclick="closeZoomModal()" aria-label="Tanca l'ampliació">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="zoom-controls-bar">
+          <span class="chip" data-status="info">Tria la mida de lectura</span>
+          <div class="zoom-btn-group" role="group" aria-label="Nivell d'ampliació">
+            <button type="button" class="btn btn-subtle btn-sm" id="zoom-btn-100" onclick="setZoomLevel('100')">100%</button>
+            <button type="button" class="btn btn-subtle btn-sm is-active" id="zoom-btn-125" onclick="setZoomLevel('125')">125%</button>
+            <button type="button" class="btn btn-subtle btn-sm" id="zoom-btn-150" onclick="setZoomLevel('150')">150%</button>
+          </div>
+        </div>
+        <div class="zoom-canvas" id="zoom-canvas" data-zoom="125"></div>
+      </div>
+      <div class="modal-footer">
+        <span class="section-subtitle" style="margin:0;">Prem ESC o el botó per tornar a les preguntes.</span>
+        <button type="button" class="btn btn-primary" onclick="closeZoomModal()">Tanca l’ampliació</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Teacher Configuration Panel -->
+  <div class="modal-overlay no-print" id="teacher-modal" role="dialog" aria-modal="true" aria-labelledby="teacher-modal-title" onclick="onBackdropClick(event, 'teacher-modal')">
+    <div class="modal-dialog teacher-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="teacher-modal-title">Configuració docent de la fitxa</h2>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeTeacherModal()" aria-label="Tanca la configuració docent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 1. Header personalization -->
+        <section class="teacher-panel-section" aria-labelledby="cfg-header-title">
+          <h3 class="teacher-section-title" id="cfg-header-title">1. Personalització de la capçalera</h3>
+          <div class="teacher-form-row">
+            <div class="field-group">
+              <label class="field-label" for="cfg-ficha-num">Número de fitxa</label>
+              <input type="text" id="cfg-ficha-num" class="input-control" oninput="syncConfigFromInputs()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cfg-school-name">Nom del centre</label>
+              <input type="text" id="cfg-school-name" class="input-control" placeholder="Ex.: Escola Pau Casals" oninput="syncConfigFromInputs()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cfg-course-name">Curs o nivell</label>
+              <input type="text" id="cfg-course-name" class="input-control" placeholder="Ex.: 4t de Primària / 1r ESO" oninput="syncConfigFromInputs()">
+            </div>
+          </div>
+          <label class="toggle-check-row">
+            <input type="checkbox" id="cfg-show-type-tags" onchange="syncConfigFromInputs()">
+            <span>Mostra a l’alumnat l’etiqueta de tipus de pregunta (Localització / Inferència)</span>
+          </label>
+        </section>
+
+        <!-- 2. Version Selector -->
+        <section class="teacher-panel-section" aria-labelledby="cfg-version-title">
+          <h3 class="teacher-section-title" id="cfg-version-title">2. Selector de versió d’activitats</h3>
+          <div class="version-selector-grid" role="radiogroup" aria-label="Versió d'activitats">
+            <button type="button" class="version-option is-selected" id="ver-opt-default" onclick="setVersionMode('default')">
+              <span class="version-option-title">Per defecte</span>
+              <span class="version-option-desc">Només les preguntes base activades (10 [L] i 4 [I]).</span>
+            </button>
+            <button type="button" class="version-option" id="ver-opt-manual" onclick="setVersionMode('manual')">
+              <span class="version-option-title">Manual</span>
+              <span class="version-option-desc">Només les preguntes afegides pel docent.</span>
+            </button>
+            <button type="button" class="version-option" id="ver-opt-mix" onclick="setVersionMode('mix')">
+              <span class="version-option-title">Barreja</span>
+              <span class="version-option-desc">Combina les preguntes base actives amb les del docent.</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. Toggle Base Questions -->
+        <section class="teacher-panel-section" aria-labelledby="cfg-base-title">
+          <div class="section-header-bar">
+            <h3 class="teacher-section-title" id="cfg-base-title">3. Preguntes base actives (10 [L] + 4 [I])</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+              <button type="button" class="btn btn-subtle btn-sm" onclick="bulkToggleBase('all')">Activa totes</button>
+              <button type="button" class="btn btn-subtle btn-sm" onclick="bulkToggleBase('L')">Només [L]</button>
+              <button type="button" class="btn btn-subtle btn-sm" onclick="bulkToggleBase('I')">Només [I]</button>
+              <button type="button" class="btn btn-subtle btn-sm" onclick="bulkToggleBase('none')">Cap</button>
+            </div>
+          </div>
+          <div class="base-q-list" id="teacher-base-list"></div>
+        </section>
+
+        <!-- 4. Add Questions Manually & in Bulk -->
+        <section class="teacher-panel-section" aria-labelledby="cfg-custom-title">
+          <h3 class="teacher-section-title" id="cfg-custom-title">4. Gestor de preguntes personalitzades</h3>
+
+          <!-- Single Manual Add -->
+          <div class="manual-add-row">
+            <div class="field-group">
+              <label class="field-label" for="manual-q-type">Tipus</label>
+              <select id="manual-q-type" class="select-control">
+                <option value="L">[L] Localització directa</option>
+                <option value="I">[I] Inferència indirecta</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="manual-q-text">Enunciat de la pregunta (en català)</label>
+              <input type="text" id="manual-q-text" class="input-control" placeholder="Escriu una nova pregunta sobre Toy Story">
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="addManualQuestion()">Afegeix pregunta</button>
+          </div>
+
+          <!-- Bulk Add -->
+          <div class="field-group" style="gap:var(--space-sm);">
+            <div class="bulk-help-callout">
+              <strong>Afegir preguntes en bloc:</strong> escriu una pregunta per línia començant per <code>[L]</code> (localització directa) o <code>[I]</code> (inferència indirecta).
+            </div>
+            <label class="field-label" for="bulk-q-textarea">Llista de preguntes en bloc</label>
+            <textarea id="bulk-q-textarea" class="textarea-control" rows="4" placeholder="[L] Quin és el nom del vaquer protagonista?&#10;[I] Per què creus que la pel·lícula va marcar un abans i un després al cinema?"></textarea>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+              <span class="status-feedback" id="teacher-bulk-feedback" role="status" aria-live="polite"></span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="importBulkQuestions()">Importa en bloc</button>
+            </div>
+          </div>
+
+          <!-- List of Custom Questions -->
+          <div id="teacher-custom-list" style="display:grid; gap:var(--space-xs);"></div>
+        </section>
+      </div>
+
+      <div class="modal-footer">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm);">
+          <button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset-config" onclick="handleResetConfig(this)">Restableix configuració</button>
+          <span class="status-feedback" id="teacher-save-status" role="status" aria-live="polite"></span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button type="button" class="btn btn-subtle" onclick="printFromTeacher()">Imprimeix / Exporta a PDF</button>
+          <button type="button" class="btn btn-primary" onclick="saveTeacherConfig()">Desa la configuració</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden reusable template for the Original Reading Document (Spanish preserved, CEIP header omitted) -->
+  <template id="reading-document-template">
+    <article class="leaflet-spread" lang="es" aria-label="Documento original de lectura en castellano: Toy Story">
+      <div class="leaflet-main">
+        <div class="leaflet-title-band">
+          <h3 class="leaflet-title">TOY STORY</h3>
+          <span class="leaflet-tag">Sinopsis promocional · DVD</span>
+        </div>
+
+        <div class="leaflet-synopsis">
+          <p>Si pensabas que los juguetes no tienen corazón, inseguridades, ataques de nervios o sed de aventuras trepidantes, <strong>TOY STORY</strong> te demostrará que estabas equivocado.</p>
+          <p>Los juguetes de Andy, un niño de seis años, temen que haya llegado su hora y que un nuevo regalo de cumpleaños les sustituya en el corazón de su dueño. Woody, un vaquero que ha sido hasta ahora el juguete favorito de Andy, trata de tranquilizarlos hasta que aparece Buzz Lightyear, un héroe espacial dotado de todo tipo de avances tecnológicos. Woody es relegado a un segundo plano. Su constante rivalidad se transformará en una gran amistad cuando ambos se pierden en la ciudad sin saber cómo volver a casa.</p>
+          <p><strong>TOY STORY</strong> es el primer largometraje realizado por ordenador y ha sido galardonado con un Oscar®.</p>
+        </div>
+
+        <div class="leaflet-specs-grid">
+          <div class="spec-box">
+            <h4 class="spec-heading">CARACTERÍSTICAS DISPONIBLES</h4>
+            <ul class="spec-list">
+              <li>Menú Interactivo: acceso directo a escenas</li>
+              <li>Idiomas: Español, Inglés y Portugués</li>
+              <li>Formato panorámico, 16:9.</li>
+            </ul>
+          </div>
+          <div class="spec-box">
+            <h4 class="spec-heading">CONTENIDOS ADICIONALES</h4>
+            <p class="spec-text">Cómo se hizo Toy Story</p>
+            <p class="spec-text" style="margin-top:0.4rem;"><strong>Color: 77 min. aprox.</strong></p>
+          </div>
+        </div>
+
+        <div class="leaflet-meta-footer">
+          <blockquote class="award-quote">«Premio Especial de la Academia 1995 al director John Lasseter»</blockquote>
+          <span class="rating-pill">AUTORIZADA PARA TODOS LOS PÚBLICOS</span>
+        </div>
+      </div>
+
+      <aside class="leaflet-cover" aria-label="Portada promocional Toy Story">
+        <div class="cover-top">
+          <p class="cover-presenter">WALT Disney Pictures presenta</p>
+          <div class="cover-logo-box">
+            <p class="cover-main-title">TOY<br>STORY</p>
+            <p class="cover-subtitle">(JUGUETES)</p>
+          </div>
+        </div>
+
+        <div class="cover-emblem" aria-hidden="true">
+          <svg width="88" height="88" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="44" cy="44" r="38" stroke-dasharray="4 4"></circle>
+            <polygon points="44,14 51,33 71,33 55,45 61,64 44,52 27,64 33,45 17,33 37,33"></polygon>
+          </svg>
+        </div>
+
+        <div class="cover-bottom">
+          <div class="brand-marks">
+            <span>PIXAR</span>
+            <span>Disney DVD · Pura Magia Digital</span>
+          </div>
+          <div class="barcode-box" aria-label="Código de barras 8422397 400225">
+            <svg width="160" height="34" viewBox="0 0 160 34" fill="currentColor" aria-hidden="true">
+              <rect x="4" y="2" width="2" height="30"></rect>
+              <rect x="8" y="2" width="4" height="30"></rect>
+              <rect x="15" y="2" width="1" height="30"></rect>
+              <rect x="19" y="2" width="3" height="30"></rect>
+              <rect x="25" y="2" width="2" height="30"></rect>
+              <rect x="30" y="2" width="1" height="30"></rect>
+              <rect x="34" y="2" width="4" height="30"></rect>
+              <rect x="41" y="2" width="2" height="30"></rect>
+              <rect x="46" y="2" width="3" height="30"></rect>
+              <rect x="52" y="2" width="1" height="30"></rect>
+              <rect x="56" y="2" width="2" height="30"></rect>
+              <rect x="61" y="2" width="4" height="30"></rect>
+              <rect x="68" y="2" width="2" height="30"></rect>
+              <rect x="73" y="2" width="1" height="30"></rect>
+              <rect x="77" y="2" width="3" height="30"></rect>
+              <rect x="83" y="2" width="2" height="30"></rect>
+              <rect x="88" y="2" width="4" height="30"></rect>
+              <rect x="95" y="2" width="1" height="30"></rect>
+              <rect x="99" y="2" width="3" height="30"></rect>
+              <rect x="105" y="2" width="2" height="30"></rect>
+              <rect x="110" y="2" width="2" height="30"></rect>
+              <rect x="115" y="2" width="4" height="30"></rect>
+              <rect x="122" y="2" width="1" height="30"></rect>
+              <rect x="126" y="2" width="3" height="30"></rect>
+              <rect x="132" y="2" width="2" height="30"></rect>
+              <rect x="137" y="2" width="4" height="30"></rect>
+              <rect x="144" y="2" width="1" height="30"></rect>
+              <rect x="148" y="2" width="3" height="30"></rect>
+              <rect x="154" y="2" width="2" height="30"></rect>
+            </svg>
+            <span class="barcode-caption">25 40022 · 8422397 400225</span>
+          </div>
+        </div>
+      </aside>
+    </article>
+  </template>
+
+  <api-shim></api-shim>
+  <script>
+    const BASE_QUESTIONS = [
+      // 10 preguntes de localització directa [L]
+      {
+        id: `base-L1`,
+        type: `L`,
+        text: `Quin és el títol de la pel·lícula i quin subtítol entre parèntesis apareix a la portada?`
+      },
+      {
+        id: `base-L2`,
+        type: `L`,
+        text: `Quin premi ha rebut la pel·lícula i a qui se li va concedir el Premi Especial de l’Acadèmia el 1995?`
+      },
+      {
+        id: `base-L3`,
+        type: `L`,
+        text: `Quina és la durada aproximada de la pel·lícula?`
+      },
+      {
+        id: `base-L4`,
+        type: `L`,
+        text: `En quants i quins idiomes està publicada aquesta edició en DVD?`
+      },
+      {
+        id: `base-L5`,
+        type: `L`,
+        text: `Quin és el format de pantalla disponible?`
+      },
+      {
+        id: `base-L6`,
+        type: `L`,
+        text: `Quin contingut addicional inclou el DVD?`
+      },
+      {
+        id: `base-L7`,
+        type: `L`,
+        text: `Quants anys té l’Andy i quin és el seu joguet favorit fins ara?`
+      },
+      {
+        id: `base-L8`,
+        type: `L`,
+        text: `Qui és Buzz Lightyear i de què està dotat segons el text?`
+      },
+      {
+        id: `base-L9`,
+        type: `L`,
+        text: `Què permet fer el menú interactiu i per a quin públic està autoritzada la pel·lícula?`
+      },
+      {
+        id: `base-L10`,
+        type: `L`,
+        text: `Quines companyies o marques apareixen vinculades a la presentació i edició d’aquesta pel·lícula?`
+      },
+      // 4 preguntes d'inferència indirecta [I]
+      {
+        id: `base-I1`,
+        type: `I`,
+        text: `Per què creus que els joguets de l’Andy tenen por que arribi un nou regal d’aniversari?`
+      },
+      {
+        id: `base-I2`,
+        type: `I`,
+        text: `Què significa que en Woody quedi «relegat a un segon pla» quan apareix en Buzz Lightyear?`
+      },
+      {
+        id: `base-I3`,
+        type: `I`,
+        text: `Per quina raó la rivalitat constant entre en Woody i en Buzz acaba convertint-se en una gran amistat?`
+      },
+      {
+        id: `base-I4`,
+        type: `I`,
+        text: `Per què la caràtula destaca que és «el primer llargmetratge realitzat per ordinador» juntament amb el lema «Pura Magia Digital»?`
+      }
+    ];
+
+    function getDefaultState() {
+      const baseEnabled = {};
+      BASE_QUESTIONS.forEach(function (q) {
+        baseEnabled[q.id] = true;
+      });
+      return {
+        config: {
+          fichaNum: `11`,
+          schoolName: ``,
+          courseName: ``,
+          showTypeTags: true,
+          versionMode: `default`, // 'default' | 'manual' | 'mix'
+          baseEnabled: baseEnabled,
+          customQuestions: []
+        },
+        student: {
+          name: ``,
+          date: ``,
+          answers: {}
+        }
+      };
+    }
+
+    let appState = getDefaultState();
+    let saveDebounceTimer = null;
+
+    function cloneReadingDocument(targetId) {
+      const host = document.getElementById(targetId);
+      const tpl = document.getElementById(`reading-document-template`);
+      if (!host || !tpl) return;
+      host.innerHTML = ``;
+      host.appendChild(tpl.content.cloneNode(true));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function getActiveQuestions() {
+      const cfg = appState.config;
+      const mode = cfg.versionMode || `default`;
+      const baseList = BASE_QUESTIONS.filter(function (q) {
+        return cfg.baseEnabled[q.id] !== false;
+      });
+      const customList = (cfg.customQuestions || []).filter(function (q) {
+        return q.enabled !== false;
+      });
+
+      if (mode === `default`) {
+        return baseList;
+      }
+      if (mode === `manual`) {
+        return customList;
+      }
+      return baseList.concat(customList);
+    }
+
+    function renderHeaderMeta() {
+      const cfg = appState.config;
+      const fichaBadge = document.getElementById(`badge-ficha-num`);
+      const schoolDisplay = document.getElementById(`display-school-name`);
+      const courseDisplay = document.getElementById(`display-course-name`);
+      const studentNameInput = document.getElementById(`input-student-name`);
+      const studentDateInput = document.getElementById(`input-student-date`);
+
+      const numText = (cfg.fichaNum || `11`).trim();
+      if (fichaBadge) {
+        fichaBadge.textContent = `Fitxa núm. ` + numText;
+      }
+      document.title = `Fitxa núm. ` + numText + ` · Comprensió lectora · Toy Story`;
+
+      if (schoolDisplay) {
+        const s = (cfg.schoolName || ``).trim();
+        if (s) {
+          schoolDisplay.textContent = s;
+          schoolDisplay.classList.remove(`is-empty`);
+        } else {
+          schoolDisplay.textContent = `Sense especificar`;
+          schoolDisplay.classList.add(`is-empty`);
+        }
+      }
+
+      if (courseDisplay) {
+        const c = (cfg.courseName || ``).trim();
+        if (c) {
+          courseDisplay.textContent = c;
+          courseDisplay.classList.remove(`is-empty`);
+        } else {
+          courseDisplay.textContent = `2n de Primària – ESO`;
+          courseDisplay.classList.add(`is-empty`);
+        }
+      }
+
+      if (studentNameInput && studentNameInput.value !== (appState.student.name || ``)) {
+        studentNameInput.value = appState.student.name || ``;
+      }
+      if (studentDateInput && studentDateInput.value !== (appState.student.date || ``)) {
+        studentDateInput.value = appState.student.date || ``;
+      }
+    }
+
+    function updateProgressChip() {
+      const chip = document.getElementById(`progress-chip`);
+      if (!chip) return;
+      const active = getActiveQuestions();
+      let answeredCount = 0;
+      active.forEach(function (q) {
+        const val = (appState.student.answers[q.id] || ``).trim();
+        if (val.length > 0) answeredCount += 1;
+      });
+      chip.textContent = `Respostes: ` + answeredCount + ` / ` + active.length;
+      if (active.length > 0 && answeredCount === active.length) {
+        chip.setAttribute(`data-status`, `ok`);
+      } else {
+        chip.setAttribute(`data-status`, `info`);
+      }
+    }
+
+    function autoSizeTextarea(el) {
+      if (!el) return;
+      el.style.height = `auto`;
+      const nextH = Math.max(82, el.scrollHeight + 2);
+      el.style.height = nextH + `px`;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      const active = getActiveQuestions();
+      const showTags = appState.config.showTypeTags !== false;
+
+      if (active.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <p><strong>No hi ha cap pregunta activa en aquesta versió de la fitxa.</strong></p>
+            <p>Obre la configuració docent (icona d’engranatge a la part superior dreta) per activar preguntes base, canviar de versió o afegir preguntes noves.</p>
+          </div>
+        `;
+        updateProgressChip();
+        return;
+      }
+
+      const locQuestions = active.filter(function (q) { return q.type === `L`; });
+      const infQuestions = active.filter(function (q) { return q.type === `I`; });
+
+      let html = ``;
+      let runningIndex = 1;
+
+      function buildCardHtml(q, indexNum) {
+        const ans = appState.student.answers[q.id] || ``;
+        const isAnswered = ans.trim().length > 0;
+        const textareaId = `answer-input-` + q.id;
+        const typeLabel = q.type === `L` ? `Localització directa` : `Inferència indirecta`;
+        const chipStatus = q.type === `L` ? `info` : `infer`;
+        const badgeHtml = showTags
+          ? `<span class="chip" data-status="` + chipStatus + `">` + typeLabel + `</span>`
+          : ``;
+
+        return `
+          <article class="question-card" data-qtype="` + q.type + `" data-answered="` + (isAnswered ? `true` : `false`) + `" id="card-` + q.id + `">
+            <div class="question-top">
+              <label class="question-label" for="` + textareaId + `">
+                <span class="question-num">` + indexNum + `.</span>
+                <span>` + escapeHtml(q.text) + `</span>
+              </label>
+              <div class="question-badges">` + badgeHtml + `</div>
+            </div>
+            <textarea
+              id="` + textareaId + `"
+              class="answer-textarea"
+              placeholder="Escriu aquí la teva resposta…"
+              oninput="onAnswerInput('` + q.id + `', this)"
+            >` + escapeHtml(ans) + `</textarea>
+          </article>
+        `;
+      }
+
+      if (locQuestions.length > 0) {
+        html += `
+          <div class="questions-group">
+            <div class="group-heading-row">
+              <h3 class="group-heading">Bloc A · Preguntes de localització directa</h3>
+              <span class="chip" data-status="info">` + locQuestions.length + ` ` + (locQuestions.length === 1 ? `pregunta` : `preguntes`) + `</span>
+            </div>
+            <div class="questions-list">
+        `;
+        locQuestions.forEach(function (q) {
+          html += buildCardHtml(q, runningIndex);
+          runningIndex += 1;
+        });
+        html += `</div></div>`;
+      }
+
+      if (infQuestions.length > 0) {
+        html += `
+          <div class="questions-group" style="margin-top: var(--space-md);">
+            <div class="group-heading-row">
+              <h3 class="group-heading">Bloc B · Preguntes d’inferència indirecta</h3>
+              <span class="chip" data-status="infer">` + infQuestions.length + ` ` + (infQuestions.length === 1 ? `pregunta` : `preguntes`) + `</span>
+            </div>
+            <div class="questions-list">
+        `;
+        infQuestions.forEach(function (q) {
+          html += buildCardHtml(q, runningIndex);
+          runningIndex += 1;
+        });
+        html += `</div></div>`;
+      }
+
+      container.innerHTML = html;
+      const areas = container.querySelectorAll(`.answer-textarea`);
+      areas.forEach(function (ta) { autoSizeTextarea(ta); });
+      updateProgressChip();
+    }
+
+    function renderTeacherPanel() {
+      const cfg = appState.config;
+      const fichaInput = document.getElementById(`cfg-ficha-num`);
+      const schoolInput = document.getElementById(`cfg-school-name`);
+      const courseInput = document.getElementById(`cfg-course-name`);
+      const showTagsInput = document.getElementById(`cfg-show-type-tags`);
+
+      if (fichaInput) fichaInput.value = cfg.fichaNum || `11`;
+      if (schoolInput) schoolInput.value = cfg.schoolName || ``;
+      if (courseInput) courseInput.value = cfg.courseName || ``;
+      if (showTagsInput) showTagsInput.checked = cfg.showTypeTags !== false;
+
+      // Version buttons
+      const mode = cfg.versionMode || `default`;
+      const btnDefault = document.getElementById(`ver-opt-default`);
+      const btnManual = document.getElementById(`ver-opt-manual`);
+      const btnMix = document.getElementById(`ver-opt-mix`);
+      if (btnDefault) btnDefault.classList.toggle(`is-selected`, mode === `default`);
+      if (btnManual) btnManual.classList.toggle(`is-selected`, mode === `manual`);
+      if (btnMix) btnMix.classList.toggle(`is-selected`, mode === `mix`);
+
+      // Base questions list
+      const baseHost = document.getElementById(`teacher-base-list`);
+      if (baseHost) {
+        let baseHtml = ``;
+        BASE_QUESTIONS.forEach(function (q, idx) {
+          const checked = cfg.baseEnabled[q.id] !== false;
+          const tagClass = q.type === `L` ? `info` : `infer`;
+          baseHtml += `
+            <label class="base-q-item">
+              <input type="checkbox" ` + (checked ? `checked` : ``) + ` onchange="toggleBaseQuestion('` + q.id + `', this.checked)">
+              <span class="chip" data-status="` + tagClass + `">[` + q.type + `]</span>
+              <span class="base-q-item-text">` + (idx + 1) + `. ` + escapeHtml(q.text) + `</span>
+            </label>
+          `;
+        });
+        baseHost.innerHTML = baseHtml;
+      }
+
+      // Custom questions list
+      const customHost = document.getElementById(`teacher-custom-list`);
+      if (customHost) {
+        const list = cfg.customQuestions || [];
+        if (list.length === 0) {
+          customHost.innerHTML = `<p class="section-subtitle" style="margin:0;">Encara no s’ha afegit cap pregunta personalitzada.</p>`;
+        } else {
+          let customHtml = ``;
+          list.forEach(function (q) {
+            const checked = q.enabled !== false;
+            const tagClass = q.type === `L` ? `info` : `infer`;
+            customHtml += `
+              <div class="custom-q-item">
+                <label class="custom-q-left" style="cursor:pointer;">
+                  <input type="checkbox" style="width:18px;height:18px;margin-top:2px;accent-color:var(--primary);" ` + (checked ? `checked` : ``) + ` onchange="toggleCustomQuestion('` + q.id + `', this.checked)">
+                  <span class="chip" data-status="` + tagClass + `">[` + q.type + `]</span>
+                  <span style="line-height:1.4;">` + escapeHtml(q.text) + `</span>
+                </label>
+                <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteCustomQuestion('` + q.id + `')">Elimina</button>
+              </div>
+            `;
+          });
+          customHost.innerHTML = customHtml;
+        }
+      }
+    }
+
+    async function persistState(feedbackMsg) {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+        if (feedbackMsg) {
+          const el = document.getElementById(`student-status-msg`);
+          if (el) {
+            el.classList.remove(`is-error`);
+            el.textContent = feedbackMsg;
+          }
+        }
+      } catch (err) {
+        const el = document.getElementById(`student-status-msg`);
+        if (el) {
+          el.classList.add(`is-error`);
+          el.textContent = `No s’ha pogut desar l’estat automàticament.`;
+        }
+      }
+    }
+
+    function scheduleSave(feedbackMsg) {
+      if (saveDebounceTimer) clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(function () {
+        persistState(feedbackMsg);
+      }, 300);
+    }
+
+    // Student Handlers
+    function onStudentMetaChange() {
+      const nameEl = document.getElementById(`input-student-name`);
+      const dateEl = document.getElementById(`input-student-date`);
+      if (nameEl) appState.student.name = nameEl.value;
+      if (dateEl) appState.student.date = dateEl.value;
+      scheduleSave(`Dades desades`);
+    }
+
+    function onAnswerInput(qId, textareaEl) {
+      if (!textareaEl) return;
+      appState.student.answers[qId] = textareaEl.value;
+      autoSizeTextarea(textareaEl);
+      const card = document.getElementById(`card-` + qId);
+      if (card) {
+        card.setAttribute(`data-answered`, textareaEl.value.trim().length > 0 ? `true` : `false`);
+      }
+      updateProgressChip();
+      scheduleSave(`Respostes desades`);
+    }
+
+    function handleClearAnswers(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Prem de nou per confirmar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Neteja les respostes`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Neteja les respostes`;
+      appState.student.answers = {};
+      renderQuestions();
+      persistState(`Respostes netejades`);
+    }
+
+    function exportAnswersText() {
+      const cfg = appState.config;
+      const active = getActiveQuestions();
+      const lines = [
+        `FITXA NÚM. ` + (cfg.fichaNum || `11`) + ` - TOY STORY (COMPRENSIÓ LECTORA)`,
+        `Centre: ` + (cfg.schoolName || `No especificat`),
+        `Curs: ` + (cfg.courseName || `No especificat`),
+        `Alumne/a: ` + (appState.student.name || `No especificat`),
+        `Data: ` + (appState.student.date || `No especificada`),
+        `--------------------------------------------------`,
+        ``
+      ];
+
+      active.forEach(function (q, idx) {
+        const tag = q.type === `L` ? `[Localització]` : `[Inferència]`;
+        const ans = (appState.student.answers[q.id] || ``).trim() || `(Sense resposta)`;
+        lines.push((idx + 1) + `. ` + tag + ` ` + q.text);
+        lines.push(`Resposta: ` + ans);
+        lines.push(``);
+      });
+
+      const content = lines.join(`\n`);
+      const fileSlug = `fitxa-` + (cfg.fichaNum || `11`).replace(/[^a-zA-Z0-9_-]/g, ``) + `-toy-story.txt`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: fileSlug
+        });
+      }
+    }
+
+    function printWorksheet() {
+      window.print();
+    }
+
+    // Zoom Modal Handlers
+    function openZoomModal() {
+      const modal = document.getElementById(`zoom-modal`);
+      if (!modal) return;
+      cloneReadingDocument(`zoom-canvas`);
+      modal.classList.add(`is-open`);
+      const closeBtn = modal.querySelector(`.icon-btn`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeZoomModal() {
+      const modal = document.getElementById(`zoom-modal`);
+      if (!modal) return;
+      modal.classList.remove(`is-open`);
+      const opener = document.getElementById(`btn-open-zoom`);
+      if (opener) opener.focus();
+    }
+
+    function setZoomLevel(level) {
+      const canvas = document.getElementById(`zoom-canvas`);
+      if (canvas) canvas.setAttribute(`data-zoom`, level);
+      [`100`, `125`, `150`].forEach(function (lvl) {
+        const btn = document.getElementById(`zoom-btn-` + lvl);
+        if (btn) btn.classList.toggle(`is-active`, lvl === level);
+      });
+    }
+
+    // Teacher Modal Handlers
+    function openTeacherModal() {
+      const modal = document.getElementById(`teacher-modal`);
+      if (!modal) return;
+      renderTeacherPanel();
+      const saveMsg = document.getElementById(`teacher-save-status`);
+      if (saveMsg) saveMsg.textContent = ``;
+      const bulkMsg = document.getElementById(`teacher-bulk-feedback`);
+      if (bulkMsg) bulkMsg.textContent = ``;
+      modal.classList.add(`is-open`);
+      const fichaInput = document.getElementById(`cfg-ficha-num`);
+      if (fichaInput) fichaInput.focus();
+    }
+
+    function closeTeacherModal() {
+      const modal = document.getElementById(`teacher-modal`);
+      if (!modal) return;
+      modal.classList.remove(`is-open`);
+      const opener = document.getElementById(`btn-open-teacher`);
+      if (opener) opener.focus();
+    }
+
+    function onBackdropClick(ev, modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal || ev.target !== modal) return;
+      if (modalId === `zoom-modal`) closeZoomModal();
+      if (modalId === `teacher-modal`) closeTeacherModal();
+    }
+
+    function syncConfigFromInputs() {
+      const fichaInput = document.getElementById(`cfg-ficha-num`);
+      const schoolInput = document.getElementById(`cfg-school-name`);
+      const courseInput = document.getElementById(`cfg-course-name`);
+      const showTagsInput = document.getElementById(`cfg-show-type-tags`);
+
+      if (fichaInput) appState.config.fichaNum = fichaInput.value;
+      if (schoolInput) appState.config.schoolName = schoolInput.value;
+      if (courseInput) appState.config.courseName = courseInput.value;
+      if (showTagsInput) appState.config.showTypeTags = showTagsInput.checked;
+
+      renderHeaderMeta();
+      renderQuestions();
+    }
+
+    function setVersionMode(mode) {
+      appState.config.versionMode = mode;
+      renderTeacherPanel();
+      renderQuestions();
+    }
+
+    function toggleBaseQuestion(qId, isChecked) {
+      appState.config.baseEnabled[qId] = isChecked;
+      renderQuestions();
+    }
+
+    function bulkToggleBase(target) {
+      BASE_QUESTIONS.forEach(function (q) {
+        if (target === `all`) {
+          appState.config.baseEnabled[q.id] = true;
+        } else if (target === `none`) {
+          appState.config.baseEnabled[q.id] = false;
+        } else {
+          appState.config.baseEnabled[q.id] = (q.type === target);
+        }
+      });
+      renderTeacherPanel();
+      renderQuestions();
+    }
+
+    function addManualQuestion() {
+      const typeEl = document.getElementById(`manual-q-type`);
+      const textEl = document.getElementById(`manual-q-text`);
+      const msgEl = document.getElementById(`teacher-bulk-feedback`);
+      if (!typeEl || !textEl) return;
+
+      const text = textEl.value.trim();
+      if (!text) {
+        if (msgEl) {
+          msgEl.classList.add(`is-error`);
+          msgEl.textContent = `Escriu l’enunciat de la pregunta abans d’afegir-la.`;
+        }
+        return;
+      }
+
+      const newQ = {
+        id: `custom-` + Date.now() + `-` + Math.floor(Math.random() * 1000),
+        type: typeEl.value === `I` ? `I` : `L`,
+        text: text,
+        enabled: true
+      };
+      appState.config.customQuestions.push(newQ);
+      textEl.value = ``;
+
+      if (appState.config.versionMode === `default`) {
+        appState.config.versionMode = `mix`;
+      }
+
+      if (msgEl) {
+        msgEl.classList.remove(`is-error`);
+        msgEl.textContent = `Pregunta afegida (` + (newQ.type === `L` ? `[L]` : `[I]`) + `).`;
+      }
+
+      renderTeacherPanel();
+      renderQuestions();
+    }
+
+    function importBulkQuestions() {
+      const area = document.getElementById(`bulk-q-textarea`);
+      const msgEl = document.getElementById(`teacher-bulk-feedback`);
+      if (!area) return;
+
+      const rawLines = area.value.split(`\n`);
+      let addedL = 0;
+      let addedI = 0;
+      let skipped = 0;
+
+      rawLines.forEach(function (line, idx) {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        const match = trimmed.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match || !match[2].trim()) {
+          skipped += 1;
+          return;
+        }
+        const qType = match[1].toUpperCase();
+        const qText = match[2].trim();
+        appState.config.customQuestions.push({
+          id: `custom-` + Date.now() + `-` + idx + `-` + Math.floor(Math.random() * 1000),
+          type: qType,
+          text: qText,
+          enabled: true
+        });
+        if (qType === `L`) addedL += 1;
+        else addedI += 1;
+      });
+
+      const totalAdded = addedL + addedI;
+      if (totalAdded === 0) {
+        if (msgEl) {
+          msgEl.classList.add(`is-error`);
+          msgEl.textContent = `No s’ha importat cap pregunta. Cada línia ha de començar per [L] o [I].`;
+        }
+        return;
+      }
+
+      area.value = ``;
+      if (appState.config.versionMode === `default`) {
+        appState.config.versionMode = `mix`;
+      }
+
+      if (msgEl) {
+        msgEl.classList.remove(`is-error`);
+        let txt = `Importades ` + totalAdded + ` preguntes (` + addedL + ` [L], ` + addedI + ` [I]).`;
+        if (skipped > 0) {
+          txt += ` S’han omès ` + skipped + ` línies sense prefix [L] o [I].`;
+        }
+        msgEl.textContent = txt;
+      }
+
+      renderTeacherPanel();
+      renderQuestions();
+    }
+
+    function toggleCustomQuestion(qId, isChecked) {
+      const target = (appState.config.customQuestions || []).find(function (q) {
+        return q.id === qId;
+      });
+      if (target) {
+        target.enabled = isChecked;
+        renderQuestions();
+      }
+    }
+
+    function deleteCustomQuestion(qId) {
+      appState.config.customQuestions = (appState.config.customQuestions || []).filter(function (q) {
+        return q.id !== qId;
+      });
+      renderTeacherPanel();
+      renderQuestions();
+    }
+
+    async function saveTeacherConfig() {
+      syncConfigFromInputs();
+      await persistState(`Configuració docent desada`);
+      const saveMsg = document.getElementById(`teacher-save-status`);
+      if (saveMsg) {
+        saveMsg.classList.remove(`is-error`);
+        saveMsg.textContent = `Configuració desada`;
+      }
+    }
+
+    function printFromTeacher() {
+      closeTeacherModal();
+      setTimeout(function () {
+        window.print();
+      }, 100);
+    }
+
+    function handleResetConfig(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma restabliment`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Restableix configuració`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Restableix configuració`;
+      const fresh = getDefaultState();
+      appState.config = fresh.config;
+      renderHeaderMeta();
+      renderTeacherPanel();
+      renderQuestions();
+      persistState(`Configuració restablerta`);
+      const saveMsg = document.getElementById(`teacher-save-status`);
+      if (saveMsg) {
+        saveMsg.classList.remove(`is-error`);
+        saveMsg.textContent = `Restablerta`;
+      }
+    }
+
+    document.addEventListener(`keydown`, function (ev) {
+      if (ev.key === `Escape`) {
+        const zoomModal = document.getElementById(`zoom-modal`);
+        const teacherModal = document.getElementById(`teacher-modal`);
+        if (zoomModal && zoomModal.classList.contains(`is-open`)) {
+          closeZoomModal();
+        } else if (teacherModal && teacherModal.classList.contains(`is-open`)) {
+          closeTeacherModal();
+        }
+      }
+    });
+
+    async function initApp() {
+      cloneReadingDocument(`reading-document-host`);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            const def = getDefaultState();
+            appState = {
+              config: Object.assign({}, def.config, saved.config || {}),
+              student: Object.assign({}, def.student, saved.student || {})
+            };
+            appState.config.baseEnabled = Object.assign(
+              {},
+              def.config.baseEnabled,
+              (saved.config && saved.config.baseEnabled) || {}
+            );
+            if (!Array.isArray(appState.config.customQuestions)) {
+              appState.config.customQuestions = [];
+            }
+            if (!appState.student.answers || typeof appState.student.answers !== `object`) {
+              appState.student.answers = {};
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback to clean defaults on load error
+      }
+
+      renderHeaderMeta();
+      renderQuestions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

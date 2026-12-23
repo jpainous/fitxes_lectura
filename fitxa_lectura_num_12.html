@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Fitxa de lectura núm. 12 — Directori d'agències de viatges</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #4d5196;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Directory authentic paper tokens */
+      --dir-paper: #fdfaf0;
+      --dir-paper-tint: #f6efd6;
+      --dir-paper-badge: #ebe0b5;
+      --dir-border: #cfc291;
+      --dir-ink: #1b2b33;
+      --dir-muted: #46585f;
+
+      /* Shared tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Neutral Worksheet Header */
+    .worksheet-header {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-top: var(--top-bar);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  border-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+    }
+
+    .btn-quiet {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-danger-ghost {
+      background-color: var(--background);
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background-color: color-mix(in srgb, var(--error) 8%, var(--background));
+      border-color: var(--error);
+    }
+
+    /* Discreet teacher gear button */
+    .btn-gear {
+      width: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out),
+                  border-color var(--dur-micro) var(--ease-in-out);
+    }
+    .btn-gear:hover {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-gear[aria-expanded="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Student & School Metadata Strip */
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .meta-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .meta-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .meta-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-in-out),
+                  background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .meta-input:focus {
+      background-color: var(--background);
+      border-color: var(--primary);
+    }
+
+    .meta-display-box {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .meta-display-box.is-empty {
+      color: var(--on-surface-variant);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    /* Hidden Teacher Configuration Panel */
+    .teacher-panel {
+      background-color: var(--background);
+      border: 1px solid var(--primary);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .teacher-panel[hidden] { display: none; }
+
+    .teacher-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+
+    .teacher-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .teacher-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .teacher-block {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .teacher-block-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .textarea-input {
+      min-height: 92px;
+      resize: vertical;
+    }
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      border-color: var(--primary);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) 0;
+      cursor: pointer;
+    }
+    .checkbox-row input[type="checkbox"],
+    .radio-card input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .version-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .radio-card.is-selected {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .radio-card strong {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+    }
+    .radio-card span {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .radio-card.is-selected span {
+      color: var(--on-primary-container);
+    }
+
+    .base-toggle-list {
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 240px;
+      overflow-y: auto;
+      padding: var(--space-sm);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .base-toggle-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .base-toggle-item:last-child { border-bottom: none; }
+    .base-toggle-item input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .manual-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .manual-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .teacher-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .status-msg {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-height: 1.4em;
+      margin: 0;
+    }
+    .status-msg.ok { color: var(--secondary); }
+    .status-msg.error { color: var(--error); }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .chip-inf {
+      background-color: color-mix(in srgb, var(--data-4) 14%, var(--background));
+      color: var(--data-4);
+    }
+    .chip-ok {
+      background-color: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+    }
+
+    /* Section Cards */
+    .section-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-lede {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+    }
+
+    /* Zoom toolbar for Directory */
+    .zoom-toolbar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .zoom-group {
+      display: inline-flex;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background-color: var(--surface-container-low);
+    }
+
+    .zoom-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: none;
+      border-right: 1px solid var(--outline-variant);
+      background-color: transparent;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .zoom-btn:last-child { border-right: none; }
+    .zoom-btn:hover { background-color: var(--surface-container); color: var(--on-surface); }
+    .zoom-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Full-width Directory Container */
+    .directory-viewport {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--dir-border);
+      border-radius: var(--rounded);
+      background-color: var(--dir-paper);
+      padding: var(--space-md);
+    }
+
+    .directory-sheet {
+      color: var(--dir-ink);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      line-height: 1.42;
+      width: 100%;
+      transition: font-size var(--dur-short) var(--ease-out);
+    }
+    .directory-sheet[data-zoom="125"] { font-size: 1.08rem; }
+    .directory-sheet[data-zoom="150"] { font-size: 1.24rem; }
+
+    .dir-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background-color: var(--dir-paper-badge);
+      border-bottom: 2px solid var(--dir-ink);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .dir-banner-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.25em;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .dir-banner-city {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1em;
+      letter-spacing: 0.08em;
+      background-color: var(--dir-ink);
+      color: var(--dir-paper);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .dir-seealso {
+      background-color: var(--dir-paper-tint);
+      border: 1px solid var(--dir-border);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+      font-size: 0.88em;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: baseline;
+    }
+    .dir-seealso strong {
+      font-family: var(--font-headline);
+      text-transform: uppercase;
+      font-size: 0.85em;
+      letter-spacing: 0.04em;
+    }
+
+    .dir-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .dir-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-right: 1px solid var(--dir-border);
+      padding-right: var(--space-md);
+    }
+    .dir-col:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .dir-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: 0.25em 0;
+      border-bottom: 1px dotted var(--dir-border);
+    }
+    .dir-line-name {
+      font-weight: 700;
+      color: var(--dir-ink);
+    }
+    .dir-line-phones {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+    .dir-line-phones span {
+      display: block;
+    }
+
+    .dir-box {
+      background-color: var(--background);
+      border: 1.5px solid var(--dir-ink);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2em;
+    }
+    .dir-box--featured {
+      background-color: var(--dir-paper-tint);
+      border: 2px solid var(--dir-ink);
+    }
+    .dir-box-head {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.05em;
+      letter-spacing: 0.02em;
+      color: var(--dir-ink);
+      border-bottom: 1px solid var(--dir-border);
+      padding-bottom: 0.15em;
+      margin-bottom: 0.15em;
+    }
+    .dir-box-tagline {
+      font-size: 0.85em;
+      font-weight: 700;
+      color: var(--dir-muted);
+    }
+    .dir-box-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .dir-phone {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .dir-meta {
+      font-size: 0.85em;
+      color: var(--dir-muted);
+    }
+    .dir-codes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: 0.8em;
+      font-weight: 700;
+      color: var(--dir-ink);
+      margin-top: 0.15em;
+    }
+    .dir-code-tag {
+      background-color: var(--dir-paper-badge);
+      padding: 0.1em 0.4em;
+    }
+    .dir-sub-branch {
+      padding-top: 0.25em;
+      margin-top: 0.25em;
+      border-top: 1px dashed var(--dir-border);
+    }
+
+    /* Enlarged Detail Modal / Overlay */
+    .detail-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: color-mix(in srgb, var(--on-surface) 65%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .detail-overlay[hidden] { display: none; }
+
+    .detail-dialog {
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--card-lift);
+      width: min(1160px, 100%);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .detail-dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+    }
+
+    .detail-dialog-body {
+      padding: var(--space-lg);
+      overflow-y: auto;
+      background-color: var(--dir-paper);
+    }
+
+    .detail-filter-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .detail-pill {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .detail-pill[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Questions Area */
+    .questions-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .question-group {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .group-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 0 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .question-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .question-card[data-qtype="I"] {
+      border-left-color: var(--data-4);
+    }
+
+    .question-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .question-prompt {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .q-num {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .question-card[data-qtype="I"] .q-num {
+      color: var(--data-4);
+    }
+
+    .answer-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .answer-box {
+      width: 100%;
+      min-height: 68px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      resize: vertical;
+      transition: border-color var(--dur-micro) var(--ease-in-out),
+                  background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .answer-box[data-qtype="I"] {
+      min-height: 88px;
+    }
+    .answer-box:focus {
+      background-color: var(--background);
+      border-color: var(--primary);
+    }
+
+    .empty-state {
+      background-color: var(--surface-container-low);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: left;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .empty-state h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+    }
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container & Responsive Breakpoints */
+    .dir-container-wrap { container-type: inline-size; }
+    @container (max-width: 860px) {
+      .dir-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .dir-col:nth-child(2) { border-right: none; padding-right: 0; }
+    }
+    @container (max-width: 560px) {
+      .dir-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .dir-col {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 2px solid var(--dir-border);
+        padding-bottom: var(--space-md);
+      }
+      .dir-col:last-child { border-bottom: none; padding-bottom: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .worksheet-header, .section-card, .teacher-panel {
+        padding: var(--space-md);
+      }
+      .question-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print / PDF Stylesheet */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+      html, body {
+        background-color: var(--background);
+        font-size: 10.5pt;
+      }
+      .page-grid {
+        max-width: 100%;
+        padding: 0;
+        gap: 10pt;
+        display: block;
+      }
+      .no-print,
+      .teacher-panel,
+      .zoom-toolbar,
+      .header-actions,
+      .questions-toolbar,
+      .detail-overlay {
+        display: none !important;
+      }
+      .worksheet-header,
+      .section-card {
+        box-shadow: none;
+        border: 1px solid var(--outline-variant);
+        border-radius: 4pt;
+        padding: 10pt 12pt;
+        margin-bottom: 10pt;
+      }
+      .worksheet-header {
+        border-top: 4pt solid var(--primary);
+      }
+      .meta-input, .meta-display-box {
+        background-color: var(--background);
+        border: none;
+        border-bottom: 1pt solid var(--on-surface);
+        border-radius: 0;
+        padding: 2pt 4pt;
+        min-height: 20pt;
+      }
+      .directory-viewport {
+        overflow: visible;
+        padding: 8pt;
+        background-color: var(--background);
+      }
+      .directory-sheet {
+        font-size: 7.5pt !important;
+        line-height: 1.28;
+      }
+      .dir-columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8pt;
+      }
+      .dir-col {
+        border-right: 1pt solid var(--dir-border) !important;
+        padding-right: 8pt !important;
+      }
+      .dir-col:last-child {
+        border-right: none !important;
+        padding-right: 0 !important;
+      }
+      .question-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        padding: 8pt 10pt;
+        margin-bottom: 8pt;
+        border: 1pt solid var(--outline-variant);
+        border-left: 3pt solid var(--primary);
+      }
+      .question-card[data-qtype="I"] {
+        border-left-color: var(--data-4);
+      }
+      .answer-label { display: none; }
+      .answer-box {
+        background-color: var(--background);
+        border: 1pt solid var(--outline-variant);
+        min-height: 38pt;
+        padding: 4pt 6pt;
+      }
+      .answer-box[data-qtype="I"] {
+        min-height: 56pt;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- 1. Capçalera neutra i adaptable -->
+    <header class="worksheet-header">
+      <div class="header-top-row">
+        <div>
+          <p class="kicker">Comprensió lectora · Text discontinu</p>
+          <h1 class="title">Fitxa de lectura núm. 12</h1>
+          <p class="lede">Directori d'agències de viatges — Cerca d'informació i interpretació de dades.</p>
+        </div>
+
+        <div class="header-actions no-print">
+          <button type="button" class="btn btn-secondary" onclick="printWorksheet()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>Imprimir / PDF</span>
+          </button>
+
+          <button type="button" id="btn-teacher-toggle" class="btn-gear" aria-expanded="false" aria-controls="teacher-panel" aria-label="Obrir configuració docent" title="Configuració docent" onclick="toggleTeacherPanel()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="meta-strip">
+        <div class="meta-field">
+          <span class="meta-label">Nom del centre</span>
+          <div id="display-school" class="meta-display-box is-empty">Espai per al centre educatiu</div>
+        </div>
+        <div class="meta-field">
+          <span class="meta-label">Curs</span>
+          <div id="display-course" class="meta-display-box is-empty">Espai per al curs</div>
+        </div>
+        <div class="meta-field">
+          <label class="meta-label" for="student-name">Nom i cognoms de l'alumne/a</label>
+          <input id="student-name" type="text" class="meta-input" autocomplete="off" oninput="onStudentNameInput(this.value)">
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Panell amagat de configuració docent -->
+    <aside id="teacher-panel" class="teacher-panel no-print" hidden aria-label="Configuració docent">
+      <div class="teacher-header">
+        <div>
+          <h2 class="teacher-title">Configuració docent</h2>
+          <p class="teacher-subtitle">Personalitza la capçalera, tria quines preguntes es mostren o afegeix preguntes pròpies.</p>
+        </div>
+        <button type="button" class="btn btn-quiet" onclick="toggleTeacherPanel()">Tancar panell</button>
+      </div>
+
+      <div class="teacher-grid">
+        <!-- Dades del centre i curs -->
+        <div class="teacher-block">
+          <h3 class="teacher-block-title">Capçalera i visualització</h3>
+          <div class="form-group">
+            <label class="field-label" for="cfg-school">Nom del centre</label>
+            <input id="cfg-school" type="text" class="text-input" oninput="onHeaderConfigInput()">
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="cfg-course">Curs / Nivell (de 2n de Primària a ESO)</label>
+            <input id="cfg-course" type="text" class="text-input" oninput="onHeaderConfigInput()">
+          </div>
+          <label class="checkbox-row" for="cfg-show-tags">
+            <input id="cfg-show-tags" type="checkbox" checked onchange="onShowTagsChange(this.checked)">
+            <span>Mostra l'etiqueta de tipus ([L] Localització / [I] Inferència) a cada pregunta</span>
+          </label>
+        </div>
+
+        <!-- Selector de versió -->
+        <div class="teacher-block">
+          <h3 class="teacher-block-title">Versió de les preguntes</h3>
+          <div class="version-options" role="radiogroup" aria-label="Selector de versió de preguntes">
+            <label class="radio-card" id="opt-default">
+              <input type="radio" name="version-mode" value="default" onchange="setVersionMode('default')">
+              <div>
+                <strong>1. Per defecte</strong>
+                <span>Mostra les 10 preguntes base de localització i les 4 d'inferència.</span>
+              </div>
+            </label>
+            <label class="radio-card" id="opt-manual">
+              <input type="radio" name="version-mode" value="manual" onchange="setVersionMode('manual')">
+              <div>
+                <strong>2. Manual</strong>
+                <span>Mostra únicament les preguntes creades o enganxades pel docent.</span>
+              </div>
+            </label>
+            <label class="radio-card" id="opt-mix">
+              <input type="radio" name="version-mode" value="mix" onchange="setVersionMode('mix')">
+              <div>
+                <strong>3. Barreja</strong>
+                <span>Combina les preguntes base seleccionades amb les preguntes manuals.</span>
+              </div>
+            </label>
+          </div>
+
+          <div id="mix-selector-wrap" hidden>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs); flex-wrap:wrap;">
+              <span class="field-label">Preguntes base actives en la barreja:</span>
+              <div style="display:flex; gap:var(--space-sm);">
+                <button type="button" class="btn btn-quiet" style="padding:0 var(--space-sm); font-size:0.875rem;" onclick="toggleAllBase(true)">Activar totes</button>
+                <button type="button" class="btn btn-quiet" style="padding:0 var(--space-sm); font-size:0.875rem;" onclick="toggleAllBase(false)">Cap</button>
+              </div>
+            </div>
+            <div id="base-toggle-list" class="base-toggle-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gestor de preguntes manuals -->
+      <div class="teacher-grid">
+        <div class="teacher-block">
+          <h3 class="teacher-block-title">Afegir pregunta per formulari</h3>
+          <div class="form-group">
+            <label class="field-label" for="manual-type">Tipus de pregunta</label>
+            <select id="manual-type" class="select-input">
+              <option value="L">[L] Localització directa</option>
+              <option value="I">[I] Inferència indirecta</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="manual-text">Enunciat de la pregunta</label>
+            <textarea id="manual-text" class="textarea-input"></textarea>
+          </div>
+          <div style="display:flex; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="addManualSingle()">Afegir pregunta</button>
+            <p id="single-form-msg" class="status-msg" role="status"></p>
+          </div>
+        </div>
+
+        <div class="teacher-block">
+          <h3 class="teacher-block-title">Enganxar preguntes en bloc</h3>
+          <div class="form-group">
+            <label class="field-label" for="bulk-text">Una pregunta per línia amb el prefix [L] o [I]</label>
+            <p class="field-hint">Exemple: [L] Quin és el correu electrònic de Viacor? / [I] Quina agència recomanaries a una empresa?</p>
+            <textarea id="bulk-text" class="textarea-input" style="min-height:112px;"></textarea>
+          </div>
+          <div style="display:flex; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" onclick="importBulkQuestions()">Importar bloc</button>
+            <p id="bulk-form-msg" class="status-msg" role="status"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-block">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+          <h3 class="teacher-block-title">Preguntes manuals afegides (<span id="manual-count">0</span>)</h3>
+          <button type="button" id="btn-clear-manual" class="btn btn-danger-ghost" onclick="clearManualQuestions(this)">Esborrar totes les manuals</button>
+        </div>
+        <div id="manual-list" class="manual-list"></div>
+      </div>
+
+      <div class="teacher-footer">
+        <p id="save-config-msg" class="status-msg ok" role="status"></p>
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" onclick="printWorksheet()">Imprimir / Exportar a PDF</button>
+          <button type="button" class="btn btn-primary" onclick="saveConfigExplicit()">Desar configuració</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 3. Document principal: Directori d'agències de viatges a tota l'amplada -->
+    <section class="section-card" aria-labelledby="dir-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="dir-heading" class="section-title">Directori d'agències de viatges</h2>
+          <p class="section-lede">Observa amb atenció la guia d'agències de viatges de Còrdova i la seva província. Pots ampliar el text per consultar millor les adreces, els telèfons, els codis SMS i les referències del plànol.</p>
+        </div>
+
+        <div class="zoom-toolbar no-print">
+          <div class="zoom-group" role="group" aria-label="Mida de lectura del directori">
+            <button type="button" class="zoom-btn" id="z-100" aria-pressed="true" onclick="setDirectoryZoom(100)">100%</button>
+            <button type="button" class="zoom-btn" id="z-125" aria-pressed="false" onclick="setDirectoryZoom(125)">125%</button>
+            <button type="button" class="zoom-btn" id="z-150" aria-pressed="false" onclick="setDirectoryZoom(150)">150%</button>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="openDetailOverlay()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="11" y1="8" x2="11" y2="14"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+            <span>Ampliar en detall</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dir-container-wrap">
+        <div class="directory-viewport">
+          <div id="directory-sheet-main" class="directory-sheet" data-zoom="100" lang="es"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Preguntes: Observo i contesto -->
+    <section class="section-card" aria-labelledby="questions-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="questions-heading" class="section-title">Observo i contesto</h2>
+          <p class="section-lede">Respon cada pregunta amb frases clares consultant les dades del directori anterior.</p>
+        </div>
+      </div>
+
+      <div class="questions-toolbar no-print">
+        <div id="questions-summary" style="display:flex; gap:var(--space-sm); flex-wrap:wrap; align-items:center;"></div>
+        <button type="button" id="btn-reset-answers" class="btn btn-danger-ghost" onclick="resetStudentAnswers(this)">Esborrar respostes</button>
+      </div>
+
+      <div id="questions-container" class="question-group"></div>
+    </section>
+  </main>
+
+  <!-- Vista ampliada de detall del directori -->
+  <div id="detail-overlay" class="detail-overlay no-print" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="detail-dialog">
+      <div class="detail-dialog-head">
+        <div>
+          <h2 id="detail-title" class="section-title" style="font-size:var(--headline-size);">Vista ampliada del directori</h2>
+        </div>
+        <div class="detail-filter-row" role="group" aria-label="Filtrar columnes en la vista ampliada">
+          <button type="button" class="detail-pill" id="flt-all" aria-pressed="true" onclick="setDetailColumnFilter('all')">Tot el directori</button>
+          <button type="button" class="detail-pill" id="flt-c1" aria-pressed="false" onclick="setDetailColumnFilter('1')">Columna 1 (A–C)</button>
+          <button type="button" class="detail-pill" id="flt-c2" aria-pressed="false" onclick="setDetailColumnFilter('2')">Columna 2 (R–V)</button>
+          <button type="button" class="detail-pill" id="flt-c3" aria-pressed="false" onclick="setDetailColumnFilter('3')">Columna 3 (V. Ecuador–Mezquita)</button>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="closeDetailOverlay()">Tancar ampliació</button>
+      </div>
+      <div class="detail-dialog-body">
+        <div id="directory-sheet-detail" class="directory-sheet" data-zoom="150" lang="es"></div>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // Dades base del directori (en castellà, fidels al document original)
+    const DIRECTORY_COLUMNS = [
+      [
+        { type: `line`, name: `Activa Congress`, phones: [`957 277 012`] },
+        {
+          type: `box`,
+          featured: false,
+          name: `AGENCIA COSTA ESTE DE TURISMO`,
+          address: `Almogávares, 64`,
+          phones: [`957 768 696`],
+          codes: [`SMS: Z06RJ`]
+        },
+        {
+          type: `box`,
+          featured: false,
+          name: `ALMEIDA VIAJES`,
+          address: `Av. Viñuelas, 25 bajo`,
+          phones: [`957 764 034`],
+          codes: [`PLANO 6: 8-1`, `SMS: ZTM3T`]
+        },
+        { type: `line`, name: `Almogavares Tours`, phones: [`957 450 221`] },
+        { type: `line`, name: `Asamba Tour S.L.`, phones: [`957 235 178`] },
+        { type: `line`, name: `Betica Rural`, phones: [`957 292 523`] },
+        { type: `line`, name: `Bonanza`, phones: [`957 498 412`] },
+        { type: `line`, name: `Bonitour`, phones: [`957 239 052`] },
+        {
+          type: `box`,
+          featured: true,
+          name: `CALIFAL VIAJES · VIAJES CALIFAL`,
+          tagline: `TODO TIPO DE VIAJES`,
+          address: `Pº de la Victoria, 1`,
+          phones: [`957 490 083`],
+          web: `www.viajescalifal.com`
+        },
+        {
+          type: `box`,
+          featured: true,
+          name: `CÓRDOBA TOUR CRISOL`,
+          tagline: `Córdoba Tour · Crisol · CLAN 100`,
+          address: `14002 CÓRDOBA · Plaza San Miguel, s/n`,
+          phones: [`957 478 580`, `957 470 570`],
+          web: `www.cordobatour.com`,
+          email: `cordobatour@viajescrisol.com`,
+          codes: [`PLANO 4: H-3`, `SMS: G2556`, `SMS: HXLDV`]
+        }
+      ],
+      [
+        {
+          type: `box`,
+          featured: false,
+          name: `RUTAS Y OCIO S.L.`,
+          address: `San Ignacio de Loyola, 2`,
+          phones: [`957 470 694`],
+          codes: [`PLANO 4: G-3`, `SMS: HTQ8J`]
+        },
+        {
+          type: `line`,
+          name: `Savia Amadeus S.A.`,
+          phones: [`957 282 556`, `957 473 401`, `957 272 752`]
+        },
+        {
+          type: `box`,
+          featured: true,
+          name: `SYR VIAJES S.A.`,
+          tagline: `Servicio a empresas y profesionales · C.I.AN-14489-2`,
+          address: `Conde de Cárdenas, 16 1º-2`,
+          phones: [`957 485 848`],
+          fax: `Fax: 957 485 849`,
+          web: `www.viajessyr.com`,
+          email: `informacion@viajessyr.com`,
+          codes: [`SMS: 2N146`]
+        },
+        { type: `line`, name: `Tempo Tours`, phones: [`957 484 883`] },
+        { type: `line`, name: `Tour Ocio 2016`, phones: [`957 825 123`] },
+        { type: `line`, name: `Turisevilla Viajes 2004 S.L.`, phones: [`957 437 512`] },
+        { type: `line`, name: `Turiviajes`, phones: [`957 438 112`] },
+        {
+          type: `box`,
+          featured: false,
+          name: `VIACOR (A201 Viacor)`,
+          address: `C/ San Álvaro, 1 - 14003 CÓRDOBA`,
+          phones: [`957 497 584`],
+          fax: `Fax: 957 497 621`,
+          codes: [`PLANO 4: H-3`, `SMS: GFFTY`]
+        },
+        {
+          type: `box`,
+          featured: false,
+          name: `VIAJES AQUASUR`,
+          address: `14900 LUCENA · Juan Jiménez Cuenca, 37`,
+          phones: [`957 500 165`],
+          web: `www.viajesaquasur.com`,
+          codes: [`SMS: G9BTK`]
+        },
+        { type: `line`, name: `Viajes Arques S.A.`, phones: [`957 451 499`] },
+        { type: `line`, name: `Viajes Bonilla`, phones: [`957 326 864`] }
+      ],
+      [
+        {
+          type: `box`,
+          featured: true,
+          name: `VIAJES ECUADOR`,
+          tagline: `Todo tipo de viajes`,
+          address: `14850 BAENA · General Morales, 1`,
+          phones: [`957 665 208`],
+          fax: `Fax: 957 665 209`,
+          codes: [`SMS: H3BL9`]
+        },
+        { type: `line`, name: `Viajes Ecuador`, phones: [`957 768 012`, `957 478 534`] },
+        { type: `line`, name: `Viajes el Corte Inglés`, phones: [`957 477 346`, `957 498 330`, `957 204 859`] },
+        { type: `line`, name: `Viajes el Monte`, phones: [`957 476 494`] },
+        { type: `line`, name: `Viajes Escolares Sinta's Española`, phones: [`957 297 003`] },
+        {
+          type: `box`,
+          featured: false,
+          name: `VIAJES ESTIVALTOUR`,
+          branches: [
+            { address: `Diego Serrano, 25`, phones: [`957 295 157`, `957 761 538`], codes: [`SMS: 2NV3V`] },
+            { address: `Poeta Emilio Prados, s/n. (C.C. La Sierra, Loc. B-25)`, phones: [`957 403 092`], codes: [`SMS: GD9ZF`] }
+          ]
+        },
+        { type: `line`, name: `Viajes Fahtima`, phones: [`957 252 972`] },
+        { type: `line`, name: `Viajes Galan Cordoba`, phones: [`957 485 260`] },
+        { type: `line`, name: `Viajes Halcon`, phones: [`957 456 859`] },
+        {
+          type: `box`,
+          featured: true,
+          name: `VIAJES IBERIA (Viajes Iberia S.A.)`,
+          tagline: `Especialistas en viajes de empresa, incentivos, colectivos y congresos.`,
+          phones: [`902 108 108 - 902 228 022`],
+          web: `www.viajesiberia.com · www.viajesiberiabusiness.com`
+        },
+        { type: `line`, name: `Viajes Marin`, phones: [`957 496 722`, `957 764 969`] },
+        {
+          type: `box`,
+          featured: true,
+          name: `VIAJES MARIN`,
+          tagline: `Autocares-minibuses 16, 26, 55 pl.`,
+          address: `CÓRDOBA · Córdoba de Veracruz, 1`,
+          phones: [`957 486 199`],
+          fax: `Fax: 957 483 368`,
+          email: `viajesmarin@viajesmarin.com`,
+          codes: [`PLANO 4: G-3`, `SMS: HZLC2`]
+        },
+        { type: `line`, name: `Viajes Marsans`, phones: [`957 432 000`, `957 474 619`, `957 478 220`, `957 401 190`] },
+        {
+          type: `box`,
+          featured: false,
+          name: `VIAJES MEZQUITA S.L.`,
+          address: `Ronda de los Tejares, 3`,
+          phones: [`957 476 164`],
+          codes: [`PLANO 04: H-2`, `SMS: HWTND`]
+        }
+      ]
+    ];
+
+    // 10 preguntes de localització directa [L] + 4 preguntes d'inferència indirecta [I]
+    const BASE_QUESTIONS = [
+      { id: `b1`, type: `L`, text: `Quin és el telèfon d'ALMEIDA VIAJES?` },
+      { id: `b2`, type: `L`, text: `A quina agència de viatges correspon el telèfon 902 108 108?` },
+      { id: `b3`, type: `L`, text: `Si marco el 957 470 694, a quina agència trucaré?` },
+      { id: `b4`, type: `L`, text: `Quin és el telèfon de Viajes Aquasur?` },
+      { id: `b5`, type: `L`, text: `Quina adreça té VIAJES CALIFAL i quina pàgina web apareix al seu anunci?` },
+      { id: `b6`, type: `L`, text: `Quin codi SMS i quina referència de plànol té VIAJES MEZQUITA S.L.?` },
+      { id: `b7`, type: `L`, text: `Quants números de telèfon té Viajes Marsans al directori? Escriu-ne dos.` },
+      { id: `b8`, type: `L`, text: `Quin és el número de fax de SYR VIAJES S.A.?` },
+      { id: `b9`, type: `L`, text: `En quina població i carrer es troba l'oficina destacada de VIAJES ECUADOR?` },
+      { id: `b10`, type: `L`, text: `Quines dues adreces apareixen per a VIAJES ESTIVALTOUR?` },
+      { id: `b11`, type: `I`, text: `Si un grup escolar de 50 alumnes necessita llogar un autocar per fer una excursió, quina agència del directori ofereix aquest servei concret i quina dada del text t'ho demostra?` },
+      { id: `b12`, type: `I`, text: `Observa les referències del plànol de CÓRDOBA TOUR CRISOL, VIACOR i VIAJES MEZQUITA S.L. Quines dues agències són al mateix quadrant del mapa de la ciutat?` },
+      { id: `b13`, type: `I`, text: `Per què creus que els telèfons de VIAJES IBERIA comencen per 902 mentre que gairebé totes les altres agències comencen per 957?` },
+      { id: `b14`, type: `I`, text: `Compara les dades de Betica Rural amb les de SYR VIAJES S.A. Si volguessis enviar-hi un document escrit o anar-hi directament sense trucar abans, quina de les dues et donaria prou informació i per què?` }
+    ];
+
+    // Estat de l'aplicació
+    let appState = {
+      schoolName: ``,
+      courseName: ``,
+      studentName: ``,
+      showTags: true,
+      versionMode: `default`, // 'default' | 'manual' | 'mix'
+      activeBaseIds: BASE_QUESTIONS.map(function (q) { return q.id; }),
+      manualQuestions: [],
+      answers: {},
+      zoom: 100
+    };
+
+    let detailColumnFilter = `all`;
+    let persistTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function buildDirectoryHtml(colFilter) {
+      let colsToRender = DIRECTORY_COLUMNS;
+      if (colFilter === `1`) colsToRender = [DIRECTORY_COLUMNS[0]];
+      if (colFilter === `2`) colsToRender = [DIRECTORY_COLUMNS[1]];
+      if (colFilter === `3`) colsToRender = [DIRECTORY_COLUMNS[2]];
+
+      const gridStyle = colsToRender.length === 1
+        ? `style="grid-template-columns: minmax(0, 1fr);"`
+        : ``;
+
+      const colsHtml = colsToRender.map(function (col) {
+        const itemsHtml = col.map(function (item) {
+          if (item.type === `line`) {
+            const phonesHtml = item.phones.map(function (p) {
+              return `<span>${escapeHtml(p)}</span>`;
+            }).join(``);
+            return `
+              <div class="dir-line">
+                <span class="dir-line-name">${escapeHtml(item.name)}</span>
+                <span class="dir-line-phones">${phonesHtml}</span>
+              </div>
+            `;
+          }
+
+          const boxCls = item.featured ? `dir-box dir-box--featured` : `dir-box`;
+          let inner = `<div class="dir-box-head">${escapeHtml(item.name)}</div>`;
+          if (item.tagline) {
+            inner += `<div class="dir-box-tagline">${escapeHtml(item.tagline)}</div>`;
+          }
+          if (item.branches) {
+            item.branches.forEach(function (br) {
+              const bPhones = br.phones.map(escapeHtml).join(` · `);
+              const bCodes = (br.codes || []).map(function (c) {
+                return `<span class="dir-code-tag">${escapeHtml(c)}</span>`;
+              }).join(``);
+              inner += `
+                <div class="dir-sub-branch">
+                  <div class="dir-box-row">
+                    <span>${escapeHtml(br.address)}</span>
+                    <span class="dir-phone">${bPhones}</span>
+                  </div>
+                  ${bCodes ? `<div class="dir-codes">${bCodes}</div>` : ``}
+                </div>
+              `;
+            });
+          } else {
+            const phonesStr = (item.phones || []).map(escapeHtml).join(` · `);
+            if (item.address || phonesStr) {
+              inner += `
+                <div class="dir-box-row">
+                  <span>${item.address ? escapeHtml(item.address) : ``}</span>
+                  <span class="dir-phone">${phonesStr}</span>
+                </div>
+              `;
+            }
+            if (item.fax) {
+              inner += `<div class="dir-meta">${escapeHtml(item.fax)}</div>`;
+            }
+            if (item.web) {
+              inner += `<div class="dir-meta">${escapeHtml(item.web)}</div>`;
+            }
+            if (item.email) {
+              inner += `<div class="dir-meta">${escapeHtml(item.email)}</div>`;
+            }
+            if (item.codes && item.codes.length) {
+              const codesHtml = item.codes.map(function (c) {
+                return `<span class="dir-code-tag">${escapeHtml(c)}</span>`;
+              }).join(``);
+              inner += `<div class="dir-codes">${codesHtml}</div>`;
+            }
+          }
+          return `<div class="${boxCls}">${inner}</div>`;
+        }).join(``);
+
+        return `<div class="dir-col">${itemsHtml}</div>`;
+      }).join(``);
+
+      return `
+        <div class="dir-banner">
+          <h3 class="dir-banner-title">AGENCIAS DE VIAJES</h3>
+          <span class="dir-banner-city">CÓRDOBA</span>
+        </div>
+        <div class="dir-seealso">
+          <strong>Véase también:</strong>
+          <span>Turismo: información y servicios · Turismo rural</span>
+        </div>
+        <div class="dir-columns" ${gridStyle}>
+          ${colsHtml}
+        </div>
+      `;
+    }
+
+    function renderDirectory() {
+      const mainSheet = document.getElementById(`directory-sheet-main`);
+      if (mainSheet) {
+        mainSheet.innerHTML = buildDirectoryHtml(`all`);
+        mainSheet.dataset.zoom = String(appState.zoom);
+      }
+      const detailSheet = document.getElementById(`directory-sheet-detail`);
+      if (detailSheet) {
+        detailSheet.innerHTML = buildDirectoryHtml(detailColumnFilter);
+      }
+    }
+
+    function getActiveQuestions() {
+      if (appState.versionMode === `default`) {
+        return BASE_QUESTIONS.slice();
+      }
+      if (appState.versionMode === `manual`) {
+        return appState.manualQuestions.slice();
+      }
+      const activeSet = new Set(appState.activeBaseIds);
+      const selectedBase = BASE_QUESTIONS.filter(function (q) {
+        return activeSet.has(q.id);
+      });
+      return selectedBase.concat(appState.manualQuestions);
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      const summary = document.getElementById(`questions-summary`);
+      if (!container || !summary) return;
+
+      const active = getActiveQuestions();
+      const locList = active.filter(function (q) { return q.type === `L`; });
+      const infList = active.filter(function (q) { return q.type === `I`; });
+
+      summary.innerHTML = `
+        <span class="chip">${active.length} preguntes actives</span>
+        <span class="chip chip-ok">${locList.length} de localització directa</span>
+        <span class="chip chip-inf">${infList.length} d'inferència indirecta</span>
+      `;
+
+      if (active.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>Encara no hi ha cap pregunta activa</h3>
+            <p>Obre la configuració docent (icona d'engranatge a dalt a la dreta) per afegir preguntes manuals o seleccionar una altra versió de la fitxa.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = ``;
+      let counter = 1;
+
+      function renderGroup(title, list) {
+        if (list.length === 0) return ``;
+        const cards = list.map(function (q) {
+          const num = counter++;
+          const ansVal = appState.answers[q.id] || ``;
+          const badgeHtml = appState.showTags
+            ? `<span class="chip ${q.type === `I` ? `chip-inf` : ``}">${q.type === `L` ? `[L] Localització` : `[I] Inferència`}</span>`
+            : ``;
+          return `
+            <article class="question-card" data-qtype="${q.type}">
+              <div class="question-top">
+                <p class="question-prompt">
+                  <span class="q-num">${num}.</span>
+                  <span>${escapeHtml(q.text)}</span>
+                </p>
+                ${badgeHtml}
+              </div>
+              <label class="answer-label" for="ans-${q.id}">Resposta:</label>
+              <textarea id="ans-${q.id}" class="answer-box" data-qtype="${q.type}" oninput="onAnswerInput('${q.id}', this.value)">${escapeHtml(ansVal)}</textarea>
+            </article>
+          `;
+        }).join(``);
+
+        return `
+          <div class="question-group">
+            <h3 class="group-heading">${escapeHtml(title)}</h3>
+            ${cards}
+          </div>
+        `;
+      }
+
+      html += renderGroup(`Preguntes de localització directa`, locList);
+      html += renderGroup(`Preguntes d'inferència indirecta`, infList);
+      container.innerHTML = html;
+    }
+
+    function renderHeaderFields() {
+      const dispSchool = document.getElementById(`display-school`);
+      const dispCourse = document.getElementById(`display-course`);
+      const cfgSchool = document.getElementById(`cfg-school`);
+      const cfgCourse = document.getElementById(`cfg-course`);
+      const stuInput = document.getElementById(`student-name`);
+
+      if (dispSchool) {
+        const val = (appState.schoolName || ``).trim();
+        dispSchool.textContent = val || `Espai per al centre educatiu`;
+        dispSchool.classList.toggle(`is-empty`, !val);
+      }
+      if (dispCourse) {
+        const val = (appState.courseName || ``).trim();
+        dispCourse.textContent = val || `Espai per al curs`;
+        dispCourse.classList.toggle(`is-empty`, !val);
+      }
+      if (cfgSchool && cfgSchool.value !== appState.schoolName) {
+        cfgSchool.value = appState.schoolName || ``;
+      }
+      if (cfgCourse && cfgCourse.value !== appState.courseName) {
+        cfgCourse.value = appState.courseName || ``;
+      }
+      if (stuInput && stuInput.value !== appState.studentName) {
+        stuInput.value = appState.studentName || ``;
+      }
+    }
+
+    function renderTeacherControls() {
+      const showTagsEl = document.getElementById(`cfg-show-tags`);
+      if (showTagsEl) showTagsEl.checked = Boolean(appState.showTags);
+
+      const modes = [`default`, `manual`, `mix`];
+      modes.forEach(function (m) {
+        const card = document.getElementById(`opt-${m}`);
+        if (card) {
+          const isSel = appState.versionMode === m;
+          card.classList.toggle(`is-selected`, isSel);
+          const radio = card.querySelector(`input[type="radio"]`);
+          if (radio) radio.checked = isSel;
+        }
+      });
+
+      const mixWrap = document.getElementById(`mix-selector-wrap`);
+      if (mixWrap) {
+        mixWrap.hidden = appState.versionMode !== `mix`;
+      }
+
+      const baseListEl = document.getElementById(`base-toggle-list`);
+      if (baseListEl) {
+        const activeSet = new Set(appState.activeBaseIds);
+        baseListEl.innerHTML = BASE_QUESTIONS.map(function (q, idx) {
+          const checkedAttr = activeSet.has(q.id) ? `checked` : ``;
+          return `
+            <label class="base-toggle-item">
+              <input type="checkbox" ${checkedAttr} onchange="toggleBaseQuestion('${q.id}', this.checked)">
+              <span><strong>${idx + 1}. [${q.type}]</strong> ${escapeHtml(q.text)}</span>
+            </label>
+          `;
+        }).join(``);
+      }
+
+      const manualCountEl = document.getElementById(`manual-count`);
+      if (manualCountEl) manualCountEl.textContent = String(appState.manualQuestions.length);
+
+      const manualListEl = document.getElementById(`manual-list`);
+      if (manualListEl) {
+        if (appState.manualQuestions.length === 0) {
+          manualListEl.innerHTML = `<p class="field-hint">Encara no s'ha afegit cap pregunta manual.</p>`;
+        } else {
+          manualListEl.innerHTML = appState.manualQuestions.map(function (q) {
+            return `
+              <div class="manual-item">
+                <div>
+                  <span class="chip ${q.type === `I` ? `chip-inf` : ``}" style="margin-right:var(--space-xs);">[${q.type}]</span>
+                  <span>${escapeHtml(q.text)}</span>
+                </div>
+                <button type="button" class="btn btn-danger-ghost" style="padding:0 var(--space-sm); font-size:0.875rem;" onclick="deleteManualQuestion('${q.id}')">Suprimir</button>
+              </div>
+            `;
+          }).join(``);
+        }
+      }
+    }
+
+    function updateZoomButtons() {
+      [100, 125, 150].forEach(function (z) {
+        const btn = document.getElementById(`z-${z}`);
+        if (btn) btn.setAttribute(`aria-pressed`, appState.zoom === z ? `true` : `false`);
+      });
+    }
+
+    async function persistStateNow() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Silenciem errors transitoris de persistència en local
+        }
+      }
+    }
+
+    function schedulePersist() {
+      if (persistTimer) clearTimeout(persistTimer);
+      persistTimer = setTimeout(function () {
+        persistStateNow();
+      }, 280);
+    }
+
+    // Handlers globals (declarats amb function)
+    function toggleTeacherPanel() {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-teacher-toggle`);
+      if (!panel || !btn) return;
+      const isHidden = panel.hidden;
+      panel.hidden = !isHidden;
+      btn.setAttribute(`aria-expanded`, isHidden ? `true` : `false`);
+    }
+
+    function onHeaderConfigInput() {
+      const cfgSchool = document.getElementById(`cfg-school`);
+      const cfgCourse = document.getElementById(`cfg-course`);
+      if (cfgSchool) appState.schoolName = cfgSchool.value;
+      if (cfgCourse) appState.courseName = cfgCourse.value;
+      renderHeaderFields();
+      schedulePersist();
+    }
+
+    function onStudentNameInput(val) {
+      appState.studentName = val;
+      schedulePersist();
+    }
+
+    function onShowTagsChange(checked) {
+      appState.showTags = Boolean(checked);
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function setVersionMode(mode) {
+      appState.versionMode = mode;
+      renderTeacherControls();
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function toggleBaseQuestion(id, isChecked) {
+      const set = new Set(appState.activeBaseIds);
+      if (isChecked) {
+        set.add(id);
+      } else {
+        set.delete(id);
+      }
+      appState.activeBaseIds = BASE_QUESTIONS.map(function (q) { return q.id; }).filter(function (bid) {
+        return set.has(bid);
+      });
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function toggleAllBase(enable) {
+      appState.activeBaseIds = enable ? BASE_QUESTIONS.map(function (q) { return q.id; }) : [];
+      renderTeacherControls();
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function addManualSingle() {
+      const typeEl = document.getElementById(`manual-type`);
+      const textEl = document.getElementById(`manual-text`);
+      const msgEl = document.getElementById(`single-form-msg`);
+      if (!typeEl || !textEl || !msgEl) return;
+
+      const text = textEl.value.trim();
+      if (text.length < 5) {
+        msgEl.className = `status-msg error`;
+        msgEl.textContent = `Escriu una pregunta d'almenys 5 caràcters abans d'afegir-la.`;
+        return;
+      }
+
+      const newQ = {
+        id: `m_` + Date.now() + `_` + Math.floor(Math.random() * 1000),
+        type: typeEl.value === `I` ? `I` : `L`,
+        text: text
+      };
+      appState.manualQuestions.push(newQ);
+      textEl.value = ``;
+      msgEl.className = `status-msg ok`;
+      msgEl.textContent = `Pregunta [${newQ.type}] afegida.`;
+
+      if (appState.versionMode === `default`) {
+        appState.versionMode = `mix`;
+      }
+      renderTeacherControls();
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function importBulkQuestions() {
+      const bulkEl = document.getElementById(`bulk-text`);
+      const msgEl = document.getElementById(`bulk-form-msg`);
+      if (!bulkEl || !msgEl) return;
+
+      const lines = bulkEl.value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+      if (lines.length === 0) {
+        msgEl.className = `status-msg error`;
+        msgEl.textContent = `Enganxa almenys una línia amb el prefix [L] o [I].`;
+        return;
+      }
+
+      let addedLoc = 0;
+      let addedInf = 0;
+      let skipped = 0;
+
+      lines.forEach(function (line, idx) {
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match || !match[2].trim()) {
+          skipped++;
+          return;
+        }
+        const qType = match[1].toUpperCase();
+        const qText = match[2].trim();
+        appState.manualQuestions.push({
+          id: `m_` + Date.now() + `_` + idx + `_` + Math.floor(Math.random() * 1000),
+          type: qType,
+          text: qText
+        });
+        if (qType === `L`) addedLoc++;
+        else addedInf++;
+      });
+
+      const totalAdded = addedLoc + addedInf;
+      if (totalAdded === 0) {
+        msgEl.className = `status-msg error`;
+        msgEl.textContent = `Cap línia reconeguda. Recorda començar cada línia amb [L] o [I].`;
+        return;
+      }
+
+      bulkEl.value = ``;
+      msgEl.className = `status-msg ok`;
+      msgEl.textContent = `Importades ${totalAdded} preguntes (${addedLoc} [L], ${addedInf} [I])${skipped > 0 ? ` · ${skipped} línies ignorades per format incorrecte.` : `.`}`;
+
+      if (appState.versionMode === `default`) {
+        appState.versionMode = `mix`;
+      }
+      renderTeacherControls();
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function deleteManualQuestion(id) {
+      appState.manualQuestions = appState.manualQuestions.filter(function (q) {
+        return q.id !== id;
+      });
+      renderTeacherControls();
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function clearManualQuestions(btn) {
+      if (!btn) return;
+      if (appState.manualQuestions.length === 0) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica de nou per confirmar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Esborrar totes les manuals`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Esborrar totes les manuals`;
+      appState.manualQuestions = [];
+      renderTeacherControls();
+      renderQuestions();
+      schedulePersist();
+    }
+
+    function onAnswerInput(qId, val) {
+      appState.answers[qId] = val;
+      schedulePersist();
+    }
+
+    function resetStudentAnswers(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica de nou per confirmar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Esborrar respostes`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Esborrar respostes`;
+      appState.answers = {};
+      renderQuestions();
+      schedulePersist();
+    }
+
+    async function saveConfigExplicit() {
+      await persistStateNow();
+      const msgEl = document.getElementById(`save-config-msg`);
+      if (msgEl) {
+        msgEl.className = `status-msg ok`;
+        msgEl.textContent = `Configuració desada correctament.`;
+        setTimeout(function () {
+          if (msgEl) msgEl.textContent = ``;
+        }, 3500);
+      }
+    }
+
+    function setDirectoryZoom(level) {
+      appState.zoom = level;
+      const sheet = document.getElementById(`directory-sheet-main`);
+      if (sheet) sheet.dataset.zoom = String(level);
+      updateZoomButtons();
+      schedulePersist();
+    }
+
+    function openDetailOverlay() {
+      const overlay = document.getElementById(`detail-overlay`);
+      if (!overlay) return;
+      overlay.hidden = false;
+      renderDirectory();
+    }
+
+    function closeDetailOverlay() {
+      const overlay = document.getElementById(`detail-overlay`);
+      if (!overlay) return;
+      overlay.hidden = true;
+    }
+
+    function setDetailColumnFilter(col) {
+      detailColumnFilter = col;
+      [`all`, `1`, `2`, `3`].forEach(function (key) {
+        const pill = document.getElementById(`flt-${key === `all` ? `all` : `c` + key}`);
+        if (pill) pill.setAttribute(`aria-pressed`, key === col ? `true` : `false`);
+      });
+      renderDirectory();
+    }
+
+    function printWorksheet() {
+      window.print();
+    }
+
+    document.addEventListener(`keydown`, function (ev) {
+      if (ev.key === `Escape`) {
+        closeDetailOverlay();
+      }
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            if (!Array.isArray(appState.activeBaseIds)) {
+              appState.activeBaseIds = BASE_QUESTIONS.map(function (q) { return q.id; });
+            }
+            if (!Array.isArray(appState.manualQuestions)) {
+              appState.manualQuestions = [];
+            }
+            if (!appState.answers || typeof appState.answers !== `object`) {
+              appState.answers = {};
+            }
+          }
+        } catch (err) {
+          // Fem servir l'estat inicial per defecte si falla la lectura
+        }
+      }
+
+      renderHeaderFields();
+      renderDirectory();
+      updateZoomButtons();
+      renderTeacherControls();
+      renderQuestions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

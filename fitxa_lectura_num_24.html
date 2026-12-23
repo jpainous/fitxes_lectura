@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="broadsheet">
+  <title>Fitxa de lectura núm. 24 · Comprensió lectora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic & domain tokens */
+      --positive: #1b5e3f;
+      --positive-bg: #e3efe8;
+      --warning: #8a5308;
+      --warning-bg: #f6ead6;
+      --red-ink: #a61c17;
+      --red-ink-bg: #fae6e5;
+      --paper-clipping: #fbf8f1;
+      --backdrop: rgba(26, 24, 23, 0.72);
+      --focus: #990f3d;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Dynamic reader zoom variable */
+      --doc-scale: 1;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      font-optical-sizing: auto;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      border-radius: var(--rounded);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+    h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      margin: 0;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+      max-width: 62ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    .label-caps {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Masthead (Treatment 1) */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .masthead-meta .meta-sep {
+      color: var(--on-surface-variant);
+    }
+
+    .masthead-meta .meta-custom {
+      color: var(--primary);
+    }
+
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .masthead-student-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.5fr) minmax(140px, 0.8fr) minmax(280px, 2fr);
+      gap: var(--space-md) var(--space-lg);
+      align-items: end;
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+    }
+
+    /* Key figures in hairline-ruled row (Treatment 3) */
+    .columns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      flex: 1 1 auto;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .kpi-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .kpi-sub {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Inputs and Labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select {
+      min-height: 44px;
+    }
+
+    select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary);
+      outline-offset: 0;
+    }
+
+    textarea {
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      border-color: var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .btn-danger {
+      background-color: var(--background);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background-color: var(--red-ink-bg);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    .btn[aria-expanded="true"] {
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+
+    /* Section openers (Treatment 4) */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-sm);
+    }
+    .section-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Bare teal tag (Treatment 5) */
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Hidden Teacher Config Drawer */
+    .teacher-drawer {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-top: 3px solid var(--primary);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .teacher-drawer[hidden] {
+      display: none;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .teacher-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-ink);
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .teacher-block {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .teacher-block-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--rule-column);
+    }
+
+    .mode-selector {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .mode-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .inline-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .inline-row > .grow {
+      flex: 1 1 180px;
+    }
+
+    .status-note {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-left: 3px solid var(--primary);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .status-note.is-success {
+      border-left-color: var(--positive);
+      background-color: var(--positive-bg);
+      color: var(--positive);
+    }
+    .status-note.is-error {
+      border-left-color: var(--error);
+      background-color: var(--red-ink-bg);
+      color: var(--error);
+    }
+    .status-note[hidden] {
+      display: none;
+    }
+
+    .teacher-q-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--rule-ink);
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .teacher-q-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: var(--rule-column);
+    }
+    .teacher-q-item.is-inactive {
+      opacity: 0.58;
+    }
+
+    .teacher-q-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .teacher-q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: 2px;
+    }
+    .teacher-q-origin {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .teacher-q-text {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* Main Workspace Layout: Document (left) + Questions (right) */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Document Panel */
+    .doc-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-block: var(--space-sm);
+      border-bottom: var(--rule-column);
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+      min-width: 3.2rem;
+      text-align: center;
+    }
+
+    /* Press Clipping Replica */
+    .press-clipping {
+      background-color: var(--paper-clipping);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      font-size: calc(1rem * var(--doc-scale));
+    }
+
+    .clipping-header {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-sm);
+    }
+
+    .clipping-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .clipping-headline {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.55em;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .clipping-body {
+      column-count: 2;
+      column-gap: var(--space-lg);
+      column-rule: var(--rule-column);
+      font-family: var(--font-body);
+      font-size: 1em;
+      line-height: 1.6;
+      text-align: left;
+    }
+    .clipping-body p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .clipping-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    @container (max-width: 490px) {
+      .clipping-body {
+        column-count: 1;
+      }
+    }
+
+    /* Country List Exercise inside Document */
+    .country-box {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .country-box-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .country-instruction {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    @container (max-width: 390px) {
+      .country-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .country-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .country-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .country-btn[aria-pressed="true"] {
+      background-color: var(--red-ink-bg);
+      border-color: var(--red-ink);
+      color: var(--red-ink);
+      outline: 2px solid var(--red-ink);
+      outline-offset: -2px;
+    }
+
+    .country-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .country-feedback {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-left: 3px solid var(--outline);
+      background-color: var(--surface-container-low);
+    }
+    .country-feedback.is-correct {
+      border-left-color: var(--positive);
+      background-color: var(--positive-bg);
+      color: var(--positive);
+    }
+    .country-feedback.is-wrong {
+      border-left-color: var(--error);
+      background-color: var(--red-ink-bg);
+      color: var(--error);
+    }
+    .country-feedback[hidden] {
+      display: none;
+    }
+
+    /* Questions Column */
+    .questions-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .q-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .q-section-desc {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--rule-ink);
+    }
+
+    .q-item {
+      padding-block: var(--space-md);
+      border-bottom: var(--rule-column);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .q-item:last-child {
+      border-bottom: var(--rule-ink);
+    }
+
+    .q-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .q-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--primary);
+      min-width: 1.8rem;
+    }
+
+    .q-prompt {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .q-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .q-status-done {
+      color: var(--positive);
+      font-weight: 700;
+    }
+
+    .empty-state {
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+
+    /* Bottom Action Footer */
+    .sheet-footer {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .source-note {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Expanded Document Modal */
+    .doc-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: var(--backdrop);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+    }
+    .doc-modal[hidden] {
+      display: none;
+    }
+
+    .doc-modal-sheet {
+      background-color: var(--background);
+      border: 2px solid var(--on-surface);
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .doc-modal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-masthead);
+    }
+
+    .doc-modal-content {
+      font-size: calc(1.05rem * var(--modal-scale, 1.2));
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .masthead-student-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .masthead-student-row .columns {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .masthead-student-row {
+        grid-template-columns: 1fr;
+      }
+      .mode-selector {
+        grid-template-columns: 1fr;
+      }
+      .press-clipping {
+        padding: var(--space-md);
+      }
+      .doc-modal {
+        padding: var(--space-sm);
+      }
+      .doc-modal-sheet {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      body {
+        background-color: var(--on-primary);
+      }
+      .masthead-actions,
+      .doc-toolbar,
+      .teacher-drawer,
+      .country-actions,
+      .sheet-footer,
+      .doc-modal {
+        display: none !important;
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      textarea {
+        border-color: var(--outline);
+        min-height: 70px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Masthead -->
+    <header>
+      <div class="masthead-line">
+        <div class="masthead-meta label-caps">
+          <span>Fitxa de lectura núm. 24</span>
+          <span class="meta-sep" id="meta-sep-centre" hidden>·</span>
+          <span class="meta-custom" id="meta-centre" hidden></span>
+          <span class="meta-sep" id="meta-sep-curs" hidden>·</span>
+          <span class="meta-custom" id="meta-curs" hidden></span>
+        </div>
+        <div class="masthead-actions">
+          <button type="button" class="btn btn-sm" id="btn-toggle-teacher" aria-expanded="false" aria-controls="teacher-panel">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            Configuració docent
+          </button>
+        </div>
+      </div>
+
+      <div class="masthead">
+        <div>
+          <h1>Comprensió lectora: notícia de premsa</h1>
+          <p class="lede">
+            Llegeix atentament el retall de premsa en castellà, identifica el país on succeeixen els fets i respon en català les preguntes de localització directa i d’inferència indirecta.
+          </p>
+        </div>
+
+        <div class="masthead-student-row">
+          <div class="field-group">
+            <label class="field-label" for="student-name">Nom i cognoms de l’alumne/a</label>
+            <input type="text" id="student-name" placeholder="Escriu el teu nom complet">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="student-date">Data</label>
+            <input type="date" id="student-date">
+          </div>
+          <div class="columns" aria-label="Resum de progrés">
+            <div>
+              <span class="kpi-label">Respostes</span>
+              <span class="kpi-value" id="kpi-total">0 / 14</span>
+              <span class="kpi-sub" id="kpi-mode-label">Mode: Originals</span>
+            </div>
+            <div>
+              <span class="kpi-label">Localització [L]</span>
+              <span class="kpi-value" id="kpi-loc">0 / 10</span>
+              <span class="kpi-sub">Dades explícites</span>
+            </div>
+            <div>
+              <span class="kpi-label">Inferència [I]</span>
+              <span class="kpi-value" id="kpi-inf">0 / 4</span>
+              <span class="kpi-sub">Deducció i context</span>
+            </div>
+            <div>
+              <span class="kpi-label">País marcat</span>
+              <span class="kpi-value" id="kpi-country">Cap</span>
+              <span class="kpi-sub" id="kpi-country-sub">Pendent</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hidden Teacher Configuration Panel -->
+    <section id="teacher-panel" class="teacher-drawer" aria-label="Configuració docent" hidden>
+      <div class="teacher-header">
+        <div>
+          <span class="section-label">Àrea reservada al professorat</span>
+          <h2>Configuració docent de la fitxa</h2>
+          <p class="field-hint">Tots els canvis s’apliquen a l’instant i queden desats automàticament en aquesta sessió.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-close-teacher">Tanca el panell</button>
+      </div>
+
+      <div class="teacher-grid">
+        <!-- Block 1: Center, Level, Mode -->
+        <div class="teacher-block">
+          <div class="teacher-block-title">1. Centre, nivell i mode de preguntes</div>
+          <div class="field-group">
+            <label class="field-label" for="cfg-centre">Nom del centre educatiu</label>
+            <input type="text" id="cfg-centre" placeholder="Ex. Institut Joan Maragall">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cfg-curs">Curs / Nivell</label>
+            <input type="text" id="cfg-curs" placeholder="Ex. 6è de Primària · 1r d’ESO">
+          </div>
+          <div class="field-group">
+            <span class="field-label">Mode de preguntes visibles</span>
+            <div class="mode-selector" role="group" aria-label="Mode de preguntes">
+              <button type="button" class="mode-btn" id="mode-originals" data-mode="originals" aria-pressed="true">Originals</button>
+              <button type="button" class="mode-btn" id="mode-manuals" data-mode="manuals" aria-pressed="false">Manuals</button>
+              <button type="button" class="mode-btn" id="mode-barreja" data-mode="barreja" aria-pressed="false">Barreja</button>
+            </div>
+            <p class="field-hint" id="mode-hint">Mostra només les preguntes originals actives (10 [L] + 4 [I]).</p>
+          </div>
+        </div>
+
+        <!-- Block 2: Add Manual Questions (Individual + Bulk) -->
+        <div class="teacher-block">
+          <div class="teacher-block-title">2. Afegir preguntes manuals</div>
+
+          <div class="field-group">
+            <label class="field-label" for="new-q-type">Tipus de pregunta (individual)</label>
+            <select id="new-q-type">
+              <option value="L">[L] Localització directa</option>
+              <option value="I">[I] Inferència indirecta</option>
+            </select>
+          </div>
+          <div class="inline-row">
+            <div class="field-group grow">
+              <label class="field-label" for="new-q-text">Enunciat de la pregunta</label>
+              <input type="text" id="new-q-text" placeholder="Escriu una pregunta en català...">
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-add-single">Afegeix</button>
+          </div>
+
+          <hr style="border: 0; border-top: var(--rule-column); width: 100%; margin: var(--space-xs) 0;">
+
+          <div class="field-group">
+            <label class="field-label" for="bulk-q-text">Importació en bloc (sintaxi ràpida [L] i [I])</label>
+            <p class="field-hint">Escriu una pregunta per línia començant per <strong>[L]</strong> (localització directa) o <strong>[I]</strong> (inferència indirecta).</p>
+            <textarea id="bulk-q-text" rows="4" placeholder="[L] Quin càrrec ocupava Juan Francisco Fresno?&#10;[I] Per què creus que la declaració parla d’inquietud nacional?"></textarea>
+          </div>
+          <div class="inline-row">
+            <button type="button" class="btn btn-primary" id="btn-add-bulk">Importa en bloc</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-bulk-example">Omple un exemple</button>
+          </div>
+          <div id="teacher-add-status" class="status-note" role="status" hidden></div>
+        </div>
+
+        <!-- Block 3: Activate/Deactivate Questions -->
+        <div class="teacher-block">
+          <div class="teacher-block-title">3. Activar o desactivar preguntes</div>
+          <div class="inline-row" style="justify-content: space-between;">
+            <span class="field-hint" id="teacher-active-summary">14 de 14 preguntes actives</span>
+            <div class="inline-row">
+              <button type="button" class="btn btn-sm" id="btn-enable-all">Activa totes</button>
+              <button type="button" class="btn btn-sm" id="btn-disable-all">Desactiva totes</button>
+            </div>
+          </div>
+
+          <div id="teacher-q-list" class="teacher-q-list" aria-label="Llista de preguntes configurables"></div>
+
+          <div class="inline-row" style="justify-content: space-between; padding-top: var(--space-xs);">
+            <button type="button" class="btn btn-danger btn-sm" id="btn-reset-teacher">Restaura configuració inicial</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Workspace -->
+    <main class="workspace">
+
+      <!-- Left Column: Original Press Document & Country List -->
+      <section class="doc-column" aria-labelledby="doc-section-title">
+        <div class="section-open">
+          <span class="section-label">Document original · Retall de premsa</span>
+          <h2 id="doc-section-title">Notícia i llistat de països</h2>
+        </div>
+
+        <div class="doc-toolbar">
+          <div class="zoom-controls" role="group" aria-label="Mida del text del document">
+            <span class="field-label" style="margin-right: var(--space-xs);">Zoom:</span>
+            <button type="button" class="btn btn-sm" id="btn-zoom-out" aria-label="Redueix la mida del text">A−</button>
+            <span class="zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="btn btn-sm" id="btn-zoom-in" aria-label="Augmenta la mida del text">A+</button>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-open-modal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            Amplia el document
+          </button>
+        </div>
+
+        <article class="press-clipping" id="press-clipping" lang="es">
+          <div class="clipping-header">
+            <div class="clipping-kicker">
+              <span>Premsa · Actualitat internacional</span>
+              <span>Text original</span>
+            </div>
+            <h3 class="clipping-headline">
+              El cardenal de Santiago pide una mayor investigación sobre el caso de los quemados
+            </h3>
+          </div>
+
+          <div class="clipping-body">
+            <p>
+              El cardenal de Santiago, Juan Francisco Fresno, emplazó ayer a la Corte Suprema, para que realice una profunda y acuciosa investigación en el caso de los dos jóvenes quemados.
+            </p>
+            <p>
+              “El prestigio del Ejército de Chile y de los tribunales de justicia, instituciones fundamentales del Estado, están en juego en este proceso, lo que acentúa la obligación de realizar una profunda y acuciosa investigación”, expresó el cardenal.
+            </p>
+            <p>
+              “Nuestra misión pastoral nos obliga a expresar nuestra profunda preocupación ante el grave deterioro moral que se aprecia en el caso de los dos jóvenes quemados y la inquietud que ha provocado el texto de la resolución del señor ministro al respecto”, agregó el prelado en una declaración dada ayer a la publicidad. “Es fácil percibir que la explicación ha resultado claramente insuficiente para toda la inquietud que en la comunidad nacional estos hechos han provocado”, añadió monseñor Fresno.
+            </p>
+          </div>
+
+          <!-- Country Identification Box (faithful to original worksheet exercise) -->
+          <div class="country-box" lang="ca">
+            <div class="country-box-header">
+              <span class="tag">Activitat del document original</span>
+              <span class="field-hint">Marca en vermell el país on succeeix la notícia</span>
+            </div>
+            <div class="country-grid" id="country-grid" role="group" aria-label="Llistat de països de la fitxa original"></div>
+            <div class="country-actions">
+              <div class="inline-row">
+                <button type="button" class="btn btn-sm" id="btn-check-country">Comprova el país</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-country">Neteja selecció</button>
+              </div>
+              <div id="country-feedback" class="country-feedback" role="status" hidden></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Right Column: Comprehension Questions -->
+      <section class="questions-column" aria-label="Qüestionari de comprensió lectora">
+
+        <!-- Direct Localization Block -->
+        <div class="q-section" id="section-loc">
+          <div class="section-open">
+            <span class="section-label">Bloc I · Localització directa [L]</span>
+            <h2>Preguntes de localització directa</h2>
+            <p class="q-section-desc">
+              Cerca i extreu dades explícites que apareixen directament al text de la notícia o al llistat de països.
+            </p>
+          </div>
+          <div id="list-loc" class="q-list"></div>
+        </div>
+
+        <!-- Indirect Inference Block -->
+        <div class="q-section" id="section-inf">
+          <div class="section-open">
+            <span class="section-label">Bloc II · Inferència indirecta [I]</span>
+            <h2>Preguntes d’inferència indirecta</h2>
+            <p class="q-section-desc">
+              Interpreta el sentit profund del text, dedueix intencions i relaciona les pistes per argumentar la teva resposta.
+            </p>
+          </div>
+          <div id="list-inf" class="q-list"></div>
+        </div>
+
+        <!-- Empty State when no questions active -->
+        <div id="questions-empty" class="empty-state" hidden>
+          <h3>No hi ha preguntes actives per mostrar</h3>
+          <p class="q-section-desc">
+            El mode actual no conté preguntes actives o s’han desactivat totes des de la configuració docent.
+          </p>
+          <div class="inline-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-empty-open-cfg">Obre configuració docent</button>
+            <button type="button" class="btn btn-sm" id="btn-empty-reset-mode">Mostra les preguntes originals</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Export, Print & Reset Footer -->
+    <footer class="sheet-footer">
+      <p class="source-note">
+        <strong>Font del material:</strong> Fitxa de lectura núm. 24 (retall de premsa en castellà sobre la declaració del cardenal Juan Francisco Fresno i llistat de països per a la identificació geogràfica).
+      </p>
+      <div class="footer-actions">
+        <button type="button" class="btn btn-primary" id="btn-export-txt">Exporta respostes (.txt)</button>
+        <button type="button" class="btn" id="btn-print-sheet">Imprimeix la fitxa</button>
+        <button type="button" class="btn btn-danger" id="btn-reset-student">Esborra respostes</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Full-Screen Expanded Document Modal -->
+  <div id="doc-modal" class="doc-modal" role="dialog" aria-modal="true" aria-labelledby="modal-doc-title" hidden>
+    <div class="doc-modal-sheet">
+      <div class="doc-modal-bar">
+        <div>
+          <span class="section-label">Vista ampliada · Lectura còmoda</span>
+          <h2 id="modal-doc-title">Document original: notícia i països</h2>
+        </div>
+        <div class="inline-row">
+          <div class="zoom-controls" role="group" aria-label="Zoom de la vista ampliada">
+            <button type="button" class="btn btn-sm" id="btn-modal-zoom-out">A−</button>
+            <span class="zoom-readout" id="modal-zoom-readout">125%</span>
+            <button type="button" class="btn btn-sm" id="btn-modal-zoom-in">A+</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-close-modal">Tanca la vista ampliada</button>
+        </div>
+      </div>
+
+      <div class="press-clipping doc-modal-content" id="modal-clipping" lang="es">
+        <div class="clipping-header">
+          <div class="clipping-kicker">
+            <span>Premsa · Actualitat internacional</span>
+            <span>Edició ampliada</span>
+          </div>
+          <h3 class="clipping-headline">
+            El cardenal de Santiago pide una mayor investigación sobre el caso de los quemados
+          </h3>
+        </div>
+        <div class="clipping-body">
+          <p>
+            El cardenal de Santiago, Juan Francisco Fresno, emplazó ayer a la Corte Suprema, para que realice una profunda y acuciosa investigación en el caso de los dos jóvenes quemados.
+          </p>
+          <p>
+            “El prestigio del Ejército de Chile y de los tribunales de justicia, instituciones fundamentales del Estado, están en juego en este proceso, lo que acentúa la obligación de realizar una profunda y acuciosa investigación”, expresó el cardenal.
+          </p>
+          <p>
+            “Nuestra misión pastoral nos obliga a expresar nuestra profunda preocupación ante el grave deterioro moral que se aprecia en el caso de los dos jóvenes quemados y la inquietud que ha provocado el texto de la resolución del señor ministro al respecto”, agregó el prelado en una declaración dada ayer a la publicidad. “Es fácil percibir que la explicación ha resultado claramente insuficiente para toda la inquietud que en la comunidad nacional estos hechos han provocado”, añadió monseñor Fresno.
+          </p>
+        </div>
+        <div class="country-box" lang="ca">
+          <div class="country-box-header">
+            <span class="tag">Llistat de països del document</span>
+            <span class="field-hint">Pots marcar el país directament des d’aquí</span>
+          </div>
+          <div class="country-grid" id="modal-country-grid" role="group" aria-label="Països en vista ampliada"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const COUNTRIES = [
+        `NICARAGUA`,
+        `COLOMBIA`,
+        `ISRAEL`,
+        `SALVADOR`,
+        `ESPAÑA`,
+        `USA`,
+        `ALEMANIA`,
+        `INDIA`,
+        `CHILE`
+      ];
+
+      const ORIGINAL_QUESTIONS = [
+        // 10 preguntes de localització directa [L]
+        {
+          id: `orig-l-1`,
+          type: `L`,
+          origin: `original`,
+          text: `Quin és el nom complet del cardenal de Santiago que protagonitza la notícia?`
+        },
+        {
+          id: `orig-l-2`,
+          type: `L`,
+          origin: `original`,
+          text: `A quina instància judicial va emplaçar ahir el cardenal perquè dugui a terme una investigació?`
+        },
+        {
+          id: `orig-l-3`,
+          type: `L`,
+          origin: `original`,
+          text: `Sobre quin fet concret demana el cardenal que s’obri una investigació «profunda y acuciosa»?`
+        },
+        {
+          id: `orig-l-4`,
+          type: `L`,
+          origin: `original`,
+          text: `Quines dues institucions fonamentals de l’Estat assegura que tenen el prestigi en joc en aquest procés?`
+        },
+        {
+          id: `orig-l-5`,
+          type: `L`,
+          origin: `original`,
+          text: `Quins dos sentiments o estats d’ànim expressa el cardenal en la seva declaració pública?`
+        },
+        {
+          id: `orig-l-6`,
+          type: `L`,
+          origin: `original`,
+          text: `Quin document oficial havia generat inquietud segons el text, a banda dels fets mateixos?`
+        },
+        {
+          id: `orig-l-7`,
+          type: `L`,
+          origin: `original`,
+          text: `Com valora monseñor Fresno l’explicació donada fins ara en relació amb la inquietud de la comunitat nacional?`
+        },
+        {
+          id: `orig-l-8`,
+          type: `L`,
+          origin: `original`,
+          text: `Quan va realitzar el cardenal l’emplaçament i quan es va fer pública la seva declaració?`
+        },
+        {
+          id: `orig-l-9`,
+          type: `L`,
+          origin: `original`,
+          text: `Amb quines altres dues denominacions o tractaments es refereix la notícia a Juan Francisco Fresno, a part de «cardenal»?`
+        },
+        {
+          id: `orig-l-10`,
+          type: `L`,
+          origin: `original`,
+          text: `D’entre els nou països del llistat que acompanya la notícia, en quin país tenen lloc aquests fets?`
+        },
+        // 4 preguntes d'inferència indirecta [I]
+        {
+          id: `orig-i-1`,
+          type: `I`,
+          origin: `original`,
+          text: `Per què creus que el cardenal cita explícitament l’Exèrcit de Xile i els tribunals de justícia quan diu que el seu prestigi està en joc?`
+        },
+        {
+          id: `orig-i-2`,
+          type: `I`,
+          origin: `original`,
+          text: `Quina actitud adopta el cardenal davant la resolució del ministre i per què la considera insuficient per a la ciutadania?`
+        },
+        {
+          id: `orig-i-3`,
+          type: `I`,
+          origin: `original`,
+          text: `Quina relació estableix monseñor Fresno entre la seva «missió pastoral» i el fet de pronunciar-se públicament sobre un cas judicial?`
+        },
+        {
+          id: `orig-i-4`,
+          type: `I`,
+          origin: `original`,
+          text: `A partir del to de la declaració i les institucions esmentades, quin tipus de clima social o polític es desprèn que vivia el país en aquell moment?`
+        }
+      ];
+
+      const DEFAULT_STATE = {
+        studentName: ``,
+        studentDate: ``,
+        selectedCountry: null,
+        countryChecked: false,
+        answers: {},
+        docZoom: 100,
+        modalZoom: 125,
+        teacher: {
+          schoolName: ``,
+          courseLevel: ``,
+          mode: `originals`,
+          disabledOriginalIds: [],
+          manualQuestions: []
+        }
+      };
+
+      let appState = cloneState(DEFAULT_STATE);
+      let saveTimeout = null;
+
+      function cloneState(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function mergeState(saved) {
+        const merged = cloneState(DEFAULT_STATE);
+        if (!saved || typeof saved !== `object`) return merged;
+        if (typeof saved.studentName === `string`) merged.studentName = saved.studentName;
+        if (typeof saved.studentDate === `string`) merged.studentDate = saved.studentDate;
+        if (typeof saved.selectedCountry === `string` || saved.selectedCountry === null) {
+          merged.selectedCountry = saved.selectedCountry;
+        }
+        if (typeof saved.countryChecked === `boolean`) merged.countryChecked = saved.countryChecked;
+        if (saved.answers && typeof saved.answers === `object`) merged.answers = saved.answers;
+        if (typeof saved.docZoom === `number`) merged.docZoom = Math.min(175, Math.max(90, saved.docZoom));
+        if (typeof saved.modalZoom === `number`) merged.modalZoom = Math.min(200, Math.max(100, saved.modalZoom));
+
+        if (saved.teacher && typeof saved.teacher === `object`) {
+          if (typeof saved.teacher.schoolName === `string`) merged.teacher.schoolName = saved.teacher.schoolName;
+          if (typeof saved.teacher.courseLevel === `string`) merged.teacher.courseLevel = saved.teacher.courseLevel;
+          if ([`originals`, `manuals`, `barreja`].includes(saved.teacher.mode)) {
+            merged.teacher.mode = saved.teacher.mode;
+          }
+          if (Array.isArray(saved.teacher.disabledOriginalIds)) {
+            merged.teacher.disabledOriginalIds = saved.teacher.disabledOriginalIds;
+          }
+          if (Array.isArray(saved.teacher.manualQuestions)) {
+            merged.teacher.manualQuestions = saved.teacher.manualQuestions.filter(
+              function (q) {
+                return q && typeof q.id === `string` && (q.type === `L` || q.type === `I`) && typeof q.text === `string`;
+              }
+            );
+          }
+        }
+        return merged;
+      }
+
+      function scheduleSave() {
+        if (saveTimeout) clearTimeout(saveTimeout);
+        saveTimeout = setTimeout(function () {
+          persistStateNow();
+        }, 180);
+      }
+
+      async function persistStateNow() {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          try {
+            await window.notebookAppApi.setAppState(appState);
+          } catch (err) {
+            // Ignora silenciosament si el contenidor bloqueja puntualment
+          }
+        }
+      }
+
+      function countWords(text) {
+        const clean = (text || ``).trim();
+        if (!clean) return 0;
+        return clean.split(/\s+/).length;
+      }
+
+      function getAllConfiguredQuestions() {
+        const orig = ORIGINAL_QUESTIONS.map(function (q) {
+          return {
+            id: q.id,
+            type: q.type,
+            origin: `original`,
+            text: q.text,
+            active: !appState.teacher.disabledOriginalIds.includes(q.id)
+          };
+        });
+        const manuals = appState.teacher.manualQuestions.map(function (q) {
+          return {
+            id: q.id,
+            type: q.type,
+            origin: `manual`,
+            text: q.text,
+            active: q.active !== false
+          };
+        });
+        return orig.concat(manuals);
+      }
+
+      function getVisibleQuestions() {
+        const all = getAllConfiguredQuestions();
+        const mode = appState.teacher.mode;
+        return all.filter(function (q) {
+          if (!q.active) return false;
+          if (mode === `originals`) return q.origin === `original`;
+          if (mode === `manuals`) return q.origin === `manual`;
+          return true;
+        });
+      }
+
+      function renderMastheadMeta() {
+        const centreEl = document.getElementById(`meta-centre`);
+        const sepCentre = document.getElementById(`meta-sep-centre`);
+        const cursEl = document.getElementById(`meta-curs`);
+        const sepCurs = document.getElementById(`meta-sep-curs`);
+        if (!centreEl || !sepCentre || !cursEl || !sepCurs) return;
+
+        const centre = appState.teacher.schoolName.trim();
+        const curs = appState.teacher.courseLevel.trim();
+
+        centreEl.textContent = centre;
+        centreEl.hidden = !centre;
+        sepCentre.hidden = !centre;
+
+        cursEl.textContent = curs;
+        cursEl.hidden = !curs;
+        sepCurs.hidden = !curs;
+      }
+
+      function renderZoom() {
+        const clipping = document.getElementById(`press-clipping`);
+        const readout = document.getElementById(`zoom-readout`);
+        if (clipping) {
+          clipping.style.setProperty(`--doc-scale`, String(appState.docZoom / 100));
+        }
+        if (readout) {
+          readout.textContent = `${appState.docZoom}%`;
+        }
+
+        const modalClip = document.getElementById(`modal-clipping`);
+        const modalReadout = document.getElementById(`modal-zoom-readout`);
+        if (modalClip) {
+          modalClip.style.setProperty(`--modal-scale`, String(appState.modalZoom / 100));
+        }
+        if (modalReadout) {
+          modalReadout.textContent = `${appState.modalZoom}%`;
+        }
+      }
+
+      function renderCountries() {
+        const grids = [
+          document.getElementById(`country-grid`),
+          document.getElementById(`modal-country-grid`)
+        ];
+        grids.forEach(function (grid) {
+          if (!grid) return;
+          grid.innerHTML = ``;
+          COUNTRIES.forEach(function (country) {
+            const btn = document.createElement(`button`);
+            btn.type = `button`;
+            btn.className = `country-btn`;
+            const isSelected = appState.selectedCountry === country;
+            btn.setAttribute(`aria-pressed`, isSelected ? `true` : `false`);
+            btn.textContent = country;
+            btn.addEventListener(`click`, function () {
+              appState.selectedCountry = isSelected ? null : country;
+              appState.countryChecked = false;
+              renderCountries();
+              renderKPIs();
+              scheduleSave();
+            });
+            grid.appendChild(btn);
+          });
+        });
+
+        const feedback = document.getElementById(`country-feedback`);
+        if (feedback) {
+          if (!appState.countryChecked) {
+            feedback.hidden = true;
+            feedback.textContent = ``;
+            feedback.className = `country-feedback`;
+          } else if (!appState.selectedCountry) {
+            feedback.hidden = false;
+            feedback.className = `country-feedback is-wrong`;
+            feedback.textContent = `Selecciona primer un país del llistat per poder comprovar la resposta.`;
+          } else if (appState.selectedCountry === `CHILE`) {
+            feedback.hidden = false;
+            feedback.className = `country-feedback is-correct`;
+            feedback.textContent = `Correcte: la notícia passa a Xile («Ejército de Chile», Santiago).`;
+          } else {
+            feedback.hidden = false;
+            feedback.className = `country-feedback is-wrong`;
+            feedback.textContent = `Has marcat ${appState.selectedCountry}. Revisa el segon paràgraf de la notícia per confirmar el país.`;
+          }
+        }
+      }
+
+      function renderQuestions() {
+        const visible = getVisibleQuestions();
+        const locList = visible.filter(function (q) { return q.type === `L`; });
+        const infList = visible.filter(function (q) { return q.type === `I`; });
+
+        const secLoc = document.getElementById(`section-loc`);
+        const secInf = document.getElementById(`section-inf`);
+        const listLocEl = document.getElementById(`list-loc`);
+        const listInfEl = document.getElementById(`list-inf`);
+        const emptyEl = document.getElementById(`questions-empty`);
+
+        if (!secLoc || !secInf || !listLocEl || !listInfEl || !emptyEl) return;
+
+        secLoc.hidden = locList.length === 0;
+        secInf.hidden = infList.length === 0;
+        emptyEl.hidden = visible.length > 0;
+
+        renderQuestionGroup(listLocEl, locList, 1);
+        renderQuestionGroup(listInfEl, infList, locList.length + 1);
+        renderKPIs();
+      }
+
+      function renderQuestionGroup(container, questions, startIndex) {
+        container.innerHTML = ``;
+        questions.forEach(function (q, idx) {
+          const item = document.createElement(`div`);
+          item.className = `q-item`;
+
+          const numStr = String(startIndex + idx).padStart(2, `0`);
+          const head = document.createElement(`div`);
+          head.className = `q-item-head`;
+
+          const numSpan = document.createElement(`span`);
+          numSpan.className = `q-num`;
+          numSpan.textContent = `${numStr}.`;
+
+          const tagSpan = document.createElement(`span`);
+          tagSpan.className = `tag`;
+          tagSpan.textContent = q.type === `L` ? `Localització [L]` : `Inferència [I]`;
+
+          head.appendChild(numSpan);
+          head.appendChild(tagSpan);
+
+          if (q.origin === `manual`) {
+            const manTag = document.createElement(`span`);
+            manTag.className = `teacher-q-origin`;
+            manTag.textContent = `· Manual`;
+            head.appendChild(manTag);
+          }
+
+          const prompt = document.createElement(`p`);
+          prompt.className = `q-prompt`;
+          prompt.textContent = q.text;
+
+          const fieldGroup = document.createElement(`div`);
+          fieldGroup.className = `field-group`;
+
+          const ansId = `ans-${q.id}`;
+          const label = document.createElement(`label`);
+          label.className = `field-label`;
+          label.setAttribute(`for`, ansId);
+          label.textContent = `Resposta de l’alumne/a`;
+
+          const textarea = document.createElement(`textarea`);
+          textarea.id = ansId;
+          textarea.rows = 3;
+          textarea.placeholder = `Escriu aquí la teva resposta en català...`;
+          textarea.value = appState.answers[q.id] || ``;
+
+          const footer = document.createElement(`div`);
+          footer.className = `q-footer`;
+          const statusSpan = document.createElement(`span`);
+          updateAnswerFooter(statusSpan, textarea.value);
+
+          textarea.addEventListener(`input`, function () {
+            appState.answers[q.id] = textarea.value;
+            updateAnswerFooter(statusSpan, textarea.value);
+            renderKPIs();
+            scheduleSave();
+          });
+
+          footer.appendChild(statusSpan);
+          fieldGroup.appendChild(label);
+          fieldGroup.appendChild(textarea);
+
+          item.appendChild(head);
+          item.appendChild(prompt);
+          item.appendChild(fieldGroup);
+          item.appendChild(footer);
+          container.appendChild(item);
+        });
+      }
+
+      function updateAnswerFooter(el, text) {
+        const words = countWords(text);
+        if (words > 0) {
+          el.className = `q-status-done`;
+          el.textContent = `Resposta desada (${words} ${words === 1 ? `paraula` : `paraules`})`;
+        } else {
+          el.className = ``;
+          el.textContent = `Pendent de respondre`;
+        }
+      }
+
+      function renderKPIs() {
+        const visible = getVisibleQuestions();
+        const loc = visible.filter(function (q) { return q.type === `L`; });
+        const inf = visible.filter(function (q) { return q.type === `I`; });
+
+        const answeredCount = function (arr) {
+          return arr.filter(function (q) {
+            return countWords(appState.answers[q.id]) > 0;
+          }).length;
+        };
+
+        const totalAns = answeredCount(visible);
+        const locAns = answeredCount(loc);
+        const infAns = answeredCount(inf);
+
+        const kpiTotal = document.getElementById(`kpi-total`);
+        const kpiLoc = document.getElementById(`kpi-loc`);
+        const kpiInf = document.getElementById(`kpi-inf`);
+        const kpiModeLabel = document.getElementById(`kpi-mode-label`);
+        const kpiCountry = document.getElementById(`kpi-country`);
+        const kpiCountrySub = document.getElementById(`kpi-country-sub`);
+
+        if (kpiTotal) kpiTotal.textContent = `${totalAns} / ${visible.length}`;
+        if (kpiLoc) kpiLoc.textContent = `${locAns} / ${loc.length}`;
+        if (kpiInf) kpiInf.textContent = `${infAns} / ${inf.length}`;
+
+        const modeNames = {
+          originals: `Mode: Originals`,
+          manuals: `Mode: Manuals`,
+          barreja: `Mode: Barreja`
+        };
+        if (kpiModeLabel) kpiModeLabel.textContent = modeNames[appState.teacher.mode] || `Mode: Originals`;
+
+        if (kpiCountry && kpiCountrySub) {
+          if (appState.selectedCountry) {
+            kpiCountry.textContent = appState.selectedCountry;
+            kpiCountrySub.textContent = appState.countryChecked && appState.selectedCountry === `CHILE`
+              ? `Verificat`
+              : `Marcat en vermell`;
+          } else {
+            kpiCountry.textContent = `Cap`;
+            kpiCountrySub.textContent = `Pendent`;
+          }
+        }
+      }
+
+      function renderTeacherPanel() {
+        const cfgCentre = document.getElementById(`cfg-centre`);
+        const cfgCurs = document.getElementById(`cfg-curs`);
+        if (cfgCentre && cfgCentre.value !== appState.teacher.schoolName) {
+          cfgCentre.value = appState.teacher.schoolName;
+        }
+        if (cfgCurs && cfgCurs.value !== appState.teacher.courseLevel) {
+          cfgCurs.value = appState.teacher.courseLevel;
+        }
+
+        const modeBtns = document.querySelectorAll(`.mode-btn`);
+        modeBtns.forEach(function (btn) {
+          const isCurrent = btn.dataset.mode === appState.teacher.mode;
+          btn.setAttribute(`aria-pressed`, isCurrent ? `true` : `false`);
+        });
+
+        const modeHint = document.getElementById(`mode-hint`);
+        if (modeHint) {
+          if (appState.teacher.mode === `originals`) {
+            modeHint.textContent = `Mostra només les preguntes originals actives (base de 10 [L] + 4 [I]).`;
+          } else if (appState.teacher.mode === `manuals`) {
+            modeHint.textContent = `Mostra únicament les preguntes manuals creades pel docent.`;
+          } else {
+            modeHint.textContent = `Combina les preguntes originals actives i les manuals actives.`;
+          }
+        }
+
+        const all = getAllConfiguredQuestions();
+        const activeCount = all.filter(function (q) { return q.active; }).length;
+        const summary = document.getElementById(`teacher-active-summary`);
+        if (summary) {
+          summary.textContent = `${activeCount} de ${all.length} preguntes actives`;
+        }
+
+        const listEl = document.getElementById(`teacher-q-list`);
+        if (!listEl) return;
+        listEl.innerHTML = ``;
+
+        all.forEach(function (q) {
+          const row = document.createElement(`div`);
+          row.className = `teacher-q-item${q.active ? `` : ` is-inactive`}`;
+
+          const cb = document.createElement(`input`);
+          cb.type = `checkbox`;
+          cb.className = `teacher-q-check`;
+          cb.checked = q.active;
+          cb.id = `t-cb-${q.id}`;
+          cb.setAttribute(`aria-label`, `Activa o desactiva la pregunta: ${q.text}`);
+          cb.addEventListener(`change`, function () {
+            toggleQuestionActive(q, cb.checked);
+          });
+
+          const body = document.createElement(`label`);
+          body.setAttribute(`for`, `t-cb-${q.id}`);
+          body.style.cursor = `pointer`;
+
+          const meta = document.createElement(`div`);
+          meta.className = `teacher-q-meta`;
+
+          const badge = document.createElement(`span`);
+          badge.className = `tag`;
+          badge.textContent = q.type === `L` ? `[L] Localització` : `[I] Inferència`;
+
+          const origin = document.createElement(`span`);
+          origin.className = `teacher-q-origin`;
+          origin.textContent = q.origin === `original` ? `Original` : `Manual`;
+
+          meta.appendChild(badge);
+          meta.appendChild(origin);
+
+          const txt = document.createElement(`p`);
+          txt.className = `teacher-q-text`;
+          txt.textContent = q.text;
+
+          body.appendChild(meta);
+          body.appendChild(txt);
+
+          row.appendChild(cb);
+          row.appendChild(body);
+
+          if (q.origin === `manual`) {
+            const delBtn = document.createElement(`button`);
+            delBtn.type = `button`;
+            delBtn.className = `btn btn-danger btn-sm`;
+            delBtn.textContent = `Elimina`;
+            delBtn.setAttribute(`aria-label`, `Elimina la pregunta manual`);
+            delBtn.addEventListener(`click`, function () {
+              appState.teacher.manualQuestions = appState.teacher.manualQuestions.filter(function (m) {
+                return m.id !== q.id;
+              });
+              renderTeacherPanel();
+              renderQuestions();
+              scheduleSave();
+            });
+            row.appendChild(delBtn);
+          } else {
+            const spacer = document.createElement(`span`);
+            row.appendChild(spacer);
+          }
+
+          listEl.appendChild(row);
+        });
+      }
+
+      function toggleQuestionActive(q, isActive) {
+        if (q.origin === `original`) {
+          const idx = appState.teacher.disabledOriginalIds.indexOf(q.id);
+          if (!isActive && idx === -1) {
+            appState.teacher.disabledOriginalIds.push(q.id);
+          } else if (isActive && idx !== -1) {
+            appState.teacher.disabledOriginalIds.splice(idx, 1);
+          }
+        } else {
+          const target = appState.teacher.manualQuestions.find(function (m) { return m.id === q.id; });
+          if (target) target.active = isActive;
+        }
+        renderTeacherPanel();
+        renderQuestions();
+        scheduleSave();
+      }
+
+      function showTeacherStatus(msg, variant) {
+        const el = document.getElementById(`teacher-add-status`);
+        if (!el) return;
+        el.hidden = false;
+        el.textContent = msg;
+        el.className = `status-note${variant ? ` is-${variant}` : ``}`;
+      }
+
+      function addSingleManualQuestion() {
+        const typeEl = document.getElementById(`new-q-type`);
+        const textEl = document.getElementById(`new-q-text`);
+        if (!typeEl || !textEl) return;
+
+        const cleanText = textEl.value.trim();
+        if (!cleanText) {
+          showTeacherStatus(`Escriu l’enunciat de la pregunta abans d’afegir-la.`, `error`);
+          textEl.focus();
+          return;
+        }
+
+        const qType = typeEl.value === `I` ? `I` : `L`;
+        appState.teacher.manualQuestions.push({
+          id: `man-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          type: qType,
+          text: cleanText,
+          active: true
+        });
+        textEl.value = ``;
+
+        let modeNote = ``;
+        if (appState.teacher.mode === `originals`) {
+          appState.teacher.mode = `barreja`;
+          modeNote = ` S’ha canviat automàticament al mode «Barreja» perquè sigui visible.`;
+        }
+
+        showTeacherStatus(`Pregunta [${qType}] afegida correctament.${modeNote}`, `success`);
+        renderTeacherPanel();
+        renderQuestions();
+        scheduleSave();
+      }
+
+      function addBulkManualQuestions() {
+        const bulkEl = document.getElementById(`bulk-q-text`);
+        if (!bulkEl) return;
+
+        const lines = bulkEl.value
+          .split(/\r?\n/)
+          .map(function (l) { return l.trim(); })
+          .filter(function (l) { return l.length > 0; });
+
+        if (lines.length === 0) {
+          showTeacherStatus(`Enganxa o escriu almenys una línia amb [L] o [I] per importar.`, `error`);
+          bulkEl.focus();
+          return;
+        }
+
+        let countL = 0;
+        let countI = 0;
+        const skipped = [];
+
+        lines.forEach(function (line, i) {
+          const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+          if (!match) {
+            skipped.push(i + 1);
+            return;
+          }
+          const qType = match[1].toUpperCase();
+          const qText = match[2].trim();
+          if (!qText) {
+            skipped.push(i + 1);
+            return;
+          }
+          if (qType === `L`) countL += 1;
+          else countI += 1;
+
+          appState.teacher.manualQuestions.push({
+            id: `man-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 5)}`,
+            type: qType,
+            text: qText,
+            active: true
+          });
+        });
+
+        const added = countL + countI;
+        if (added === 0) {
+          showTeacherStatus(`Cap línia reconeguda. Recorda iniciar cada línia amb [L] o [I] seguit del text.`, `error`);
+          return;
+        }
+
+        bulkEl.value = ``;
+        let modeNote = ``;
+        if (appState.teacher.mode === `originals`) {
+          appState.teacher.mode = `barreja`;
+          modeNote = ` Mode actualitzat a «Barreja».`;
+        }
+        const skipNote = skipped.length > 0 ? ` (Línies omeses per format: ${skipped.join(`, `)})` : ``;
+        showTeacherStatus(
+          `Importades ${added} preguntes (${countL} [L], ${countI} [I]).${modeNote}${skipNote}`,
+          `success`
+        );
+        renderTeacherPanel();
+        renderQuestions();
+        scheduleSave();
+      }
+
+      function exportAnswersTxt() {
+        const visible = getVisibleQuestions();
+        const centre = appState.teacher.schoolName.trim() || `No especificat`;
+        const curs = appState.teacher.courseLevel.trim() || `No especificat`;
+        const student = appState.studentName.trim() || `Anònim`;
+        const date = appState.studentDate || `Sense data`;
+        const country = appState.selectedCountry || `Cap país seleccionat`;
+
+        const lines = [
+          `FITXA DE LECTURA NÚM. 24 · COMPRENSIÓ LECTORA`,
+          `==================================================`,
+          `Centre: ${centre}`,
+          `Curs / Nivell: ${curs}`,
+          `Alumne/a: ${student}`,
+          `Data: ${date}`,
+          `País identificat al document: ${country}`,
+          ``,
+          `RESPOSTES AL QÜESTIONARI`,
+          `--------------------------------------------------`
+        ];
+
+        visible.forEach(function (q, idx) {
+          const num = String(idx + 1).padStart(2, `0`);
+          const ans = (appState.answers[q.id] || ``).trim() || `(Sense resposta)`;
+          lines.push(`${num}. [${q.type}] ${q.text}`);
+          lines.push(`    Resposta: ${ans}`);
+          lines.push(``);
+        });
+
+        const content = lines.join(`\n`);
+        const filename = `fitxa-lectura-24-${student.toLowerCase().replace(/[^a-z0-9]+/g, `-`) || `alumne`}.txt`;
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: content,
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename: filename
+          });
+        } else {
+          const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement(`a`);
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }
+      }
+
+      function toggleTeacherPanel(forceState) {
+        const panel = document.getElementById(`teacher-panel`);
+        const btn = document.getElementById(`btn-toggle-teacher`);
+        if (!panel || !btn) return;
+        const willOpen = typeof forceState === `boolean` ? forceState : panel.hidden;
+        panel.hidden = !willOpen;
+        btn.setAttribute(`aria-expanded`, willOpen ? `true` : `false`);
+        if (willOpen) {
+          renderTeacherPanel();
+        }
+      }
+
+      function toggleModal(open) {
+        const modal = document.getElementById(`doc-modal`);
+        if (!modal) return;
+        modal.hidden = !open;
+        if (open) {
+          const closeBtn = document.getElementById(`btn-close-modal`);
+          if (closeBtn) closeBtn.focus();
+        } else {
+          const openBtn = document.getElementById(`btn-open-modal`);
+          if (openBtn) openBtn.focus();
+        }
+      }
+
+      function bindEvents() {
+        const studentNameEl = document.getElementById(`student-name`);
+        const studentDateEl = document.getElementById(`student-date`);
+        if (studentNameEl) {
+          studentNameEl.addEventListener(`input`, function () {
+            appState.studentName = studentNameEl.value;
+            scheduleSave();
+          });
+        }
+        if (studentDateEl) {
+          studentDateEl.addEventListener(`change`, function () {
+            appState.studentDate = studentDateEl.value;
+            scheduleSave();
+          });
+        }
+
+        const btnToggleTeacher = document.getElementById(`btn-toggle-teacher`);
+        const btnCloseTeacher = document.getElementById(`btn-close-teacher`);
+        if (btnToggleTeacher) {
+          btnToggleTeacher.addEventListener(`click`, function () { toggleTeacherPanel(); });
+        }
+        if (btnCloseTeacher) {
+          btnCloseTeacher.addEventListener(`click`, function () { toggleTeacherPanel(false); });
+        }
+
+        const cfgCentre = document.getElementById(`cfg-centre`);
+        const cfgCurs = document.getElementById(`cfg-curs`);
+        if (cfgCentre) {
+          cfgCentre.addEventListener(`input`, function () {
+            appState.teacher.schoolName = cfgCentre.value;
+            renderMastheadMeta();
+            scheduleSave();
+          });
+        }
+        if (cfgCurs) {
+          cfgCurs.addEventListener(`input`, function () {
+            appState.teacher.courseLevel = cfgCurs.value;
+            renderMastheadMeta();
+            scheduleSave();
+          });
+        }
+
+        document.querySelectorAll(`.mode-btn`).forEach(function (btn) {
+          btn.addEventListener(`click`, function () {
+            const newMode = btn.dataset.mode;
+            if (newMode === `originals` || newMode === `manuals` || newMode === `barreja`) {
+              appState.teacher.mode = newMode;
+              renderTeacherPanel();
+              renderQuestions();
+              scheduleSave();
+            }
+          });
+        });
+
+        const btnAddSingle = document.getElementById(`btn-add-single`);
+        const newQText = document.getElementById(`new-q-text`);
+        if (btnAddSingle) {
+          btnAddSingle.addEventListener(`click`, addSingleManualQuestion);
+        }
+        if (newQText) {
+          newQText.addEventListener(`keydown`, function (e) {
+            if (e.key === `Enter`) {
+              e.preventDefault();
+              addSingleManualQuestion();
+            }
+          });
+        }
+
+        const btnAddBulk = document.getElementById(`btn-add-bulk`);
+        const btnBulkExample = document.getElementById(`btn-bulk-example`);
+        if (btnAddBulk) {
+          btnAddBulk.addEventListener(`click`, addBulkManualQuestions);
+        }
+        if (btnBulkExample) {
+          btnBulkExample.addEventListener(`click`, function () {
+            const bulkEl = document.getElementById(`bulk-q-text`);
+            if (bulkEl) {
+              bulkEl.value = `[L] Quin tribunal esmenta el cardenal en la seva declaració?\n[I] Per què creus que el prelat qualifica d’insuficient l’explicació oficial?`;
+              bulkEl.focus();
+            }
+          });
+        }
+
+        const btnEnableAll = document.getElementById(`btn-enable-all`);
+        const btnDisableAll = document.getElementById(`btn-disable-all`);
+        if (btnEnableAll) {
+          btnEnableAll.addEventListener(`click`, function () {
+            appState.teacher.disabledOriginalIds = [];
+            appState.teacher.manualQuestions.forEach(function (q) { q.active = true; });
+            renderTeacherPanel();
+            renderQuestions();
+            scheduleSave();
+          });
+        }
+        if (btnDisableAll) {
+          btnDisableAll.addEventListener(`click`, function () {
+            appState.teacher.disabledOriginalIds = ORIGINAL_QUESTIONS.map(function (q) { return q.id; });
+            appState.teacher.manualQuestions.forEach(function (q) { q.active = false; });
+            renderTeacherPanel();
+            renderQuestions();
+            scheduleSave();
+          });
+        }
+
+        // Inline 2-step reset for teacher config (no confirm())
+        const btnResetTeacher = document.getElementById(`btn-reset-teacher`);
+        if (btnResetTeacher) {
+          btnResetTeacher.addEventListener(`click`, function () {
+            if (btnResetTeacher.dataset.armed !== `true`) {
+              btnResetTeacher.dataset.armed = `true`;
+              btnResetTeacher.textContent = `Clica de nou per confirmar`;
+              setTimeout(function () {
+                btnResetTeacher.dataset.armed = `false`;
+                btnResetTeacher.textContent = `Restaura configuració inicial`;
+              }, 3500);
+              return;
+            }
+            btnResetTeacher.dataset.armed = `false`;
+            btnResetTeacher.textContent = `Restaura configuració inicial`;
+            appState.teacher = cloneState(DEFAULT_STATE.teacher);
+            renderMastheadMeta();
+            renderTeacherPanel();
+            renderQuestions();
+            showTeacherStatus(`Configuració docent restaurada als valors inicials.`, `success`);
+            scheduleSave();
+          });
+        }
+
+        // Document zoom
+        const btnZoomOut = document.getElementById(`btn-zoom-out`);
+        const btnZoomIn = document.getElementById(`btn-zoom-in`);
+        if (btnZoomOut) {
+          btnZoomOut.addEventListener(`click`, function () {
+            appState.docZoom = Math.max(90, appState.docZoom - 15);
+            renderZoom();
+            scheduleSave();
+          });
+        }
+        if (btnZoomIn) {
+          btnZoomIn.addEventListener(`click`, function () {
+            appState.docZoom = Math.min(175, appState.docZoom + 15);
+            renderZoom();
+            scheduleSave();
+          });
+        }
+
+        // Modal controls
+        const btnOpenModal = document.getElementById(`btn-open-modal`);
+        const btnCloseModal = document.getElementById(`btn-close-modal`);
+        const btnModalZoomOut = document.getElementById(`btn-modal-zoom-out`);
+        const btnModalZoomIn = document.getElementById(`btn-modal-zoom-in`);
+        const docModal = document.getElementById(`doc-modal`);
+
+        if (btnOpenModal) btnOpenModal.addEventListener(`click`, function () { toggleModal(true); });
+        if (btnCloseModal) btnCloseModal.addEventListener(`click`, function () { toggleModal(false); });
+        if (docModal) {
+          docModal.addEventListener(`click`, function (e) {
+            if (e.target === docModal) toggleModal(false);
+          });
+        }
+        if (btnModalZoomOut) {
+          btnModalZoomOut.addEventListener(`click`, function () {
+            appState.modalZoom = Math.max(100, appState.modalZoom - 15);
+            renderZoom();
+            scheduleSave();
+          });
+        }
+        if (btnModalZoomIn) {
+          btnModalZoomIn.addEventListener(`click`, function () {
+            appState.modalZoom = Math.min(200, appState.modalZoom + 15);
+            renderZoom();
+            scheduleSave();
+          });
+        }
+
+        // Country buttons
+        const btnCheckCountry = document.getElementById(`btn-check-country`);
+        const btnClearCountry = document.getElementById(`btn-clear-country`);
+        if (btnCheckCountry) {
+          btnCheckCountry.addEventListener(`click`, function () {
+            appState.countryChecked = true;
+            renderCountries();
+            renderKPIs();
+            scheduleSave();
+          });
+        }
+        if (btnClearCountry) {
+          btnClearCountry.addEventListener(`click`, function () {
+            appState.selectedCountry = null;
+            appState.countryChecked = false;
+            renderCountries();
+            renderKPIs();
+            scheduleSave();
+          });
+        }
+
+        // Empty state quick buttons
+        const btnEmptyCfg = document.getElementById(`btn-empty-open-cfg`);
+        const btnEmptyResetMode = document.getElementById(`btn-empty-reset-mode`);
+        if (btnEmptyCfg) {
+          btnEmptyCfg.addEventListener(`click`, function () { toggleTeacherPanel(true); });
+        }
+        if (btnEmptyResetMode) {
+          btnEmptyResetMode.addEventListener(`click`, function () {
+            appState.teacher.mode = `originals`;
+            appState.teacher.disabledOriginalIds = [];
+            renderTeacherPanel();
+            renderQuestions();
+            scheduleSave();
+          });
+        }
+
+        // Footer actions
+        const btnExport = document.getElementById(`btn-export-txt`);
+        const btnPrint = document.getElementById(`btn-print-sheet`);
+        const btnResetStudent = document.getElementById(`btn-reset-student`);
+
+        if (btnExport) btnExport.addEventListener(`click`, exportAnswersTxt);
+        if (btnPrint) btnPrint.addEventListener(`click`, function () { window.print(); });
+        if (btnResetStudent) {
+          btnResetStudent.addEventListener(`click`, function () {
+            if (btnResetStudent.dataset.armed !== `true`) {
+              btnResetStudent.dataset.armed = `true`;
+              btnResetStudent.textContent = `Clica de nou per esborrar`;
+              setTimeout(function () {
+                btnResetStudent.dataset.armed = `false`;
+                btnResetStudent.textContent = `Esborra respostes`;
+              }, 3500);
+              return;
+            }
+            btnResetStudent.dataset.armed = `false`;
+            btnResetStudent.textContent = `Esborra respostes`;
+            appState.answers = {};
+            appState.selectedCountry = null;
+            appState.countryChecked = false;
+            renderCountries();
+            renderQuestions();
+            scheduleSave();
+          });
+        }
+
+        // Escape key closes modal, Alt+D toggles teacher panel
+        document.addEventListener(`keydown`, function (e) {
+          if (e.key === `Escape`) {
+            const modal = document.getElementById(`doc-modal`);
+            if (modal && !modal.hidden) toggleModal(false);
+          } else if (e.altKey && (e.key === `d` || e.key === `D`)) {
+            e.preventDefault();
+            toggleTeacherPanel();
+          }
+        });
+      }
+
+      async function init() {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          try {
+            const saved = await window.notebookAppApi.getAppState();
+            if (saved) {
+              appState = mergeState(saved);
+            }
+          } catch (err) {
+            appState = cloneState(DEFAULT_STATE);
+          }
+        }
+
+        const studentNameEl = document.getElementById(`student-name`);
+        const studentDateEl = document.getElementById(`student-date`);
+        if (studentNameEl) studentNameEl.value = appState.studentName;
+        if (studentDateEl) studentDateEl.value = appState.studentDate;
+
+        bindEvents();
+        renderMastheadMeta();
+        renderZoom();
+        renderCountries();
+        renderQuestions();
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+
+      if (document.readyState === `loading`) {
+        document.addEventListener(`DOMContentLoaded`, init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

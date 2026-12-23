@@ -1,0 +1,2519 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Fitxa de lectura núm. 76 · Horaris de trens AVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+      --paper-surface: #fbfdfe;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b636f;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+      --dialog-shadow: 0 16px 40px rgb(15 26 31 / 0.22);
+      --overlay-backdrop: rgb(15 26 31 / 0.56);
+      --status-ok-bg: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      --status-alert-bg: color-mix(in srgb, var(--error) 10%, var(--background));
+
+      /* Shared semantic & focus tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Type scale (Focused Tool / Worksheet) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .worksheet-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+      padding: var(--space-lg) var(--space-md) var(--space-3xl);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: 0;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Clean preview banner */
+    .clean-preview-bar {
+      display: none;
+      max-width: 1280px;
+      margin: 0 auto var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--card-lift);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    body.clean-preview-mode .clean-preview-bar {
+      display: flex;
+    }
+    body.clean-preview-mode .teacher-fab {
+      display: none !important;
+    }
+
+    /* Worksheet Header Card */
+    .sheet-header {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .chip[data-status="ok"] {
+      background: var(--status-ok-bg);
+      color: var(--secondary);
+      text-transform: none;
+      letter-spacing: 0.01em;
+    }
+
+    .chip[data-status="neutral"] {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      text-transform: none;
+      letter-spacing: 0.01em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* School & Student identification strip */
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .meta-badge-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .meta-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .meta-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+      outline: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--body-size);
+      line-height: 1.2;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+
+    .btn-subtle {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-subtle:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-danger-outline {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: var(--status-alert-bg);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-subtitle {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    /* Original Document Full-Width Container */
+    .document-sheet {
+      width: 100%;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      overflow: hidden;
+    }
+
+    .document-masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .doc-masthead-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .doc-kicker {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .doc-lang-tag {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      color: var(--on-surface-variant);
+    }
+
+    .doc-service-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .document-body {
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xl);
+      background: var(--paper-surface);
+    }
+
+    .service-group {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .service-group.is-hidden {
+      display: none;
+    }
+
+    .service-band {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+    }
+
+    .service-band-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+
+    .service-band-meta {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      opacity: 0.92;
+    }
+
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(275px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    /* Individual Timetable Card */
+    .timetable-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timetable-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .timetable-route {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .zoom-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--background);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .zoom-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    .ave-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.875rem;
+    }
+
+    .ave-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border-bottom: 2px solid var(--outline-variant);
+      vertical-align: bottom;
+      line-height: 1.25;
+    }
+
+    .ave-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+
+    .ave-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .ave-table tbody tr:hover td {
+      background: var(--surface-container-low);
+    }
+
+    .time-cell {
+      font-family: var(--font-label);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .circ-cell {
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+    }
+
+    /* Original Renfe Notice Footer */
+    .renfe-notice {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .renfe-notice p {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .renfe-phone {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-primary-container);
+    }
+
+    /* Activity Blocks & Question Cards */
+    .activity-block {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .activity-block[data-kind="inference"] {
+      border-left-color: var(--tertiary);
+    }
+
+    .block-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .questions-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .question-card {
+      background: var(--paper-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .question-card.is-answered {
+      border-color: var(--tertiary);
+    }
+
+    .question-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .question-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      flex: 1 1 280px;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .activity-block[data-kind="inference"] .q-num {
+      background: var(--tertiary);
+    }
+
+    .q-prompt {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 400;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .answer-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .answer-area {
+      width: 100%;
+      min-height: 82px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      line-height: 1.55;
+      resize: vertical;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .answer-area:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+      outline: none;
+    }
+
+    /* Empty state for Manual mode */
+    .empty-state {
+      background: var(--background);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: left;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .empty-state h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+    }
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+
+    /* Student progress & reset footer */
+    .worksheet-footer {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .progress-count {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .progress-bar-track {
+      width: 180px;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Discreet Corner Teacher Button */
+    .teacher-fab {
+      position: fixed;
+      right: var(--space-md);
+      bottom: var(--space-md);
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--card-lift);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      opacity: 0.86;
+      transition: opacity var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .teacher-fab:hover {
+      opacity: 1;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Modal / Dialogs (Table Zoom & Teacher Config) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--overlay-backdrop);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--dialog-shadow);
+      width: min(880px, 100%);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .modal-panel--wide {
+      width: min(960px, 100%);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+    }
+
+    .modal-body {
+      padding: var(--space-lg);
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Zoomed Table Specifics */
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .ave-table--zoomed {
+      font-size: 1.0625rem;
+    }
+    .ave-table--zoomed th {
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+    }
+    .ave-table--zoomed td {
+      padding: var(--space-sm) var(--space-md);
+    }
+    .ave-table--zoomed tbody tr {
+      cursor: pointer;
+    }
+    .ave-table--zoomed tbody tr.is-highlighted td {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Teacher Panel Form Sections */
+    .teacher-section {
+      background: var(--paper-surface);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .teacher-section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mode-option {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .mode-option:hover {
+      border-color: var(--primary);
+    }
+    .mode-option.is-selected {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+    .mode-option-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+    }
+    .mode-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      margin: 0;
+    }
+    .mode-option-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .add-question-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    .checklist-box {
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 290px;
+      overflow-y: auto;
+      padding: var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .checklist-item:last-child {
+      border-bottom: 0;
+    }
+
+    .checklist-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      flex: 1 1 auto;
+      font-size: 0.875rem;
+    }
+    .checklist-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .inline-msg {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--error);
+      min-height: 1.25em;
+    }
+    .inline-msg.is-ok {
+      color: var(--tertiary);
+    }
+
+    .export-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .worksheet-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-3xl);
+      }
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+      .document-body,
+      .sheet-header,
+      .activity-block {
+        padding: var(--space-md);
+      }
+      .add-question-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .teacher-fab {
+        right: var(--space-sm);
+        bottom: var(--space-sm);
+      }
+    }
+
+    /* Print stylesheet for clean worksheet export */
+    @media print {
+      html, body {
+        background: var(--background);
+        font-size: 11pt;
+      }
+      .worksheet-shell {
+        border-top: 3px solid var(--primary);
+        padding: 0;
+      }
+      .teacher-fab,
+      .clean-preview-bar,
+      .zoom-btn,
+      .doc-service-filter,
+      .doc-lang-tag,
+      .worksheet-footer,
+      .modal-backdrop,
+      .teacher-only-badge,
+      .q-badges {
+        display: none !important;
+      }
+      .sheet-header,
+      .document-sheet,
+      .activity-block,
+      .question-card {
+        box-shadow: none !important;
+        break-inside: avoid-page;
+      }
+      .service-group.is-hidden {
+        display: grid !important;
+      }
+      .tables-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .answer-area {
+        min-height: 54pt;
+        border: 1px solid var(--outline);
+      }
+      .service-band {
+        background: var(--surface-container-low) !important;
+        color: var(--on-surface) !important;
+        border: 1px solid var(--on-surface);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="worksheet-shell">
+    <!-- Clean Preview Floating Bar (only visible in teacher preview mode, hidden on print) -->
+    <div class="clean-preview-bar" id="clean-preview-bar" role="region" aria-label="Barra de vista neta">
+      <div class="chip-row">
+        <span class="chip">Vista neta activa</span>
+        <span style="font-size: 0.875rem; color: var(--on-surface-variant);">El botó de configuració docent està ocult per a l'alumnat i la impressió.</span>
+      </div>
+      <div class="export-actions">
+        <button type="button" class="btn btn-primary btn-sm" onclick="printWorksheet()">Imprimeix / Desa en PDF</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="exportCleanText()">Exporta (.txt)</button>
+        <button type="button" class="btn btn-subtle btn-sm" onclick="exitCleanPreview()">Torna a l'edició</button>
+      </div>
+    </div>
+
+    <main class="page-grid" id="main-worksheet">
+      <!-- Worksheet Header -->
+      <header class="sheet-header">
+        <div class="header-top-row">
+          <div class="chip-row">
+            <span class="chip">Fitxa de lectura núm. 76</span>
+            <span class="chip" data-status="neutral">Comprensió lectora · Text discontinu</span>
+          </div>
+          <span class="chip teacher-only-badge" id="mode-indicator-chip" data-status="neutral">Mode: Per defecte (14 preguntes)</span>
+        </div>
+
+        <div>
+          <h1 class="title">Horaris de trens AVE</h1>
+          <p class="lede">Observa amb atenció la graella completa d'horaris dels trens AVE, Llançadores AVE i Altaria, amplia qualsevol taula si necessites veure-la més gran i respon les preguntes.</p>
+        </div>
+
+        <!-- Customizable School / Course / Student Info Strip -->
+        <div class="meta-strip" id="meta-strip">
+          <div class="meta-badge-box" id="school-display-box" style="display: none;">
+            <span class="meta-label">Centre educatiu</span>
+            <span class="meta-value" id="school-display-value"></span>
+          </div>
+          <div class="meta-badge-box" id="course-display-box" style="display: none;">
+            <span class="meta-label">Curs / Grup</span>
+            <span class="meta-value" id="course-display-value"></span>
+          </div>
+          <div class="field-group" id="student-name-group">
+            <label class="field-label" for="student-name-input">Nom i cognoms de l'alumne/a</label>
+            <input type="text" id="student-name-input" class="text-input" placeholder="Escriu el teu nom complet…" oninput="updateStudentField('studentName', this.value)">
+          </div>
+          <div class="field-group" id="student-date-group">
+            <label class="field-label" for="student-date-input">Data</label>
+            <input type="text" id="student-date-input" class="text-input" placeholder="Ex. 22/12/2026" oninput="updateStudentField('studentDate', this.value)">
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Block: Full Original Spanish Timetable Document -->
+      <section class="section-block" aria-labelledby="doc-heading">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="doc-heading">Document original: Horaris de trens</h2>
+            <p class="section-subtitle">Document informatiu complet en el seu format i idioma originals. Prem «Amplia la taula» en qualsevol trajecte per consultar-lo en detall.</p>
+          </div>
+        </div>
+
+        <article class="document-sheet" aria-label="Documento original de horarios de trenes AVE">
+          <div class="document-masthead">
+            <div class="doc-masthead-title">
+              <h3 class="doc-kicker">TRENES</h3>
+              <span class="doc-lang-tag">Text original en castellà</span>
+            </div>
+            <div class="doc-service-filter" role="group" aria-label="Filtra per tipus de servei al document">
+              <button type="button" class="filter-pill" data-service-filter="all" aria-pressed="true" onclick="filterServiceGroup('all')">Tots els serveis</button>
+              <button type="button" class="filter-pill" data-service-filter="ave" aria-pressed="false" onclick="filterServiceGroup('ave')">AVE</button>
+              <button type="button" class="filter-pill" data-service-filter="lanzaderas" aria-pressed="false" onclick="filterServiceGroup('lanzaderas')">Lanzaderas AVE</button>
+              <button type="button" class="filter-pill" data-service-filter="altaria" aria-pressed="false" onclick="filterServiceGroup('altaria')">Altaria</button>
+            </div>
+          </div>
+
+          <div class="document-body" id="timetable-document-body">
+            <!-- Populated dynamically from the exact ground-truth source tables -->
+          </div>
+        </article>
+      </section>
+
+      <!-- Activity Questions Section (Rendered dynamically according to mode) -->
+      <section class="section-block" id="questions-container" aria-label="Activitat de comprensió lectora">
+        <!-- Populated dynamically -->
+      </section>
+
+      <!-- Student Progress & Clear Bar -->
+      <footer class="worksheet-footer" id="worksheet-footer">
+        <div class="progress-summary">
+          <div>
+            <div class="meta-label">Progrés de la fitxa</div>
+            <div class="progress-count" id="progress-count">0 / 14 respostes</div>
+          </div>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+          </div>
+        </div>
+        <div class="export-actions">
+          <button type="button" class="btn btn-danger-outline btn-sm" id="reset-answers-btn" onclick="resetStudentAnswers(this)">Esborra les respostes</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Discreet Corner Teacher Button -->
+  <button type="button" class="teacher-fab" id="teacher-fab" onclick="openTeacherModal()" aria-label="Obre la configuració docent">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+    <span>Configuració docent</span>
+  </button>
+
+  <!-- Zoomed Timetable Detail Modal -->
+  <div class="modal-backdrop" id="zoom-modal" role="dialog" aria-modal="true" aria-labelledby="zoom-modal-title" onclick="handleBackdropClick(event, 'zoom-modal')">
+    <div class="modal-panel modal-panel--wide">
+      <div class="modal-header">
+        <div>
+          <span class="chip" id="zoom-modal-service">AVE</span>
+          <h2 class="modal-title" id="zoom-modal-title" style="margin-top: var(--space-xs);">Trajecte</h2>
+        </div>
+        <button type="button" class="btn btn-subtle btn-sm" onclick="closeZoomModal()" aria-label="Tanca l'ampliació">Tanca</button>
+      </div>
+      <div class="modal-body">
+        <div class="zoom-controls">
+          <div class="doc-service-filter" role="group" aria-label="Filtra els dies de circulació">
+            <button type="button" class="filter-pill" data-day-filter="all" aria-pressed="true" onclick="setZoomDayFilter('all')">Tots els dies</button>
+            <button type="button" class="filter-pill" data-day-filter="weekday" aria-pressed="false" onclick="setZoomDayFilter('weekday')">Dilluns a divendres</button>
+            <button type="button" class="filter-pill" data-day-filter="saturday" aria-pressed="false" onclick="setZoomDayFilter('saturday')">Dissabtes</button>
+            <button type="button" class="filter-pill" data-day-filter="sunday" aria-pressed="false" onclick="setZoomDayFilter('sunday')">Diumenges</button>
+          </div>
+          <span style="font-size: 0.875rem; color: var(--on-surface-variant);" id="zoom-hint-text">Fes clic sobre una fila per ressaltar-la mentre llegeixes.</span>
+        </div>
+        <div class="table-scroll" id="zoom-table-container"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="export-actions">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="stepZoomTable(-1)">← Taula anterior</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="stepZoomTable(1)">Taula següent →</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeZoomModal()">Torna a la fitxa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Configuration Modal -->
+  <div class="modal-backdrop" id="teacher-modal" role="dialog" aria-modal="true" aria-labelledby="teacher-modal-title" onclick="handleBackdropClick(event, 'teacher-modal')">
+    <div class="modal-panel modal-panel--wide">
+      <div class="modal-header">
+        <div>
+          <span class="chip">Eina per al professorat</span>
+          <h2 class="modal-title" id="teacher-modal-title" style="margin-top: var(--space-xs);">Configuració docent · Fitxa núm. 76</h2>
+        </div>
+        <button type="button" class="btn btn-subtle btn-sm" onclick="closeTeacherModal()" aria-label="Tanca la configuració docent">Tanca</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 1. Personalize Center, Course, Student Name -->
+        <section class="teacher-section" aria-labelledby="cfg-header-heading">
+          <h3 class="teacher-section-title" id="cfg-header-heading">1. Personalització de la capçalera i dades de l'alumnat</h3>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="cfg-school-input">Nom del centre educatiu (opcional)</label>
+              <input type="text" id="cfg-school-input" class="text-input" placeholder="Ex. Escola Pompeu Fabra" oninput="updateTeacherSetting('schoolName', this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cfg-course-input">Curs o nivell (opcional)</label>
+              <input type="text" id="cfg-course-input" class="text-input" placeholder="Ex. 5è de Primària · 2n d'ESO" oninput="updateTeacherSetting('courseName', this.value)">
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="cfg-show-student" onchange="updateTeacherSetting('showStudentField', this.checked)">
+            <span>Mostra l'espai per al nom de l'alumne/a i la data a la fitxa</span>
+          </label>
+        </section>
+
+        <!-- 2. Mode Selector -->
+        <section class="teacher-section" aria-labelledby="cfg-mode-heading">
+          <h3 class="teacher-section-title" id="cfg-mode-heading">2. Selecció de la versió de preguntes</h3>
+          <div class="mode-grid" role="radiogroup" aria-label="Mode de preguntes">
+            <label class="mode-option" id="mode-card-default">
+              <span class="mode-option-head">
+                <input type="radio" name="teacher-mode" value="default" onchange="setQuestionMode('default')">
+                <span>Per defecte</span>
+              </span>
+              <p class="mode-option-desc">Mostra només les 14 preguntes base (10 de localització + 4 d'inferència).</p>
+            </label>
+
+            <label class="mode-option" id="mode-card-manual">
+              <span class="mode-option-head">
+                <input type="radio" name="teacher-mode" value="manual" onchange="setQuestionMode('manual')">
+                <span>Manual</span>
+              </span>
+              <p class="mode-option-desc">Mostra únicament les preguntes noves afegides pel docent.</p>
+            </label>
+
+            <label class="mode-option" id="mode-card-mix">
+              <span class="mode-option-head">
+                <input type="radio" name="teacher-mode" value="mix" onchange="setQuestionMode('mix')">
+                <span>Barreja</span>
+              </span>
+              <p class="mode-option-desc">Combina preguntes base i manuals activant o desactivant cadascuna amb caselles.</p>
+            </label>
+          </div>
+        </section>
+
+        <!-- 3. Add New Manual Questions -->
+        <section class="teacher-section" aria-labelledby="cfg-add-heading">
+          <h3 class="teacher-section-title" id="cfg-add-heading">3. Afegeix preguntes noves manualment</h3>
+          <div class="add-question-row">
+            <div class="field-group">
+              <label class="field-label" for="new-q-text">Enunciat de la pregunta</label>
+              <input type="text" id="new-q-text" class="text-input" placeholder="Escriu una pregunta sobre els horaris…">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="new-q-type">Tipus</label>
+              <select id="new-q-type" class="select-input">
+                <option value="loc">Localització directa</option>
+                <option value="inf">Inferència indirecta</option>
+              </select>
+            </div>
+          </div>
+          <div class="export-actions" style="align-items: center; justify-content: space-between;">
+            <p class="inline-msg" id="new-q-feedback" role="status" aria-live="polite"></p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="addManualQuestion()">Afegeix la pregunta</button>
+          </div>
+
+          <!-- List of Manual Questions -->
+          <div>
+            <div class="meta-label" style="margin-bottom: var(--space-xs);">Preguntes manuals creades (<span id="manual-count-label">0</span>)</div>
+            <div class="checklist-box" id="manual-questions-admin-list"></div>
+          </div>
+
+          <!-- Base Questions Checklist (active in Barreja mode) -->
+          <div id="mix-base-checklist-wrap">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+              <span class="meta-label">Selecció de preguntes base (mode Barreja)</span>
+              <div class="export-actions">
+                <button type="button" class="btn btn-subtle btn-sm" onclick="toggleAllMixBase(true)">Activa-les totes</button>
+                <button type="button" class="btn btn-subtle btn-sm" onclick="toggleAllMixBase(false)">Desactiva-les totes</button>
+              </div>
+            </div>
+            <div class="checklist-box" id="base-questions-admin-list"></div>
+          </div>
+        </section>
+
+        <!-- 4. Clean View, Print & Export -->
+        <section class="teacher-section" aria-labelledby="cfg-export-heading">
+          <h3 class="teacher-section-title" id="cfg-export-heading">4. Impressió i vista neta sense botó docent</h3>
+          <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">Pots activar una vista neta per projectar o lliurar a l'alumnat sense el botó de configuració, imprimir la fitxa directament en paper/PDF o exportar-ne el text.</p>
+          <div class="export-actions">
+            <button type="button" class="btn btn-primary" onclick="enterCleanPreview()">Activa la vista neta (sense botó docent)</button>
+            <button type="button" class="btn btn-secondary" onclick="printWorksheet()">Imprimeix o desa en PDF</button>
+            <button type="button" class="btn btn-subtle" onclick="exportCleanText()">Exporta vista neta (.txt)</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-size: 0.875rem; color: var(--on-surface-variant);">Tots els canvis es desen automàticament.</span>
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeTeacherModal()">Aplica i tanca</button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================
+       GROUND-TRUTH DATA: FICHA DE LECTURA Nº 76 (TRENES AVE)
+       All original Spanish table labels, routes, times & notices
+       ========================================================= */
+    const TIMETABLE_DATA = [
+      {
+        id: `ave-sev-mad`,
+        serviceId: `ave`,
+        serviceLabel: `AVE`,
+        routeTitle: `Sevilla-Córdoba-Madrid`,
+        columns: [`Salida de Córdoba`, `Llegada a Madrid`, `Circulación`],
+        rows: [
+          [`06.58`, `08.50`, `Lunes a viernes`],
+          [`07.29`, `09.15`, `Lunes a viernes`],
+          [`08.03`, `09.55`, `Diario`],
+          [`08.58`, `10.45`, `Lunes a sábados`],
+          [`09.29`, `11.15`, `Diario`],
+          [`10.28`, `12.20`, `Lunes a sábados`],
+          [`11.29`, `13.15`, `Diario`],
+          [`12.29`, `14.15`, `Diario`],
+          [`13.28`, `15.20`, `Diario`],
+          [`15.29`, `17.15`, `Diario, excepto sábados`],
+          [`16.29`, `18.15`, `Diario`],
+          [`17.00`, `18.50`, `Diario (destino Barcelona)`],
+          [`17.29`, `19.15`, `Viernes y domingos`],
+          [`18.29`, `20.15`, `Diario`],
+          [`19.29`, `21.15`, `Diario, excepto sábados`],
+          [`20.29`, `22.15`, `Diario`],
+          [`21.29`, `23.15`, `Diario`],
+          [`22.28`, `00.20`, `Diario`]
+        ]
+      },
+      {
+        id: `ave-mad-sev`,
+        serviceId: `ave`,
+        serviceLabel: `AVE`,
+        routeTitle: `Madrid-Córdoba-Sevilla`,
+        columns: [`Salida de Córdoba`, `Llegada a Sevilla`, `Circulación`],
+        rows: [
+          [`08.44`, `09.30`, `Lunes a viernes`],
+          [`09.44`, `10.30`, `Lunes a sábados`],
+          [`10.14`, `11.00`, `Lunes a sábados`],
+          [`10.52`, `11.35`, `Diario`],
+          [`11.44`, `12.30`, `Lunes a sábados`],
+          [`12.44`, `13.30`, `Diario`],
+          [`13.44`, `14.30`, `Diario`],
+          [`14.52`, `15.35`, `Diario`],
+          [`15.44`, `16.30`, `Diario`],
+          [`17.44`, `18.30`, `Diario`],
+          [`18.52`, `19.35`, `Diario`],
+          [`19.44`, `20.30`, `Diario`],
+          [`20.52`, `21.35`, `Diario, excepto sábados`],
+          [`21.14`, `22.00`, `Diario`],
+          [`22.44`, `23.30`, `Diario`],
+          [`23.52`, `00.35`, `Diario`]
+        ]
+      },
+      {
+        id: `ave-mad-mal`,
+        serviceId: `ave`,
+        serviceLabel: `AVE`,
+        routeTitle: `Madrid-Córdoba-Pte. Genil-Málaga`,
+        columns: [`Salida de Córdoba`, `Salida de Pte. Genil`, `Llegada a Málaga`, `Circulación`],
+        rows: [
+          [`08.25`, `08.49`, `09.30`, `Lunes a viernes`],
+          [`11.27`, `—`, `12.23`, `Diario`],
+          [`12.19`, `—`, `13.15`, `Lunes a sábados`],
+          [`14.27`, `14.49`, `15.30`, `Diario`],
+          [`16.19`, `—`, `17.15`, `Diario`],
+          [`18.19`, `—`, `19.15`, `Diario`],
+          [`19.27`, `—`, `20.23`, `Diario, excepto sábados`],
+          [`23.27`, `23.49`, `00.30`, `Diario`]
+        ]
+      },
+      {
+        id: `ave-mal-mad`,
+        serviceId: `ave`,
+        serviceLabel: `AVE`,
+        routeTitle: `Málaga-Pte. Genil-Córdoba-Madrid`,
+        columns: [`Salida de Pte. Genil`, `Salida de Córdoba`, `Llegada a Madrid`, `Circulación`],
+        rows: [
+          [`07.14`, `07.39`, `09.32`, `Lunes a viernes`],
+          [`—`, `08.56`, `10.40`, `Lunes a viernes`],
+          [`—`, `09.56`, `11.47`, `Diario`],
+          [`—`, `11.56`, `13.40`, `Diario`],
+          [`—`, `12.56`, `14.40`, `Diario`],
+          [`—`, `14.56`, `16.40`, `Diario`],
+          [`15.39`, `16.04`, `17.55`, `Diario`],
+          [`17.39`, `18.04`, `19.48`, `Diario (destino Barcelona)`],
+          [`—`, `20.02`, `21.45`, `Viernes y domingos`],
+          [`21.38`, `22.04`, `23.55`, `Diario`]
+        ]
+      },
+      {
+        id: `lanz-cor-sev`,
+        serviceId: `lanzaderas`,
+        serviceLabel: `LANZADERAS AVE`,
+        routeTitle: `► Córdoba-Sevilla`,
+        columns: [`Salida de Córdoba`, `Llegada a Sevilla`, `Circulación`],
+        rows: [
+          [`06.50`, `07.35`, `Lunes a viernes`],
+          [`08.00`, `08.45`, `Lunes a viernes`],
+          [`10.20`, `11.05`, `Diario`],
+          [`12.55`, `13.40`, `Lunes a viernes`],
+          [`15.40`, `16.25`, `Diario`],
+          [`17.25`, `18.10`, `Lunes a viernes`],
+          [`19.20`, `20.05`, `Diario`],
+          [`21.25`, `22.10`, `Diario`]
+        ]
+      },
+      {
+        id: `lanz-sev-cor`,
+        serviceId: `lanzaderas`,
+        serviceLabel: `LANZADERAS AVE`,
+        routeTitle: `► Sevilla-Córdoba`,
+        columns: [`Salida de Sevilla`, `Llegada a Córdoba`, `Circulación`],
+        rows: [
+          [`06.50`, `07.35`, `Lunes a viernes`],
+          [`08.00`, `08.45`, `Lunes a viernes`],
+          [`09.25`, `10.10`, `Diario`],
+          [`12.30`, `13.15`, `Lunes a viernes`],
+          [`15.35`, `16.20`, `Diario`],
+          [`17.35`, `18.20`, `Lunes a viernes`],
+          [`19.35`, `20.20`, `Diario`],
+          [`21.35`, `22.20`, `Diario`]
+        ]
+      },
+      {
+        id: `lanz-sev-mal`,
+        serviceId: `lanzaderas`,
+        serviceLabel: `LANZADERAS AVE`,
+        routeTitle: `Sevilla-Córdoba-Pte. Genil-Málaga`,
+        columns: [`Salida de Córdoba`, `Salida de Pte. Genil`, `Llegada a Málaga`, `Circulación`],
+        rows: [
+          [`07.40`, `08.03`, `08.45`, `Lunes a viernes`],
+          [`08.50`, `09.13`, `09.55`, `Lunes a viernes`],
+          [`10.10`, `10.33`, `11.15`, `Sábados y domingos`],
+          [`13.20`, `13.43`, `14.25`, `Diario`],
+          [`16.30`, `16.53`, `17.35`, `Diario`],
+          [`18.45`, `19.08`, `19.50`, `Lunes a viernes`],
+          [`20.25`, `20.48`, `21.30`, `Diario`]
+        ]
+      },
+      {
+        id: `lanz-mal-sev`,
+        serviceId: `lanzaderas`,
+        serviceLabel: `LANZADERAS AVE`,
+        routeTitle: `Málaga-Pte. Genil-Córdoba-Sevilla`,
+        columns: [`Salida de Pte. Genil`, `Salida de Córdoba`, `Llegada a Sevilla`, `Circulación`],
+        rows: [
+          [`—`, `06.50`, `07.35`, `Lunes a viernes`],
+          [`07.25`, `07.55`, `08.40`, `Lunes a viernes`],
+          [`—`, `07.55`, `08.40`, `Sábados y domingos`],
+          [`09.50`, `10.20`, `11.05`, `Diario`],
+          [`—`, `12.55`, `13.40`, `Lunes a viernes`],
+          [`15.10`, `15.40`, `16.25`, `Diario`],
+          [`16.55`, `17.25`, `18.10`, `Lunes a viernes`],
+          [`18.50`, `19.20`, `20.05`, `Diario`],
+          [`20.55`, `21.25`, `22.10`, `Diario`]
+        ]
+      },
+      {
+        id: `alt-cor-mad`,
+        serviceId: `altaria`,
+        serviceLabel: `ALTARIA`,
+        routeTitle: `Córdoba-Madrid`,
+        columns: [`Salida de Córdoba`, `Llegada a Madrid`, `Circulación`],
+        rows: [
+          [`09.09`, `11.21`, `Miércoles a sábados`],
+          [`10.02`, `12.10`, `Diario`],
+          [`10.34`, `12.47`, `Diario`],
+          [`11.44`, `13.57`, `Diario`],
+          [`18.34`, `20.50`, `Diario`],
+          [`20.31`, `22.48`, `Diario`]
+        ]
+      },
+      {
+        id: `alt-cor-sev`,
+        serviceId: `altaria`,
+        serviceLabel: `ALTARIA`,
+        routeTitle: `► Córdoba-Sevilla`,
+        columns: [`Salida de Córdoba`, `Llegada a Sevilla`, `Circulación`],
+        rows: [
+          [`12.09`, `13.18`, `Diario`],
+          [`18.25`, `19.34`, `Diario`]
+        ]
+      }
+    ];
+
+    /* 14 Base Questions in Catalan: 10 Direct Localization + 4 Indirect Inference */
+    const BASE_QUESTIONS = [
+      {
+        id: `base-loc-1`,
+        type: `loc`,
+        text: `A quina hora surt l'últim tren AVE que fa el recorregut Còrdova–Madrid?`
+      },
+      {
+        id: `base-loc-2`,
+        type: `loc`,
+        text: `Si un diumenge vull anar de Còrdova a Madrid, podré agafar l'AVE que arriba a les 12.20 h? Per què?`
+      },
+      {
+        id: `base-loc-3`,
+        type: `loc`,
+        text: `A quina hora arriba a Màlaga la llançadora (Lanzadera AVE) que surt de Còrdova a les 16.30 h?`
+      },
+      {
+        id: `base-loc-4`,
+        type: `loc`,
+        text: `Quin és el telèfon d'informació i reserves de Renfe que apareix a la part inferior del document?`
+      },
+      {
+        id: `base-loc-5`,
+        type: `loc`,
+        text: `A l'apartat AVE (Madrid-Córdoba-Sevilla), a quina hora surt de Còrdova el primer tren del matí cap a Sevilla?`
+      },
+      {
+        id: `base-loc-6`,
+        type: `loc`,
+        text: `En el trajecte AVE Sevilla-Córdoba-Madrid, quin tren té destinació final a Barcelona i a quina hora surt de Còrdova?`
+      },
+      {
+        id: `base-loc-7`,
+        type: `loc`,
+        text: `Si agafes la llançadora AVE que surt de Sevilla a les 09.25 h, a quina hora arribaràs a Còrdova?`
+      },
+      {
+        id: `base-loc-8`,
+        type: `loc`,
+        text: `Quin tren de la taula ALTARIA (Córdoba-Madrid) no circula ni els dilluns ni els dimarts?`
+      },
+      {
+        id: `base-loc-9`,
+        type: `loc`,
+        text: `A la taula de Lanzaderas AVE Sevilla-Córdoba-Pte. Genil-Málaga, quin tren surt de Còrdova només els dissabtes i diumenges?`
+      },
+      {
+        id: `base-loc-10`,
+        type: `loc`,
+        text: `A quina hora surt de Puente Genil l'últim tren AVE del dia en direcció a Madrid?`
+      },
+      {
+        id: `base-inf-1`,
+        type: `inf`,
+        text: `Compara el temps que triguen a fer el viatge entre Còrdova i Madrid un tren AVE i un tren Altaria. Quin és més ràpid i quina diferència aproximada de minuts hi ha?`
+      },
+      {
+        id: `base-inf-2`,
+        type: `inf`,
+        text: `Per què en algunes files de les taules que passen per Puente Genil (Pte. Genil) hi ha un guió («—») en lloc d'una hora? Què significa això per als passatgers d'aquesta estació?`
+      },
+      {
+        id: `base-inf-3`,
+        type: `inf`,
+        text: `Observa la freqüència de trens a les «LANZADERAS AVE» (Córdoba-Sevilla): hi ha més trens de dilluns a divendres o el cap de setmana? Per què creus que es planifica així el servei?`
+      },
+      {
+        id: `base-inf-4`,
+        type: `inf`,
+        text: `Segons l'avís final del document, si hi ha un canvi sobtat d'horari, el diari s'encarrega de comunicar-ho abans? Què recomana fer Renfe abans de viatjar?`
+      }
+    ];
+
+    /* Application State */
+    const DEFAULT_ENABLED_BASE = {};
+    for (let i = 0; i < BASE_QUESTIONS.length; i++) {
+      DEFAULT_ENABLED_BASE[BASE_QUESTIONS[i].id] = true;
+    }
+
+    let appState = {
+      schoolName: ``,
+      courseName: ``,
+      showStudentField: true,
+      studentName: ``,
+      studentDate: ``,
+      mode: `default`, /* 'default' | 'manual' | 'mix' */
+      enabledBase: Object.assign({}, DEFAULT_ENABLED_BASE),
+      manualQuestions: [],
+      answers: {}
+    };
+
+    let currentServiceFilter = `all`;
+    let currentZoomTableIndex = 0;
+    let currentZoomDayFilter = `all`;
+    let saveTimer = null;
+
+    /* =========================================================
+       STATE PERSISTENCE (notebookAppApi)
+       ========================================================= */
+    function scheduleSaveState() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        persistStateNow();
+      }, 220);
+    }
+
+    async function persistStateNow() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState(appState);
+      } catch (err) {
+        /* Fail silently in standalone offline preview */
+      }
+    }
+
+    function mergeLoadedState(loaded) {
+      if (!loaded || typeof loaded !== `object`) return;
+      if (typeof loaded.schoolName === `string`) appState.schoolName = loaded.schoolName;
+      if (typeof loaded.courseName === `string`) appState.courseName = loaded.courseName;
+      if (typeof loaded.showStudentField === `boolean`) appState.showStudentField = loaded.showStudentField;
+      if (typeof loaded.studentName === `string`) appState.studentName = loaded.studentName;
+      if (typeof loaded.studentDate === `string`) appState.studentDate = loaded.studentDate;
+      if (loaded.mode === `default` || loaded.mode === `manual` || loaded.mode === `mix`) {
+        appState.mode = loaded.mode;
+      }
+      if (loaded.enabledBase && typeof loaded.enabledBase === `object`) {
+        const nextBase = Object.assign({}, DEFAULT_ENABLED_BASE);
+        for (let i = 0; i < BASE_QUESTIONS.length; i++) {
+          const qId = BASE_QUESTIONS[i].id;
+          if (typeof loaded.enabledBase[qId] === `boolean`) {
+            nextBase[qId] = loaded.enabledBase[qId];
+          }
+        }
+        appState.enabledBase = nextBase;
+      }
+      if (Array.isArray(loaded.manualQuestions)) {
+        appState.manualQuestions = loaded.manualQuestions.filter(function (q) {
+          return q && typeof q.id === `string` && typeof q.text === `string`;
+        }).map(function (q) {
+          return {
+            id: q.id,
+            type: q.type === `inf` ? `inf` : `loc`,
+            text: q.text,
+            enabled: typeof q.enabled === `boolean` ? q.enabled : true
+          };
+        });
+      }
+      if (loaded.answers && typeof loaded.answers === `object`) {
+        appState.answers = Object.assign({}, loaded.answers);
+      }
+    }
+
+    /* =========================================================
+       HTML ESCAPING HELPER
+       ========================================================= */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    /* =========================================================
+       RENDER TIMETABLE DOCUMENT (FULL WIDTH)
+       ========================================================= */
+    function buildTableHtml(tableObj, isZoomed, dayFilter) {
+      const filteredRows = tableObj.rows.filter(function (row) {
+        if (!isZoomed || dayFilter === `all`) return true;
+        const circ = row[row.length - 1].toLowerCase();
+        if (dayFilter === `weekday`) {
+          return circ.indexOf(`lunes`) !== -1 || circ.indexOf(`diario`) !== -1 || circ.indexOf(`miércoles`) !== -1 || circ.indexOf(`viernes`) !== -1;
+        }
+        if (dayFilter === `saturday`) {
+          if (circ.indexOf(`excepto sábados`) !== -1) return false;
+          return circ.indexOf(`diario`) !== -1 || circ.indexOf(`sábados`) !== -1;
+        }
+        if (dayFilter === `sunday`) {
+          return circ.indexOf(`diario`) !== -1 || circ.indexOf(`domingos`) !== -1;
+        }
+        return true;
+      });
+
+      const tableClass = isZoomed ? `ave-table ave-table--zoomed` : `ave-table`;
+      let thead = `<thead><tr>`;
+      for (let c = 0; c < tableObj.columns.length; c++) {
+        thead += `<th scope="col">${escapeHtml(tableObj.columns[c])}</th>`;
+      }
+      thead += `</tr></thead>`;
+
+      let tbody = `<tbody>`;
+      if (filteredRows.length === 0) {
+        tbody += `<tr><td colspan="${tableObj.columns.length}" style="color: var(--on-surface-variant); padding: var(--space-md);">No hi ha cap tren que circuli en aquest filtre de dia per a aquest trajecte.</td></tr>`;
+      } else {
+        for (let r = 0; r < filteredRows.length; r++) {
+          const row = filteredRows[r];
+          const clickAttr = isZoomed ? ` onclick="toggleRowHighlight(this)"` : ``;
+          tbody += `<tr${clickAttr}>`;
+          for (let c = 0; c < row.length; c++) {
+            const isCirc = c === row.length - 1;
+            const cls = isCirc ? `circ-cell` : `time-cell`;
+            tbody += `<td class="${cls}">${escapeHtml(row[c])}</td>`;
+          }
+          tbody += `</tr>`;
+        }
+      }
+      tbody += `</tbody>`;
+      return `<table class="${tableClass}">${thead}${tbody}</table>`;
+    }
+
+    function renderTimetableDocument() {
+      const container = document.getElementById(`timetable-document-body`);
+      if (!container) return;
+
+      const services = [
+        { key: `ave`, title: `AVE`, subtitle: `Alta Velocidad Española · 4 trayectos` },
+        { key: `lanzaderas`, title: `LANZADERAS AVE`, subtitle: `Media distancia alta velocidad · 4 trayectos` },
+        { key: `altaria`, title: `ALTARIA`, subtitle: `Larga distancia · 2 trayectos` }
+      ];
+
+      let html = ``;
+      for (let s = 0; s < services.length; s++) {
+        const svc = services[s];
+        const hiddenClass = (currentServiceFilter !== `all` && currentServiceFilter !== svc.key) ? ` is-hidden` : ``;
+        html += `<section class="service-group${hiddenClass}" data-service="${svc.key}" aria-label="${escapeHtml(svc.title)}">`;
+        html += `<div class="service-band"><h4 class="service-band-title">${escapeHtml(svc.title)}</h4><span class="service-band-meta">${escapeHtml(svc.subtitle)}</span></div>`;
+        html += `<div class="tables-grid">`;
+
+        for (let t = 0; t < TIMETABLE_DATA.length; t++) {
+          const tbl = TIMETABLE_DATA[t];
+          if (tbl.serviceId !== svc.key) continue;
+          html += `<div class="timetable-card">`;
+          html += `<div class="timetable-card-head">`;
+          html += `<h5 class="timetable-route">${escapeHtml(tbl.routeTitle)}</h5>`;
+          html += `<button type="button" class="zoom-btn" onclick="openZoomModal(${t})" aria-label="Amplia la taula ${escapeHtml(tbl.routeTitle)}">`;
+          html += `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>`;
+          html += `<span>Amplia la taula</span></button>`;
+          html += `</div>`;
+          html += `<div class="table-scroll">${buildTableHtml(tbl, false, `all`)}</div>`;
+          html += `</div>`;
+        }
+
+        html += `</div></section>`;
+      }
+
+      /* Original Renfe Notice in Spanish (no http/https URL, plain text WWW.RENFE.ES) */
+      html += `<aside class="renfe-notice" aria-label="Aviso original de Renfe">`;
+      html += `<p><strong>Aviso:</strong> El horario de los trenes puede cambiar sin previo aviso al periódico. Para más información pueden buscar en la página web de Renfe: <strong class="renfe-phone">WWW.RENFE.ES</strong>.</p>`;
+      html += `<p>Teléfono de información y reservas de Renfe: <strong class="renfe-phone">902 24.02.02</strong>.</p>`;
+      html += `</aside>`;
+
+      container.innerHTML = html;
+    }
+
+    function filterServiceGroup(serviceKey) {
+      currentServiceFilter = serviceKey;
+      const pills = document.querySelectorAll(`[data-service-filter]`);
+      for (let i = 0; i < pills.length; i++) {
+        const btn = pills[i];
+        btn.setAttribute(`aria-pressed`, btn.dataset.serviceFilter === serviceKey ? `true` : `false`);
+      }
+      renderTimetableDocument();
+    }
+
+    /* =========================================================
+       ZOOMED TABLE MODAL
+       ========================================================= */
+    function openZoomModal(tableIndex) {
+      if (tableIndex < 0 || tableIndex >= TIMETABLE_DATA.length) return;
+      currentZoomTableIndex = tableIndex;
+      currentZoomDayFilter = `all`;
+      updateZoomModalView();
+      const modal = document.getElementById(`zoom-modal`);
+      if (modal) modal.classList.add(`is-open`);
+    }
+
+    function closeZoomModal() {
+      const modal = document.getElementById(`zoom-modal`);
+      if (modal) modal.classList.remove(`is-open`);
+    }
+
+    function stepZoomTable(delta) {
+      const total = TIMETABLE_DATA.length;
+      currentZoomTableIndex = (currentZoomTableIndex + delta + total) % total;
+      updateZoomModalView();
+    }
+
+    function setZoomDayFilter(dayKey) {
+      currentZoomDayFilter = dayKey;
+      updateZoomModalView();
+    }
+
+    function updateZoomModalView() {
+      const tbl = TIMETABLE_DATA[currentZoomTableIndex];
+      const svcEl = document.getElementById(`zoom-modal-service`);
+      const titleEl = document.getElementById(`zoom-modal-title`);
+      const boxEl = document.getElementById(`zoom-table-container`);
+      if (svcEl) svcEl.textContent = tbl.serviceLabel;
+      if (titleEl) titleEl.textContent = tbl.routeTitle;
+      if (boxEl) boxEl.innerHTML = buildTableHtml(tbl, true, currentZoomDayFilter);
+
+      const pills = document.querySelectorAll(`[data-day-filter]`);
+      for (let i = 0; i < pills.length; i++) {
+        pills[i].setAttribute(`aria-pressed`, pills[i].dataset.dayFilter === currentZoomDayFilter ? `true` : `false`);
+      }
+    }
+
+    function toggleRowHighlight(tr) {
+      if (!tr) return;
+      tr.classList.toggle(`is-highlighted`);
+    }
+
+    function handleBackdropClick(event, modalId) {
+      if (event && event.target && event.target.id === modalId) {
+        if (modalId === `zoom-modal`) closeZoomModal();
+        if (modalId === `teacher-modal`) closeTeacherModal();
+      }
+    }
+
+    /* =========================================================
+       ACTIVE QUESTIONS COMPUTATION & RENDERING
+       ========================================================= */
+    function getActiveQuestions() {
+      const result = [];
+      if (appState.mode === `default`) {
+        for (let i = 0; i < BASE_QUESTIONS.length; i++) {
+          result.push({
+            id: BASE_QUESTIONS[i].id,
+            type: BASE_QUESTIONS[i].type,
+            text: BASE_QUESTIONS[i].text,
+            isManual: false
+          });
+        }
+      } else if (appState.mode === `manual`) {
+        for (let i = 0; i < appState.manualQuestions.length; i++) {
+          const mq = appState.manualQuestions[i];
+          result.push({
+            id: mq.id,
+            type: mq.type,
+            text: mq.text,
+            isManual: true
+          });
+        }
+      } else {
+        /* Barreja */
+        for (let i = 0; i < BASE_QUESTIONS.length; i++) {
+          const bq = BASE_QUESTIONS[i];
+          if (appState.enabledBase[bq.id] !== false) {
+            result.push({
+              id: bq.id,
+              type: bq.type,
+              text: bq.text,
+              isManual: false
+            });
+          }
+        }
+        for (let j = 0; j < appState.manualQuestions.length; j++) {
+          const mq = appState.manualQuestions[j];
+          if (mq.enabled !== false) {
+            result.push({
+              id: mq.id,
+              type: mq.type,
+              text: mq.text,
+              isManual: true
+            });
+          }
+        }
+      }
+      return result;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      const active = getActiveQuestions();
+      const locList = active.filter(function (q) { return q.type === `loc`; });
+      const infList = active.filter(function (q) { return q.type === `inf`; });
+
+      updateHeaderAndMeta(active.length);
+
+      if (active.length === 0) {
+        const reason = appState.mode === `manual`
+          ? `Encara no hi ha cap pregunta afegida en el mode Manual.`
+          : `Has desactivat totes les preguntes en el mode Barreja.`;
+        container.innerHTML = `<div class="empty-state">
+          <h3>No hi ha preguntes actives en aquesta vista</h3>
+          <p>${escapeHtml(reason)} Obre la configuració docent per afegir preguntes noves o activar-ne alguna del llistat.</p>
+          <div><button type="button" class="btn btn-primary btn-sm" onclick="openTeacherModal()">Obre la configuració docent</button></div>
+        </div>`;
+        updateProgressUI(active);
+        return;
+      }
+
+      let html = ``;
+      let runningNumber = 1;
+
+      if (locList.length > 0) {
+        html += `<section class="activity-block" data-kind="localization" aria-labelledby="loc-block-heading">`;
+        html += `<div class="block-head">`;
+        html += `<div><h2 class="section-title" id="loc-block-heading">Bloc 1 · Preguntes de localització directa</h2>`;
+        html += `<p class="section-subtitle">Busca la dada exacta mirant les taules d'horaris o l'avís de Renfe.</p></div>`;
+        html += `<span class="chip">${locList.length} ${locList.length === 1 ? `pregunta` : `preguntes`}</span>`;
+        html += `</div>`;
+        html += `<div class="questions-list">`;
+        for (let i = 0; i < locList.length; i++) {
+          html += buildQuestionCardHtml(locList[i], runningNumber++);
+        }
+        html += `</div></section>`;
+      }
+
+      if (infList.length > 0) {
+        html += `<section class="activity-block" data-kind="inference" aria-labelledby="inf-block-heading">`;
+        html += `<div class="block-head">`;
+        html += `<div><h2 class="section-title" id="inf-block-heading">Bloc 2 · Preguntes d'inferència indirecta</h2>`;
+        html += `<p class="section-subtitle">Compara trajectes, dedueix freqüències de circulació i raona sobre el servei ferroviari.</p></div>`;
+        html += `<span class="chip" data-status="ok">${infList.length} ${infList.length === 1 ? `pregunta` : `preguntes`}</span>`;
+        html += `</div>`;
+        html += `<div class="questions-list">`;
+        for (let i = 0; i < infList.length; i++) {
+          html += buildQuestionCardHtml(infList[i], runningNumber++);
+        }
+        html += `</div></section>`;
+      }
+
+      container.innerHTML = html;
+      updateProgressUI(active);
+    }
+
+    function buildQuestionCardHtml(q, displayNum) {
+      const savedAns = typeof appState.answers[q.id] === `string` ? appState.answers[q.id] : ``;
+      const isAnswered = savedAns.trim().length > 0;
+      const answeredClass = isAnswered ? ` is-answered` : ``;
+      const statusChip = isAnswered
+        ? `<span class="chip" data-status="ok" id="status-${escapeHtml(q.id)}">Resposta desada</span>`
+        : `<span class="chip" data-status="neutral" id="status-${escapeHtml(q.id)}">Pendent</span>`;
+      const manualChip = q.isManual
+        ? `<span class="chip teacher-only-badge">Afegida pel docent</span>`
+        : ``;
+
+      return `<div class="question-card${answeredClass}" id="card-${escapeHtml(q.id)}">
+        <div class="question-top">
+          <div class="question-title-wrap">
+            <span class="q-num" aria-hidden="true">${displayNum}</span>
+            <p class="q-prompt">${escapeHtml(q.text)}</p>
+          </div>
+          <div class="q-badges">${manualChip}${statusChip}</div>
+        </div>
+        <div class="field-group">
+          <label class="answer-label" for="ans-${escapeHtml(q.id)}">La teva resposta (pregunta ${displayNum})</label>
+          <textarea id="ans-${escapeHtml(q.id)}" class="answer-area" placeholder="Escriu aquí la teva resposta…" oninput="updateAnswer('${escapeHtml(q.id)}', this.value)">${escapeHtml(savedAns)}</textarea>
+        </div>
+      </div>`;
+    }
+
+    function updateAnswer(questionId, value) {
+      appState.answers[questionId] = value;
+      const card = document.getElementById(`card-` + questionId);
+      const chip = document.getElementById(`status-` + questionId);
+      const hasText = value.trim().length > 0;
+      if (card) card.classList.toggle(`is-answered`, hasText);
+      if (chip) {
+        chip.setAttribute(`data-status`, hasText ? `ok` : `neutral`);
+        chip.textContent = hasText ? `Resposta desada` : `Pendent`;
+      }
+      updateProgressUI(getActiveQuestions());
+      scheduleSaveState();
+    }
+
+    function updateProgressUI(active) {
+      let answeredCount = 0;
+      for (let i = 0; i < active.length; i++) {
+        const val = appState.answers[active[i].id];
+        if (typeof val === `string` && val.trim().length > 0) answeredCount++;
+      }
+      const total = active.length;
+      const countEl = document.getElementById(`progress-count`);
+      const barEl = document.getElementById(`progress-bar-fill`);
+      if (countEl) {
+        countEl.textContent = `${answeredCount} / ${total} ${total === 1 ? `resposta` : `respostes`}`;
+      }
+      if (barEl) {
+        const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+        barEl.style.width = `${pct}%`;
+      }
+    }
+
+    function resetStudentAnswers(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Prem un altre cop per confirmar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Esborra les respostes`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Esborra les respostes`;
+      appState.answers = {};
+      appState.studentName = ``;
+      appState.studentDate = ``;
+      const nameInput = document.getElementById(`student-name-input`);
+      const dateInput = document.getElementById(`student-date-input`);
+      if (nameInput) nameInput.value = ``;
+      if (dateInput) dateInput.value = ``;
+      renderQuestions();
+      persistStateNow();
+    }
+
+    /* =========================================================
+       HEADER & STUDENT META
+       ========================================================= */
+    function updateStudentField(field, val) {
+      appState[field] = val;
+      scheduleSaveState();
+    }
+
+    function updateHeaderAndMeta(activeCount) {
+      const schoolBox = document.getElementById(`school-display-box`);
+      const schoolVal = document.getElementById(`school-display-value`);
+      const courseBox = document.getElementById(`course-display-box`);
+      const courseVal = document.getElementById(`course-display-value`);
+      const studentNameGroup = document.getElementById(`student-name-group`);
+      const studentDateGroup = document.getElementById(`student-date-group`);
+      const metaStrip = document.getElementById(`meta-strip`);
+      const modeChip = document.getElementById(`mode-indicator-chip`);
+
+      const hasSchool = appState.schoolName.trim().length > 0;
+      const hasCourse = appState.courseName.trim().length > 0;
+
+      if (schoolBox && schoolVal) {
+        schoolBox.style.display = hasSchool ? `flex` : `none`;
+        schoolVal.textContent = appState.schoolName.trim();
+      }
+      if (courseBox && courseVal) {
+        courseBox.style.display = hasCourse ? `flex` : `none`;
+        courseVal.textContent = appState.courseName.trim();
+      }
+      if (studentNameGroup) {
+        studentNameGroup.style.display = appState.showStudentField ? `flex` : `none`;
+      }
+      if (studentDateGroup) {
+        studentDateGroup.style.display = appState.showStudentField ? `flex` : `none`;
+      }
+      if (metaStrip) {
+        const showStrip = hasSchool || hasCourse || appState.showStudentField;
+        metaStrip.style.display = showStrip ? `grid` : `none`;
+      }
+
+      if (modeChip) {
+        const modeLabels = {
+          default: `Per defecte`,
+          manual: `Manual`,
+          mix: `Barreja`
+        };
+        const label = modeLabels[appState.mode] || `Per defecte`;
+        modeChip.textContent = `Mode: ${label} (${activeCount} ${activeCount === 1 ? `pregunta` : `preguntes`})`;
+      }
+    }
+
+    /* =========================================================
+       TEACHER CONFIGURATION MODAL
+       ========================================================= */
+    function openTeacherModal() {
+      syncTeacherModalControls();
+      const modal = document.getElementById(`teacher-modal`);
+      if (modal) modal.classList.add(`is-open`);
+    }
+
+    function closeTeacherModal() {
+      const modal = document.getElementById(`teacher-modal`);
+      if (modal) modal.classList.remove(`is-open`);
+    }
+
+    function syncTeacherModalControls() {
+      const schoolInput = document.getElementById(`cfg-school-input`);
+      const courseInput = document.getElementById(`cfg-course-input`);
+      const showStudentCb = document.getElementById(`cfg-show-student`);
+      if (schoolInput) schoolInput.value = appState.schoolName;
+      if (courseInput) courseInput.value = appState.courseName;
+      if (showStudentCb) showStudentCb.checked = appState.showStudentField;
+
+      const modes = [`default`, `manual`, `mix`];
+      for (let i = 0; i < modes.length; i++) {
+        const m = modes[i];
+        const card = document.getElementById(`mode-card-` + m);
+        const radio = document.querySelector(`input[name="teacher-mode"][value="` + m + `"]`);
+        if (card) card.classList.toggle(`is-selected`, appState.mode === m);
+        if (radio) radio.checked = (appState.mode === m);
+      }
+
+      const mixWrap = document.getElementById(`mix-base-checklist-wrap`);
+      if (mixWrap) {
+        mixWrap.style.display = appState.mode === `mix` ? `block` : `none`;
+      }
+
+      renderTeacherQuestionLists();
+    }
+
+    function updateTeacherSetting(key, val) {
+      appState[key] = val;
+      updateHeaderAndMeta(getActiveQuestions().length);
+      scheduleSaveState();
+    }
+
+    function setQuestionMode(modeVal) {
+      appState.mode = modeVal;
+      syncTeacherModalControls();
+      renderQuestions();
+      persistStateNow();
+    }
+
+    function addManualQuestion() {
+      const textEl = document.getElementById(`new-q-text`);
+      const typeEl = document.getElementById(`new-q-type`);
+      const msgEl = document.getElementById(`new-q-feedback`);
+      if (!textEl || !typeEl) return;
+
+      const text = textEl.value.trim();
+      const type = typeEl.value === `inf` ? `inf` : `loc`;
+
+      if (text.length < 5) {
+        if (msgEl) {
+          msgEl.className = `inline-msg`;
+          msgEl.textContent = `Escriu un enunciat d'almenys 5 caràcters abans d'afegir la pregunta.`;
+        }
+        textEl.focus();
+        return;
+      }
+
+      const newId = `man-` + Date.now() + `-` + Math.floor(Math.random() * 1000);
+      appState.manualQuestions.push({
+        id: newId,
+        type: type,
+        text: text,
+        enabled: true
+      });
+      textEl.value = ``;
+
+      if (msgEl) {
+        msgEl.className = `inline-msg is-ok`;
+        msgEl.textContent = appState.mode === `default`
+          ? `Pregunta afegida. Recorda canviar al mode «Manual» o «Barreja» per veure-la a la fitxa.`
+          : `Pregunta afegida correctament a la fitxa.`;
+      }
+
+      renderTeacherQuestionLists();
+      renderQuestions();
+      persistStateNow();
+    }
+
+    function toggleManualEnabled(id, isChecked) {
+      for (let i = 0; i < appState.manualQuestions.length; i++) {
+        if (appState.manualQuestions[i].id === id) {
+          appState.manualQuestions[i].enabled = isChecked;
+          break;
+        }
+      }
+      renderQuestions();
+      scheduleSaveState();
+    }
+
+    function deleteManualQuestion(id) {
+      appState.manualQuestions = appState.manualQuestions.filter(function (q) {
+        return q.id !== id;
+      });
+      if (appState.answers && typeof appState.answers[id] !== `undefined`) {
+        delete appState.answers[id];
+      }
+      renderTeacherQuestionLists();
+      renderQuestions();
+      persistStateNow();
+    }
+
+    function toggleBaseEnabled(id, isChecked) {
+      appState.enabledBase[id] = isChecked;
+      renderQuestions();
+      scheduleSaveState();
+    }
+
+    function toggleAllMixBase(enableAll) {
+      for (let i = 0; i < BASE_QUESTIONS.length; i++) {
+        appState.enabledBase[BASE_QUESTIONS[i].id] = enableAll;
+      }
+      renderTeacherQuestionLists();
+      renderQuestions();
+      persistStateNow();
+    }
+
+    function renderTeacherQuestionLists() {
+      const manualBox = document.getElementById(`manual-questions-admin-list`);
+      const manualCountEl = document.getElementById(`manual-count-label`);
+      const baseBox = document.getElementById(`base-questions-admin-list`);
+
+      if (manualCountEl) manualCountEl.textContent = String(appState.manualQuestions.length);
+
+      if (manualBox) {
+        if (appState.manualQuestions.length === 0) {
+          manualBox.innerHTML = `<div style="padding: var(--space-sm); color: var(--on-surface-variant); font-size: 0.875rem;">Encara no has creat cap pregunta manual.</div>`;
+        } else {
+          let mHtml = ``;
+          for (let i = 0; i < appState.manualQuestions.length; i++) {
+            const mq = appState.manualQuestions[i];
+            const typeTag = mq.type === `inf` ? `Inferència` : `Localització`;
+            const showCheckbox = appState.mode === `mix`;
+            const checkedAttr = mq.enabled !== false ? ` checked` : ``;
+            mHtml += `<div class="checklist-item">`;
+            if (showCheckbox) {
+              mHtml += `<label class="checklist-label"><input type="checkbox"${checkedAttr} onchange="toggleManualEnabled('${escapeHtml(mq.id)}', this.checked)"><span><strong>[${typeTag}]</strong> ${escapeHtml(mq.text)}</span></label>`;
+            } else {
+              mHtml += `<div style="font-size: 0.875rem; flex: 1 1 auto;"><strong>[${typeTag}]</strong> ${escapeHtml(mq.text)}</div>`;
+            }
+            mHtml += `<button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteManualQuestion('${escapeHtml(mq.id)}')">Elimina</button>`;
+            mHtml += `</div>`;
+          }
+          manualBox.innerHTML = mHtml;
+        }
+      }
+
+      if (baseBox) {
+        let bHtml = ``;
+        for (let i = 0; i < BASE_QUESTIONS.length; i++) {
+          const bq = BASE_QUESTIONS[i];
+          const typeTag = bq.type === `inf` ? `Inferència` : `Localització`;
+          const checkedAttr = appState.enabledBase[bq.id] !== false ? ` checked` : ``;
+          bHtml += `<div class="checklist-item">`;
+          bHtml += `<label class="checklist-label"><input type="checkbox"${checkedAttr} onchange="toggleBaseEnabled('${escapeHtml(bq.id)}', this.checked)"><span><strong>#${i + 1} [${typeTag}]</strong> ${escapeHtml(bq.text)}</span></label>`;
+          bHtml += `</div>`;
+        }
+        baseBox.innerHTML = bHtml;
+      }
+    }
+
+    /* =========================================================
+       CLEAN PREVIEW, PRINT & TEXT EXPORT
+       ========================================================= */
+    function enterCleanPreview() {
+      closeTeacherModal();
+      document.body.classList.add(`clean-preview-mode`);
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function exitCleanPreview() {
+      document.body.classList.remove(`clean-preview-mode`);
+    }
+
+    function printWorksheet() {
+      closeTeacherModal();
+      setTimeout(function () {
+        window.print();
+      }, 120);
+    }
+
+    function exportCleanText() {
+      const active = getActiveQuestions();
+      const lines = [];
+      lines.push(`FITXA DE LECTURA NÚM. 76 · HORARIS DE TRENS AVE`);
+      if (appState.schoolName.trim()) lines.push(`Centre: ` + appState.schoolName.trim());
+      if (appState.courseName.trim()) lines.push(`Curs: ` + appState.courseName.trim());
+      if (appState.showStudentField) {
+        lines.push(`Alumne/a: ` + (appState.studentName.trim() || `______________________________`));
+        lines.push(`Data: ` + (appState.studentDate.trim() || `________________`));
+      }
+      lines.push(`============================================================`);
+      lines.push(`DOCUMENT ORIGINAL (TRENES AVE · LANZADERAS AVE · ALTARIA)`);
+      lines.push(``);
+      for (let t = 0; t < TIMETABLE_DATA.length; t++) {
+        const tbl = TIMETABLE_DATA[t];
+        lines.push(`[${tbl.serviceLabel}] ${tbl.routeTitle}`);
+        lines.push(tbl.columns.join(` | `));
+        for (let r = 0; r < tbl.rows.length; r++) {
+          lines.push(tbl.rows[r].join(` | `));
+        }
+        lines.push(``);
+      }
+      lines.push(`Aviso: El horario de los trenes puede cambiar sin previo aviso al periódico. Para más información pueden buscar en la página web de Renfe: WWW.RENFE.ES.`);
+      lines.push(`Teléfono de información y reservas de Renfe: 902 24.02.02.`);
+      lines.push(``);
+      lines.push(`============================================================`);
+      lines.push(`PREGUNTES DE COMPRENSIÓ LECTORA`);
+      lines.push(``);
+
+      const loc = active.filter(function (q) { return q.type === `loc`; });
+      const inf = active.filter(function (q) { return q.type === `inf`; });
+      let num = 1;
+
+      if (loc.length > 0) {
+        lines.push(`BLOC 1 · LOCALITZACIÓ DIRECTA`);
+        for (let i = 0; i < loc.length; i++) {
+          const ans = (appState.answers[loc[i].id] || ``).trim();
+          lines.push(`${num}. ${loc[i].text}`);
+          lines.push(`   Resposta: ${ans || `____________________________________________`}`);
+          lines.push(``);
+          num++;
+        }
+      }
+
+      if (inf.length > 0) {
+        lines.push(`BLOC 2 · INFERÈNCIA INDIRECTA`);
+        for (let i = 0; i < inf.length; i++) {
+          const ans = (appState.answers[inf[i].id] || ``).trim();
+          lines.push(`${num}. ${inf[i].text}`);
+          lines.push(`   Resposta: ${ans || `____________________________________________`}`);
+          lines.push(``);
+          num++;
+        }
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fitxa-76-horaris-ave.txt`
+        });
+      }
+    }
+
+    /* =========================================================
+       KEYBOARD SHORTCUTS (ESC TO CLOSE MODALS)
+       ========================================================= */
+    document.addEventListener(`keydown`, function (event) {
+      if (event.key === `Escape`) {
+        closeZoomModal();
+        closeTeacherModal();
+      }
+    });
+
+    /* =========================================================
+       INITIALIZATION
+       ========================================================= */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) mergeLoadedState(saved);
+        } catch (err) {
+          /* Start with clean default state */
+        }
+      }
+
+      const nameInput = document.getElementById(`student-name-input`);
+      const dateInput = document.getElementById(`student-date-input`);
+      if (nameInput) nameInput.value = appState.studentName;
+      if (dateInput) dateInput.value = appState.studentDate;
+
+      renderTimetableDocument();
+      renderQuestions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

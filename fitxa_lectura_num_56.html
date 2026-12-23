@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Fitxa de lectura núm. 56 — Calendari i fases de la lluna (2008)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7f0f3;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fef2f2;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1f6b48;
+      --positive-soft: #ebf7f0;
+      --warning: #9a5b00;
+      --warning-soft: #fef7e6;
+      --holiday-ink: #b42318;
+      --holiday-soft: #fdf2f2;
+      --moon-lit: #ffffff;
+      --moon-dark: #17181a;
+      --backdrop-scrim: rgba(23, 24, 26, 0.72);
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+
+      /* Calendar Zoom factor */
+      --cal-scale: 1;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header */
+    .dossier-header {
+      padding-bottom: var(--space-md);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 68ch;
+    }
+
+    /* Summary Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .metric-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .progress-track {
+      margin-top: var(--space-sm);
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn--primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn--accent {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn--accent:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn--compact {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Main Document (Expandable Calendar) */
+    .doc-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .doc-heading-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .doc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+    }
+    .zoom-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: 0 var(--space-xs);
+    }
+
+    .calendar-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      overflow-x: auto;
+    }
+    .calendar-scale-wrap {
+      transform-origin: top left;
+      width: 100%;
+    }
+    .calendar-scale-wrap.zoom-125 {
+      font-size: 1.15em;
+    }
+    .calendar-scale-wrap.zoom-150 {
+      font-size: 1.32em;
+    }
+    .calendar-months-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .calendar-scale-wrap.zoom-125 .calendar-months-grid,
+    .calendar-scale-wrap.zoom-150 .calendar-months-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    }
+
+    .month-card {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .month-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-xs);
+    }
+    .month-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.2em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .month-year {
+      font-family: var(--font-label);
+      font-size: 0.78em;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .cal-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .cal-table th {
+      font-family: var(--font-label);
+      font-size: 0.72em;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) 0;
+      text-align: center;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .cal-table th.is-sunday-col {
+      color: var(--holiday-ink);
+    }
+    .cal-table td {
+      padding: 2px;
+      text-align: center;
+      vertical-align: top;
+      border-bottom: 1px solid var(--surface-container);
+    }
+    .day-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 4px 2px;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .day-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline-variant);
+    }
+    .day-btn.is-selected {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+    .day-num {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .day-btn.is-holiday {
+      background: var(--holiday-soft);
+    }
+    .day-btn.is-holiday .day-num {
+      color: var(--holiday-ink);
+      font-weight: 700;
+    }
+    .day-btn.is-holiday.is-selected {
+      background: var(--secondary-soft);
+    }
+    .day-moon-slot {
+      min-height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .moon-svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+    .zoom-125 .moon-svg { width: 18px; height: 18px; }
+    .zoom-150 .moon-svg { width: 21px; height: 21px; }
+
+    /* Calendar Legend & Inspector Bar */
+    .calendar-footer {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .holiday-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--badge-radius);
+      background: var(--holiday-soft);
+      border: 1px solid var(--holiday-ink);
+      display: inline-block;
+    }
+    .inspector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .inspector-text {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .inspector-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+
+    /* Questions Section */
+    .questions-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .questions-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .questions-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .questions-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .question-card.state-correct {
+      border-left: 4px solid var(--positive);
+    }
+    .question-card.state-wrong {
+      border-left: 4px solid var(--error);
+    }
+    .q-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .q-label-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex: 1;
+    }
+    .q-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .q-tag {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .q-tag--L {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .q-tag--I {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .q-prompt {
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .q-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1;
+      min-width: min(240px, 100%);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .q-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .q-input:focus {
+      border-color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+    .q-feedback {
+      font-size: 0.9rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .q-feedback.is-visible {
+      display: block;
+    }
+    .q-feedback.is-correct {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .q-feedback.is-wrong {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+    .q-hint {
+      font-size: 0.875rem;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .q-hint.is-visible {
+      display: block;
+    }
+    .q-solution-box {
+      font-size: 0.875rem;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+
+    /* Hidden Teacher Config Panel */
+    .teacher-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .teacher-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .teacher-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: none;
+      gap: var(--space-md);
+    }
+    .teacher-panel.is-open {
+      display: grid;
+    }
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .teacher-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .teacher-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    .syntax-textarea {
+      width: 100%;
+      min-height: 240px;
+      padding: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      resize: vertical;
+    }
+    .syntax-status {
+      font-size: 0.875rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .syntax-status.is-ok {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .syntax-status.is-err {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Expandable Modal Overlay for Document */
+    .doc-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: var(--backdrop-scrim);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .doc-modal.is-open {
+      display: flex;
+    }
+    .doc-modal-dialog {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      width: min(1280px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .doc-modal-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .doc-modal-dialog .calendar-months-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    }
+    .doc-modal-dialog .day-btn {
+      min-height: 54px;
+      padding: var(--space-xs);
+    }
+    .doc-modal-dialog .day-num {
+      font-size: 1.05rem;
+    }
+    .doc-modal-dialog .moon-svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .calendar-months-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .calendar-stage {
+        padding: var(--space-sm);
+      }
+      .question-card {
+        padding: var(--space-md);
+      }
+      .doc-modal {
+        padding: var(--space-xs);
+      }
+      .doc-modal-dialog {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Dossier Header (without original school header) -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Fitxa de lectura · 56</span>
+          <span class="dossier-meta">Comprensió lectora · Lectura d'un calendari lunar</span>
+        </div>
+        <span class="dossier-meta">Abril — Juny 2008</span>
+      </div>
+      <h1 class="title">Calendari trimestral i fases de la lluna</h1>
+      <p class="standfirst">Observa amb atenció els tres mesos del calendari de 2008, amplia el document si ho necessites i respon les preguntes de localització i d'inferència.</p>
+    </header>
+
+    <!-- Progress / Summary Strip -->
+    <section class="summary-strip" aria-label="Resum de progrés">
+      <article class="figure-card">
+        <p class="metric-label">Respostes omplertes</p>
+        <p class="metric-value" id="stat-answered">0 / 14</p>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </article>
+      <article class="figure-card">
+        <p class="metric-label">Encerts comprovats</p>
+        <p class="metric-value" id="stat-score">0 / 14</p>
+        <p class="metric-sub" id="stat-status">Escriu les teves respostes i comprova-les.</p>
+      </article>
+      <article class="figure-card">
+        <p class="metric-label">Estructura de la fitxa</p>
+        <p class="metric-value" id="stat-breakdown">10 + 4</p>
+        <p class="metric-sub" id="stat-breakdown-sub">10 de localització directa · 4 d'inferència</p>
+      </article>
+    </section>
+
+    <!-- Expandable Main Document -->
+    <section class="doc-section" aria-labelledby="doc-title">
+      <div class="doc-toolbar">
+        <div class="doc-heading-group">
+          <span class="index-num">01</span>
+          <h2 class="section-title" id="doc-title">Document d'observació: Calendari 2008</h2>
+        </div>
+        <div class="doc-controls">
+          <div class="zoom-group" role="group" aria-label="Mida del calendari">
+            <span class="zoom-label">Zoom</span>
+            <button type="button" class="btn btn--compact" id="zoom-100" aria-pressed="true" onclick="setZoom(100)">100%</button>
+            <button type="button" class="btn btn--compact" id="zoom-125" aria-pressed="false" onclick="setZoom(125)">125%</button>
+            <button type="button" class="btn btn--compact" id="zoom-150" aria-pressed="false" onclick="setZoom(150)">150%</button>
+          </div>
+          <button type="button" class="btn btn--accent btn--compact" onclick="openExpandModal()">
+            <i data-lucide="maximize-2" width="16" height="16" aria-hidden="true"></i>
+            Amplia el document
+          </button>
+        </div>
+      </div>
+
+      <div class="calendar-stage">
+        <div class="calendar-scale-wrap" id="calendar-scale-wrap">
+          <div class="calendar-months-grid" id="calendar-inline-grid"></div>
+        </div>
+
+        <div class="calendar-footer">
+          <div class="legend-row" aria-label="Llegenda de fases de la lluna i festius">
+            <span class="legend-item">
+              <svg class="moon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" fill="var(--moon-dark)" stroke="var(--moon-dark)" stroke-width="1.5" />
+              </svg>
+              <span>Lluna nova</span>
+            </span>
+            <span class="legend-item">
+              <svg class="moon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" fill="var(--moon-dark)" stroke="var(--moon-dark)" stroke-width="1.5" />
+                <path d="M12 2.5 A9.5 9.5 0 0 1 12 21.5 Z" fill="var(--moon-lit)" />
+              </svg>
+              <span>Quart creixent</span>
+            </span>
+            <span class="legend-item">
+              <svg class="moon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" fill="var(--moon-lit)" stroke="var(--moon-dark)" stroke-width="1.5" />
+              </svg>
+              <span>Lluna plena</span>
+            </span>
+            <span class="legend-item">
+              <svg class="moon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" fill="var(--moon-dark)" stroke="var(--moon-dark)" stroke-width="1.5" />
+                <path d="M12 2.5 A9.5 9.5 0 0 0 12 21.5 Z" fill="var(--moon-lit)" />
+              </svg>
+              <span>Quart minvant</span>
+            </span>
+            <span class="legend-item">
+              <span class="holiday-swatch" aria-hidden="true"></span>
+              <span>Diumenges i festius (1 de maig · 24 de juny)</span>
+            </span>
+          </div>
+
+          <div class="inspector-bar" aria-live="polite">
+            <div>
+              <span class="inspector-meta" id="inspector-meta">Inspector de dates</span>
+              <div class="inspector-text" id="inspector-text">Fes clic sobre qualsevol dia del calendari per inspeccionar-ne el dia de la setmana i l'estat lunar.</div>
+            </div>
+            <button type="button" class="btn btn--compact" id="copy-day-btn" onclick="copySelectedDateToFocused()" style="display: none;">
+              <i data-lucide="corner-down-left" width="15" height="15" aria-hidden="true"></i>
+              Escriu aquesta data a la pregunta
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions Section -->
+    <section class="questions-section" aria-labelledby="questions-title">
+      <div class="questions-header">
+        <div class="doc-heading-group">
+          <span class="index-num">02</span>
+          <h2 class="section-title" id="questions-title">Observo i contesto</h2>
+        </div>
+        <div class="questions-actions">
+          <button type="button" class="btn btn--primary" onclick="checkAllQuestions()">
+            <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+            Comprova totes les respostes
+          </button>
+          <button type="button" class="btn" id="reset-answers-btn" onclick="resetStudentAnswers(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+            Reinicia les respostes
+          </button>
+        </div>
+      </div>
+
+      <div class="questions-list" id="questions-list"></div>
+    </section>
+
+    <!-- Discreet Footer & Hidden Teacher Configuration Panel -->
+    <footer class="teacher-footer">
+      <div class="teacher-footer-bar">
+        <span>Fitxa interactiva adaptada del calendari oficial d'abril, maig i juny de 2008.</span>
+        <button type="button" class="btn btn--compact" id="toggle-teacher-btn" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+          <i data-lucide="sliders-horizontal" width="15" height="15" aria-hidden="true"></i>
+          Configuració docent
+        </button>
+      </div>
+
+      <section class="teacher-panel" id="teacher-panel" aria-label="Panell de configuració docent">
+        <div class="doc-toolbar">
+          <div class="doc-heading-group">
+            <span class="dossier-pill">Docents</span>
+            <h2 class="section-title">Panell de configuració docent</h2>
+          </div>
+          <button type="button" class="btn btn--compact" onclick="toggleTeacherPanel()">
+            <i data-lucide="x" width="15" height="15" aria-hidden="true"></i>
+            Amaga el panell
+          </button>
+        </div>
+
+        <div class="teacher-grid">
+          <div class="teacher-card">
+            <h3 class="metric-label">Opcions de visualització</h3>
+            <label class="toggle-row">
+              <input type="checkbox" id="cfg-show-tags" onchange="updateTeacherDisplayOption()">
+              <span>Mostra les etiquetes <strong>[L]</strong> i <strong>[I]</strong> a l'alumnat</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="cfg-show-hints" onchange="updateTeacherDisplayOption()">
+              <span>Permet el botó de pista en cada pregunta</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="cfg-show-solutions" onchange="updateTeacherDisplayOption()">
+              <span>Mostra el solucionari sota cada pregunta</span>
+            </label>
+            <div class="field-group">
+              <label class="field-label" for="cfg-filter-type">Filtra el bloc de preguntes</label>
+              <select class="teacher-select" id="cfg-filter-type" onchange="updateTeacherDisplayOption()">
+                <option value="ALL">Totes les preguntes ([L] + [I])</option>
+                <option value="L">Només localització directa [L]</option>
+                <option value="I">Només inferència indirecta [I]</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="teacher-card">
+            <h3 class="metric-label">Accions de grup i seguiment</h3>
+            <p class="metric-sub">Exporta les respostes actuals en format CSV o restableix el progrés guardat.</p>
+            <div class="questions-actions">
+              <button type="button" class="btn btn--compact" onclick="exportResultsCsv()">
+                <i data-lucide="download" width="15" height="15" aria-hidden="true"></i>
+                Exporta resultats (CSV)
+              </button>
+              <button type="button" class="btn btn--compact" onclick="restoreDefaultQuestions(this)">
+                <i data-lucide="refresh-cw" width="15" height="15" aria-hidden="true"></i>
+                Restaura les 14 preguntes originals
+              </button>
+            </div>
+            <p class="metric-sub" id="teacher-summary-line">Configuració activa: 10 [L] · 4 [I]</p>
+          </div>
+        </div>
+
+        <div class="teacher-card">
+          <div class="doc-heading-group">
+            <h3 class="metric-label">Editor de preguntes amb sintaxi [L] / [I]</h3>
+          </div>
+          <p class="metric-sub">
+            Escriu una pregunta per línia seguint el format:
+            <code>[L] Enunciat :: Resposta model :: Pista opcional</code>
+            (o <code>[I]</code> per a inferència indirecta).
+          </p>
+          <label class="field-label" for="cfg-syntax-editor">Llistat de preguntes ([L] / [I])</label>
+          <textarea class="syntax-textarea" id="cfg-syntax-editor" spellcheck="false"></textarea>
+          <div id="syntax-status" class="syntax-status" style="display: none;"></div>
+          <div class="questions-actions">
+            <button type="button" class="btn btn--primary btn--compact" onclick="applySyntaxEditor()">
+              <i data-lucide="save" width="15" height="15" aria-hidden="true"></i>
+              Aplica la configuració [L] / [I]
+            </button>
+          </div>
+        </div>
+      </section>
+    </footer>
+  </main>
+
+  <!-- Expanded Document Modal -->
+  <div class="doc-modal" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="modal-doc-title">
+    <div class="doc-modal-dialog">
+      <div class="doc-modal-header">
+        <div class="doc-heading-group">
+          <span class="dossier-pill">Vista ampliada</span>
+          <h2 class="section-title" id="modal-doc-title">Calendari d'abril, maig i juny de 2008 — Fases de la lluna</h2>
+        </div>
+        <button type="button" class="btn btn--primary btn--compact" id="close-modal-btn" onclick="closeExpandModal()">
+          <i data-lucide="x" width="16" height="16" aria-hidden="true"></i>
+          Tanca l'ampliació (Esc)
+        </button>
+      </div>
+      <div class="calendar-months-grid" id="calendar-modal-grid"></div>
+      <div class="calendar-footer">
+        <div class="legend-row">
+          <span class="legend-item">
+            <svg class="moon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" fill="var(--moon-dark)" stroke="var(--moon-dark)" stroke-width="1.5" />
+            </svg>
+            <span>Lluna nova</span>
+          </span>
+          <span class="legend-item">
+            <svg class="moon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" fill="var(--moon-dark)" stroke="var(--moon-dark)" stroke-width="1.5" />
+              <path d="M12 2.5 A9.5 9.5 0 0 1 12 21.5 Z" fill="var(--moon-lit)" />
+            </svg>
+            <span>Quart creixent</span>
+          </span>
+          <span class="legend-item">
+            <svg class="moon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" fill="var(--moon-lit)" stroke="var(--moon-dark)" stroke-width="1.5" />
+            </svg>
+            <span>Lluna plena</span>
+          </span>
+          <span class="legend-item">
+            <svg class="moon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" fill="var(--moon-dark)" stroke="var(--moon-dark)" stroke-width="1.5" />
+              <path d="M12 2.5 A9.5 9.5 0 0 0 12 21.5 Z" fill="var(--moon-lit)" />
+            </svg>
+            <span>Quart minvant</span>
+          </span>
+          <span class="legend-item">
+            <span class="holiday-swatch" aria-hidden="true"></span>
+            <span>Diumenges i festius (1 de maig · 24 de juny)</span>
+          </span>
+        </div>
+        <div class="inspector-bar" aria-live="polite">
+          <div>
+            <span class="inspector-meta">Dia seleccionat</span>
+            <div class="inspector-text" id="modal-inspector-text">Fes clic sobre qualsevol dia per veure'n els detalls.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const WEEKDAYS_SHORT = [`dl.`, `dt.`, `dc.`, `dj.`, `dv.`, `ds.`, `dg.`];
+    const WEEKDAYS_FULL = [`dilluns`, `dimarts`, `dimecres`, `dijous`, `divendres`, `dissabte`, `diumenge`];
+
+    const MONTHS_2008 = [
+      {
+        id: `abril`,
+        name: `Abril`,
+        genitive: `d'abril`,
+        days: 30,
+        startOffset: 1, // Dimarts (0=dl, 1=dt, 2=dc, 3=dj, 4=dv, 5=ds, 6=dg)
+        moons: {
+          6: `nova`,
+          12: `creixent`,
+          20: `plena`,
+          28: `minvant`
+        },
+        holidays: {}
+      },
+      {
+        id: `maig`,
+        name: `Maig`,
+        genitive: `de maig`,
+        days: 31,
+        startOffset: 3, // Dijous
+        moons: {
+          5: `nova`,
+          12: `creixent`,
+          20: `plena`,
+          28: `minvant`
+        },
+        holidays: {
+          1: `Festa del Treball`
+        }
+      },
+      {
+        id: `juny`,
+        name: `Juny`,
+        genitive: `de juny`,
+        days: 30,
+        startOffset: 6, // Diumenge
+        moons: {
+          3: `nova`,
+          10: `creixent`,
+          18: `plena`,
+          26: `minvant`
+        },
+        holidays: {
+          24: `Sant Joan`
+        }
+      }
+    ];
+
+    const MOON_LABELS = {
+      nova: `Lluna nova`,
+      creixent: `Quart creixent`,
+      plena: `Lluna plena`,
+      minvant: `Quart minvant`
+    };
+
+    const DEFAULT_QUESTIONS = [
+      {
+        id: `q1`,
+        type: `L`,
+        prompt: `Quin dia de juny tindrem lluna plena?`,
+        modelAnswer: `18 de juny`,
+        hint: `Observa la icona del cercle blanc (lluna plena) dins del calendari de juny.`,
+        keywords: [[`18`]]
+      },
+      {
+        id: `q2`,
+        type: `L`,
+        prompt: `Quins dies d'abril i de maig hi haurà lluna nova?`,
+        modelAnswer: `6 d'abril i 5 de maig`,
+        hint: `Busca el cercle completament fosc (lluna nova) al mes d'abril i al mes de maig.`,
+        keywords: [[`6`, `5`]]
+      },
+      {
+        id: `q3`,
+        type: `L`,
+        prompt: `Quin dia del mes era el tercer dilluns d'abril?`,
+        modelAnswer: `21 d'abril`,
+        hint: `Compta tres caselles cap avall a la columna dels dilluns (dl.) del mes d'abril.`,
+        keywords: [[`21`]]
+      },
+      {
+        id: `q4`,
+        type: `L`,
+        prompt: `Quin dia de la setmana serà el 24 de maig?`,
+        modelAnswer: `Dissabte`,
+        hint: `Localitza el número 24 al calendari de maig i mira a quina columna correspon.`,
+        keywords: [[`dissabte`]]
+      },
+      {
+        id: `q5`,
+        type: `L`,
+        prompt: `Quants dies té el mes de maig de 2008?`,
+        modelAnswer: `31 dies`,
+        hint: `Mira quin és l'últim número que apareix al calendari de maig.`,
+        keywords: [[`31`], [`trenta-u`]]
+      },
+      {
+        id: `q6`,
+        type: `L`,
+        prompt: `En quin dia de la setmana comença el mes de juny?`,
+        modelAnswer: `Diumenge`,
+        hint: `Busca el número 1 al calendari de juny i comprova la capçalera de la columna.`,
+        keywords: [[`diumenge`]]
+      },
+      {
+        id: `q7`,
+        type: `L`,
+        prompt: `En quina data exacta hi ha quart minvant durant el mes d'abril?`,
+        modelAnswer: `28 d'abril`,
+        hint: `Busca la icona de quart minvant (meitat esquerra blanca) al mes d'abril.`,
+        keywords: [[`28`]]
+      },
+      {
+        id: `q8`,
+        type: `L`,
+        prompt: `Quin dia de maig és festiu entre setmana (marcat en vermell)?`,
+        modelAnswer: `1 de maig`,
+        hint: `Fixa't en els dies en vermell del mes de maig que no estan a la columna de diumenge.`,
+        keywords: [[`1`], [`primer`]]
+      },
+      {
+        id: `q9`,
+        type: `L`,
+        prompt: `Quants diumenges té el mes de juny de 2008?`,
+        modelAnswer: `5 diumenges`,
+        hint: `Compta totes les dates que hi ha a la columna dels diumenges (dg.) al mes de juny.`,
+        keywords: [[`5`], [`cinc`]]
+      },
+      {
+        id: `q10`,
+        type: `L`,
+        prompt: `En quin dia de la setmana acaba el mes d'abril?`,
+        modelAnswer: `Dimecres`,
+        hint: `Localitza el dia 30 al calendari d'abril i puja fins al nom de la columna.`,
+        keywords: [[`dimecres`]]
+      },
+      {
+        id: `q11`,
+        type: `I`,
+        prompt: `Com estava la Lluna el dia 10 d'abril (en quina fase es trobava aproximadament)?`,
+        modelAnswer: `Creixent (entre lluna nova i quart creixent)`,
+        hint: `Observa quina fase hi ha el 6 d'abril i quina el 12 d'abril: el dia 10 queda entremig.`,
+        keywords: [[`creixent`], [`creix`], [`il·luminant`], [`entre lluna nova i quart creixent`]]
+      },
+      {
+        id: `q12`,
+        type: `I`,
+        prompt: `Quants dies passen entre la lluna nova i la lluna plena del mes de maig?`,
+        modelAnswer: `15 dies`,
+        hint: `Calcula la diferència entre el dia de lluna nova (5 de maig) i el de lluna plena (20 de maig).`,
+        keywords: [[`15`], [`quinze`]]
+      },
+      {
+        id: `q13`,
+        type: `I`,
+        prompt: `Quants dies festius (comptant tots els diumenges i els festius entre setmana en vermell) hi ha en total en aquests tres mesos?`,
+        modelAnswer: `15 dies`,
+        hint: `Suma els diumenges d'abril (4), maig (4) i juny (5), i afegeix-hi els dos festius entre setmana (1 de maig i 24 de juny).`,
+        keywords: [[`15`], [`quinze`]]
+      },
+      {
+        id: `q14`,
+        type: `I`,
+        prompt: `Si unes colònies comencen el dijous 29 de maig i tornem al cap d'una setmana exacta (7 dies després), quin dia del mes i de la setmana tornarem?`,
+        modelAnswer: `Dijous 5 de juny`,
+        hint: `Recorda que maig té 31 dies: compta 7 dies endavant des del dijous 29 de maig fins al juny.`,
+        keywords: [[`5`, `juny`], [`dijous`, `5`]]
+      }
+    ];
+
+    let appState = {
+      zoom: 100,
+      selectedDay: null, // { monthId, day }
+      focusedQuestionId: null,
+      answers: {}, // { qId: string }
+      checked: {}, // { qId: boolean | null }
+      openHints: {}, // { qId: boolean }
+      teacherOpen: false,
+      teacherConfig: {
+        showTags: false,
+        showHints: true,
+        showSolutions: false,
+        filterType: `ALL`
+      },
+      questions: cloneQuestions(DEFAULT_QUESTIONS)
+    };
+
+    function cloneQuestions(list) {
+      return list.map(function (q) {
+        return {
+          id: q.id,
+          type: q.type,
+          prompt: q.prompt,
+          modelAnswer: q.modelAnswer,
+          hint: q.hint || ``,
+          keywords: q.keywords ? q.keywords.map(function (k) { return k.slice(); }) : null
+        };
+      });
+    }
+
+    function normalizeText(str) {
+      return String(str || ``)
+        .toLowerCase()
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``)
+        .replace(/[.,;:!?¿¡()'"`´’-]/g, ` `)
+        .replace(/\s+/g, ` `)
+        .trim();
+    }
+
+    function getMoonSvg(phase) {
+      if (phase === `nova`) {
+        return `<svg class="moon-svg" viewBox="0 0 24 24" aria-label="Lluna nova" role="img"><circle cx="12" cy="12" r="9.5" fill="var(--moon-dark)" stroke="var(--moon-dark)" stroke-width="1.5" /></svg>`;
+      }
+      if (phase === `creixent`) {
+        return `<svg class="moon-svg" viewBox="0 0 24 24" aria-label="Quart creixent" role="img"><circle cx="12" cy="12" r="9.5" fill="var(--moon-dark)" stroke="var(--moon-dark)" stroke-width="1.5" /><path d="M12 2.5 A9.5 9.5 0 0 1 12 21.5 Z" fill="var(--moon-lit)" /></svg>`;
+      }
+      if (phase === `plena`) {
+        return `<svg class="moon-svg" viewBox="0 0 24 24" aria-label="Lluna plena" role="img"><circle cx="12" cy="12" r="9.5" fill="var(--moon-lit)" stroke="var(--moon-dark)" stroke-width="1.5" /></svg>`;
+      }
+      if (phase === `minvant`) {
+        return `<svg class="moon-svg" viewBox="0 0 24 24" aria-label="Quart minvant" role="img"><circle cx="12" cy="12" r="9.5" fill="var(--moon-dark)" stroke="var(--moon-dark)" stroke-width="1.5" /><path d="M12 2.5 A9.5 9.5 0 0 0 12 21.5 Z" fill="var(--moon-lit)" /></svg>`;
+      }
+      return ``;
+    }
+
+    function renderMonthHtml(month, containerPrefix) {
+      const cells = [];
+      for (let i = 0; i < month.startOffset; i++) {
+        cells.push(null);
+      }
+      for (let d = 1; d <= month.days; d++) {
+        cells.push(d);
+      }
+      while (cells.length % 7 !== 0) {
+        cells.push(null);
+      }
+
+      let rowsHtml = ``;
+      for (let r = 0; r < cells.length; r += 7) {
+        rowsHtml += `<tr>`;
+        for (let c = 0; c < 7; c++) {
+          const day = cells[r + c];
+          if (day === null) {
+            rowsHtml += `<td></td>`;
+          } else {
+            const isSunday = (c === 6);
+            const holidayName = month.holidays[day] || ``;
+            const isHoliday = isSunday || Boolean(holidayName);
+            const moonPhase = month.moons[day] || ``;
+            const isSelected = appState.selectedDay &&
+              appState.selectedDay.monthId === month.id &&
+              appState.selectedDay.day === day;
+
+            const classes = [`day-btn`];
+            if (isHoliday) classes.push(`is-holiday`);
+            if (isSelected) classes.push(`is-selected`);
+
+            const ariaParts = [`${day} ${month.genitive} de 2008`, WEEKDAYS_FULL[c]];
+            if (moonPhase) ariaParts.push(MOON_LABELS[moonPhase]);
+            if (holidayName) ariaParts.push(holidayName);
+            else if (isSunday) ariaParts.push(`Diumenge festiu`);
+
+            rowsHtml += `
+              <td>
+                <button
+                  type="button"
+                  class="${classes.join(` `)}"
+                  id="${containerPrefix}-${month.id}-${day}"
+                  aria-label="${ariaParts.join(`, `)}"
+                  onclick="selectCalendarDay('${month.id}', ${day})"
+                >
+                  <span class="day-num">${day}</span>
+                  <span class="day-moon-slot">${moonPhase ? getMoonSvg(moonPhase) : ``}</span>
+                </button>
+              </td>
+            `;
+          }
+        }
+        rowsHtml += `</tr>`;
+      }
+
+      const thHtml = WEEKDAYS_SHORT.map(function (wd, idx) {
+        return `<th scope="col" class="${idx === 6 ? `is-sunday-col` : ``}">${wd}</th>`;
+      }).join(``);
+
+      return `
+        <article class="month-card">
+          <div class="month-header">
+            <h3 class="month-name">${month.name}</h3>
+            <span class="month-year">2008</span>
+          </div>
+          <table class="cal-table" aria-label="${month.name} de 2008">
+            <thead>
+              <tr>${thHtml}</tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        </article>
+      `;
+    }
+
+    function renderCalendars() {
+      const inlineGrid = document.getElementById(`calendar-inline-grid`);
+      const modalGrid = document.getElementById(`calendar-modal-grid`);
+      if (inlineGrid) {
+        inlineGrid.innerHTML = MONTHS_2008.map(function (m) {
+          return renderMonthHtml(m, `cal-inline`);
+        }).join(``);
+      }
+      if (modalGrid) {
+        modalGrid.innerHTML = MONTHS_2008.map(function (m) {
+          return renderMonthHtml(m, `cal-modal`);
+        }).join(``);
+      }
+      updateInspectorBar();
+    }
+
+    function describeDayPhase(month, day) {
+      const exact = month.moons[day];
+      if (exact) return `Fase exacta: ${MOON_LABELS[exact]}`;
+      if (month.id === `abril`) {
+        if (day < 6) return `Lluna minvant (camí de lluna nova del 6 d'abril)`;
+        if (day > 6 && day < 12) return `Lluna creixent (entre lluna nova del 6 d'abril i quart creixent del 12 d'abril)`;
+        if (day > 12 && day < 20) return `Lluna creixent (camí de lluna plena del 20 d'abril)`;
+        if (day > 20 && day < 28) return `Lluna minvant (entre lluna plena del 20 d'abril i quart minvant del 28 d'abril)`;
+        return `Lluna minvant (camí de lluna nova del 5 de maig)`;
+      }
+      if (month.id === `maig`) {
+        if (day < 5) return `Lluna minvant (camí de lluna nova del 5 de maig)`;
+        if (day > 5 && day < 12) return `Lluna creixent (entre lluna nova del 5 de maig i quart creixent del 12 de maig)`;
+        if (day > 12 && day < 20) return `Lluna creixent (camí de lluna plena del 20 de maig)`;
+        if (day > 20 && day < 28) return `Lluna minvant (entre lluna plena del 20 de maig i quart minvant del 28 de maig)`;
+        return `Lluna minvant (camí de lluna nova del 3 de juny)`;
+      }
+      if (day < 3) return `Lluna minvant (camí de lluna nova del 3 de juny)`;
+      if (day > 3 && day < 10) return `Lluna creixent (entre lluna nova del 3 de juny i quart creixent del 10 de juny)`;
+      if (day > 10 && day < 18) return `Lluna creixent (camí de lluna plena del 18 de juny)`;
+      if (day > 18 && day < 26) return `Lluna minvant (entre lluna plena del 18 de juny i quart minvant del 26 de juny)`;
+      return `Lluna minvant`;
+    }
+
+    function updateInspectorBar() {
+      const textEl = document.getElementById(`inspector-text`);
+      const modalTextEl = document.getElementById(`modal-inspector-text`);
+      const copyBtn = document.getElementById(`copy-day-btn`);
+      if (!appState.selectedDay) {
+        if (textEl) textEl.textContent = `Fes clic sobre qualsevol dia del calendari per inspeccionar-ne el dia de la setmana i l'estat lunar.`;
+        if (modalTextEl) modalTextEl.textContent = `Fes clic sobre qualsevol dia per veure'n els detalls.`;
+        if (copyBtn) copyBtn.style.display = `none`;
+        return;
+      }
+
+      const month = MONTHS_2008.find(function (m) { return m.id === appState.selectedDay.monthId; });
+      if (!month) return;
+      const day = appState.selectedDay.day;
+      const wdIdx = (month.startOffset + day - 1) % 7;
+      const weekdayCap = WEEKDAYS_FULL[wdIdx].charAt(0).toUpperCase() + WEEKDAYS_FULL[wdIdx].slice(1);
+      const holidayName = month.holidays[day] || (wdIdx === 6 ? `Diumenge festiu` : `Dia feiner`);
+      const moonDesc = describeDayPhase(month, day);
+      const summary = `${weekdayCap}, ${day} ${month.genitive} de 2008 · ${moonDesc} · ${holidayName}`;
+
+      if (textEl) textEl.textContent = summary;
+      if (modalTextEl) modalTextEl.textContent = summary;
+      if (copyBtn) {
+        copyBtn.style.display = appState.focusedQuestionId ? `inline-flex` : `none`;
+      }
+    }
+
+    function selectCalendarDay(monthId, day) {
+      appState.selectedDay = { monthId: monthId, day: day };
+      renderCalendars();
+      saveState();
+    }
+
+    function setZoom(pct) {
+      appState.zoom = pct;
+      const wrap = document.getElementById(`calendar-scale-wrap`);
+      if (wrap) {
+        wrap.classList.remove(`zoom-125`, `zoom-150`);
+        if (pct === 125) wrap.classList.add(`zoom-125`);
+        if (pct === 150) wrap.classList.add(`zoom-150`);
+      }
+      [100, 125, 150].forEach(function (val) {
+        const btn = document.getElementById(`zoom-${val}`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(val === pct));
+      });
+      saveState();
+    }
+
+    function openExpandModal() {
+      const modal = document.getElementById(`doc-modal`);
+      if (!modal) return;
+      modal.classList.add(`is-open`);
+      const closeBtn = document.getElementById(`close-modal-btn`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeExpandModal() {
+      const modal = document.getElementById(`doc-modal`);
+      if (!modal) return;
+      modal.classList.remove(`is-open`);
+    }
+
+    function evaluateAnswer(question, rawInput) {
+      const normInput = normalizeText(rawInput);
+      if (!normInput) return false;
+
+      if (question.keywords && question.keywords.length > 0) {
+        return question.keywords.some(function (group) {
+          return group.every(function (token) {
+            const normToken = normalizeText(token);
+            if (/^\d+$/.test(normToken)) {
+              const regex = new RegExp(`(?:^|\\D)${normToken}(?:$|\\D)`);
+              return regex.test(normInput);
+            }
+            return normInput.includes(normToken);
+          });
+        });
+      }
+
+      const normModel = normalizeText(question.modelAnswer);
+      if (!normModel) return false;
+      if (normInput === normModel || normInput.includes(normModel)) return true;
+
+      const modelWords = normModel.split(` `).filter(function (w) {
+        return w.length > 2 || /^\d+$/.test(w);
+      });
+      if (modelWords.length === 0) return normInput === normModel;
+      return modelWords.every(function (w) {
+        if (/^\d+$/.test(w)) {
+          const regex = new RegExp(`(?:^|\\D)${w}(?:$|\\D)`);
+          return regex.test(normInput);
+        }
+        return normInput.includes(w);
+      });
+    }
+
+    function getVisibleQuestions() {
+      const filter = appState.teacherConfig.filterType;
+      if (filter === `L` || filter === `I`) {
+        return appState.questions.filter(function (q) { return q.type === filter; });
+      }
+      return appState.questions;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-list`);
+      if (!container) return;
+
+      const visible = getVisibleQuestions();
+      if (visible.length === 0) {
+        container.innerHTML = `<div class="figure-card"><p class="metric-sub">No hi ha cap pregunta activa amb el filtre seleccionat. Obre la configuració docent per canviar el filtre o afegir preguntes.</p></div>`;
+        updateStats();
+        return;
+      }
+
+      container.innerHTML = visible.map(function (q, idx) {
+        const val = appState.answers[q.id] || ``;
+        const checkedState = appState.checked[q.id];
+        const hintOpen = Boolean(appState.openHints[q.id]);
+
+        const cardClasses = [`question-card`];
+        if (checkedState === true) cardClasses.push(`state-correct`);
+        if (checkedState === false) cardClasses.push(`state-wrong`);
+
+        const tagHtml = appState.teacherConfig.showTags
+          ? `<span class="q-tag q-tag--${q.type}" title="${q.type === `L` ? `Localització directa` : `Inferència indirecta`}">[${q.type}]</span>`
+          : ``;
+
+        const hintBtnHtml = (appState.teacherConfig.showHints && q.hint)
+          ? `<button type="button" class="btn btn--compact" onclick="toggleHint('${q.id}')">Pista</button>`
+          : ``;
+
+        let feedbackHtml = ``;
+        if (checkedState === true) {
+          feedbackHtml = `<div class="q-feedback is-visible is-correct">Correcte! Resposta esperada: ${escapeHtml(q.modelAnswer)}</div>`;
+        } else if (checkedState === false) {
+          feedbackHtml = `<div class="q-feedback is-visible is-wrong">Revisa el calendari. Resposta orientativa: ${escapeHtml(q.modelAnswer)}</div>`;
+        }
+
+        const hintHtml = (appState.teacherConfig.showHints && q.hint && hintOpen)
+          ? `<div class="q-hint is-visible"><strong>Pista:</strong> ${escapeHtml(q.hint)}</div>`
+          : ``;
+
+        const solutionHtml = appState.teacherConfig.showSolutions
+          ? `<div class="q-solution-box">Solucionari: ${escapeHtml(q.modelAnswer)}</div>`
+          : ``;
+
+        const inputId = `input-${q.id}`;
+        return `
+          <article class="${cardClasses.join(` `)}" id="card-${q.id}">
+            <div class="q-top">
+              <div class="q-label-row">
+                <span class="q-num">${String(idx + 1).padStart(2, `0`)}</span>
+                ${tagHtml}
+                <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+              </div>
+            </div>
+            <div class="q-input-row">
+              <div class="field-group">
+                <label class="field-label" for="${inputId}">La teva resposta</label>
+                <input
+                  type="text"
+                  class="q-input"
+                  id="${inputId}"
+                  value="${escapeAttr(val)}"
+                  onfocus="setFocusedQuestion('${q.id}')"
+                  oninput="handleAnswerInput('${q.id}', this.value)"
+                  onkeydown="handleInputKey(event, '${q.id}')"
+                  autocomplete="off"
+                >
+              </div>
+              <button type="button" class="btn btn--compact" onclick="checkSingleQuestion('${q.id}')">Comprova</button>
+              ${hintBtnHtml}
+            </div>
+            ${hintHtml}
+            ${feedbackHtml}
+            ${solutionHtml}
+          </article>
+        `;
+      }).join(``);
+
+      updateStats();
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, `&#39;`);
+    }
+
+    function setFocusedQuestion(qId) {
+      appState.focusedQuestionId = qId;
+      updateInspectorBar();
+    }
+
+    function copySelectedDateToFocused() {
+      if (!appState.selectedDay || !appState.focusedQuestionId) return;
+      const month = MONTHS_2008.find(function (m) { return m.id === appState.selectedDay.monthId; });
+      if (!month) return;
+      const dateStr = `${appState.selectedDay.day} ${month.genitive}`;
+      appState.answers[appState.focusedQuestionId] = dateStr;
+      appState.checked[appState.focusedQuestionId] = null;
+      const inputEl = document.getElementById(`input-${appState.focusedQuestionId}`);
+      if (inputEl) {
+        inputEl.value = dateStr;
+        inputEl.focus();
+      }
+      updateStats();
+      saveState();
+    }
+
+    function handleAnswerInput(qId, value) {
+      appState.answers[qId] = value;
+      if (appState.checked[qId] !== undefined && appState.checked[qId] !== null) {
+        appState.checked[qId] = null;
+        const card = document.getElementById(`card-${qId}`);
+        if (card) {
+          card.classList.remove(`state-correct`, `state-wrong`);
+          const fb = card.querySelector(`.q-feedback`);
+          if (fb) fb.classList.remove(`is-visible`);
+        }
+      }
+      updateStats();
+      saveState();
+    }
+
+    function handleInputKey(event, qId) {
+      if (event.key === `Enter`) {
+        event.preventDefault();
+        checkSingleQuestion(qId);
+      }
+    }
+
+    function checkSingleQuestion(qId) {
+      const q = appState.questions.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      const val = appState.answers[qId] || ``;
+      appState.checked[qId] = evaluateAnswer(q, val);
+      renderQuestions();
+      const inputEl = document.getElementById(`input-${qId}`);
+      if (inputEl) inputEl.focus();
+      saveState();
+    }
+
+    function checkAllQuestions() {
+      const visible = getVisibleQuestions();
+      visible.forEach(function (q) {
+        const val = appState.answers[q.id] || ``;
+        appState.checked[q.id] = evaluateAnswer(q, val);
+      });
+      renderQuestions();
+      saveState();
+    }
+
+    function toggleHint(qId) {
+      appState.openHints[qId] = !appState.openHints[qId];
+      renderQuestions();
+      saveState();
+    }
+
+    function resetStudentAnswers(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Fes clic una altra vegada per confirmar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> Reinicia les respostes`;
+            if (window.lucide) lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> Reinicia les respostes`;
+        if (window.lucide) lucide.createIcons();
+      }
+      appState.answers = {};
+      appState.checked = {};
+      appState.openHints = {};
+      renderQuestions();
+      saveState();
+    }
+
+    function updateStats() {
+      const visible = getVisibleQuestions();
+      const total = visible.length;
+      let answered = 0;
+      let correct = 0;
+      let checkedCount = 0;
+
+      visible.forEach(function (q) {
+        if ((appState.answers[q.id] || ``).trim().length > 0) answered++;
+        if (appState.checked[q.id] === true) {
+          correct++;
+          checkedCount++;
+        } else if (appState.checked[q.id] === false) {
+          checkedCount++;
+        }
+      });
+
+      const statAns = document.getElementById(`stat-answered`);
+      const statScore = document.getElementById(`stat-score`);
+      const statStatus = document.getElementById(`stat-status`);
+      const fill = document.getElementById(`progress-fill`);
+      const breakdown = document.getElementById(`stat-breakdown`);
+      const breakdownSub = document.getElementById(`stat-breakdown-sub`);
+
+      if (statAns) statAns.textContent = `${answered} / ${total}`;
+      if (statScore) statScore.textContent = `${correct} / ${total}`;
+      if (fill) {
+        const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+        fill.style.width = `${pct}%`;
+      }
+      if (statStatus) {
+        if (checkedCount === 0) {
+          statStatus.textContent = `Escriu les teves respostes i comprova-les.`;
+        } else if (correct === total && total > 0) {
+          statStatus.textContent = `Excel·lent! Has encertat totes les preguntes.`;
+        } else {
+          statStatus.textContent = `${checkedCount} de ${total} preguntes comprovades.`;
+        }
+      }
+
+      const lCount = appState.questions.filter(function (q) { return q.type === `L`; }).length;
+      const iCount = appState.questions.filter(function (q) { return q.type === `I`; }).length;
+      if (breakdown) breakdown.textContent = `${lCount} + ${iCount}`;
+      if (breakdownSub) breakdownSub.textContent = `${lCount} de localització directa · ${iCount} d'inferència`;
+
+      const teacherSummary = document.getElementById(`teacher-summary-line`);
+      if (teacherSummary) {
+        teacherSummary.textContent = `Configuració activa: ${lCount} [L] · ${iCount} [I]`;
+      }
+    }
+
+    /* Hidden Teacher Panel Controls */
+    function toggleTeacherPanel() {
+      appState.teacherOpen = !appState.teacherOpen;
+      syncTeacherPanelUI();
+      saveState();
+    }
+
+    function syncTeacherPanelUI() {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`toggle-teacher-btn`);
+      if (panel) panel.classList.toggle(`is-open`, appState.teacherOpen);
+      if (btn) btn.setAttribute(`aria-expanded`, String(appState.teacherOpen));
+
+      const showTagsEl = document.getElementById(`cfg-show-tags`);
+      const showHintsEl = document.getElementById(`cfg-show-hints`);
+      const showSolsEl = document.getElementById(`cfg-show-solutions`);
+      const filterEl = document.getElementById(`cfg-filter-type`);
+      const editorEl = document.getElementById(`cfg-syntax-editor`);
+
+      if (showTagsEl) showTagsEl.checked = appState.teacherConfig.showTags;
+      if (showHintsEl) showHintsEl.checked = appState.teacherConfig.showHints;
+      if (showSolsEl) showSolsEl.checked = appState.teacherConfig.showSolutions;
+      if (filterEl) filterEl.value = appState.teacherConfig.filterType;
+      if (editorEl) editorEl.value = serializeQuestionsToSyntax(appState.questions);
+    }
+
+    function serializeQuestionsToSyntax(questions) {
+      return questions.map(function (q) {
+        const hintPart = q.hint ? ` :: ${q.hint}` : ``;
+        return `[${q.type}] ${q.prompt} :: ${q.modelAnswer}${hintPart}`;
+      }).join(`\n`);
+    }
+
+    function updateTeacherDisplayOption() {
+      const showTagsEl = document.getElementById(`cfg-show-tags`);
+      const showHintsEl = document.getElementById(`cfg-show-hints`);
+      const showSolsEl = document.getElementById(`cfg-show-solutions`);
+      const filterEl = document.getElementById(`cfg-filter-type`);
+
+      if (showTagsEl) appState.teacherConfig.showTags = showTagsEl.checked;
+      if (showHintsEl) appState.teacherConfig.showHints = showHintsEl.checked;
+      if (showSolsEl) appState.teacherConfig.showSolutions = showSolsEl.checked;
+      if (filterEl) appState.teacherConfig.filterType = filterEl.value;
+
+      renderQuestions();
+      saveState();
+    }
+
+    function applySyntaxEditor() {
+      const editorEl = document.getElementById(`cfg-syntax-editor`);
+      const statusEl = document.getElementById(`syntax-status`);
+      if (!editorEl) return;
+
+      const lines = editorEl.value.split(`\n`).map(function (l) { return l.trim(); }).filter(Boolean);
+      const parsed = [];
+      const errors = [];
+
+      lines.forEach(function (line, idx) {
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) {
+          errors.push(`Línia ${idx + 1}: ha de començar per [L] o [I].`);
+          return;
+        }
+        const type = match[1].toUpperCase();
+        const parts = match[2].split(`::`).map(function (p) { return p.trim(); });
+        const prompt = parts[0] || ``;
+        const modelAnswer = parts[1] || ``;
+        const hint = parts[2] || ``;
+
+        if (!prompt || !modelAnswer) {
+          errors.push(`Línia ${idx + 1}: falta l'enunciat o la resposta separats per "::".`);
+          return;
+        }
+
+        const existingDefault = DEFAULT_QUESTIONS.find(function (dq) {
+          return normalizeText(dq.prompt) === normalizeText(prompt) &&
+                 normalizeText(dq.modelAnswer) === normalizeText(modelAnswer);
+        });
+
+        parsed.push({
+          id: existingDefault ? existingDefault.id : `q_${idx + 1}_${type}`,
+          type: type,
+          prompt: prompt,
+          modelAnswer: modelAnswer,
+          hint: hint,
+          keywords: existingDefault ? existingDefault.keywords.map(function (k) { return k.slice(); }) : null
+        });
+      });
+
+      if (errors.length > 0 || parsed.length === 0) {
+        if (statusEl) {
+          statusEl.style.display = `block`;
+          statusEl.className = `syntax-status is-err`;
+          statusEl.textContent = errors.length > 0 ? errors[0] : `Afegeix almenys una pregunta vàlida amb [L] o [I].`;
+        }
+        return;
+      }
+
+      appState.questions = parsed;
+      appState.checked = {};
+      if (statusEl) {
+        statusEl.style.display = `block`;
+        statusEl.className = `syntax-status is-ok`;
+        const lCount = parsed.filter(function (q) { return q.type === `L`; }).length;
+        const iCount = parsed.filter(function (q) { return q.type === `I`; }).length;
+        statusEl.textContent = `Configuració aplicada: ${lCount} preguntes [L] i ${iCount} preguntes [I].`;
+      }
+      renderQuestions();
+      saveState();
+    }
+
+    function restoreDefaultQuestions(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Torna a clicar per restaurar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="refresh-cw" width="15" height="15" aria-hidden="true"></i> Restaura les 14 preguntes originals`;
+            if (window.lucide) lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="refresh-cw" width="15" height="15" aria-hidden="true"></i> Restaura les 14 preguntes originals`;
+        if (window.lucide) lucide.createIcons();
+      }
+      appState.questions = cloneQuestions(DEFAULT_QUESTIONS);
+      appState.checked = {};
+      const statusEl = document.getElementById(`syntax-status`);
+      if (statusEl) {
+        statusEl.style.display = `block`;
+        statusEl.className = `syntax-status is-ok`;
+        statusEl.textContent = `S'han restaurat les 14 preguntes originals (10 [L] + 4 [I]).`;
+      }
+      syncTeacherPanelUI();
+      renderQuestions();
+      saveState();
+    }
+
+    function exportResultsCsv() {
+      const header = [`Num`, `Tipus`, `Pregunta`, `Resposta_alumne`, `Resposta_model`, `Estat`];
+      const rows = appState.questions.map(function (q, idx) {
+        const ans = appState.answers[q.id] || ``;
+        const st = appState.checked[q.id] === true ? `Correcte` : (appState.checked[q.id] === false ? `Incorrecte` : `Sense comprovar`);
+        return [
+          idx + 1,
+          `[${q.type}]`,
+          csvEscape(q.prompt),
+          csvEscape(ans),
+          csvEscape(q.modelAnswer),
+          st
+        ].join(`,`);
+      });
+      const csvContent = `${header.join(`,`)}\n${rows.join(`\n`)}`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `fitxa_56_resultats.csv`
+        });
+      }
+    }
+
+    function csvEscape(str) {
+      const s = String(str || ``).replace(/"/g, `""`);
+      return `"${s}"`;
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* State save fallback silently ignored if unavailable */
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.zoom === `number`) appState.zoom = saved.zoom;
+            if (saved.selectedDay) appState.selectedDay = saved.selectedDay;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (saved.checked && typeof saved.checked === `object`) appState.checked = saved.checked;
+            if (saved.openHints && typeof saved.openHints === `object`) appState.openHints = saved.openHints;
+            if (typeof saved.teacherOpen === `boolean`) appState.teacherOpen = saved.teacherOpen;
+            if (saved.teacherConfig && typeof saved.teacherConfig === `object`) {
+              appState.teacherConfig = Object.assign({}, appState.teacherConfig, saved.teacherConfig);
+            }
+            if (Array.isArray(saved.questions) && saved.questions.length > 0) {
+              appState.questions = saved.questions;
+            }
+          }
+        } catch (err) {
+          /* Ignore load errors and use defaults */
+        }
+      }
+
+      setZoom(appState.zoom);
+      renderCalendars();
+      syncTeacherPanelUI();
+      renderQuestions();
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      document.addEventListener(`keydown`, function (e) {
+        if (e.key === `Escape`) {
+          closeExpandModal();
+        }
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === `d`) {
+          e.preventDefault();
+          toggleTeacherPanel();
+        }
+      });
+
+      const modal = document.getElementById(`doc-modal`);
+      if (modal) {
+        modal.addEventListener(`click`, function (e) {
+          if (e.target === modal) closeExpandModal();
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Fitxa 49 · Xarxa Automàtica Nacional — Prefixos telefònics provincials</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #1f6b47;
+      --positive-bg: #e7f4ed;
+      --error-bg: #fdeceb;
+      --warning: #8c5a00;
+      --warning-bg: #fbf2d9;
+      --info-bg: #e7f0f4;
+      --ocean-bg: #ebf1f4;
+      --land-neighbor: #e9e6dd;
+      --land-active: #dce8ed;
+      --focus: #1f4e5f;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier Header */
+    .dossier-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--on-surface-variant);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* Hidden Teacher Panel */
+    .teacher-panel {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .teacher-panel[hidden] { display: none; }
+    .teacher-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .teacher-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+    }
+    .teacher-syntax-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .teacher-syntax-box code {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      background: var(--surface-container);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+    }
+    .teacher-textarea {
+      width: 100%;
+      min-height: 260px;
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .teacher-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .teacher-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .checkbox-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .teacher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .teacher-status {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+    }
+    .teacher-status.is-error {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .teacher-status.is-ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .workspace.is-expanded {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Primary Document Card */
+    .doc-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+    }
+    .doc-toolbar-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .doc-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .doc-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .doc-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .doc-rule-banner {
+      padding: var(--space-md) var(--space-lg);
+      background: var(--info-bg);
+      border-bottom: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .doc-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      border-bottom: var(--card-border);
+      background: var(--surface-container-low);
+    }
+    .segmented-group {
+      display: inline-flex;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container);
+    }
+    .segmented-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 0;
+      background: transparent;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .segmented-btn + .segmented-btn {
+      border-left: var(--card-border);
+    }
+    .segmented-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      min-width: 3.2rem;
+      text-align: center;
+      color: var(--on-surface);
+    }
+
+    /* Map Container */
+    .map-stage {
+      position: relative;
+      background: var(--ocean-bg);
+      border-bottom: var(--card-border);
+      overflow: auto;
+      min-height: 430px;
+      max-height: 620px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .workspace.is-expanded .map-stage {
+      min-height: 540px;
+      max-height: 760px;
+    }
+    .map-stage[hidden] { display: none; }
+    .map-canvas-wrap {
+      transform-origin: top left;
+      transition: width var(--dur-short) var(--ease-out);
+      width: 100%;
+    }
+    .map-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    /* SVG Province styling using CSS tokens only */
+    .map-neighbor {
+      fill: var(--land-neighbor);
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+    }
+    .map-neighbor-label {
+      font-family: var(--font-label);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      fill: var(--on-surface-variant);
+      pointer-events: none;
+    }
+    .map-sea-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-style: italic;
+      fill: var(--secondary);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .prov-shape {
+      fill: var(--surface-container-low);
+      stroke: var(--outline-variant);
+      stroke-width: 1.1;
+      cursor: pointer;
+      transition: fill var(--dur-micro) var(--ease-out);
+    }
+    .prov-group:hover .prov-shape,
+    .prov-group:focus-visible .prov-shape {
+      fill: var(--land-active);
+      stroke: var(--secondary);
+      stroke-width: 1.8;
+    }
+    .prov-group.is-selected .prov-shape {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .prov-group:focus-visible {
+      outline: none;
+    }
+    .spain-outer-border {
+      fill: none;
+      stroke: var(--on-surface);
+      stroke-width: 1.6;
+      pointer-events: none;
+    }
+    .inset-box {
+      fill: var(--surface-container-low);
+      stroke: var(--on-surface-variant);
+      stroke-width: 1.1;
+    }
+    .inset-title {
+      font-family: var(--font-label);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      fill: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .prov-name {
+      font-family: var(--font-body);
+      font-size: 7.5px;
+      font-weight: 600;
+      fill: var(--on-surface);
+      text-anchor: middle;
+      pointer-events: none;
+    }
+    .prov-code {
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      font-weight: 700;
+      fill: var(--secondary);
+      text-anchor: middle;
+      pointer-events: none;
+    }
+    .prov-group.is-selected .prov-code {
+      fill: var(--on-primary-container);
+    }
+    .prov-leader {
+      stroke: var(--on-surface-variant);
+      stroke-width: 0.8;
+      pointer-events: none;
+    }
+
+    /* Selected Province Inspector Strip */
+    .province-inspector {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-container);
+      border-bottom: var(--card-border);
+      font-size: 0.875rem;
+    }
+    .inspector-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .inspector-prefix {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Directory List inside Primary Document */
+    .directory-wrap {
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .directory-wrap[hidden] { display: none; }
+    .directory-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .directory-title {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-xs) var(--space-md);
+    }
+    .dir-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 0.45rem 0.55rem;
+      border-bottom: 1px solid var(--outline-variant);
+      background: transparent;
+      border-top: 0;
+      border-left: 0;
+      border-right: 0;
+      text-align: left;
+      cursor: pointer;
+      min-height: 40px;
+      border-radius: var(--badge-radius);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .dir-item:hover {
+      background: var(--surface-container);
+    }
+    .dir-item.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .dir-name {
+      font-size: 0.84375rem;
+      font-weight: 500;
+    }
+    .dir-code {
+      font-family: var(--font-label);
+      font-size: 0.84375rem;
+      font-weight: 700;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .dir-item.is-selected .dir-code {
+      color: var(--on-primary-container);
+    }
+
+    /* Questions Column */
+    .quiz-column {
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .summary-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .summary-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    @container (max-width: 440px) {
+      .summary-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+    .metric-tile {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--secondary);
+    }
+    .metric-tile.is-inf {
+      border-left-color: var(--data-2);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-pill {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .workspace.is-expanded .questions-list {
+      grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+      align-items: start;
+    }
+    .q-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    .q-card.is-correct {
+      border-left: 4px solid var(--positive);
+    }
+    .q-card.is-wrong {
+      border-left: 4px solid var(--error);
+    }
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .q-num-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .type-badge {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .type-badge.is-l {
+      background: var(--info-bg);
+      color: var(--secondary);
+    }
+    .type-badge.is-i {
+      background: var(--warning-bg);
+      color: var(--tertiary);
+    }
+    .q-prompt {
+      margin: 0;
+      font-weight: 600;
+      font-size: 0.96875rem;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+    .options-grid {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+      line-height: 1.4;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--on-surface-variant);
+    }
+    .opt-btn.is-chosen {
+      background: var(--info-bg);
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+      font-weight: 600;
+    }
+    .opt-btn.is-correct-ans {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: inset 0 0 0 1px var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .opt-btn.is-wrong-ans {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    .opt-letter {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 1.4rem;
+      height: 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.is-chosen .opt-letter {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .opt-btn.is-correct-ans .opt-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .opt-btn.is-wrong-ans .opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Short input & open response */
+    .short-input-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .short-input-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .short-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    .short-textarea {
+      width: 100%;
+      min-height: 84px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      resize: vertical;
+    }
+
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .q-feedback {
+      font-size: 0.84375rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      line-height: 1.45;
+    }
+    .q-feedback.is-correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-left: 3px solid var(--positive);
+    }
+    .q-feedback.is-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      border-left: 3px solid var(--error);
+    }
+    .q-feedback.is-info {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-left: 3px solid var(--secondary);
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: left;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .footer-note {
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .doc-toolbar,
+      .doc-subbar,
+      .doc-rule-banner,
+      .directory-wrap,
+      .summary-card,
+      .q-card {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+      }
+      .map-stage {
+        min-height: 320px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Fitxa de lectura · 49</span>
+          <span class="dossier-meta">Comprensió lectora · Mapa i directori telefònic</span>
+        </div>
+        <button type="button" id="toggle-teacher-btn" class="btn btn-ghost btn-sm" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span id="teacher-btn-label">Configuració docent</span>
+        </button>
+      </div>
+      <h1 class="title">Xarxa Automàtica Nacional: prefixos telefònics provincials</h1>
+      <p class="standfirst">Observa el mapa ampliable i el llistat de codis provincials per respondre 10 qüestions de localització directa i 4 d'inferència indirecta.</p>
+    </header>
+
+    <!-- Hidden Teacher Configuration Panel -->
+    <section id="teacher-panel" class="teacher-panel" aria-label="Configuració docent" hidden>
+      <div class="teacher-header">
+        <div>
+          <span class="dossier-pill">Panell docent</span>
+          <h2 class="teacher-title">Editor de preguntes amb sintaxi [L] / [I]</h2>
+        </div>
+        <span id="teacher-count-badge" class="teacher-status">10 [L] · 4 [I] · Total: 14</span>
+      </div>
+
+      <div class="teacher-syntax-box">
+        <strong>Sintaxi admesa (una pregunta per línia):</strong>
+        <div>• <code>[L]</code> = Localització directa &nbsp;|&nbsp; <code>[I]</code> = Inferència indirecta</div>
+        <div>• <strong>Opció múltiple:</strong> <code>[L] Pregunta? | Correcta* | Distractor 1 | Distractor 2 | Distractor 3</code></div>
+        <div>• <strong>Resposta curta:</strong> <code>[L] Quin prefix té Màlaga? | 952</code></div>
+        <div>• <strong>Pregunta oberta:</strong> <code>[I] Explica amb les teves paraules què passa amb les grans ciutats.</code></div>
+        <div>• <em>Opcional:</em> pots afegir una explicació al final amb <code>::</code> (exemple: <code>... | 952* | 958 :: Màlaga usa el 952.</code>)</div>
+      </div>
+
+      <div>
+        <label for="teacher-editor" class="short-input-label">Llistat de preguntes de l'activitat</label>
+        <textarea id="teacher-editor" class="teacher-textarea" spellcheck="false" oninput="onTeacherInput()"></textarea>
+      </div>
+
+      <div class="teacher-controls-row">
+        <div class="teacher-toggles">
+          <label class="checkbox-label">
+            <input type="checkbox" id="opt-show-badges" onchange="toggleSetting('showTypeBadges', this.checked)">
+            <span>Mostra les etiquetes [L] / [I] a l'alumnat</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="opt-shuffle-options" onchange="toggleSetting('shuffleOptions', this.checked)">
+            <span>Barreja l'ordre de les opcions</span>
+          </label>
+        </div>
+        <div class="teacher-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-teacher-btn" onclick="resetTeacherDefaults(this)">Restaura 10 [L] + 4 [I]</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="applyTeacherConfig()">Aplica canvis</button>
+        </div>
+      </div>
+      <div id="teacher-feedback" class="teacher-status" hidden aria-live="polite"></div>
+    </section>
+
+    <!-- Main Two-Column / Expandable Workspace -->
+    <main id="workspace" class="workspace">
+      <!-- Primary Document Panel -->
+      <section class="doc-card" aria-label="Document principal ampliable">
+        <div class="doc-toolbar">
+          <div class="doc-toolbar-title">
+            <span class="doc-kicker">Document de lectura</span>
+            <h2 class="doc-heading">Red Automàtica Nacional · Espanya</h2>
+          </div>
+          <div class="doc-toolbar-actions">
+            <button type="button" id="expand-doc-btn" class="btn btn-primary btn-sm" aria-pressed="false" onclick="toggleExpandDoc()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+              <span id="expand-doc-label">Amplia el document</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="doc-rule-banner">
+          <strong>Norma d'ús:</strong> «Si vull trucar per telèfon a una altra província, he d'anteposar el codi que correspongui a aquesta província.»
+        </div>
+
+        <div class="doc-subbar">
+          <div class="segmented-group" role="group" aria-label="Vista del document">
+            <button type="button" class="segmented-btn" id="view-both-btn" aria-pressed="true" onclick="setDocView('both')">Mapa i llistat</button>
+            <button type="button" class="segmented-btn" id="view-map-btn" aria-pressed="false" onclick="setDocView('map')">Només mapa</button>
+            <button type="button" class="segmented-btn" id="view-list-btn" aria-pressed="false" onclick="setDocView('list')">Només llistat</button>
+          </div>
+
+          <div class="zoom-controls" id="zoom-controls" aria-label="Controls d'ampliació del mapa">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="changeZoom(-0.25)" aria-label="Redueix el zoom del mapa">−</button>
+            <span class="zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="changeZoom(0.25)" aria-label="Augmenta el zoom del mapa">+</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="resetZoom()">1:1</button>
+          </div>
+        </div>
+
+        <div id="map-stage" class="map-stage">
+          <div id="map-canvas-wrap" class="map-canvas-wrap">
+            <svg id="spain-map-svg" class="map-svg" viewBox="0 0 920 680" role="img" aria-label="Mapa de prefixos telefònics provincials de la Xarxa Automàtica Nacional">
+              <defs>
+                <clipPath id="spain-peninsula-clip">
+                  <path id="spain-clip-path" d=""></path>
+                </clipPath>
+              </defs>
+              <g id="map-context-layer"></g>
+              <g id="map-provinces-layer" clip-path="url(#spain-peninsula-clip)"></g>
+              <path id="spain-border-stroke" class="spain-outer-border" d=""></path>
+              <g id="map-labels-layer"></g>
+              <g id="map-insets-layer"></g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="province-inspector" aria-live="polite">
+          <div class="inspector-main" id="inspector-content">
+            <span>Fes clic damunt qualsevol província o fila del llistat per ressaltar-ne el codi.</span>
+          </div>
+          <button type="button" id="clear-selection-btn" class="btn btn-ghost btn-sm" hidden onclick="selectProvince(null)">Neteja selecció</button>
+        </div>
+
+        <div id="directory-wrap" class="directory-wrap">
+          <div class="directory-header">
+            <h3 class="directory-title">Llistat complet de prefixos provincials</h3>
+            <div class="segmented-group" role="group" aria-label="Ordenació del llistat">
+              <button type="button" class="segmented-btn" id="sort-alpha-btn" aria-pressed="true" onclick="setListSort('alpha')">Alfabètic</button>
+              <button type="button" class="segmented-btn" id="sort-prefix-btn" aria-pressed="false" onclick="setListSort('prefix')">Per prefix</button>
+            </div>
+          </div>
+          <div id="directory-grid" class="directory-grid"></div>
+        </div>
+      </section>
+
+      <!-- Questions Workspace -->
+      <section class="quiz-column" aria-label="Qüestionari de comprensió lectora">
+        <div class="summary-card">
+          <div class="summary-metrics">
+            <div class="metric-tile">
+              <span class="metric-label">Puntuació global</span>
+              <span class="metric-value" id="metric-total">0 / 14</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Localització [L]</span>
+              <span class="metric-value" id="metric-l">0 / 10</span>
+            </div>
+            <div class="metric-tile is-inf">
+              <span class="metric-label">Inferència [I]</span>
+              <span class="metric-value" id="metric-i">0 / 4</span>
+            </div>
+          </div>
+
+          <div class="summary-actions">
+            <div class="filter-pills" role="group" aria-label="Filtra les preguntes">
+              <button type="button" class="filter-pill" id="filter-all" aria-pressed="true" onclick="setFilter('all')">Totes</button>
+              <button type="button" class="filter-pill" id="filter-L" aria-pressed="false" onclick="setFilter('L')">[L] Directa</button>
+              <button type="button" class="filter-pill" id="filter-I" aria-pressed="false" onclick="setFilter('I')">[I] Inferència</button>
+              <button type="button" class="filter-pill" id="filter-pending" aria-pressed="false" onclick="setFilter('pending')">Pendents</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkAllQuestions()">Comprova totes</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="resetStudentAnswers(this)">Reinicia</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="exportResultsCsv()">Exporta CSV</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="questions-list" class="questions-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      <span>Font del contingut: Fitxa de lectura núm. 49 — Xarxa Automàtica Nacional (codis telefònics provincials d'Espanya).</span>
+      <span>Prem <strong>Esc</strong> per sortir de la vista ampliada del document.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // --- Source Data (100% grounded in Ficha 49) ---
+    const PROVINCES = [
+      { id: 'coruna', name: `La Corunya`, prefix: `981`, lon: -8.42, lat: 43.16, dx: -4, dy: 0 },
+      { id: 'lugo', name: `Lugo`, prefix: `982`, lon: -7.52, lat: 42.98, dx: 2, dy: 0 },
+      { id: 'pontevedra', name: `Pontevedra`, prefix: `986`, lon: -8.56, lat: 42.40, dx: -4, dy: 4 },
+      { id: 'ourense', name: `Ourense`, prefix: `988`, lon: -7.56, lat: 42.20, dx: 0, dy: 4 },
+      { id: 'asturies', name: `Astúries`, prefix: `985`, lon: -5.92, lat: 43.30, dx: 0, dy: -2 },
+      { id: 'lleo', name: `Lleó`, prefix: `987`, lon: -5.78, lat: 42.60, dx: 0, dy: 2 },
+      { id: 'cantabria', name: `Cantàbria`, prefix: `942`, lon: -4.05, lat: 43.18, dx: 0, dy: -4 },
+      { id: 'biscaia', name: `Biscaia`, prefix: `94`, lon: -2.92, lat: 43.24, dx: -10, dy: -8 },
+      { id: 'guipuscoa', name: `Guipúscoa`, prefix: `943`, lon: -2.14, lat: 43.14, dx: 12, dy: -4 },
+      { id: 'alaba', name: `Àlaba`, prefix: `945`, lon: -2.66, lat: 42.82, dx: -4, dy: 8 },
+      { id: 'navarra', name: `Navarra`, prefix: `948`, lon: -1.62, lat: 42.66, dx: 4, dy: 2 },
+      { id: 'burgos', name: `Burgos`, prefix: `947`, lon: -3.65, lat: 42.34, dx: 0, dy: 2 },
+      { id: 'rioja', name: `La Rioja`, prefix: `941`, lon: -2.46, lat: 42.26, dx: 4, dy: 4 },
+      { id: 'palencia', name: `Palència`, prefix: `988`, lon: -4.54, lat: 42.32, dx: 0, dy: 2 },
+      { id: 'zamora', name: `Zamora`, prefix: `980`, lon: -5.94, lat: 41.72, dx: 0, dy: 2 },
+      { id: 'valladolid', name: `Valladolid`, prefix: `983`, lon: -4.84, lat: 41.64, dx: 0, dy: 2 },
+      { id: 'soria', name: `Sòria`, prefix: `975`, lon: -2.66, lat: 41.64, dx: 0, dy: 2 },
+      { id: 'salamanca', name: `Salamanca`, prefix: `923`, lon: -6.04, lat: 40.82, dx: 0, dy: 2 },
+      { id: 'avila', name: `Àvila`, prefix: `918`, lon: -4.92, lat: 40.58, dx: -2, dy: 4 },
+      { id: 'segovia', name: `Segòvia`, prefix: `911`, lon: -4.12, lat: 41.08, dx: 0, dy: 0 },
+      { id: 'madrid', name: `Madrid`, prefix: `91`, lon: -3.70, lat: 40.42, dx: 0, dy: 2 },
+      { id: 'guadalajara', name: `Guadalajara`, prefix: `911`, lon: -2.65, lat: 40.82, dx: 2, dy: 0 },
+      { id: 'osca', name: `Osca`, prefix: `974`, lon: -0.18, lat: 42.22, dx: 0, dy: 2 },
+      { id: 'saragossa', name: `Saragossa`, prefix: `976`, lon: -1.06, lat: 41.60, dx: 0, dy: 2 },
+      { id: 'terol', name: `Terol`, prefix: `978`, lon: -0.78, lat: 40.66, dx: 0, dy: 2 },
+      { id: 'lleida', name: `Lleida`, prefix: `973`, lon: 0.96, lat: 42.02, dx: 0, dy: 4 },
+      { id: 'girona', name: `Girona`, prefix: `972`, lon: 2.74, lat: 42.08, dx: 0, dy: 2 },
+      { id: 'barcelona', name: `Barcelona`, prefix: `93`, lon: 2.02, lat: 41.58, dx: 0, dy: 4 },
+      { id: 'tarragona', name: `Tarragona`, prefix: `977`, lon: 0.88, lat: 41.12, dx: 4, dy: 4 },
+      { id: 'caceres', name: `Càceres`, prefix: `927`, lon: -6.16, lat: 39.68, dx: 0, dy: 2 },
+      { id: 'badajoz', name: `Badajoz`, prefix: `924`, lon: -6.12, lat: 38.68, dx: 0, dy: 2 },
+      { id: 'toledo', name: `Toledo`, prefix: `925`, lon: -4.18, lat: 39.76, dx: 0, dy: 2 },
+      { id: 'conca', name: `Conca`, prefix: `966`, lon: -2.14, lat: 39.88, dx: 0, dy: 2 },
+      { id: 'ciudadreal', name: `Ciudad Real`, prefix: `926`, lon: -3.85, lat: 38.92, dx: 0, dy: 2 },
+      { id: 'albacete', name: `Albacete`, prefix: `967`, lon: -1.94, lat: 38.82, dx: 0, dy: 2 },
+      { id: 'castello', name: `Castelló`, prefix: `964`, lon: -0.15, lat: 40.20, dx: 2, dy: 2 },
+      { id: 'valencia', name: `València`, prefix: `96`, lon: -0.78, lat: 39.38, dx: -2, dy: 2 },
+      { id: 'alacant', name: `Alacant`, prefix: `965`, lon: -0.58, lat: 38.45, dx: 4, dy: 2 },
+      { id: 'murcia', name: `Múrcia`, prefix: `968`, lon: -1.46, lat: 37.94, dx: 0, dy: 2 },
+      { id: 'huelva', name: `Huelva`, prefix: `955`, lon: -6.88, lat: 37.55, dx: 0, dy: 2 },
+      { id: 'sevilla', name: `Sevilla`, prefix: `954`, lon: -5.75, lat: 37.48, dx: 0, dy: 2 },
+      { id: 'cordoba', name: `Còrdova`, prefix: `957`, lon: -4.78, lat: 37.95, dx: 0, dy: 2 },
+      { id: 'jaen', name: `Jaén`, prefix: `953`, lon: -3.48, lat: 37.95, dx: 0, dy: 2 },
+      { id: 'cadis', name: `Cadis`, prefix: `956`, lon: -5.82, lat: 36.56, dx: -4, dy: 0 },
+      { id: 'malaga', name: `Màlaga`, prefix: `952`, lon: -4.62, lat: 36.82, dx: 0, dy: 2 },
+      { id: 'granada', name: `Granada`, prefix: `958`, lon: -3.35, lat: 37.22, dx: 0, dy: 2 },
+      { id: 'almeria', name: `Almeria`, prefix: `951`, lon: -2.35, lat: 37.18, dx: 4, dy: 2 },
+      { id: 'balears', name: `Illes Balears`, prefix: `971`, inset: 'balears' },
+      { id: 'tenerife', name: `Santa Cruz de Tenerife`, prefix: `922`, inset: 'canaries-w' },
+      { id: 'laspalmas', name: `Las Palmas`, prefix: `928`, inset: 'canaries-e' },
+      { id: 'ceuta', name: `Ceuta`, prefix: `956`, inset: 'ceuta' },
+      { id: 'melilla', name: `Melilla`, prefix: `952`, inset: 'melilla' }
+    ];
+
+    const DEFAULT_TEACHER_SYNTAX = `[L] Per trucar a un amic que viu a Màlaga, quin prefix telefònic hauràs de marcar abans del seu número? | 952* | 958 | 956 | 951 :: Al sud d'Andalusia, el prefix de Màlaga és el 952.
+[L] Si marques com a prefix el 967, amb quina província estaràs contactant? | Albacete* | Alacant | Múrcia | Ciudad Real :: El codi 967 correspon a la província d'Albacete.
+[L] Quin prefix correspon a la província de Madrid? | 91* | 93 | 96 | 94 :: Madrid utilitza un codi curt de dues xifres: el 91.
+[L] Segons el document, què cal fer si volem trucar per telèfon a una altra província? | Anteposar el codi que correspongui a aquella província* | Marcar el número local sense cap prefix | Afegir el codi postal al final del número | Esperar confirmació d'una operadora internacional :: La norma del document indica literalment que cal anteposar el codi que correspongui a aquella província.
+[L] Quin és el prefix assignat a la província de Barcelona? | 93* | 972 | 973 | 977 :: Barcelona té el prefix de dues xifres 93.
+[L] Si vols trucar per telèfon a les Illes Balears, quin prefix has d'utilitzar? | 971* | 977 | 964 | 928 :: A les Illes Balears els correspon el codi 971.
+[L] Quina ciutat nord-africana apareix al mapa amb el prefix 956? | Ceuta* | Melilla | Cadis | Las Palmas :: Ceuta utilitza el prefix 956 (el mateix que Cadis).
+[L] Quin prefix telefònic pertany a Santa Cruz de Tenerife? | 922* | 928 | 952 | 982 :: A les Canàries occidentals (Santa Cruz de Tenerife) hi correspon el 922.
+[L] A quina província gallega correspon el prefix 981? | La Corunya* | Lugo | Pontevedra | Ourense :: Al nord-oest de Galícia, La Corunya té el prefix 981.
+[L] Quin prefix apareix assignat a la província de Biscaia en aquest mapa? | 94* | 942 | 943 | 945 :: Biscaia utilitza el codi curt de dues xifres 94.
+[I] Observa els prefixos de dues xifres del mapa (91, 93, 94, 96). Quina característica comparteixen aquestes quatre províncies? | Concentren algunes de les grans àrees metropolitanes i capitals més poblades (Madrid, Barcelona, Biscaia i València)* | Són totes províncies insulars allunyades de la península | Limiten directament amb la frontera de França | Totes pertanyen a la costa de l'oceà Atlàntic :: Els codis curts de 2 xifres (91, 93, 94 i 96) es reserven a les províncies amb major volum demogràfic i urbà.
+[I] Si comparem tots els territoris del document, quin parell comparteix exactament el mateix prefix que dues províncies del sud d'Andalusia? | Ceuta comparteix el 956 amb Cadis, i Melilla comparteix el 952 amb Màlaga* | Illes Balears comparteix el 971 amb Tarragona, i Las Palmas el 928 amb Huelva | La Corunya comparteix el 981 amb Astúries, i Lugo el 982 amb Lleó | València comparteix el 96 amb Castelló, i Alacant el 965 amb Múrcia :: Encreuant les dades peninsulars amb els requadres inferiors, Ceuta (956) coincideix amb Cadis i Melilla (952) amb Màlaga.
+[I] Una persona truca des de Girona a un telèfon de Tarragona, i tot seguit fa una segona trucada des de Lleida cap a Barcelona. Quin canvi haurà de fer en el prefix? | Passarà de marcar el prefix 977 a marcar el 93* | Passarà de marcar el prefix 972 a marcar el 973 | Haurà de marcar el prefix 977 en totes dues trucades | Passarà de marcar el prefix 93 a marcar el 977 :: Sempre s'anteposa el codi de la província de destí: Tarragona (977) en la primera i Barcelona (93) en la segona.
+[I] Fixa't en els codis de Galícia (981, 982, 986, 988) i d'Andalusia (del 951 al 958). Quina regularitat geogràfica segueix la Xarxa Automàtica Nacional? | Les províncies d'una mateixa zona geogràfica solen compartir les dues primeres xifres del prefix (com el 98 al nord-oest o el 95 al sud)* | Totes les províncies amb litoral tenen un prefix acabat en xifra parell | Els codis s'han assignat estrictament per ordre alfabètic de províncies | Totes les províncies frontereres amb Portugal comencen per 91 :: L'assignació segueix blocs regionals: 98 al nord-oest, 95 al sud, 94 al nord cantàbric/ebre, 97 a la vall de l'Ebre i Catalunya, 96 al llevant i 92 a l'oest i Canàries.`;
+
+    // --- App State ---
+    let appState = {
+      teacherSyntax: DEFAULT_TEACHER_SYNTAX,
+      showTypeBadges: true,
+      shuffleOptions: false,
+      answers: {},
+      checked: {},
+      selectedProvinceId: null,
+      docExpanded: false,
+      docView: 'both',
+      listSort: 'alpha',
+      mapZoom: 1,
+      activeFilter: 'all'
+    };
+
+    let parsedQuestions = [];
+    let isTeacherOpen = false;
+
+    // --- Projection & Voronoi Map Engine ---
+    function projectLonLat(lon, lat) {
+      const minLon = -9.6;
+      const maxLat = 44.0;
+      const scaleX = 51.5;
+      const scaleY = 67.2;
+      const x = 115 + (lon - minLon) * scaleX;
+      const y = 42 + (maxLat - lat) * scaleY;
+      return [x, y];
+    }
+
+    const SPAIN_COAST_LONLAT = [
+      [-1.78, 43.38], [-2.95, 43.36], [-3.82, 43.48], [-4.75, 43.40],
+      [-5.85, 43.62], [-7.03, 43.56], [-7.68, 43.78], [-8.40, 43.38],
+      [-9.28, 42.88], [-8.88, 41.88], [-8.18, 42.10], [-7.45, 41.82],
+      [-6.58, 41.95], [-6.22, 41.52], [-6.86, 41.02], [-6.94, 40.25],
+      [-7.55, 39.65], [-7.08, 38.95], [-7.28, 38.18], [-7.42, 37.20],
+      [-6.35, 36.80], [-6.28, 36.50], [-5.60, 36.00], [-5.32, 36.15],
+      [-4.42, 36.70], [-3.50, 36.73], [-2.45, 36.82], [-1.90, 36.73],
+      [-1.55, 37.42], [-0.70, 37.62], [-0.48, 38.35], [0.22, 38.75],
+      [-0.32, 39.46], [0.10, 40.05], [0.85, 40.72], [1.25, 41.12],
+      [2.18, 41.38], [3.32, 42.32], [3.16, 42.44], [2.10, 42.42],
+      [1.45, 42.50], [0.65, 42.85], [-0.35, 42.78], [-1.10, 42.95]
+    ];
+
+    const PORTUGAL_LONLAT = [
+      [-8.88, 41.88], [-8.75, 41.15], [-8.92, 40.15], [-9.48, 38.78],
+      [-8.80, 37.95], [-8.98, 37.02], [-7.42, 37.20], [-7.28, 38.18],
+      [-7.08, 38.95], [-7.55, 39.65], [-6.94, 40.25], [-6.86, 41.02],
+      [-6.22, 41.52], [-6.58, 41.95], [-7.45, 41.82], [-8.18, 42.10]
+    ];
+
+    const FRANCE_LONLAT = [
+      [-1.78, 43.38], [-1.10, 42.95], [-0.35, 42.78], [0.65, 42.85],
+      [1.45, 42.50], [2.10, 42.42], [3.16, 42.44], [3.05, 43.30],
+      [3.50, 44.15], [-1.50, 44.15]
+    ];
+
+    function clipHalfPlane(poly, ax, ay, bx, by) {
+      // Keep points on side of A closer than B: (X - M) · (A - B) >= 0
+      const mx = (ax + bx) * 0.5;
+      const my = (ay + by) * 0.5;
+      const nx = ax - bx;
+      const ny = ay - by;
+      const out = [];
+      for (let i = 0; i < poly.length; i++) {
+        const curr = poly[i];
+        const prev = poly[(i + poly.length - 1) % poly.length];
+        const dCurr = (curr[0] - mx) * nx + (curr[1] - my) * ny;
+        const dPrev = (prev[0] - mx) * nx + (prev[1] - my) * ny;
+        if (dCurr >= 0) {
+          if (dPrev < 0) {
+            const t = dPrev / (dPrev - dCurr);
+            out.push([prev[0] + t * (curr[0] - prev[0]), prev[1] + t * (curr[1] - prev[1])]);
+          }
+          out.push(curr);
+        } else if (dPrev >= 0) {
+          const t = dPrev / (dPrev - dCurr);
+          out.push([prev[0] + t * (curr[0] - prev[0]), prev[1] + t * (curr[1] - prev[1])]);
+        }
+      }
+      return out;
+    }
+
+    function pointsToPath(pts) {
+      if (!pts || pts.length === 0) return ``;
+      return `M` + pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(`L`) + `Z`;
+    }
+
+    function createSvgEl(tag, attrs) {
+      const el = document.createElementNS(`http://www.w3.org/2000/svg`, tag);
+      for (const key in attrs) {
+        el.setAttribute(key, attrs[key]);
+      }
+      return el;
+    }
+
+    function buildSpainMap() {
+      const clipPathEl = document.getElementById(`spain-clip-path`);
+      const borderStrokeEl = document.getElementById(`spain-border-stroke`);
+      const contextLayer = document.getElementById(`map-context-layer`);
+      const provincesLayer = document.getElementById(`map-provinces-layer`);
+      const labelsLayer = document.getElementById(`map-labels-layer`);
+      const insetsLayer = document.getElementById(`map-insets-layer`);
+
+      if (!clipPathEl || !borderStrokeEl || !contextLayer || !provincesLayer || !labelsLayer || !insetsLayer) return;
+
+      const spainPts = SPAIN_COAST_LONLAT.map(c => projectLonLat(c[0], c[1]));
+      const spainPathStr = pointsToPath(spainPts);
+      clipPathEl.setAttribute(`d`, spainPathStr);
+      borderStrokeEl.setAttribute(`d`, spainPathStr);
+
+      // Context neighbors: Portugal & France
+      contextLayer.innerHTML = ``;
+      const portugalPts = PORTUGAL_LONLAT.map(c => projectLonLat(c[0], c[1]));
+      contextLayer.appendChild(createSvgEl(`path`, { d: pointsToPath(portugalPts), class: `map-neighbor` }));
+      const portLabelPos = projectLonLat(-8.05, 39.65);
+      const portText = createSvgEl(`text`, { x: portLabelPos[0], y: portLabelPos[1], class: `map-neighbor-label`, 'text-anchor': `middle` });
+      portText.textContent = `PORTUGAL`;
+      contextLayer.appendChild(portText);
+
+      const francePts = FRANCE_LONLAT.map(c => projectLonLat(c[0], c[1]));
+      contextLayer.appendChild(createSvgEl(`path`, { d: pointsToPath(francePts), class: `map-neighbor` }));
+      const frLabelPos = projectLonLat(0.85, 43.55);
+      const frText = createSvgEl(`text`, { x: frLabelPos[0], y: frLabelPos[1], class: `map-neighbor-label`, 'text-anchor': `middle` });
+      frText.textContent = `FRANÇA`;
+      contextLayer.appendChild(frText);
+
+      // Sea labels
+      const cantabric = createSvgEl(`text`, { x: 350, y: 26, class: `map-sea-label`, 'text-anchor': `middle` });
+      cantabric.textContent = `Mar Cantàbric`;
+      contextLayer.appendChild(cantabric);
+
+      const atlant = createSvgEl(`text`, { x: 56, y: 225, class: `map-sea-label`, 'text-anchor': `middle`, transform: `rotate(-90 56 225)` });
+      atlant.textContent = `Oceà Atlàntic`;
+      contextLayer.appendChild(atlant);
+
+      const medit = createSvgEl(`text`, { x: 830, y: 465, class: `map-sea-label`, 'text-anchor': `middle` });
+      medit.textContent = `Mar Mediterrània`;
+      contextLayer.appendChild(medit);
+
+      // Peninsular provinces Voronoi clipped to Spain
+      provincesLayer.innerHTML = ``;
+      labelsLayer.innerHTML = ``;
+
+      const peninsular = PROVINCES.filter(p => !p.inset);
+      const projected = peninsular.map(p => {
+        const pt = projectLonLat(p.lon, p.lat);
+        return { prov: p, x: pt[0], y: pt[1] };
+      });
+
+      const box = [[70, 20], [820, 20], [820, 600], [70, 600]];
+
+      projected.forEach((item, idx) => {
+        let cell = box.slice();
+        for (let j = 0; j < projected.length; j++) {
+          if (idx === j) continue;
+          cell = clipHalfPlane(cell, item.x, item.y, projected[j].x, projected[j].y);
+        }
+
+        const g = createSvgEl(`g`, {
+          class: `prov-group`,
+          'data-prov-id': item.prov.id,
+          tabindex: `0`,
+          role: `button`,
+          'aria-label': `${item.prov.name}, prefix ${item.prov.prefix}`
+        });
+        g.addEventListener(`click`, () => selectProvince(item.prov.id));
+        g.addEventListener(`keydown`, (e) => {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            selectProvince(item.prov.id);
+          }
+        });
+
+        g.appendChild(createSvgEl(`path`, { d: pointsToPath(cell), class: `prov-shape` }));
+        provincesLayer.appendChild(g);
+
+        // Label group (rendered above outer border)
+        const lx = item.x + (item.prov.dx || 0);
+        const ly = item.y + (item.prov.dy || 0);
+
+        const lg = createSvgEl(`g`, {
+          class: `prov-label-group`,
+          'data-prov-label-id': item.prov.id,
+          style: `pointer-events: none;`
+        });
+
+        // Subtle leader line for nudged Basque coastal provinces
+        if (Math.abs(item.prov.dx || 0) >= 8 || Math.abs(item.prov.dy || 0) >= 8) {
+          lg.appendChild(createSvgEl(`line`, {
+            x1: item.x, y1: item.y,
+            x2: lx, y2: ly - 3,
+            class: `prov-leader`
+          }));
+        }
+
+        const codeEl = createSvgEl(`text`, { x: lx, y: ly - 1, class: `prov-code` });
+        codeEl.textContent = item.prov.prefix;
+        lg.appendChild(codeEl);
+
+        const nameEl = createSvgEl(`text`, { x: lx, y: ly + 8.5, class: `prov-name` });
+        nameEl.textContent = item.prov.name;
+        lg.appendChild(nameEl);
+
+        labelsLayer.appendChild(lg);
+      });
+
+      // Insets: Illes Balears, Illes Canàries, Ceuta, Melilla
+      insetsLayer.innerHTML = ``;
+
+      // 1. Illes Balears (971)
+      const balGroup = createSvgEl(`g`, {
+        class: `prov-group`,
+        'data-prov-id': `balears`,
+        tabindex: `0`,
+        role: `button`,
+        'aria-label': `Illes Balears, prefix 971`
+      });
+      balGroup.addEventListener(`click`, () => selectProvince(`balears`));
+      balGroup.addEventListener(`keydown`, (e) => {
+        if (e.key === `Enter` || e.key === ` `) { e.preventDefault(); selectProvince(`balears`); }
+      });
+      // Mallorca, Menorca, Eivissa, Formentera polygons
+      balGroup.appendChild(createSvgEl(`path`, {
+        d: `M755,305 L784,296 L798,314 L782,332 L756,326 Z`,
+        class: `prov-shape`
+      }));
+      balGroup.appendChild(createSvgEl(`path`, {
+        d: `M816,288 L838,286 L842,300 L820,302 Z`,
+        class: `prov-shape`
+      }));
+      balGroup.appendChild(createSvgEl(`path`, {
+        d: `M712,340 L728,334 L731,349 L714,352 Z`,
+        class: `prov-shape`
+      }));
+      balGroup.appendChild(createSvgEl(`path`, {
+        d: `M720,358 L731,356 L732,364 L721,365 Z`,
+        class: `prov-shape`
+      }));
+      const balCode = createSvgEl(`text`, { x: 778, y: 317, class: `prov-code` });
+      balCode.textContent = `971`;
+      balGroup.appendChild(balCode);
+      const balName = createSvgEl(`text`, { x: 778, y: 346, class: `prov-name` });
+      balName.textContent = `Illes Balears`;
+      balGroup.appendChild(balName);
+      insetsLayer.appendChild(balGroup);
+
+      // 2. Illes Canàries Inset Box
+      insetsLayer.appendChild(createSvgEl(`rect`, {
+        x: 24, y: 518, width: 258, height: 138, rx: 4, class: `inset-box`
+      }));
+      const canTitle = createSvgEl(`text`, { x: 36, y: 536, class: `inset-title` });
+      canTitle.textContent = `Illes Canàries`;
+      insetsLayer.appendChild(canTitle);
+
+      // Santa Cruz de Tenerife (922)
+      const scGroup = createSvgEl(`g`, {
+        class: `prov-group`,
+        'data-prov-id': `tenerife`,
+        tabindex: `0`,
+        role: `button`,
+        'aria-label': `Santa Cruz de Tenerife, prefix 922`
+      });
+      scGroup.addEventListener(`click`, () => selectProvince(`tenerife`));
+      scGroup.addEventListener(`keydown`, (e) => {
+        if (e.key === `Enter` || e.key === ` `) { e.preventDefault(); selectProvince(`tenerife`); }
+      });
+      scGroup.appendChild(createSvgEl(`rect`, { x: 34, y: 546, width: 112, height: 100, rx: 3, class: `prov-shape` }));
+      // Western islands silhouettes inside SC Tenerife
+      scGroup.appendChild(createSvgEl(`path`, { d: `M50,556 L62,554 L64,572 L52,574 Z`, class: `map-neighbor` }));
+      scGroup.appendChild(createSvgEl(`path`, { d: `M82,566 L108,554 L118,568 L94,584 L78,580 Z`, class: `map-neighbor` }));
+      scGroup.appendChild(createSvgEl(`path`, { d: `M64,582 L75,580 L76,591 L65,592 Z`, class: `map-neighbor` }));
+      scGroup.appendChild(createSvgEl(`path`, { d: `M44,592 L56,590 L57,600 L45,601 Z`, class: `map-neighbor` }));
+      const scCode = createSvgEl(`text`, { x: 90, y: 618, class: `prov-code` });
+      scCode.textContent = `922`;
+      scGroup.appendChild(scCode);
+      const scName = createSvgEl(`text`, { x: 90, y: 633, class: `prov-name` });
+      scName.textContent = `S. C. de Tenerife`;
+      scGroup.appendChild(scName);
+      insetsLayer.appendChild(scGroup);
+
+      // Las Palmas (928)
+      const lpGroup = createSvgEl(`g`, {
+        class: `prov-group`,
+        'data-prov-id': `laspalmas`,
+        tabindex: `0`,
+        role: `button`,
+        'aria-label': `Las Palmas, prefix 928`
+      });
+      lpGroup.addEventListener(`click`, () => selectProvince(`laspalmas`));
+      lpGroup.addEventListener(`keydown`, (e) => {
+        if (e.key === `Enter` || e.key === ` `) { e.preventDefault(); selectProvince(`laspalmas`); }
+      });
+      lpGroup.appendChild(createSvgEl(`rect`, { x: 156, y: 546, width: 114, height: 100, rx: 3, class: `prov-shape` }));
+      // Eastern islands silhouettes inside Las Palmas
+      lpGroup.appendChild(createSvgEl(`path`, { d: `M172,574 L190,572 L192,592 L174,594 Z`, class: `map-neighbor` }));
+      lpGroup.appendChild(createSvgEl(`path`, { d: `M210,564 L224,562 L222,592 L208,590 Z`, class: `map-neighbor` }));
+      lpGroup.appendChild(createSvgEl(`path`, { d: `M234,552 L248,548 L246,568 L232,566 Z`, class: `map-neighbor` }));
+      const lpCode = createSvgEl(`text`, { x: 213, y: 618, class: `prov-code` });
+      lpCode.textContent = `928`;
+      lpGroup.appendChild(lpCode);
+      const lpName = createSvgEl(`text`, { x: 213, y: 633, class: `prov-name` });
+      lpName.textContent = `Las Palmas`;
+      lpGroup.appendChild(lpName);
+      insetsLayer.appendChild(lpGroup);
+
+      // 3. Ceuta (956) & Melilla (952)
+      const ceutaGroup = createSvgEl(`g`, {
+        class: `prov-group`,
+        'data-prov-id': `ceuta`,
+        tabindex: `0`,
+        role: `button`,
+        'aria-label': `Ceuta, prefix 956`
+      });
+      ceutaGroup.addEventListener(`click`, () => selectProvince(`ceuta`));
+      ceutaGroup.addEventListener(`keydown`, (e) => {
+        if (e.key === `Enter` || e.key === ` `) { e.preventDefault(); selectProvince(`ceuta`); }
+      });
+      ceutaGroup.appendChild(createSvgEl(`rect`, { x: 326, y: 604, width: 102, height: 48, rx: 3, class: `prov-shape` }));
+      const ceuCode = createSvgEl(`text`, { x: 377, y: 625, class: `prov-code` });
+      ceuCode.textContent = `956`;
+      ceutaGroup.appendChild(ceuCode);
+      const ceuName = createSvgEl(`text`, { x: 377, y: 641, class: `prov-name` });
+      ceuName.textContent = `Ceuta`;
+      ceutaGroup.appendChild(ceuName);
+      insetsLayer.appendChild(ceutaGroup);
+
+      const melGroup = createSvgEl(`g`, {
+        class: `prov-group`,
+        'data-prov-id': `melilla`,
+        tabindex: `0`,
+        role: `button`,
+        'aria-label': `Melilla, prefix 952`
+      });
+      melGroup.addEventListener(`click`, () => selectProvince(`melilla`));
+      melGroup.addEventListener(`keydown`, (e) => {
+        if (e.key === `Enter` || e.key === ` `) { e.preventDefault(); selectProvince(`melilla`); }
+      });
+      melGroup.appendChild(createSvgEl(`rect`, { x: 454, y: 604, width: 102, height: 48, rx: 3, class: `prov-shape` }));
+      const melCode = createSvgEl(`text`, { x: 505, y: 625, class: `prov-code` });
+      melCode.textContent = `952`;
+      melGroup.appendChild(melCode);
+      const melName = createSvgEl(`text`, { x: 505, y: 641, class: `prov-name` });
+      melName.textContent = `Melilla`;
+      melGroup.appendChild(melName);
+      insetsLayer.appendChild(melGroup);
+    }
+
+    // --- Directory Rendering ---
+    function renderDirectory() {
+      const grid = document.getElementById(`directory-grid`);
+      if (!grid) return;
+
+      const sorted = PROVINCES.slice().sort((a, b) => {
+        if (appState.listSort === `prefix`) {
+          const cmp = a.prefix.localeCompare(b.prefix, `ca`, { numeric: true });
+          return cmp !== 0 ? cmp : a.name.localeCompare(b.name, `ca`);
+        }
+        return a.name.localeCompare(b.name, `ca`);
+      });
+
+      grid.innerHTML = ``;
+      sorted.forEach(p => {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `dir-item` + (appState.selectedProvinceId === p.id ? ` is-selected` : ``);
+        btn.setAttribute(`data-prov-id`, p.id);
+        btn.onclick = () => selectProvince(p.id);
+
+        const nameSpan = document.createElement(`span`);
+        nameSpan.className = `dir-name`;
+        nameSpan.textContent = p.name;
+
+        const codeSpan = document.createElement(`span`);
+        codeSpan.className = `dir-code`;
+        codeSpan.textContent = p.prefix;
+
+        btn.appendChild(nameSpan);
+        btn.appendChild(codeSpan);
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateSelectionHighlights() {
+      const id = appState.selectedProvinceId;
+      document.querySelectorAll(`.prov-group`).forEach(g => {
+        g.classList.toggle(`is-selected`, g.getAttribute(`data-prov-id`) === id);
+      });
+      document.querySelectorAll(`.dir-item`).forEach(el => {
+        el.classList.toggle(`is-selected`, el.getAttribute(`data-prov-id`) === id);
+      });
+
+      const inspector = document.getElementById(`inspector-content`);
+      const clearBtn = document.getElementById(`clear-selection-btn`);
+      if (!inspector || !clearBtn) return;
+
+      const prov = PROVINCES.find(p => p.id === id);
+      if (prov) {
+        const samePrefix = PROVINCES.filter(x => x.prefix === prov.prefix && x.id !== prov.id).map(x => x.name);
+        const sharedNote = samePrefix.length > 0 ? ` · Comparteix prefix amb ${samePrefix.join(`, `)}` : ``;
+        inspector.innerHTML = `<strong>${escapeHtml(prov.name)}</strong> <span class="inspector-prefix">${escapeHtml(prov.prefix)}</span> <span>Exemple de trucada: <code>${escapeHtml(prov.prefix)} + núm. local</code>${escapeHtml(sharedNote)}</span>`;
+        clearBtn.hidden = false;
+      } else {
+        inspector.innerHTML = `<span>Fes clic damunt qualsevol província del mapa o fila del llistat per ressaltar-ne el codi.</span>`;
+        clearBtn.hidden = true;
+      }
+    }
+
+    // --- [L] / [I] Syntax Parser ---
+    function parseTeacherSyntax(rawText) {
+      const lines = (rawText || ``).split(/\r?\n/);
+      const questions = [];
+      const errors = [];
+
+      lines.forEach((line, idx) => {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith(`#`)) return;
+
+        const match = trimmed.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) {
+          errors.push(`Línia ${idx + 1}: falta l'etiqueta inicial [L] o [I].`);
+          return;
+        }
+
+        const type = match[1].toUpperCase();
+        let body = match[2].trim();
+        let explanation = ``;
+
+        const expIdx = body.indexOf(`::`);
+        if (expIdx !== -1) {
+          explanation = body.slice(expIdx + 2).trim();
+          body = body.slice(0, expIdx).trim();
+        }
+
+        const parts = body.split(`|`).map(s => s.trim()).filter(Boolean);
+        if (parts.length === 0) {
+          errors.push(`Línia ${idx + 1}: text de pregunta buit.`);
+          return;
+        }
+
+        const prompt = parts[0];
+        if (parts.length === 1) {
+          questions.push({
+            id: `q_${idx}_${type}`,
+            type,
+            mode: `open`,
+            prompt,
+            options: [],
+            correctIndex: -1,
+            expectedText: ``,
+            explanation
+          });
+        } else if (parts.length === 2 && !parts[1].includes(`*`)) {
+          questions.push({
+            id: `q_${idx}_${type}`,
+            type,
+            mode: `short`,
+            prompt,
+            options: [],
+            correctIndex: -1,
+            expectedText: parts[1],
+            explanation
+          });
+        } else {
+          let correctIdx = -1;
+          const cleanOpts = parts.slice(1).map((opt, oIdx) => {
+            if (opt.endsWith(`*`)) {
+              if (correctIdx === -1) correctIdx = oIdx;
+              return opt.slice(0, -1).trim();
+            }
+            return opt;
+          });
+          if (correctIdx === -1) {
+            correctIdx = 0;
+          }
+          questions.push({
+            id: `q_${idx}_${type}`,
+            type,
+            mode: `mcq`,
+            prompt,
+            options: cleanOpts,
+            correctIndex: correctIdx,
+            expectedText: cleanOpts[correctIdx] || ``,
+            explanation
+          });
+        }
+      });
+
+      return { questions, errors };
+    }
+
+    function deterministicShuffle(arr, seedStr) {
+      const copy = arr.map((val, idx) => ({ val, idx }));
+      let seed = 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        seed = ((seed << 5) - seed + seedStr.charCodeAt(i)) | 0;
+      }
+      for (let i = copy.length - 1; i > 0; i--) {
+        seed = (seed * 1664525 + 1013904223) | 0;
+        const j = Math.abs(seed) % (i + 1);
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function normalizeText(s) {
+      return (s || ``)
+        .toString()
+        .trim()
+        .toLowerCase()
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    // --- Quiz Rendering & Evaluation ---
+    function evaluateQuestion(q) {
+      const ans = appState.answers[q.id];
+      const isChecked = Boolean(appState.checked[q.id]);
+      if (!isChecked) return { status: `unanswered`, correct: null };
+
+      if (q.mode === `mcq`) {
+        if (ans === undefined || ans === null) return { status: `empty`, correct: false };
+        return { status: `checked`, correct: Number(ans) === q.correctIndex };
+      }
+      if (q.mode === `short`) {
+        if (!ans || !String(ans).trim()) return { status: `empty`, correct: false };
+        return { status: `checked`, correct: normalizeText(ans) === normalizeText(q.expectedText) };
+      }
+      // Open response
+      return { status: `open`, correct: null };
+    }
+
+    function renderMetrics() {
+      const totalEl = document.getElementById(`metric-total`);
+      const lEl = document.getElementById(`metric-l`);
+      const iEl = document.getElementById(`metric-i`);
+      if (!totalEl || !lEl || !iEl) return;
+
+      const gradable = parsedQuestions.filter(q => q.mode !== `open`);
+      const lGrad = gradable.filter(q => q.type === `L`);
+      const iGrad = gradable.filter(q => q.type === `I`);
+
+      const totalOk = gradable.filter(q => evaluateQuestion(q).correct === true).length;
+      const lOk = lGrad.filter(q => evaluateQuestion(q).correct === true).length;
+      const iOk = iGrad.filter(q => evaluateQuestion(q).correct === true).length;
+
+      totalEl.textContent = `${totalOk} / ${gradable.length}`;
+      lEl.textContent = `${lOk} / ${lGrad.length}`;
+      iEl.textContent = `${iOk} / ${iGrad.length}`;
+
+      const lCount = parsedQuestions.filter(q => q.type === `L`).length;
+      const iCount = parsedQuestions.filter(q => q.type === `I`).length;
+
+      const fAll = document.getElementById(`filter-all`);
+      const fL = document.getElementById(`filter-L`);
+      const fI = document.getElementById(`filter-I`);
+      const fPend = document.getElementById(`filter-pending`);
+      const pendCount = parsedQuestions.filter(q => !appState.checked[q.id]).length;
+
+      if (fAll) fAll.textContent = `Totes (${parsedQuestions.length})`;
+      if (fL) fL.textContent = `[L] Directa (${lCount})`;
+      if (fI) fI.textContent = `[I] Inferència (${iCount})`;
+      if (fPend) fPend.textContent = `Pendents (${pendCount})`;
+    }
+
+    function renderQuestions() {
+      const list = document.getElementById(`questions-list`);
+      if (!list) return;
+
+      const filtered = parsedQuestions.filter((q) => {
+        if (appState.activeFilter === `L`) return q.type === `L`;
+        if (appState.activeFilter === `I`) return q.type === `I`;
+        if (appState.activeFilter === `pending`) return !appState.checked[q.id];
+        return true;
+      });
+
+      list.innerHTML = ``;
+
+      if (filtered.length === 0) {
+        const empty = document.createElement(`div`);
+        empty.className = `empty-state`;
+        empty.innerHTML = `
+          <strong>Cap pregunta en aquest filtre.</strong>
+          <span>Pots mostrar totes les preguntes per revisar les respostes ja comprovades o ajustar el filtre actiu.</span>
+          <div><button type="button" class="btn btn-secondary btn-sm" onclick="setFilter('all')">Mostra totes les preguntes</button></div>
+        `;
+        list.appendChild(empty);
+        renderMetrics();
+        return;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`, `E`, `F`];
+
+      filtered.forEach((q) => {
+        const globalIdx = parsedQuestions.indexOf(q) + 1;
+        const evalRes = evaluateQuestion(q);
+        const card = document.createElement(`article`);
+        card.className = `q-card` + (evalRes.correct === true ? ` is-correct` : evalRes.correct === false ? ` is-wrong` : ``);
+
+        const head = document.createElement(`div`);
+        head.className = `q-head`;
+        const numWrap = document.createElement(`div`);
+        numWrap.className = `q-num-wrap`;
+
+        const idxSpan = document.createElement(`span`);
+        idxSpan.className = `index-num`;
+        idxSpan.textContent = String(globalIdx).padStart(2, `0`);
+        numWrap.appendChild(idxSpan);
+
+        if (appState.showTypeBadges) {
+          const badge = document.createElement(`span`);
+          badge.className = `type-badge ` + (q.type === `L` ? `is-l` : `is-i`);
+          badge.textContent = q.type === `L` ? `[L] Localització directa` : `[I] Inferència indirecta`;
+          numWrap.appendChild(badge);
+        }
+        head.appendChild(numWrap);
+        card.appendChild(head);
+
+        const promptP = document.createElement(`p`);
+        promptP.className = `q-prompt`;
+        promptP.textContent = q.prompt;
+        card.appendChild(promptP);
+
+        if (q.mode === `mcq`) {
+          const optsGrid = document.createElement(`div`);
+          optsGrid.className = `options-grid`;
+
+          const displayOpts = appState.shuffleOptions
+            ? deterministicShuffle(q.options, q.id + q.prompt)
+            : q.options.map((val, idx) => ({ val, idx }));
+
+          displayOpts.forEach((entry, visIdx) => {
+            const origIdx = entry.idx;
+            const isChosen = appState.answers[q.id] === origIdx;
+            const isChecked = Boolean(appState.checked[q.id]);
+
+            let cls = `opt-btn`;
+            if (isChecked) {
+              if (origIdx === q.correctIndex) cls += ` is-correct-ans`;
+              else if (isChosen) cls += ` is-wrong-ans`;
+            } else if (isChosen) {
+              cls += ` is-chosen`;
+            }
+
+            const btn = document.createElement(`button`);
+            btn.type = `button`;
+            btn.className = cls;
+            btn.setAttribute(`aria-pressed`, isChosen ? `true` : `false`);
+            btn.onclick = () => selectMcqOption(q.id, origIdx);
+
+            const letterSpan = document.createElement(`span`);
+            letterSpan.className = `opt-letter`;
+            letterSpan.textContent = letters[visIdx] || String(visIdx + 1);
+
+            const txtSpan = document.createElement(`span`);
+            txtSpan.textContent = entry.val;
+
+            btn.appendChild(letterSpan);
+            btn.appendChild(txtSpan);
+            optsGrid.appendChild(btn);
+          });
+
+          card.appendChild(optsGrid);
+        } else if (q.mode === `short`) {
+          const grp = document.createElement(`div`);
+          grp.className = `short-input-group`;
+          const lbl = document.createElement(`label`);
+          lbl.className = `short-input-label`;
+          lbl.setAttribute(`for`, `input_${q.id}`);
+          lbl.textContent = `Escriu la resposta curta:`;
+
+          const inp = document.createElement(`input`);
+          inp.type = `text`;
+          inp.id = `input_${q.id}`;
+          inp.className = `short-input`;
+          inp.value = appState.answers[q.id] || ``;
+          inp.oninput = () => updateTextAnswer(q.id, inp.value);
+
+          grp.appendChild(lbl);
+          grp.appendChild(inp);
+          card.appendChild(grp);
+        } else {
+          const grp = document.createElement(`div`);
+          grp.className = `short-input-group`;
+          const lbl = document.createElement(`label`);
+          lbl.className = `short-input-label`;
+          lbl.setAttribute(`for`, `input_${q.id}`);
+          lbl.textContent = `Resposta oberta:`;
+
+          const ta = document.createElement(`textarea`);
+          ta.id = `input_${q.id}`;
+          ta.className = `short-textarea`;
+          ta.value = appState.answers[q.id] || ``;
+          ta.oninput = () => updateTextAnswer(q.id, ta.value);
+
+          grp.appendChild(lbl);
+          grp.appendChild(ta);
+          card.appendChild(grp);
+        }
+
+        const footer = document.createElement(`div`);
+        footer.className = `q-footer`;
+
+        const checkBtn = document.createElement(`button`);
+        checkBtn.type = `button`;
+        checkBtn.className = `btn btn-secondary btn-sm`;
+        checkBtn.textContent = appState.checked[q.id] ? `Torna a comprovar` : `Comprova`;
+        checkBtn.onclick = () => checkSingleQuestion(q.id);
+        footer.appendChild(checkBtn);
+
+        if (appState.checked[q.id]) {
+          const clearQ = document.createElement(`button`);
+          clearQ.type = `button`;
+          clearQ.className = `btn btn-ghost btn-sm`;
+          clearQ.textContent = `Esborra resposta`;
+          clearQ.onclick = () => clearSingleQuestion(q.id);
+          footer.appendChild(clearQ);
+        }
+        card.appendChild(footer);
+
+        if (appState.checked[q.id]) {
+          const fb = document.createElement(`div`);
+          if (q.mode === `open`) {
+            fb.className = `q-feedback is-info`;
+            fb.textContent = q.explanation || `Resposta registrada per a revisió docent.`;
+          } else if (evalRes.status === `empty`) {
+            fb.className = `q-feedback is-wrong`;
+            fb.textContent = `Selecciona o escriu una resposta abans de comprovar aquesta qüestió.`;
+          } else if (evalRes.correct) {
+            fb.className = `q-feedback is-correct`;
+            fb.textContent = `Correcte! ` + (q.explanation ? q.explanation : ``);
+          } else {
+            fb.className = `q-feedback is-wrong`;
+            const expectedShow = q.mode === `mcq` ? q.options[q.correctIndex] : q.expectedText;
+            fb.textContent = `No és correcte. Resposta esperada: ${expectedShow}. ` + (q.explanation ? q.explanation : ``);
+          }
+          card.appendChild(fb);
+        }
+
+        list.appendChild(card);
+      });
+
+      renderMetrics();
+    }
+
+    // --- Event Handlers (Hoisted function declarations) ---
+    function selectProvince(provId) {
+      appState.selectedProvinceId = appState.selectedProvinceId === provId ? null : provId;
+      updateSelectionHighlights();
+      persistState();
+    }
+
+    function toggleExpandDoc() {
+      appState.docExpanded = !appState.docExpanded;
+      applyLayoutPrefs();
+      persistState();
+    }
+
+    function setDocView(mode) {
+      appState.docView = mode;
+      applyLayoutPrefs();
+      persistState();
+    }
+
+    function setListSort(sortMode) {
+      appState.listSort = sortMode;
+      applyLayoutPrefs();
+      renderDirectory();
+      persistState();
+    }
+
+    function changeZoom(delta) {
+      const next = Math.min(2.25, Math.max(1.0, Math.round((appState.mapZoom + delta) * 100) / 100));
+      appState.mapZoom = next;
+      applyZoom();
+      persistState();
+    }
+
+    function resetZoom() {
+      appState.mapZoom = 1;
+      applyZoom();
+      persistState();
+    }
+
+    function applyZoom() {
+      const wrap = document.getElementById(`map-canvas-wrap`);
+      const readout = document.getElementById(`zoom-readout`);
+      if (wrap) {
+        wrap.style.width = `${Math.round(appState.mapZoom * 100)}%`;
+      }
+      if (readout) {
+        readout.textContent = `${Math.round(appState.mapZoom * 100)}%`;
+      }
+    }
+
+    function applyLayoutPrefs() {
+      const ws = document.getElementById(`workspace`);
+      const expBtn = document.getElementById(`expand-doc-btn`);
+      const expLbl = document.getElementById(`expand-doc-label`);
+      if (ws && expBtn && expLbl) {
+        ws.classList.toggle(`is-expanded`, appState.docExpanded);
+        expBtn.setAttribute(`aria-pressed`, appState.docExpanded ? `true` : `false`);
+        expLbl.textContent = appState.docExpanded ? `Redueix el document` : `Amplia el document`;
+      }
+
+      const mapStage = document.getElementById(`map-stage`);
+      const dirWrap = document.getElementById(`directory-wrap`);
+      const zoomCtrl = document.getElementById(`zoom-controls`);
+      const btnBoth = document.getElementById(`view-both-btn`);
+      const btnMap = document.getElementById(`view-map-btn`);
+      const btnList = document.getElementById(`view-list-btn`);
+
+      if (mapStage) mapStage.hidden = appState.docView === `list`;
+      if (dirWrap) dirWrap.hidden = appState.docView === `map`;
+      if (zoomCtrl) zoomCtrl.style.display = appState.docView === `list` ? `none` : `inline-flex`;
+
+      if (btnBoth) btnBoth.setAttribute(`aria-pressed`, appState.docView === `both` ? `true` : `false`);
+      if (btnMap) btnMap.setAttribute(`aria-pressed`, appState.docView === `map` ? `true` : `false`);
+      if (btnList) btnList.setAttribute(`aria-pressed`, appState.docView === `list` ? `true` : `false`);
+
+      const sortAlpha = document.getElementById(`sort-alpha-btn`);
+      const sortPrefix = document.getElementById(`sort-prefix-btn`);
+      if (sortAlpha) sortAlpha.setAttribute(`aria-pressed`, appState.listSort === `alpha` ? `true` : `false`);
+      if (sortPrefix) sortPrefix.setAttribute(`aria-pressed`, appState.listSort === `prefix` ? `true` : `false`);
+
+      applyZoom();
+    }
+
+    function setFilter(filterKey) {
+      appState.activeFilter = filterKey;
+      [`all`, `L`, `I`, `pending`].forEach(k => {
+        const el = document.getElementById(`filter-${k}`);
+        if (el) el.setAttribute(`aria-pressed`, filterKey === k ? `true` : `false`);
+      });
+      renderQuestions();
+      persistState();
+    }
+
+    function selectMcqOption(qId, optIdx) {
+      appState.answers[qId] = optIdx;
+      renderQuestions();
+      persistState();
+    }
+
+    function updateTextAnswer(qId, val) {
+      appState.answers[qId] = val;
+      persistState();
+    }
+
+    function checkSingleQuestion(qId) {
+      appState.checked[qId] = true;
+      renderQuestions();
+      persistState();
+    }
+
+    function clearSingleQuestion(qId) {
+      delete appState.answers[qId];
+      delete appState.checked[qId];
+      renderQuestions();
+      persistState();
+    }
+
+    function checkAllQuestions() {
+      parsedQuestions.forEach(q => {
+        appState.checked[q.id] = true;
+      });
+      renderQuestions();
+      persistState();
+    }
+
+    function resetStudentAnswers(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma reinici`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reinicia`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reinicia`;
+      }
+      appState.answers = {};
+      appState.checked = {};
+      renderQuestions();
+      persistState();
+    }
+
+    function exportResultsCsv() {
+      const rows = [[`Núm.`, `Tipus`, `Pregunta`, `Estat`, `Resposta de l'alumnat`, `Resposta esperada`]];
+      parsedQuestions.forEach((q, idx) => {
+        const evalRes = evaluateQuestion(q);
+        const rawAns = appState.answers[q.id];
+        let ansText = ``;
+        if (q.mode === `mcq` && rawAns !== undefined && rawAns !== null) {
+          ansText = q.options[rawAns] || ``;
+        } else if (rawAns !== undefined) {
+          ansText = String(rawAns);
+        }
+        const statusLabel = !appState.checked[q.id]
+          ? `Pendent`
+          : q.mode === `open`
+            ? `Oberta`
+            : evalRes.correct ? `Correcta` : `Incorrecta`;
+        const expected = q.mode === `mcq` ? (q.options[q.correctIndex] || ``) : q.expectedText;
+        rows.push([
+          String(idx + 1),
+          q.type,
+          q.prompt,
+          statusLabel,
+          ansText,
+          expected
+        ]);
+      });
+
+      const csv = rows
+        .map(r => r.map(cell => `"` + String(cell).replace(/"/g, `""`) + `"`).join(`,`))
+        .join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `fitxa49_xarxa_nacional_resultats.csv`
+        });
+      }
+    }
+
+    // --- Teacher Panel Controls ---
+    function toggleTeacherPanel() {
+      isTeacherOpen = !isTeacherOpen;
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`toggle-teacher-btn`);
+      const lbl = document.getElementById(`teacher-btn-label`);
+      if (panel) panel.hidden = !isTeacherOpen;
+      if (btn) btn.setAttribute(`aria-expanded`, isTeacherOpen ? `true` : `false`);
+      if (lbl) lbl.textContent = isTeacherOpen ? `Amaga configuració` : `Configuració docent`;
+    }
+
+    function updateTeacherCounts(rawText) {
+      const res = parseTeacherSyntax(rawText);
+      const badge = document.getElementById(`teacher-count-badge`);
+      if (!badge) return res;
+
+      const lCount = res.questions.filter(q => q.type === `L`).length;
+      const iCount = res.questions.filter(q => q.type === `I`).length;
+
+      if (res.errors.length > 0) {
+        badge.className = `teacher-status is-error`;
+        badge.textContent = `${res.errors.length} avís(os) · ${lCount} [L] · ${iCount} [I]`;
+      } else {
+        badge.className = `teacher-status is-ok`;
+        badge.textContent = `${lCount} [L] · ${iCount} [I] · Total: ${res.questions.length}`;
+      }
+      return res;
+    }
+
+    function onTeacherInput() {
+      const ta = document.getElementById(`teacher-editor`);
+      if (!ta) return;
+      updateTeacherCounts(ta.value);
+    }
+
+    function toggleSetting(key, value) {
+      appState[key] = Boolean(value);
+      renderQuestions();
+      persistState();
+    }
+
+    function applyTeacherConfig() {
+      const ta = document.getElementById(`teacher-editor`);
+      const fb = document.getElementById(`teacher-feedback`);
+      if (!ta || !fb) return;
+
+      const res = updateTeacherCounts(ta.value);
+      if (res.errors.length > 0) {
+        fb.hidden = false;
+        fb.className = `teacher-status is-error`;
+        fb.textContent = res.errors[0];
+        return;
+      }
+      if (res.questions.length === 0) {
+        fb.hidden = false;
+        fb.className = `teacher-status is-error`;
+        fb.textContent = `Afegeix com a mínim una pregunta amb [L] o [I].`;
+        return;
+      }
+
+      appState.teacherSyntax = ta.value;
+      appState.answers = {};
+      appState.checked = {};
+      parsedQuestions = res.questions;
+      renderQuestions();
+      persistState();
+
+      fb.hidden = false;
+      fb.className = `teacher-status is-ok`;
+      fb.textContent = `Configuració aplicada: ${parsedQuestions.length} preguntes actives.`;
+    }
+
+    function resetTeacherDefaults(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma restauració`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Restaura 10 [L] + 4 [I]`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Restaura 10 [L] + 4 [I]`;
+      }
+
+      appState.teacherSyntax = DEFAULT_TEACHER_SYNTAX;
+      appState.answers = {};
+      appState.checked = {};
+      const ta = document.getElementById(`teacher-editor`);
+      if (ta) ta.value = DEFAULT_TEACHER_SYNTAX;
+      const res = updateTeacherCounts(DEFAULT_TEACHER_SYNTAX);
+      parsedQuestions = res.questions;
+      renderQuestions();
+      persistState();
+
+      const fb = document.getElementById(`teacher-feedback`);
+      if (fb) {
+        fb.hidden = false;
+        fb.className = `teacher-status is-ok`;
+        fb.textContent = `S'han restaurat les 10 preguntes [L] i 4 preguntes [I] originals.`;
+      }
+    }
+
+    // --- State Persistence via Gemini Notebook Shim API ---
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          teacherSyntax: appState.teacherSyntax,
+          showTypeBadges: appState.showTypeBadges,
+          shuffleOptions: appState.shuffleOptions,
+          answers: appState.answers,
+          checked: appState.checked,
+          selectedProvinceId: appState.selectedProvinceId,
+          docExpanded: appState.docExpanded,
+          docView: appState.docView,
+          listSort: appState.listSort,
+          mapZoom: appState.mapZoom,
+          activeFilter: appState.activeFilter
+        });
+      } catch (err) {
+        // Ignore persistence errors silently in non-hosted previews
+      }
+    }
+
+    async function initApp() {
+      buildSpainMap();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.teacherSyntax === `string` && saved.teacherSyntax.trim()) {
+              appState.teacherSyntax = saved.teacherSyntax;
+            }
+            if (typeof saved.showTypeBadges === `boolean`) appState.showTypeBadges = saved.showTypeBadges;
+            if (typeof saved.shuffleOptions === `boolean`) appState.shuffleOptions = saved.shuffleOptions;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (saved.checked && typeof saved.checked === `object`) appState.checked = saved.checked;
+            if (typeof saved.selectedProvinceId === `string` || saved.selectedProvinceId === null) {
+              appState.selectedProvinceId = saved.selectedProvinceId;
+            }
+            if (typeof saved.docExpanded === `boolean`) appState.docExpanded = saved.docExpanded;
+            if (typeof saved.docView === `string`) appState.docView = saved.docView;
+            if (typeof saved.listSort === `string`) appState.listSort = saved.listSort;
+            if (typeof saved.mapZoom === `number`) appState.mapZoom = saved.mapZoom;
+            if (typeof saved.activeFilter === `string`) appState.activeFilter = saved.activeFilter;
+          }
+        } catch (err) {
+          // Fallback to defaults
+        }
+      }
+
+      const ta = document.getElementById(`teacher-editor`);
+      if (ta) ta.value = appState.teacherSyntax;
+
+      const cbBadges = document.getElementById(`opt-show-badges`);
+      if (cbBadges) cbBadges.checked = appState.showTypeBadges;
+
+      const cbShuffle = document.getElementById(`opt-shuffle-options`);
+      if (cbShuffle) cbShuffle.checked = appState.shuffleOptions;
+
+      const parsed = updateTeacherCounts(appState.teacherSyntax);
+      parsedQuestions = parsed.questions.length > 0
+        ? parsed.questions
+        : parseTeacherSyntax(DEFAULT_TEACHER_SYNTAX).questions;
+
+      applyLayoutPrefs();
+      renderDirectory();
+      updateSelectionHighlights();
+      setFilter(appState.activeFilter || `all`);
+
+      document.addEventListener(`keydown`, (e) => {
+        if (e.key === `Escape` && appState.docExpanded) {
+          toggleExpandDoc();
+        }
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

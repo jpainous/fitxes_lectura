@@ -1,0 +1,2649 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Fitxa de lectura núm. 17 · Ofertes de treball</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Ink */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-hover: #0b6470;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+      --error-bg: #fceceb;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Semantic tokens */
+      --positive: #2e7d4f;
+      --positive-bg: #eaf5ee;
+      --warning: #b86e00;
+      --warning-bg: #fdf4e6;
+      --inference-accent: #5c5fb0;
+      --inference-bg: #eef0fb;
+      --inference-fg: #36397d;
+      --focus: #0f7c8a;
+
+      /* Classifieds paper tokens */
+      --paper-bg: #fcfcfa;
+      --paper-box-bg: #f4f7f8;
+      --paper-ink: #172024;
+      --paper-muted: #425056;
+      --paper-rule: #9ba8ad;
+      --paper-strong-rule: #243238;
+      --paper-highlight: #e3f1f3;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.06), 0 8px 24px rgb(27 43 51 / 0.12);
+      --backdrop-scrim: rgb(27 43 51 / 0.48);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+
+      /* Print tokens */
+      --print-bg: #ffffff;
+      --print-ink: #000000;
+      --print-border: #888888;
+      --print-accent: #222222;
+      --print-rule: #999999;
+      --print-line: #333333;
+      --print-chip: #555555;
+
+      /* Dynamic zoom scale for document */
+      --doc-zoom: 1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Top neutral utility bar */
+    .utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .ficha-badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .chip--ok {
+      background: var(--positive-bg);
+      color: var(--secondary);
+    }
+
+    .chip--inference {
+      background: var(--inference-bg);
+      color: var(--inference-fg);
+    }
+
+    .chip--neutral {
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border: var(--card-border);
+    }
+
+    .utility-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn--primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn--primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn--secondary {
+      background-color: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn--secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .btn--ghost {
+      background-color: var(--background);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+
+    .btn--ghost:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn--danger-ghost {
+      background-color: var(--background);
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+
+    .btn--danger-ghost:hover:not(:disabled) {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    .btn--icon {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+
+    .btn--icon:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn--sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    /* Header card */
+    .worksheet-header {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .student-fields {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .input-control,
+    .select-control,
+    .textarea-control {
+      width: 100%;
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.625rem 0.75rem;
+      color: var(--on-surface);
+      line-height: 1.45;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-control {
+      padding-right: 2rem;
+    }
+
+    .input-control:focus,
+    .select-control:focus,
+    .textarea-control:focus {
+      border-color: var(--primary);
+    }
+
+    .textarea-control {
+      resize: vertical;
+      min-height: 5.25rem;
+    }
+
+    /* Full-width Document Section */
+    .document-section {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .zoom-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      min-width: 3.5rem;
+      text-align: center;
+      color: var(--on-surface);
+    }
+
+    .doc-tip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Authentic Classifieds Newspaper Sheet (Full Width) */
+    .classifieds-viewport {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--rounded);
+    }
+
+    .classifieds-sheet {
+      width: 100%;
+      background-color: var(--paper-bg);
+      color: var(--paper-ink);
+      border: 2px solid var(--paper-strong-rule);
+      padding: var(--space-lg);
+      font-size: calc(0.875rem * var(--doc-zoom));
+      line-height: 1.42;
+    }
+
+    .sheet-masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-top: 3px solid var(--paper-strong-rule);
+      border-bottom: 2px solid var(--paper-strong-rule);
+      padding: var(--space-xs) 0;
+      margin-bottom: var(--space-md);
+      font-family: var(--font-headline);
+    }
+
+    .sheet-masthead-main {
+      font-weight: 800;
+      font-size: 1.15em;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .sheet-masthead-sub {
+      font-weight: 700;
+      font-size: 0.95em;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--paper-muted);
+    }
+
+    .classifieds-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .classifieds-col {
+      display: grid;
+      gap: var(--space-sm);
+      padding-right: var(--space-md);
+      border-right: 1px solid var(--paper-rule);
+    }
+
+    .classifieds-col:last-child {
+      padding-right: 0;
+      border-right: 0;
+    }
+
+    .ad-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: 1px solid var(--paper-rule);
+      border-radius: 4px;
+      padding: var(--space-sm) var(--space-xs);
+      cursor: pointer;
+      color: var(--paper-ink);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .ad-item:hover {
+      background-color: var(--paper-highlight);
+      border-color: var(--primary);
+    }
+
+    .ad-item--boxed {
+      background-color: var(--paper-box-bg);
+      border: 1.5px solid var(--paper-strong-rule);
+      padding: var(--space-sm) var(--space-sm);
+    }
+
+    .ad-item--boxed:hover {
+      background-color: var(--paper-highlight);
+      border-color: var(--primary);
+    }
+
+    .ad-item--ngo {
+      background-color: var(--background);
+      border: 2px dashed var(--paper-strong-rule);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+
+    .ad-lead {
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .ad-heading {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.04em;
+      line-height: 1.2;
+      margin-bottom: var(--space-xs);
+      text-transform: uppercase;
+    }
+
+    .ad-subheading {
+      display: block;
+      font-weight: 700;
+      margin-top: var(--space-xs);
+    }
+
+    .ad-list {
+      margin: var(--space-xs) 0;
+      padding-left: 1.15em;
+    }
+
+    .ad-list li {
+      margin-bottom: 2px;
+    }
+
+    .ad-phone {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ad-free-tag {
+      display: inline-block;
+      margin-top: var(--space-xs);
+      padding: 1px 6px;
+      background: var(--paper-strong-rule);
+      color: var(--background);
+      font-weight: 700;
+      font-size: 0.8em;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Questions Section */
+    .questions-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    #questions-container {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .questions-toolbar {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .questions-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .progress-pill {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      border: var(--card-border);
+    }
+
+    .questions-group {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .group-heading-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+
+    .group-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .questions-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .question-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .question-card[data-qtype="I"] {
+      border-left-color: var(--inference-accent);
+    }
+
+    .question-card.is-answered {
+      border-left-color: var(--tertiary);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .question-num {
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .question-prompt {
+      margin: 0;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+
+    .answer-hint {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-primary-container);
+      border-left: 3px solid var(--primary);
+    }
+
+    .print-answer-mirror {
+      display: none;
+    }
+
+    .empty-state-box {
+      background: var(--background);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+
+    /* Hidden Teacher Drawer & Backdrop */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .teacher-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(520px, 100vw);
+      background: var(--background);
+      border-left: var(--card-border);
+      box-shadow: var(--card-lift);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .teacher-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--top-bar);
+      border-bottom: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+    }
+
+    .drawer-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.25rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .drawer-body {
+      padding: var(--space-lg);
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-lg);
+      flex: 1;
+      align-content: start;
+    }
+
+    .drawer-section {
+      display: grid;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .drawer-section:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .drawer-section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mode-option {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      background: var(--background);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mode-option:has(input:checked) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .mode-option-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .mode-option-desc {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      line-height: 1.3;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 36px;
+      cursor: pointer;
+      font-size: 0.9375rem;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .syntax-guide {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .syntax-guide code {
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .manual-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .manual-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+    }
+
+    .manual-item-content {
+      display: grid;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .inline-feedback {
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: none;
+    }
+
+    .inline-feedback.is-visible {
+      display: block;
+    }
+
+    .inline-feedback--ok {
+      background: var(--positive-bg);
+      color: var(--secondary);
+    }
+
+    .inline-feedback--err {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .drawer-footer {
+      padding: var(--space-md) var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .drawer-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Magnified Reader / Ad Spotlight Modal */
+    .zoom-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      background: var(--backdrop-scrim);
+    }
+
+    .zoom-modal.is-open {
+      display: flex;
+    }
+
+    .zoom-dialog {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      box-shadow: var(--card-lift);
+      width: min(1100px, 100%);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .zoom-dialog-header {
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .zoom-dialog-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .zoom-dialog-body {
+      padding: var(--space-lg);
+      overflow-y: auto;
+      background: var(--paper-bg);
+    }
+
+    .spotlight-ad-card {
+      max-width: 65ch;
+      margin: 0 auto;
+      background: var(--background);
+      border: 2px solid var(--paper-strong-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      font-size: 1.375rem;
+      line-height: 1.55;
+      color: var(--paper-ink);
+    }
+
+    .spotlight-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      max-width: 65ch;
+      margin: var(--space-md) auto 0 auto;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .classifieds-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .classifieds-col:nth-child(2) {
+        border-right: 0;
+        padding-right: 0;
+      }
+      .questions-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .worksheet-header,
+      .document-section,
+      .questions-toolbar,
+      .question-card {
+        padding: var(--space-md);
+      }
+      .student-fields,
+      .classifieds-grid,
+      .mode-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .classifieds-col {
+        padding-right: 0;
+        border-right: 0;
+        border-bottom: 2px solid var(--paper-strong-rule);
+        padding-bottom: var(--space-md);
+      }
+      .classifieds-col:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+      .spotlight-ad-card {
+        padding: var(--space-md);
+        font-size: 1.15rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print / PDF Export Styles — hides all teacher controls & UI chrome */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      html, body {
+        background: var(--print-bg) !important;
+        color: var(--print-ink) !important;
+        font-size: 10.5pt;
+      }
+
+      .page-shell {
+        border-top: 3px solid var(--print-ink);
+      }
+
+      .page-grid {
+        max-width: 100%;
+        padding: 0;
+        gap: 10pt;
+      }
+
+      .no-print,
+      .utility-actions,
+      .doc-toolbar,
+      .doc-tip,
+      .questions-toolbar,
+      .teacher-drawer,
+      .drawer-backdrop,
+      .zoom-modal,
+      .answer-hint {
+        display: none !important;
+      }
+
+      .worksheet-header,
+      .document-section,
+      .question-card {
+        border: 1px solid var(--print-border) !important;
+        border-left: 3px solid var(--print-accent) !important;
+        border-radius: 0 !important;
+        padding: 10pt !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+
+      .document-section {
+        border-left: 1px solid var(--print-border) !important;
+        break-inside: auto;
+      }
+
+      .classifieds-sheet {
+        font-size: 8.5pt !important;
+        padding: 8pt !important;
+        border: 1.5px solid var(--print-ink) !important;
+      }
+
+      .classifieds-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8pt !important;
+      }
+
+      .classifieds-col {
+        padding-right: 8pt !important;
+        border-right: 1px solid var(--print-rule) !important;
+      }
+
+      .classifieds-col:last-child {
+        padding-right: 0 !important;
+        border-right: 0 !important;
+      }
+
+      .input-control {
+        border: 0 !important;
+        border-bottom: 1px solid var(--print-line) !important;
+        border-radius: 0 !important;
+        padding: 2pt 0 !important;
+        background: transparent !important;
+      }
+
+      .questions-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8pt !important;
+      }
+
+      .textarea-control {
+        display: none !important;
+      }
+
+      .print-answer-mirror {
+        display: block !important;
+        min-height: 38pt;
+        border: 1px solid var(--print-rule);
+        padding: 5pt;
+        white-space: pre-wrap;
+        font-size: 9.5pt;
+        line-height: 1.4;
+      }
+
+      .chip {
+        border: 1px solid var(--print-chip);
+        background: transparent !important;
+        color: var(--print-ink) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- Top bar with neutral ficha identifier & discreet teacher gear button -->
+      <div class="utility-bar">
+        <div class="ficha-badge-group">
+          <span class="chip">Fitxa de lectura núm. 17</span>
+          <span class="chip chip--neutral">Comprensió lectora</span>
+        </div>
+        <div class="utility-actions no-print">
+          <button type="button" class="btn btn--secondary btn--sm" onclick="printWorksheet()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>Imprimeix / PDF</span>
+          </button>
+          <button type="button" id="gear-btn" class="btn btn--icon" onclick="openTeacherDrawer()" aria-label="Configuració docent" aria-controls="teacher-drawer" aria-expanded="false" title="Configuració docent">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Neutral & Adaptable Header -->
+      <header class="worksheet-header">
+        <div>
+          <h1 class="title">Ofertes de treball i anuncis classificats</h1>
+          <p class="lede">
+            Llegeix amb atenció la pàgina d'anuncis d'ofertes de feina (en el seu text original en castellà) i contesta les preguntes en català.
+          </p>
+        </div>
+
+        <div class="student-fields">
+          <div class="field-group">
+            <label class="field-label" for="input-school">Centre educatiu</label>
+            <input type="text" id="input-school" class="input-control" placeholder="Nom del centre" oninput="onHeaderFieldChange('schoolName', this.value)">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="input-course">Curs</label>
+            <input type="text" id="input-course" class="input-control" placeholder="Ex.: 4t de Primària / 1r d'ESO" oninput="onHeaderFieldChange('course', this.value)">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="input-student">Nom i cognoms de l'alumne/a</label>
+            <input type="text" id="input-student" class="input-control" placeholder="Escriu el teu nom" oninput="onHeaderFieldChange('studentName', this.value)">
+          </div>
+        </div>
+      </header>
+
+      <!-- Full-Width Primary Document Zone -->
+      <section class="document-section" aria-labelledby="doc-heading">
+        <div class="section-header-row">
+          <div>
+            <h2 id="doc-heading" class="section-title">Document de lectura: secció d'ofertes de feina</h2>
+            <p class="section-subtitle">Text original dels anuncis classificats en castellà.</p>
+          </div>
+          <div class="doc-toolbar no-print">
+            <div class="zoom-stepper" role="group" aria-label="Control de mida del text del document">
+              <button type="button" id="zoom-out-btn" class="btn btn--ghost btn--sm" onclick="adjustDocZoom(-0.15)" aria-label="Redueix la mida del document">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+                <span>–</span>
+              </button>
+              <span id="zoom-readout" class="zoom-readout" aria-live="polite">100%</span>
+              <button type="button" id="zoom-in-btn" class="btn btn--ghost btn--sm" onclick="adjustDocZoom(0.15)" aria-label="Augmenta la mida del document">
+                <span>+</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+              </button>
+            </div>
+            <button type="button" class="btn btn--primary" onclick="openFullZoomModal()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+              <span>Amplia per llegir la lletra petita</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="doc-tip no-print">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Pots fer clic sobre <strong>qualsevol anunci</strong> per obrir-lo en mida gegant i llegir tots els detalls còmodament.</span>
+        </div>
+
+        <div class="classifieds-viewport">
+          <div id="classifieds-sheet" class="classifieds-sheet">
+            <div class="sheet-masthead">
+              <span class="sheet-masthead-main">4. TRABAJO</span>
+              <span class="sheet-masthead-sub">4.1 OFERTAS</span>
+            </div>
+            <div id="classifieds-grid" class="classifieds-grid">
+              <!-- Populated from canonical Spanish ad dataset -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Questions Section -->
+      <section class="questions-section" aria-labelledby="questions-heading">
+        <div class="questions-toolbar no-print">
+          <div>
+            <h2 id="questions-heading" class="section-title">Preguntes sobre el document</h2>
+            <p id="mode-summary-text" class="section-subtitle">Mode per defecte: 10 preguntes de localització directa [L] i 4 d'inferència indirecta [I].</p>
+          </div>
+          <div class="questions-status-row">
+            <span id="progress-pill" class="progress-pill" aria-live="polite">0 / 14 respostes</span>
+            <button type="button" id="clear-answers-btn" class="btn btn--ghost btn--sm" onclick="clearStudentAnswers(this)">
+              Esborra les respostes
+            </button>
+          </div>
+        </div>
+
+        <div id="questions-container">
+          <!-- Dynamically rendered according to mode -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Magnified Document / Ad Spotlight Modal -->
+  <div id="zoom-modal" class="zoom-modal no-print" role="dialog" aria-modal="true" aria-labelledby="zoom-modal-title" onclick="handleZoomModalBackdropClick(event)">
+    <div class="zoom-dialog">
+      <div class="zoom-dialog-header">
+        <h2 id="zoom-modal-title" class="zoom-dialog-title">Vista ampliada del document</h2>
+        <div class="doc-toolbar">
+          <div id="modal-zoom-controls" class="zoom-stepper" role="group" aria-label="Control de zoom de la vista ampliada">
+            <button type="button" class="btn btn--ghost btn--sm" onclick="adjustModalZoom(-0.2)" aria-label="Redueix el zoom">–</button>
+            <span id="modal-zoom-readout" class="zoom-readout">150%</span>
+            <button type="button" class="btn btn--ghost btn--sm" onclick="adjustModalZoom(0.2)" aria-label="Augmenta el zoom">+</button>
+          </div>
+          <button type="button" id="modal-view-all-btn" class="btn btn--secondary btn--sm" onclick="switchModalToFullSheet()">
+            Mostra tota la pàgina
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" onclick="closeZoomModal()">
+            Tanca
+          </button>
+        </div>
+      </div>
+      <div id="zoom-dialog-body" class="zoom-dialog-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Teacher Configuration Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop no-print" onclick="closeTeacherDrawer()"></div>
+  <aside id="teacher-drawer" class="teacher-drawer no-print" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 id="drawer-title" class="drawer-title">Configuració docent</h2>
+      <button type="button" class="btn btn--ghost btn--sm" onclick="closeTeacherDrawer()">Tanca</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- 1. School & Course customization -->
+      <section class="drawer-section" aria-labelledby="cfg-header-title">
+        <h3 id="cfg-header-title" class="drawer-section-title">1. Personalització de centre i curs</h3>
+        <div class="field-group">
+          <label class="field-label" for="cfg-school">Nom del centre</label>
+          <input type="text" id="cfg-school" class="input-control" placeholder="Ex.: Escola Puig i Cadafalch" oninput="syncTeacherField('schoolName', this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cfg-course">Curs</label>
+          <input type="text" id="cfg-course" class="input-control" placeholder="Ex.: 5è de Primària / 2n d'ESO" oninput="syncTeacherField('course', this.value)">
+        </div>
+      </section>
+
+      <!-- 2. Mode selector -->
+      <section class="drawer-section" aria-labelledby="cfg-mode-title">
+        <h3 id="cfg-mode-title" class="drawer-section-title">2. Selector de mode de preguntes</h3>
+        <div class="mode-grid" role="radiogroup" aria-labelledby="cfg-mode-title">
+          <label class="mode-option">
+            <span class="mode-option-head">
+              <input type="radio" name="question-mode" value="default" onchange="setQuestionMode('default')">
+              <span>Per defecte</span>
+            </span>
+            <span class="mode-option-desc">Les 14 preguntes originals (10 [L] + 4 [I]).</span>
+          </label>
+          <label class="mode-option">
+            <span class="mode-option-head">
+              <input type="radio" name="question-mode" value="manual" onchange="setQuestionMode('manual')">
+              <span>Manual</span>
+            </span>
+            <span class="mode-option-desc">Només les preguntes afegides manualment.</span>
+          </label>
+          <label class="mode-option">
+            <span class="mode-option-head">
+              <input type="radio" name="question-mode" value="mix" onchange="setQuestionMode('mix')">
+              <span>Barreja</span>
+            </span>
+            <span class="mode-option-desc">Combina les originals i les manuals.</span>
+          </label>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="cfg-shuffle" onchange="toggleTeacherOption('shuffleOrder', this.checked)">
+          <span>Barreja aleatòriament l'ordre de les preguntes mostrades</span>
+        </label>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="cfg-hints" onchange="toggleTeacherOption('showHints', this.checked)">
+          <span>Mostra les pautes de resposta a la pantalla (només revisió docent)</span>
+        </label>
+      </section>
+
+      <!-- 3. Add individual question manually -->
+      <section class="drawer-section" aria-labelledby="cfg-manual-title">
+        <h3 id="cfg-manual-title" class="drawer-section-title">3. Afegeix una pregunta manualment</h3>
+        <div class="field-group">
+          <label class="field-label" for="manual-q-type">Tipus de pregunta</label>
+          <select id="manual-q-type" class="select-control">
+            <option value="L">[L] Localització directa</option>
+            <option value="I">[I] Inferència indirecta</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="manual-q-text">Enunciat de la pregunta</label>
+          <textarea id="manual-q-text" class="textarea-control" rows="2" placeholder="Escriu la pregunta en català…"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="manual-q-hint">Pauta de resposta (opcional)</label>
+          <input type="text" id="manual-q-hint" class="input-control" placeholder="Resposta orientada per al docent">
+        </div>
+        <div>
+          <button type="button" class="btn btn--secondary btn--sm" onclick="addManualQuestion()">Afegeix la pregunta</button>
+        </div>
+        <div id="manual-feedback" class="inline-feedback" aria-live="polite"></div>
+      </section>
+
+      <!-- 4. Bulk import with [L] and [I] syntax -->
+      <section class="drawer-section" aria-labelledby="cfg-bulk-title">
+        <h3 id="cfg-bulk-title" class="drawer-section-title">4. Afegeix preguntes en bloc</h3>
+        <div class="syntax-guide">
+          Escriu una pregunta per línia començant per <code>[L]</code> (localització directa) o <code>[I]</code> (inferència indirecta):<br>
+          <code>[L] Quin telèfon cal marcar per ser zelador?</code><br>
+          <code>[I] Per què creus que l'anunci de cuiner demana professionals?</code>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="bulk-q-textarea">Llista de preguntes en bloc</label>
+          <textarea id="bulk-q-textarea" class="textarea-control" rows="4" placeholder="[L] Pregunta de localització...&#10;[I] Pregunta d'inferència..."></textarea>
+        </div>
+        <div>
+          <button type="button" class="btn btn--secondary btn--sm" onclick="importBulkQuestions()">Importa el bloc de preguntes</button>
+        </div>
+        <div id="bulk-feedback" class="inline-feedback" aria-live="polite"></div>
+      </section>
+
+      <!-- 5. List of added manual questions -->
+      <section class="drawer-section" aria-labelledby="cfg-list-title">
+        <h3 id="cfg-list-title" class="drawer-section-title">5. Preguntes manuals afegides (<span id="manual-count-badge">0</span>)</h3>
+        <div id="manual-questions-list" class="manual-list">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+    </div>
+
+    <div class="drawer-footer">
+      <div id="save-feedback" class="inline-feedback" aria-live="polite"></div>
+      <div class="drawer-footer-actions">
+        <button type="button" class="btn btn--primary" onclick="saveTeacherConfiguration()">
+          Desa la configuració
+        </button>
+        <button type="button" class="btn btn--secondary" onclick="printFromTeacherDrawer()">
+          Imprimeix / Exporta a PDF
+        </button>
+        <button type="button" id="reset-defaults-btn" class="btn btn--danger-ghost btn--sm" onclick="resetTeacherDefaults(this)">
+          Restaura per defecte
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <api-shim></api-shim>
+  <script>
+    /* Canonical Spanish Classifieds Data (Ficha 17 — original text preserved in Spanish) */
+    const CLASSIFIED_ADS = [
+      /* Column 1 */
+      {
+        col: 1,
+        type: `inline`,
+        lead: `EMPRESA de telecomunicaciones,`,
+        body: `necesita personal para diferentes puestos, excelentes condiciones económicas, alta en Seguridad Social. Interesados llamar`,
+        phone: `957-76.07.91`
+      },
+      {
+        col: 1,
+        type: `inline`,
+        lead: `SE necesita chica`,
+        body: `para tienda automóviles con conocimientos informática.`,
+        phone: `654-158.786`
+      },
+      {
+        col: 1,
+        type: `inline`,
+        lead: `SE necesita administrativa,`,
+        body: `nivel alto de francés para departamento de exportación en polígono Las Quemadas. Interesadas llamar al`,
+        phone: `957-32.63.11`
+      },
+      {
+        col: 1,
+        type: `boxed`,
+        heading: `EMPRESA DEL SECTOR DEL RADIODIAGNÓSTICO`,
+        subheading: `Precisa: COMERCIALES`,
+        sections: [
+          {
+            label: `Se requiere:`,
+            items: [
+              `Experiencia en el sector, no inferior a 3 años.`,
+              `Carnet de conducir.`,
+              `Dedicación plena.`,
+              `Edad entre 30 y 50 años.`,
+              `Conocimientos de inglés.`
+            ]
+          },
+          {
+            label: `Se ofrece:`,
+            items: [
+              `Incorporación inmediata.`,
+              `Contrato y alta en S.S.`,
+              `Incentivos y dietas.`
+            ]
+          }
+        ],
+        footer: `Interesados: llamar al teléfono:`,
+        phone: `957 32 63 83`
+      },
+      {
+        col: 1,
+        type: `ngo`,
+        heading: `CADA MINUTO UNA MUJER SUFRE EXPLOTACIÓN EN ASIA`,
+        body: `Manos Unidas · ONGD CATÓLICA DE VOLUNTARIOS · EL FUTURO DEL MUNDO ES COMPROMISO DE TODOS · manosunidas.org`,
+        phone: `902 40 07 07`
+      },
+      {
+        col: 1,
+        type: `inline`,
+        lead: `NECESITO señora,`,
+        body: `interna, cuidado de enferma y limpieza hogar.`,
+        phone: `659-28.68.65`
+      },
+      {
+        col: 1,
+        type: `inline`,
+        lead: `TRABAJE desde casa`,
+        body: `ratos libres, proporcionamos materiales recogemos producción.`,
+        phone: `902-83.00.53`
+      },
+      {
+        col: 1,
+        type: `inline`,
+        lead: `SE necesita dependienta`,
+        body: `entre 16-20 años para tienda de confección.`,
+        phone: `669-45.98.37`
+      },
+      {
+        col: 1,
+        type: `inline`,
+        lead: `SE necesita chicas`,
+        body: `para administración y ventas. A partir de 27 años. Vehículo propio. Zona Carretera del Aeropuerto.`,
+        phone: `607-81.35.33`
+      },
+      {
+        col: 1,
+        type: `inline`,
+        lead: `SE necesita cocinero/a`,
+        body: `para restaurante en Córdoba, abstenerse no profesionales. Entregar currículum de 12 a 16:30 y de 19:30 a 11:30. C/ Velázquez Bosco, 5. (Junto calleja Las Flores).`,
+        phone: ``
+      },
+
+      /* Column 2 */
+      {
+        col: 2,
+        type: `boxed`,
+        heading: `Empresa de maquinaria para la CONSTRUCCIÓN`,
+        subheading: `necesita VENDEDORES`,
+        body: `Condiciones: Sueldo fijo, comisiones. Coche empresa. Móvil empresa y Cartera de clientes.`,
+        footer: `Teléfono`,
+        phone: `637.44.62.66 (Sr. Trenas)`
+      },
+      {
+        col: 2,
+        type: `inline`,
+        lead: `COCINERA sudamericana`,
+        body: `en situación legal. Jornada completa. Llamar teléfono`,
+        phone: `687-92.75.14`
+      },
+      {
+        col: 2,
+        type: `boxed`,
+        heading: `Consigue un puesto de Auxiliar Administrativo`,
+        sections: [
+          {
+            label: ``,
+            items: [
+              `Sin experiencia previa`,
+              `Sueldo estable`,
+              `Puesto fijo en la Administración Pública`
+            ]
+          }
+        ],
+        footer: `Prepárate con nosotros`,
+        phone: `900 308 308`,
+        freeTag: `Infórmate · Llamada Gratuita`
+      },
+      {
+        col: 2,
+        type: `boxed`,
+        heading: `PROFESOR DE AUTOESCUELA`,
+        sections: [
+          {
+            label: ``,
+            items: [
+              `Profesión con futuro`,
+              `Consigue el Título y Trabaja`,
+              `Preparación Garantizada`
+            ]
+          }
+        ],
+        footer: `Infórmate`,
+        phone: `900 308 308`,
+        freeTag: `Llamada Gratuita`
+      },
+      {
+        col: 2,
+        type: `inline`,
+        lead: `EXCELENTES condiciones laborales.`,
+        body: `Policía Nacional. Trabaja de funcionario. Infórmate y prepárate con nosotros para conseguir el aprobado. Llama gratis.`,
+        phone: `900-31.53.15`
+      },
+      {
+        col: 2,
+        type: `inline`,
+        lead: `CONSIGUE un puesto de trabajo de forma rápida:`,
+        body: `te formamos para los puestos vacantes en el Sector de la Energía Solar y Eólica. Preparación intensiva y Bolsa de Trabajo. Garantizada. Infórmate gratis:`,
+        phone: `900-25.35.45`
+      },
+      {
+        col: 2,
+        type: `inline`,
+        lead: `PUESTOS libres`,
+        body: `en gran número de empresas como Técnico en Mantenimiento y reparación de ordenadores. Te formamos para que accedas a uno de ellos. Información`,
+        phone: `900-25.35.45`,
+        freeNote: `Llamada gratuita.`
+      },
+      {
+        col: 2,
+        type: `inline`,
+        lead: `¿BUSCAS seguridad laboral?`,
+        body: `Trabaja de funcionario: trabajo fijo, buenos horarios, buenos sueldos. Consigue tu puesto. Sistema de preparación garantizada hasta el aprobado. Infórmate:`,
+        phone: `900-31.53.15`,
+        freeNote: `Llamada gratuita.`
+      },
+      {
+        col: 2,
+        type: `inline`,
+        lead: `¿ERES diplomado en trabajo social?`,
+        body: `Hay cientos de plazas libres. ¡A qué esperas! Prepárate y accede a un puesto como funcionario. Infórmate`,
+        phone: `900-23.32.33`,
+        freeNote: `Llamada gratuita.`
+      },
+
+      /* Column 3 */
+      {
+        col: 3,
+        type: `inline`,
+        lead: `BOMBEROS:`,
+        body: `plazas libres. Preparación garantizada. Información gratuita:`,
+        phone: `900-31.53.15`
+      },
+      {
+        col: 3,
+        type: `inline`,
+        lead: `PROFESOR de autoescuela.`,
+        body: `1.500 euros mensuales. Requisito Título Oficial DGT. Consíguelo fácilmente y trabaja, nosotros te formamos. Infórmate`,
+        phone: `900-31.53.15`
+      },
+      {
+        col: 3,
+        type: `inline`,
+        lead: `EXCELENTES condiciones laborales, policía nacional.`,
+        body: `Hazte funcionario con nuestra preparación. Infórmate`,
+        phone: `900-23.32.33`,
+        freeNote: `Llamada gratuita.`
+      },
+      {
+        col: 3,
+        type: `inline`,
+        lead: `TRABAJA como policía local.`,
+        body: `Miles de plazas libres cada año, disponemos de un sistema exclusivo para que consigas tu puesto. Infórmate. Llama de forma gratuita.`,
+        phone: `900-31.53.15`
+      },
+      {
+        col: 3,
+        type: `inline`,
+        lead: `AGENTE forestal.`,
+        body: `Haz de tu vocación un trabajo seguro y estable, fórmate con nosotros y consigue un buen sueldo para toda la vida. Próximos ingresos`,
+        phone: `900-23.32.33`,
+        freeNote: `Llamada gratuita.`
+      },
+      {
+        col: 3,
+        type: `inline`,
+        lead: `¿CANSADO de buscar trabajo?`,
+        body: `Hazte Auxiliar de biblioteca y trabaja en poco tiempo. Buen sueldo y trabajo cómodo. Prepárate con nosotros y consigue tu plaza. Información gratuita.`,
+        phone: `900-50.51.00`
+      },
+      {
+        col: 3,
+        type: `inline`,
+        lead: `AUXILIARES Administrativos`,
+        body: `para tu ayuntamiento. Sueldo aprox. 1200 Euros/mes. Desde graduado escolar. Próximas incorporaciones. Prepárate`,
+        phone: `900.31.53.15`,
+        freeNote: `Llamada gratuita.`
+      },
+      {
+        col: 3,
+        type: `inline`,
+        lead: `CELADORES.`,
+        body: `Empleo estable con sólo el certificado de escolaridad. Preparación garantizada. Infórmate:`,
+        phone: `900-50.51.00`,
+        freeNote: `Llamada gratuita.`
+      },
+      {
+        col: 3,
+        type: `inline`,
+        lead: `INGRESA en el cuerpo de bomberos.`,
+        body: `Excelentes condiciones laborales. ¡Plazas libres! Infórmate y prepárate con garantías. Infórmate.`,
+        phone: `900-23.32.33`,
+        freeNote: `Llamada gratuita.`
+      },
+      {
+        col: 3,
+        type: `inline`,
+        lead: `Si quieres trabajar necesitas el graduado escolar.`,
+        body: `Obténlo en tiempo récord. Infórmate y prepárate con nosotros.`,
+        phone: `900-23.32.33`,
+        freeNote: `Llamada gratuita.`
+      },
+      {
+        col: 3,
+        type: `inline`,
+        lead: `ENFERMEROS/AS y ATS`,
+        body: `para servicio de salud. Excelentes retribuciones. Obtén con nuestro sistema de preparación una plaza fija. Infórmate`,
+        phone: `900-31.53.15`
+      }
+    ];
+
+    /* 10 Direct Localization [L] + 4 Indirect Inference [I] Default Questions in Catalan */
+    const DEFAULT_QUESTIONS = [
+      {
+        id: `def-l1`,
+        type: `L`,
+        text: `Si truco al telèfon 637.44.62.66, quina feina m'ofereixen i en quin tipus d'empresa?`,
+        hint: `Feina de venedor o venedora en una empresa de maquinària per a la construcció (persona de contacte: Sr. Trenas).`
+      },
+      {
+        id: `def-l2`,
+        type: `L`,
+        text: `La meva germana vol treballar en una botiga d'automòbils i té coneixements d'informàtica. A quin telèfon haurà de trucar?`,
+        hint: `Al 654-158.786.`
+      },
+      {
+        id: `def-l3`,
+        type: `L`,
+        text: `Si em vull preparar per treballar com a auxiliar de biblioteca, què puc fer segons els anuncis?`,
+        hint: `Trucar gratuïtament al telèfon 900-50.51.00 per informar-se i preparar-se per aconseguir una plaça.`
+      },
+      {
+        id: `def-l4`,
+        type: `L`,
+        text: `Quin nivell d'estudis mínim i quin sou aproximat s'indiquen per a les places d'auxiliars administratius d'ajuntament?`,
+        hint: `Es demana tenir el graduat escolar («desde graduado escolar») i el sou aproximat és de 1.200 euros al mes.`
+      },
+      {
+        id: `def-l5`,
+        type: `L`,
+        text: `En quin horari i a quina adreça cal lliurar el currículum per a l'oferta de cuiner o cuinera en un restaurant de Còrdova?`,
+        hint: `De 12:00 a 16:30 i de 19:30 a 11:30 (23:30), al carrer Velázquez Bosco, 5 (al costat del carreró de Las Flores).`
+      },
+      {
+        id: `def-l6`,
+        type: `L`,
+        text: `Quina experiència mínima i quin idioma es demanen per ser comercial en l'empresa del sector del radiodiagnòstic?`,
+        hint: `Una experiència no inferior a 3 anys en el sector i coneixements d'anglès.`
+      },
+      {
+        id: `def-l7`,
+        type: `L`,
+        text: `Quin número de telèfon correspon a l'anunci que ofereix treballar des de casa en les estones lliures?`,
+        hint: `El telèfon 902-83.00.53.`
+      },
+      {
+        id: `def-l8`,
+        type: `L`,
+        text: `Quina edat han de tenir les candidates per treballar de dependenta en una botiga de confecció?`,
+        hint: `Entre 16 i 20 anys.`
+      },
+      {
+        id: `def-l9`,
+        type: `L`,
+        text: `Quin requisit oficial es demana a l'anunci de professor d'autoescola que indica un sou de 1.500 euros mensuals?`,
+        hint: `Tenir el Títol Oficial de la DGT.`
+      },
+      {
+        id: `def-l10`,
+        type: `L`,
+        text: `Per a quin sector relacionat amb el medi ambient s'ofereix formació intensiva i borsa de treball garantida?`,
+        hint: `Per al sector de l'Energia Solar i Eòlica (telèfon 900-25.35.45).`
+      },
+      {
+        id: `def-i1`,
+        type: `I`,
+        text: `Fixa't en els números de telèfon: per què els anuncis d'acadèmies i oposicions comencen per 900, mentre que les ofertes de feina directa porten prefix 957 o comencen per 6?`,
+        hint: `Els 900 són línies gratuïtes d'àmbit estatal per informar-se sobre cursos o preparació d'oposicions; els 957 (prefix de Còrdova) i mòbils (6...) són empreses o particulars locals que contracten directament.`
+      },
+      {
+        id: `def-i2`,
+        type: `I`,
+        text: `Compara l'anunci de l'empresa de radiodiagnòstic amb l'oferta d'administració i vendes a la zona Carretera de l'Aeroport. Què tenen en comú totes dues pel que fa als desplaçaments?`,
+        hint: `En totes dues cal autonomia per desplaçar-se: una exigeix carnet de conduir i l'altra requereix vehicle propi.`
+      },
+      {
+        id: `def-i3`,
+        type: `I`,
+        text: `Si una persona només té el certificat d'escolaritat (i no té el graduat escolar), a quina preparació per a una feina estable pot optar directament i a quina no?`,
+        hint: `Pot optar a zelador («CELADORES», amb només el certificat d'escolaritat) o a obtenir primer el graduat escolar, però encara no compleix el requisit per a auxiliar administratiu d'ajuntament.`
+      },
+      {
+        id: `def-i4`,
+        type: `I`,
+        text: `Observa el requadre de «Manos Unidas». Es tracta d'una oferta laboral o d'un altre tipus d'anunci? Per què apareix en aquesta pàgina?`,
+        hint: `No és una oferta de feina, sinó un anunci de sensibilització solidària d'una ONGD inserit entre els anuncis classificats de premsa.`
+      }
+    ];
+
+    /* Application State */
+    const appState = {
+      schoolName: ``,
+      course: ``,
+      studentName: ``,
+      mode: `default`,
+      shuffleOrder: false,
+      showHints: false,
+      customQuestions: [],
+      answers: {},
+      docZoom: 1,
+      modalZoom: 1.5
+    };
+
+    let currentSpotlightIndex = -1;
+    let saveDebounceTimer = null;
+
+    /* Helper: Escape HTML safely */
+    function escapeHtml(str) {
+      if (typeof str !== `string`) return ``;
+      return str
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    /* Render Classifieds Sheet */
+    function renderClassifiedsHtml(targetContainerId, interactiveClicks) {
+      const grid = document.getElementById(targetContainerId);
+      if (!grid) return;
+
+      const cols = [1, 2, 3].map(function (colNum) {
+        const adsInCol = CLASSIFIED_ADS
+          .map(function (ad, idx) {
+            return { ad: ad, idx: idx };
+          })
+          .filter(function (entry) {
+            return entry.ad.col === colNum;
+          });
+
+        const adsHtml = adsInCol.map(function (entry) {
+          return buildSingleAdHtml(entry.ad, entry.idx, interactiveClicks);
+        }).join(``);
+
+        return `<div class="classifieds-col">${adsHtml}</div>`;
+      }).join(``);
+
+      grid.innerHTML = cols;
+    }
+
+    function buildSingleAdHtml(ad, idx, interactiveClicks) {
+      let cls = `ad-item`;
+      if (ad.type === `boxed`) cls += ` ad-item--boxed`;
+      if (ad.type === `ngo`) cls += ` ad-item--ngo`;
+
+      let inner = ``;
+      if (ad.heading) {
+        inner += `<span class="ad-heading">${escapeHtml(ad.heading)}</span>`;
+      }
+      if (ad.subheading) {
+        inner += `<span class="ad-subheading">${escapeHtml(ad.subheading)}</span>`;
+      }
+      if (ad.sections && ad.sections.length) {
+        ad.sections.forEach(function (sec) {
+          if (sec.label) {
+            inner += `<span class="ad-subheading">${escapeHtml(sec.label)}</span>`;
+          }
+          if (sec.items && sec.items.length) {
+            inner += `<ul class="ad-list">` + sec.items.map(function (it) {
+              return `<li>${escapeHtml(it)}</li>`;
+            }).join(``) + `</ul>`;
+          }
+        });
+      }
+      if (ad.lead || ad.body) {
+        const leadPart = ad.lead ? `<span class="ad-lead">${escapeHtml(ad.lead)}</span> ` : ``;
+        const bodyPart = ad.body ? `${escapeHtml(ad.body)} ` : ``;
+        inner += `<span>${leadPart}${bodyPart}</span>`;
+      }
+      if (ad.footer) {
+        inner += `<span>${escapeHtml(ad.footer)} </span>`;
+      }
+      if (ad.phone) {
+        inner += `<span class="ad-phone">${escapeHtml(ad.phone)}</span>`;
+      }
+      if (ad.freeNote) {
+        inner += ` <span>${escapeHtml(ad.freeNote)}</span>`;
+      }
+      if (ad.freeTag) {
+        inner += `<div><span class="ad-free-tag">${escapeHtml(ad.freeTag)}</span></div>`;
+      }
+
+      if (interactiveClicks) {
+        return `<button type="button" class="${cls}" onclick="openAdSpotlight(${idx})" aria-label="Amplia aquest anunci">${inner}</button>`;
+      }
+      return `<div class="${cls}">${inner}</div>`;
+    }
+
+    /* Deterministic / Controlled Shuffle when enabled */
+    function getActiveQuestions() {
+      let list = [];
+      if (appState.mode === `default`) {
+        list = DEFAULT_QUESTIONS.slice();
+      } else if (appState.mode === `manual`) {
+        list = appState.customQuestions.slice();
+      } else {
+        list = DEFAULT_QUESTIONS.concat(appState.customQuestions);
+      }
+
+      if (appState.shuffleOrder && list.length > 1) {
+        /* Deterministic Fisher-Yates seeded on question count + mode or genuine shuffle */
+        const copy = list.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+      return list;
+    }
+
+    let cachedActiveQuestions = [];
+
+    function renderQuestions(keepShuffleOrder) {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      if (!keepShuffleOrder || cachedActiveQuestions.length === 0) {
+        cachedActiveQuestions = getActiveQuestions();
+      }
+      const active = cachedActiveQuestions;
+
+      updateModeSummary(active);
+
+      if (active.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <h3 class="group-heading">Encara no hi ha preguntes en el mode Manual</h3>
+            <p class="lede">Obre el panell de configuració docent (icona d'engranatge a dalt a la dreta) per afegir preguntes manualment o en bloc amb [L] i [I].</p>
+            <button type="button" class="btn btn--primary" onclick="openTeacherDrawer()">Obre la configuració docent</button>
+          </div>
+        `;
+        updateProgressPill(active);
+        return;
+      }
+
+      if (appState.shuffleOrder) {
+        container.innerHTML = `
+          <div class="questions-group">
+            <div class="group-heading-bar">
+              <h3 class="group-heading">Preguntes barrejades</h3>
+              <span class="chip chip--neutral">${active.length} preguntes</span>
+            </div>
+            <div class="questions-list">
+              ${active.map(function (q, idx) {
+                return buildQuestionCardHtml(q, idx + 1);
+              }).join(``)}
+            </div>
+          </div>
+        `;
+      } else {
+        const locList = active.filter(function (q) { return q.type === `L`; });
+        const infList = active.filter(function (q) { return q.type === `I`; });
+
+        let html = ``;
+        let runningIndex = 1;
+
+        if (locList.length > 0) {
+          html += `
+            <div class="questions-group">
+              <div class="group-heading-bar">
+                <h3 class="group-heading">Localització directa [L]</h3>
+                <span class="chip">${locList.length} ${locList.length === 1 ? `pregunta` : `preguntes`}</span>
+              </div>
+              <div class="questions-list">
+                ${locList.map(function (q) {
+                  const card = buildQuestionCardHtml(q, runningIndex);
+                  runningIndex += 1;
+                  return card;
+                }).join(``)}
+              </div>
+            </div>
+          `;
+        }
+
+        if (infList.length > 0) {
+          html += `
+            <div class="questions-group">
+              <div class="group-heading-bar">
+                <h3 class="group-heading">Inferència indirecta [I]</h3>
+                <span class="chip chip--inference">${infList.length} ${infList.length === 1 ? `pregunta` : `preguntes`}</span>
+              </div>
+              <div class="questions-list">
+                ${infList.map(function (q) {
+                  const card = buildQuestionCardHtml(q, runningIndex);
+                  runningIndex += 1;
+                  return card;
+                }).join(``)}
+              </div>
+            </div>
+          `;
+        }
+
+        container.innerHTML = html;
+      }
+
+      updateProgressPill(active);
+    }
+
+    function buildQuestionCardHtml(q, displayNumber) {
+      const savedAns = appState.answers[q.id] || ``;
+      const isAnswered = savedAns.trim().length > 0;
+      const typeChip = q.type === `I`
+        ? `<span class="chip chip--inference">[I] Inferència</span>`
+        : `<span class="chip">[L] Localització</span>`;
+
+      const hintHtml = (appState.showHints && q.hint)
+        ? `<div class="answer-hint"><strong>Pauta de resposta:</strong> ${escapeHtml(q.hint)}</div>`
+        : ``;
+
+      const inputId = `ans-${q.id}`;
+      const mirrorId = `mirror-${q.id}`;
+
+      return `
+        <article class="question-card ${isAnswered ? `is-answered` : ``}" id="card-${q.id}" data-qtype="${q.type}">
+          <div class="question-meta">
+            <span class="question-num">Pregunta ${displayNumber}</span>
+            ${typeChip}
+          </div>
+          <p class="question-prompt">${escapeHtml(q.text)}</p>
+          ${hintHtml}
+          <div class="field-group">
+            <label class="field-label" for="${inputId}">La teva resposta</label>
+            <textarea
+              id="${inputId}"
+              class="textarea-control"
+              rows="3"
+              placeholder="Escriu aquí la teva resposta…"
+              oninput="onStudentAnswerInput('${q.id}', this.value)"
+            >${escapeHtml(savedAns)}</textarea>
+            <div id="${mirrorId}" class="print-answer-mirror">${escapeHtml(savedAns)}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function updateModeSummary(active) {
+      const summaryEl = document.getElementById(`mode-summary-text`);
+      if (!summaryEl) return;
+
+      const lCount = active.filter(function (q) { return q.type === `L`; }).length;
+      const iCount = active.filter(function (q) { return q.type === `I`; }).length;
+
+      let modeLabel = `Mode per defecte`;
+      if (appState.mode === `manual`) modeLabel = `Mode manual`;
+      if (appState.mode === `mix`) modeLabel = `Mode barreja (originals + manuals)`;
+
+      summaryEl.textContent = `${modeLabel}: ${lCount} de localització directa [L] i ${iCount} d'inferència indirecta [I].`;
+    }
+
+    function updateProgressPill(active) {
+      const pill = document.getElementById(`progress-pill`);
+      if (!pill) return;
+      const answeredCount = active.filter(function (q) {
+        const val = appState.answers[q.id];
+        return typeof val === `string` && val.trim().length > 0;
+      }).length;
+      pill.textContent = `${answeredCount} / ${active.length} respostes`;
+    }
+
+    /* Student Answers Handling */
+    function onStudentAnswerInput(qId, val) {
+      appState.answers[qId] = val;
+
+      const mirror = document.getElementById(`mirror-${qId}`);
+      if (mirror) mirror.textContent = val;
+
+      const card = document.getElementById(`card-${qId}`);
+      if (card) {
+        if (val.trim().length > 0) {
+          card.classList.add(`is-answered`);
+        } else {
+          card.classList.remove(`is-answered`);
+        }
+      }
+
+      updateProgressPill(cachedActiveQuestions);
+      schedulePersist();
+    }
+
+    function clearStudentAnswers(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Prem un altre cop per confirmar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Esborra les respostes`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Esborra les respostes`;
+      appState.answers = {};
+      renderQuestions(true);
+      persistStateNow();
+    }
+
+    /* Header fields synchronization */
+    function onHeaderFieldChange(key, value) {
+      appState[key] = value;
+      if (key === `schoolName`) {
+        const cfgSchool = document.getElementById(`cfg-school`);
+        if (cfgSchool && cfgSchool.value !== value) cfgSchool.value = value;
+      }
+      if (key === `course`) {
+        const cfgCourse = document.getElementById(`cfg-course`);
+        if (cfgCourse && cfgCourse.value !== value) cfgCourse.value = value;
+      }
+      schedulePersist();
+    }
+
+    function syncTeacherField(key, value) {
+      appState[key] = value;
+      if (key === `schoolName`) {
+        const inp = document.getElementById(`input-school`);
+        if (inp && inp.value !== value) inp.value = value;
+      }
+      if (key === `course`) {
+        const inp = document.getElementById(`input-course`);
+        if (inp && inp.value !== value) inp.value = value;
+      }
+    }
+
+    /* Document Zoom & Magnification */
+    function adjustDocZoom(delta) {
+      const next = Math.min(1.75, Math.max(0.85, Math.round((appState.docZoom + delta) * 100) / 100));
+      appState.docZoom = next;
+      applyDocZoom();
+      schedulePersist();
+    }
+
+    function applyDocZoom() {
+      document.documentElement.style.setProperty(`--doc-zoom`, String(appState.docZoom));
+      const readout = document.getElementById(`zoom-readout`);
+      if (readout) readout.textContent = `${Math.round(appState.docZoom * 100)}%`;
+
+      const outBtn = document.getElementById(`zoom-out-btn`);
+      const inBtn = document.getElementById(`zoom-in-btn`);
+      if (outBtn) outBtn.disabled = appState.docZoom <= 0.85;
+      if (inBtn) inBtn.disabled = appState.docZoom >= 1.75;
+    }
+
+    function openFullZoomModal() {
+      currentSpotlightIndex = -1;
+      const modal = document.getElementById(`zoom-modal`);
+      const title = document.getElementById(`zoom-modal-title`);
+      const zoomCtrls = document.getElementById(`modal-zoom-controls`);
+      const viewAllBtn = document.getElementById(`modal-view-all-btn`);
+
+      if (title) title.textContent = `Document ampliat: ofertes de treball`;
+      if (zoomCtrls) zoomCtrls.style.display = `inline-flex`;
+      if (viewAllBtn) viewAllBtn.style.display = `none`;
+
+      renderFullZoomSheet();
+      if (modal) modal.classList.add(`is-open`);
+    }
+
+    function renderFullZoomSheet() {
+      const body = document.getElementById(`zoom-dialog-body`);
+      const readout = document.getElementById(`modal-zoom-readout`);
+      if (readout) readout.textContent = `${Math.round(appState.modalZoom * 100)}%`;
+      if (!body) return;
+
+      body.innerHTML = `
+        <div class="classifieds-sheet" style="font-size: ${0.95 * appState.modalZoom}rem;">
+          <div class="sheet-masthead">
+            <span class="sheet-masthead-main">4. TRABAJO</span>
+            <span class="sheet-masthead-sub">4.1 OFERTAS</span>
+          </div>
+          <div id="modal-classifieds-grid" class="classifieds-grid"></div>
+        </div>
+      `;
+      renderClassifiedsHtml(`modal-classifieds-grid`, true);
+    }
+
+    function adjustModalZoom(delta) {
+      appState.modalZoom = Math.min(2.1, Math.max(1.0, Math.round((appState.modalZoom + delta) * 100) / 100));
+      if (currentSpotlightIndex === -1) {
+        renderFullZoomSheet();
+      }
+      schedulePersist();
+    }
+
+    function openAdSpotlight(index) {
+      if (index < 0 || index >= CLASSIFIED_ADS.length) return;
+      currentSpotlightIndex = index;
+
+      const modal = document.getElementById(`zoom-modal`);
+      const title = document.getElementById(`zoom-modal-title`);
+      const zoomCtrls = document.getElementById(`modal-zoom-controls`);
+      const viewAllBtn = document.getElementById(`modal-view-all-btn`);
+      const body = document.getElementById(`zoom-dialog-body`);
+
+      if (title) title.textContent = `Anunci ampliat (${index + 1} de ${CLASSIFIED_ADS.length})`;
+      if (zoomCtrls) zoomCtrls.style.display = `none`;
+      if (viewAllBtn) viewAllBtn.style.display = `inline-flex`;
+
+      const ad = CLASSIFIED_ADS[index];
+      const adHtml = buildSingleAdHtml(ad, index, false);
+
+      if (body) {
+        body.innerHTML = `
+          <div class="spotlight-ad-card">${adHtml}</div>
+          <div class="spotlight-nav">
+            <button type="button" class="btn btn--secondary" onclick="openAdSpotlight(${index - 1})" ${index === 0 ? `disabled` : ``}>
+              Anunci anterior
+            </button>
+            <button type="button" class="btn btn--secondary" onclick="openAdSpotlight(${index + 1})" ${index === CLASSIFIED_ADS.length - 1 ? `disabled` : ``}>
+              Anunci següent
+            </button>
+          </div>
+        `;
+      }
+
+      if (modal) modal.classList.add(`is-open`);
+    }
+
+    function switchModalToFullSheet() {
+      openFullZoomModal();
+    }
+
+    function closeZoomModal() {
+      const modal = document.getElementById(`zoom-modal`);
+      if (modal) modal.classList.remove(`is-open`);
+    }
+
+    function handleZoomModalBackdropClick(ev) {
+      if (ev.target && ev.target.id === `zoom-modal`) {
+        closeZoomModal();
+      }
+    }
+
+    /* Teacher Configuration Drawer */
+    function openTeacherDrawer() {
+      const drawer = document.getElementById(`teacher-drawer`);
+      const backdrop = document.getElementById(`drawer-backdrop`);
+      const gearBtn = document.getElementById(`gear-btn`);
+
+      if (drawer) {
+        drawer.classList.add(`is-open`);
+        drawer.setAttribute(`aria-hidden`, `false`);
+      }
+      if (backdrop) backdrop.classList.add(`is-open`);
+      if (gearBtn) gearBtn.setAttribute(`aria-expanded`, `true`);
+
+      syncTeacherControlsFromState();
+    }
+
+    function closeTeacherDrawer() {
+      const drawer = document.getElementById(`teacher-drawer`);
+      const backdrop = document.getElementById(`drawer-backdrop`);
+      const gearBtn = document.getElementById(`gear-btn`);
+
+      if (drawer) {
+        drawer.classList.remove(`is-open`);
+        drawer.setAttribute(`aria-hidden`, `true`);
+      }
+      if (backdrop) backdrop.classList.remove(`is-open`);
+      if (gearBtn) gearBtn.setAttribute(`aria-expanded`, `false`);
+    }
+
+    function syncTeacherControlsFromState() {
+      const cfgSchool = document.getElementById(`cfg-school`);
+      const cfgCourse = document.getElementById(`cfg-course`);
+      const cfgShuffle = document.getElementById(`cfg-shuffle`);
+      const cfgHints = document.getElementById(`cfg-hints`);
+
+      if (cfgSchool) cfgSchool.value = appState.schoolName || ``;
+      if (cfgCourse) cfgCourse.value = appState.course || ``;
+      if (cfgShuffle) cfgShuffle.checked = Boolean(appState.shuffleOrder);
+      if (cfgHints) cfgHints.checked = Boolean(appState.showHints);
+
+      const radios = document.querySelectorAll(`input[name="question-mode"]`);
+      radios.forEach(function (r) {
+        r.checked = r.value === appState.mode;
+      });
+
+      renderManualQuestionsList();
+    }
+
+    function setQuestionMode(mode) {
+      appState.mode = mode;
+      renderQuestions(false);
+    }
+
+    function toggleTeacherOption(key, checked) {
+      appState[key] = Boolean(checked);
+      renderQuestions(key !== `shuffleOrder`);
+    }
+
+    function showInlineFeedback(elId, message, isError) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = message;
+      el.className = `inline-feedback is-visible ${isError ? `inline-feedback--err` : `inline-feedback--ok`}`;
+      setTimeout(function () {
+        el.classList.remove(`is-visible`);
+      }, 4000);
+    }
+
+    function addManualQuestion() {
+      const typeEl = document.getElementById(`manual-q-type`);
+      const textEl = document.getElementById(`manual-q-text`);
+      const hintEl = document.getElementById(`manual-q-hint`);
+      if (!typeEl || !textEl) return;
+
+      const text = textEl.value.trim();
+      if (!text) {
+        showInlineFeedback(`manual-feedback`, `Escriu l'enunciat de la pregunta abans d'afegir-la.`, true);
+        return;
+      }
+
+      const newQ = {
+        id: `man-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        type: typeEl.value === `I` ? `I` : `L`,
+        text: text,
+        hint: hintEl ? hintEl.value.trim() : ``
+      };
+
+      appState.customQuestions.push(newQ);
+      textEl.value = ``;
+      if (hintEl) hintEl.value = ``;
+
+      if (appState.mode === `default`) {
+        appState.mode = `mix`;
+        syncTeacherControlsFromState();
+      } else {
+        renderManualQuestionsList();
+      }
+
+      renderQuestions(false);
+      showInlineFeedback(`manual-feedback`, `Pregunta [${newQ.type}] afegida correctament.`, false);
+    }
+
+    function importBulkQuestions() {
+      const area = document.getElementById(`bulk-q-textarea`);
+      if (!area) return;
+
+      const lines = area.value
+        .split(`\n`)
+        .map(function (line) { return line.trim(); })
+        .filter(function (line) { return line.length > 0; });
+
+      if (lines.length === 0) {
+        showInlineFeedback(`bulk-feedback`, `Enganxa o escriu almenys una línia amb [L] o [I].`, true);
+        return;
+      }
+
+      let addedCount = 0;
+      lines.forEach(function (line, idx) {
+        let qType = `L`;
+        let qText = line;
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (match) {
+          qType = match[1].toUpperCase() === `I` ? `I` : `L`;
+          qText = match[2].trim();
+        }
+        if (qText.length > 0) {
+          appState.customQuestions.push({
+            id: `blk-${Date.now()}-${idx}-${Math.floor(Math.random() * 1000)}`,
+            type: qType,
+            text: qText,
+            hint: ``
+          });
+          addedCount += 1;
+        }
+      });
+
+      if (addedCount === 0) {
+        showInlineFeedback(`bulk-feedback`, `No s'ha trobat cap pregunta vàlida.`, true);
+        return;
+      }
+
+      area.value = ``;
+      if (appState.mode === `default`) {
+        appState.mode = `mix`;
+        syncTeacherControlsFromState();
+      } else {
+        renderManualQuestionsList();
+      }
+
+      renderQuestions(false);
+      showInlineFeedback(`bulk-feedback`, `S'han importat ${addedCount} ${addedCount === 1 ? `pregunta` : `preguntes`} al llistat manual.`, false);
+    }
+
+    function removeManualQuestion(qId) {
+      appState.customQuestions = appState.customQuestions.filter(function (q) {
+        return q.id !== qId;
+      });
+      renderManualQuestionsList();
+      renderQuestions(false);
+    }
+
+    function renderManualQuestionsList() {
+      const listEl = document.getElementById(`manual-questions-list`);
+      const countEl = document.getElementById(`manual-count-badge`);
+      if (countEl) countEl.textContent = String(appState.customQuestions.length);
+      if (!listEl) return;
+
+      if (appState.customQuestions.length === 0) {
+        listEl.innerHTML = `<p class="field-hint">Encara no hi ha cap pregunta manual afegida.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = appState.customQuestions.map(function (q) {
+        const badge = q.type === `I`
+          ? `<span class="chip chip--inference">[I]</span>`
+          : `<span class="chip">[L]</span>`;
+        return `
+          <div class="manual-item">
+            <div class="manual-item-content">
+              <div>${badge}</div>
+              <div>${escapeHtml(q.text)}</div>
+            </div>
+            <button type="button" class="btn btn--danger-ghost btn--sm" onclick="removeManualQuestion('${q.id}')" aria-label="Elimina la pregunta">
+              Elimina
+            </button>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    async function saveTeacherConfiguration() {
+      await persistStateNow();
+      showInlineFeedback(`save-feedback`, `Configuració desada correctament.`, false);
+    }
+
+    function resetTeacherDefaults(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Prem un altre cop per restaurar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Restaura per defecte`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Restaura per defecte`;
+
+      appState.schoolName = ``;
+      appState.course = ``;
+      appState.mode = `default`;
+      appState.shuffleOrder = false;
+      appState.showHints = false;
+      appState.customQuestions = [];
+
+      syncHeaderFromState();
+      syncTeacherControlsFromState();
+      renderQuestions(false);
+      persistStateNow();
+      showInlineFeedback(`save-feedback`, `S'han restaurat els valors per defecte.`, false);
+    }
+
+    /* Printing / PDF Export (hides all teacher controls cleanly) */
+    function printWorksheet() {
+      closeTeacherDrawer();
+      closeZoomModal();
+      window.print();
+    }
+
+    function printFromTeacherDrawer() {
+      closeTeacherDrawer();
+      closeZoomModal();
+      setTimeout(function () {
+        window.print();
+      }, 120);
+    }
+
+    /* State Persistence via Gemini Notebook Shim API */
+    function getSerializableState() {
+      return {
+        schoolName: appState.schoolName,
+        course: appState.course,
+        studentName: appState.studentName,
+        mode: appState.mode,
+        shuffleOrder: appState.shuffleOrder,
+        showHints: appState.showHints,
+        customQuestions: appState.customQuestions,
+        answers: appState.answers,
+        docZoom: appState.docZoom,
+        modalZoom: appState.modalZoom
+      };
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.schoolName === `string`) appState.schoolName = saved.schoolName;
+      if (typeof saved.course === `string`) appState.course = saved.course;
+      if (typeof saved.studentName === `string`) appState.studentName = saved.studentName;
+      if (saved.mode === `default` || saved.mode === `manual` || saved.mode === `mix`) {
+        appState.mode = saved.mode;
+      }
+      if (typeof saved.shuffleOrder === `boolean`) appState.shuffleOrder = saved.shuffleOrder;
+      if (typeof saved.showHints === `boolean`) appState.showHints = saved.showHints;
+      if (Array.isArray(saved.customQuestions)) {
+        appState.customQuestions = saved.customQuestions.filter(function (q) {
+          return q && typeof q.id === `string` && typeof q.text === `string`;
+        });
+      }
+      if (saved.answers && typeof saved.answers === `object`) {
+        appState.answers = saved.answers;
+      }
+      if (typeof saved.docZoom === `number` && saved.docZoom >= 0.85 && saved.docZoom <= 1.75) {
+        appState.docZoom = saved.docZoom;
+      }
+      if (typeof saved.modalZoom === `number` && saved.modalZoom >= 1.0 && saved.modalZoom <= 2.1) {
+        appState.modalZoom = saved.modalZoom;
+      }
+    }
+
+    function syncHeaderFromState() {
+      const sInp = document.getElementById(`input-school`);
+      const cInp = document.getElementById(`input-course`);
+      const nInp = document.getElementById(`input-student`);
+      if (sInp) sInp.value = appState.schoolName || ``;
+      if (cInp) cInp.value = appState.course || ``;
+      if (nInp) nInp.value = appState.studentName || ``;
+    }
+
+    function schedulePersist() {
+      if (saveDebounceTimer) clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(function () {
+        persistStateNow();
+      }, 450);
+    }
+
+    async function persistStateNow() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(getSerializableState());
+        }
+      } catch (err) {
+        /* Fail silently in standalone browser preview */
+      }
+    }
+
+    /* Keyboard Escape handler for modals and drawer */
+    document.addEventListener(`keydown`, function (ev) {
+      if (ev.key === `Escape`) {
+        closeZoomModal();
+        closeTeacherDrawer();
+      }
+    });
+
+    /* App Initialization */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        }
+      } catch (err) {
+        /* Use defaults if state cannot be fetched */
+      }
+
+      syncHeaderFromState();
+      applyDocZoom();
+      renderClassifiedsHtml(`classifieds-grid`, true);
+      renderQuestions(false);
+      syncTeacherControlsFromState();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

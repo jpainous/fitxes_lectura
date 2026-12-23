@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Fitxa de lectura núm. 62 — Rebut d'amortització de préstec en euros</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Handbook style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      --button-shadow-navy: #091526;
+      --button-shadow-grey: #858686;
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --button-ground: 0 2px 0 var(--button-shadow-navy);
+      --button-ground-secondary: 0 2px 0 var(--button-shadow-grey);
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* 3. Shared & domain tokens */
+      --positive: #00703c;
+      --positive-container: #e6f4ec;
+      --on-positive-container: #004d29;
+      --warning: #8a5300;
+      --warning-container: #fff4e0;
+      --error-container: #fdeae7;
+      --receipt-paper: #fcfbf9;
+      --receipt-tint: #eef3f8;
+      --modal-scrim: rgba(11, 12, 12, 0.72);
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus treatment (Handbook yellow + black bar) */
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Top Index Bar */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .index-meta {
+      color: var(--on-surface-variant);
+    }
+
+    /* Page Header */
+    .hero-block {
+      display: grid;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .hero-block h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      max-width: 34ch;
+    }
+    .hero-lede {
+      margin: 0;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    /* Summary & Control Bar */
+    .status-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .inset-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: baseline;
+    }
+    .stat-item {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+    .stat-value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    /* Buttons (Handbook grounded ledge) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--body-size);
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover {
+      background: var(--tertiary);
+    }
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+    .button--compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+    .button--danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+      box-shadow: var(--button-ground);
+    }
+    .button--danger-armed:hover {
+      background: var(--error);
+    }
+
+    /* Status Tags */
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--rounded-full);
+    }
+    .status-tag--inference {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .status-tag--error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Filter Tabs */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      align-items: center;
+    }
+    .filter-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 3px solid transparent;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .filter-btn[aria-pressed="true"] {
+      border-color: var(--outline);
+      border-bottom: 3px solid var(--primary);
+      background: var(--surface-container-low);
+      font-weight: 700;
+    }
+
+    /* Main Split Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Document Column */
+    .doc-column {
+      display: grid;
+      gap: var(--space-md);
+      position: sticky;
+      top: var(--space-md);
+      container-type: inline-size;
+    }
+    .doc-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--on-surface);
+    }
+    .doc-title-group {
+      display: grid;
+      gap: 2px;
+    }
+    .doc-title-group h2 {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .doc-subtitle {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .doc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .zoom-badge {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      min-width: 56px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .receipt-viewport {
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      overflow: auto;
+      max-height: 78vh;
+    }
+    .receipt-viewport--modal {
+      max-height: none;
+      flex: 1 1 auto;
+      padding: var(--space-lg);
+    }
+
+    /* Authentic Receipt Facsimile */
+    .receipt-sheet {
+      --doc-zoom: 1;
+      font-family: var(--font-mono);
+      font-size: calc(0.75rem * var(--doc-zoom));
+      line-height: 1.38;
+      background: var(--receipt-paper);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      padding: calc(1rem * var(--doc-zoom));
+      min-width: calc(540px * var(--doc-zoom));
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+    }
+    .receipt-zone {
+      padding: calc(0.45rem * var(--doc-zoom));
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), outline-color var(--dur-short) var(--ease-out);
+    }
+    .receipt-zone.is-highlighted {
+      background: var(--primary-container);
+      outline: 2px solid var(--tertiary);
+    }
+    .receipt-top {
+      display: grid;
+      grid-template-columns: 1.1fr 1.4fr;
+      gap: calc(0.75rem * var(--doc-zoom));
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: calc(0.5rem * var(--doc-zoom));
+      margin-bottom: calc(0.5rem * var(--doc-zoom));
+    }
+    .bank-mark {
+      display: inline-flex;
+      align-items: baseline;
+      gap: calc(0.4rem * var(--doc-zoom));
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: calc(1.35rem * var(--doc-zoom));
+      letter-spacing: -0.02em;
+      color: var(--primary);
+    }
+    .bank-sub {
+      font-family: var(--font-mono);
+      font-size: calc(0.65rem * var(--doc-zoom));
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .receipt-doc-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: calc(0.92rem * var(--doc-zoom));
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+    .receipt-kv-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(0.75rem * var(--doc-zoom));
+      margin-top: calc(0.25rem * var(--doc-zoom));
+    }
+    .r-label {
+      display: block;
+      font-size: calc(0.62rem * var(--doc-zoom));
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+    .r-val {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .receipt-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: calc(0.5rem * var(--doc-zoom));
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: calc(0.45rem * var(--doc-zoom));
+      margin-bottom: calc(0.5rem * var(--doc-zoom));
+    }
+
+    .receipt-body-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: calc(0.75rem * var(--doc-zoom));
+      margin-bottom: calc(0.5rem * var(--doc-zoom));
+    }
+    .receipt-box {
+      border: 1px solid var(--outline);
+      background: var(--background);
+    }
+    .receipt-box-head {
+      background: var(--receipt-tint);
+      border-bottom: 1px solid var(--outline);
+      padding: calc(0.25rem * var(--doc-zoom)) calc(0.45rem * var(--doc-zoom));
+      font-weight: 700;
+      font-size: calc(0.66rem * var(--doc-zoom));
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      justify-content: space-between;
+    }
+    .receipt-box-body {
+      padding: calc(0.4rem * var(--doc-zoom)) calc(0.45rem * var(--doc-zoom));
+      display: grid;
+      gap: calc(0.35rem * var(--doc-zoom));
+    }
+    .r-line {
+      display: flex;
+      justify-content: space-between;
+      gap: calc(0.5rem * var(--doc-zoom));
+      border-bottom: 1px dotted var(--outline-variant);
+      padding-bottom: calc(0.15rem * var(--doc-zoom));
+    }
+    .r-line:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .r-num {
+      text-align: right;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .receipt-total-bar {
+      display: grid;
+      grid-template-columns: 0.6fr 0.8fr 1.6fr;
+      border-top: 1px solid var(--outline);
+      background: var(--receipt-tint);
+    }
+    .receipt-total-cell {
+      padding: calc(0.3rem * var(--doc-zoom)) calc(0.45rem * var(--doc-zoom));
+      border-right: 1px solid var(--outline);
+    }
+    .receipt-total-cell:last-child {
+      border-right: 0;
+    }
+
+    .receipt-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: calc(0.75rem * var(--doc-zoom));
+      margin-bottom: calc(0.5rem * var(--doc-zoom));
+    }
+    .receipt-holder-box {
+      border: 1px solid var(--outline);
+      padding: calc(0.45rem * var(--doc-zoom));
+      background: var(--background);
+      display: grid;
+      gap: calc(0.35rem * var(--doc-zoom));
+      align-content: start;
+    }
+    .receipt-legal-note {
+      font-size: calc(0.65rem * var(--doc-zoom));
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: calc(0.35rem * var(--doc-zoom));
+    }
+    .receipt-stamp {
+      display: inline-block;
+      border: 2px solid var(--tertiary);
+      color: var(--tertiary);
+      padding: calc(0.15rem * var(--doc-zoom)) calc(0.45rem * var(--doc-zoom));
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: calc(0.72rem * var(--doc-zoom));
+      letter-spacing: 0.04em;
+      width: fit-content;
+      margin-top: calc(0.2rem * var(--doc-zoom));
+    }
+    .receipt-validation-strip {
+      font-size: calc(0.62rem * var(--doc-zoom));
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+      border-top: 1px dashed var(--outline-variant);
+      padding-top: calc(0.3rem * var(--doc-zoom));
+    }
+    .ccc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.6fr 1.8fr;
+      border-top: 1px solid var(--outline);
+    }
+    .ccc-cell {
+      padding: calc(0.25rem * var(--doc-zoom)) calc(0.4rem * var(--doc-zoom));
+      border-right: 1px solid var(--outline-variant);
+    }
+    .ccc-cell:last-child {
+      border-right: 0;
+    }
+    .receipt-footnote {
+      font-size: calc(0.58rem * var(--doc-zoom));
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline);
+      padding-top: calc(0.35rem * var(--doc-zoom));
+    }
+
+    /* Questions Column */
+    .questions-column {
+      display: grid;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+    .questions-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-sm);
+    }
+    .questions-head h2 {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+    }
+    .questions-list {
+      display: grid;
+      gap: var(--space-lg);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .question-item {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .question-item.is-hidden {
+      display: none;
+    }
+    .question-top {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .step-badge {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .question-title-wrap {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 auto;
+    }
+    .question-prompt {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .question-input-row {
+      display: grid;
+      gap: var(--space-xs);
+      padding-left: calc(28px + var(--space-sm));
+    }
+    .answer-field {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.45;
+      resize: vertical;
+    }
+    .question-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .hint-panel {
+      border-left: 5px solid var(--tertiary);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .feedback-panel {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+    .feedback-panel--correct {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+    .feedback-panel--review {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+    .feedback-panel--info {
+      border-left-color: var(--tertiary);
+      background: var(--primary-container);
+    }
+    .feedback-status {
+      font-weight: 800;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .feedback-status--correct { color: var(--on-positive-container); }
+    .feedback-status--review { color: var(--error); }
+    .feedback-status--info { color: var(--on-primary-container); }
+
+    /* Empty / Filter message */
+    .empty-state {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Hidden Teacher Config Panel */
+    .teacher-panel {
+      border-top: 4px solid var(--primary);
+      border-left: 1px solid var(--outline);
+      border-right: 1px solid var(--outline);
+      border-bottom: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .teacher-panel[hidden] {
+      display: none;
+    }
+    .teacher-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .teacher-panel-head h2 {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+    }
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .text-input,
+    .code-textarea {
+      width: 100%;
+      padding: var(--space-sm);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .code-textarea {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      min-height: 290px;
+      resize: vertical;
+    }
+    .checkbox-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      min-height: 44px;
+      padding: var(--space-xs) 0;
+    }
+    .checkbox-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0 0;
+      accent-color: var(--primary);
+      flex: 0 0 auto;
+    }
+    .teacher-syntax-guide {
+      border-left: 5px solid var(--tertiary);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .teacher-syntax-guide code {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      background: var(--surface-container-low);
+      padding: 1px 4px;
+    }
+    .inline-msg {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--positive);
+    }
+    .inline-msg--error {
+      color: var(--error);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .teacher-toggle-link {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .teacher-toggle-link:hover {
+      color: var(--on-surface);
+    }
+
+    /* Expandable Fullscreen Document Modal */
+    .doc-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--modal-scrim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .doc-modal[hidden] {
+      display: none;
+    }
+    .doc-modal-dialog {
+      background: var(--background);
+      border: 3px solid var(--outline);
+      width: min(1120px, 100%);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .doc-modal-bar {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .doc-modal-bar h2 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+    .doc-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Container & Responsive Media Queries */
+    @container (max-width: 480px) {
+      .question-input-row {
+        padding-left: 0;
+      }
+      .doc-header-bar {
+        align-items: flex-start;
+      }
+    }
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .doc-column {
+        position: static;
+      }
+      .status-strip {
+        grid-template-columns: 1fr;
+      }
+      .teacher-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .question-input-row {
+        padding-left: 0;
+      }
+      .receipt-top,
+      .receipt-meta-grid,
+      .receipt-body-grid,
+      .receipt-bottom-grid {
+        grid-template-columns: 1fr;
+      }
+      .receipt-total-bar {
+        grid-template-columns: 1fr;
+      }
+      .receipt-total-cell {
+        border-right: 0;
+        border-bottom: 1px solid var(--outline);
+      }
+      .receipt-total-cell:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Index Header (no original school header) -->
+    <div class="index-header">
+      <span>Fitxa de lectura núm. 62</span>
+      <span class="index-meta" id="header-meta-count">10 localització directa · 4 inferència</span>
+    </div>
+
+    <!-- Hero Title Block -->
+    <header class="hero-block">
+      <h1 id="worksheet-title">Rebut d'amortització de préstec en euros</h1>
+      <p class="hero-lede" id="worksheet-instructions">
+        Observa atentament aquest rebut bancari de CajaSur (oficina de Pozoblanco-Fleming) i respon les preguntes de localització directa i d'inferència indirecta. Pots ampliar el document en qualsevol moment per llegir-ne totes les xifres amb claredat.
+      </p>
+    </header>
+
+    <!-- Status & Primary Actions -->
+    <section class="status-strip" aria-label="Progrés i accions principals">
+      <div class="inset">
+        <div class="inset-stats">
+          <div class="stat-item">
+            <span class="stat-label">Respostes escrites</span>
+            <span class="stat-value" id="stat-answered">0 / 14</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Correcció automàtica</span>
+            <span class="stat-value" id="stat-score">—</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Distribució activa</span>
+            <span class="stat-value" id="stat-breakdown">10 L · 4 I</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" class="button" id="btn-check-all" onclick="checkAllAnswers()">
+          Comprova les respostes
+        </button>
+        <button type="button" class="button button--secondary" id="btn-reset-all" onclick="resetAllAnswers(this)">
+          Reinicia les respostes
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Workspace -->
+    <main class="workspace">
+      <!-- Left: Expandable Receipt Document -->
+      <section class="doc-column" aria-label="Document de lectura ampliable">
+        <div class="doc-header-bar">
+          <div class="doc-title-group">
+            <h2>Document de lectura</h2>
+            <span class="doc-subtitle">Rebut d'amortització de préstec · Font bancària original</span>
+          </div>
+          <div class="doc-controls">
+            <button type="button" class="button button--secondary button--compact" onclick="adjustDocZoom(-0.15)" aria-label="Redueix el zoom del document">
+              − Zoom
+            </button>
+            <span class="zoom-badge" id="inline-zoom-label">100%</span>
+            <button type="button" class="button button--secondary button--compact" onclick="adjustDocZoom(0.15)" aria-label="Augmenta el zoom del document">
+              + Zoom
+            </button>
+            <button type="button" class="button button--secondary button--compact" onclick="openExpandedDoc()">
+              Amplia a pantalla completa
+            </button>
+          </div>
+        </div>
+
+        <div class="receipt-viewport" id="inline-receipt-viewport">
+          <div id="inline-receipt-mount"></div>
+        </div>
+      </section>
+
+      <!-- Right: Reading Comprehension Questions -->
+      <section class="questions-column" aria-label="Qüestionari de comprensió lectora">
+        <div class="questions-head">
+          <h2>Observo i contesto</h2>
+          <span class="status-tag" id="mode-indicator-tag">Pràctica guiada</span>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filtra les preguntes per tipus">
+          <span class="filter-label">Mostra:</span>
+          <button type="button" class="filter-btn" id="filter-all" aria-pressed="true" onclick="setQuestionFilter('all')">
+            Totes (<span id="count-all">14</span>)
+          </button>
+          <button type="button" class="filter-btn" id="filter-L" aria-pressed="false" onclick="setQuestionFilter('L')">
+            Localització directa [L] (<span id="count-L">10</span>)
+          </button>
+          <button type="button" class="filter-btn" id="filter-I" aria-pressed="false" onclick="setQuestionFilter('I')">
+            Inferència indirecta [I] (<span id="count-I">4</span>)
+          </button>
+        </div>
+
+        <ol class="questions-list" id="questions-container"></ol>
+      </section>
+    </main>
+
+    <!-- Hidden Teacher Configuration Panel (syntactic [L] / [I]) -->
+    <section class="teacher-panel" id="teacher-panel" hidden aria-label="Panell de configuració docent">
+      <div class="teacher-panel-head">
+        <h2>Configuració docent — Editor amb sintaxi [L] / [I]</h2>
+        <button type="button" class="button button--secondary button--compact" onclick="toggleTeacherPanel(false)">
+          Amaga el panell docent
+        </button>
+      </div>
+
+      <div class="teacher-grid">
+        <div class="field-group">
+          <label class="field-label" for="teacher-questions-editor">
+            Banc de preguntes (una línia per pregunta amb prefix [L] o [I])
+          </label>
+          <div class="teacher-syntax-guide">
+            <div><strong>Sintaxi admesa:</strong></div>
+            <div><code>[L] Pregunta de localització directa :: Resposta model opcional</code></div>
+            <div><code>[I] Pregunta d'inferència indirecta :: Resposta model opcional</code></div>
+            <div class="field-hint" id="teacher-parse-preview">Detectades: 10 [L] · 4 [I]</div>
+          </div>
+          <textarea
+            id="teacher-questions-editor"
+            class="code-textarea"
+            oninput="updateTeacherSyntaxPreview()"
+            spellcheck="false"
+          ></textarea>
+        </div>
+
+        <div class="field-group">
+          <div class="field-group">
+            <label class="field-label" for="teacher-title-input">Títol de la fitxa</label>
+            <input type="text" id="teacher-title-input" class="text-input">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="teacher-instructions-input">Instruccions per a l'alumnat</label>
+            <textarea id="teacher-instructions-input" class="answer-field" rows="3"></textarea>
+          </div>
+
+          <div class="checkbox-list">
+            <label class="checkbox-item">
+              <input type="checkbox" id="opt-show-badges">
+              <span>Mostra les etiquetes <strong>[L] Localització</strong> i <strong>[I] Inferència</strong> a cada pregunta</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="opt-allow-check">
+              <span>Permet l'autocorrecció i mostra la resposta model a l'alumnat</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="opt-allow-hints">
+              <span>Habilita el botó de pista visual sobre el rebut</span>
+            </label>
+          </div>
+
+          <div class="toolbar-actions">
+            <button type="button" class="button" onclick="applyTeacherConfig()">
+              Aplica els canvis
+            </button>
+            <button type="button" class="button button--secondary" onclick="exportSummaryFile()">
+              Exporta resum (.txt)
+            </button>
+            <button type="button" class="button button--secondary" onclick="restoreDefaultConfig(this)">
+              Restaura la fitxa original
+            </button>
+          </div>
+          <div id="teacher-status-msg" class="inline-msg" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer with discreet Teacher Panel Toggle -->
+    <footer class="page-footer">
+      <span>Font documental: Rebut d'amortització de préstec (CajaSur, 19/02/2008). Adaptació pedagògica interactiva en català.</span>
+      <button
+        type="button"
+        class="teacher-toggle-link"
+        id="btn-toggle-teacher"
+        aria-expanded="false"
+        aria-controls="teacher-panel"
+        onclick="toggleTeacherPanel()"
+        title="Obre o amaga la configuració docent (Ctrl+Shift+D)"
+      >
+        Configuració docent
+      </button>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Expandable Document Modal -->
+  <div class="doc-modal" id="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+    <div class="doc-modal-dialog">
+      <div class="doc-modal-bar">
+        <h2 id="doc-modal-title">Vista ampliada — Rebut d'amortització de préstec en euros (CajaSur)</h2>
+        <div class="doc-modal-actions">
+          <button type="button" class="button button--secondary button--compact" onclick="adjustModalZoom(-0.2)" aria-label="Redueix el zoom en vista ampliada">
+            − Zoom
+          </button>
+          <span class="zoom-badge" id="modal-zoom-label" style="color: var(--on-surface);">125%</span>
+          <button type="button" class="button button--secondary button--compact" onclick="adjustModalZoom(0.2)" aria-label="Augmenta el zoom en vista ampliada">
+            + Zoom
+          </button>
+          <button type="button" class="button button--secondary button--compact" id="btn-close-modal" onclick="closeExpandedDoc()">
+            Tanca (Esc)
+          </button>
+        </div>
+      </div>
+      <div class="receipt-viewport receipt-viewport--modal" id="modal-receipt-viewport">
+        <div id="modal-receipt-mount"></div>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const DEFAULT_TITLE = `Rebut d'amortització de préstec en euros`;
+    const DEFAULT_INSTRUCTIONS = `Observa atentament aquest rebut bancari de CajaSur (oficina de Pozoblanco-Fleming) i respon les preguntes de localització directa i d'inferència indirecta. Pots ampliar el document en qualsevol moment per llegir-ne totes les xifres amb claredat.`;
+
+    const DEFAULT_QUESTIONS = [
+      {
+        type: 'L',
+        prompt: `Qui és el titular d'aquest préstec?`,
+        modelAnswer: `Antonio Martínez Luengo (NIF 30.427.355K).`,
+        zone: `zone-holder`,
+        hint: `Mira l'apartat «TITULAR DEL PRESTAMO» a la part inferior esquerra del rebut.`,
+        matchGroups: [[`antonio`], [`martinez`], [`luengo`]]
+      },
+      {
+        type: 'L',
+        prompt: `A quina quantitat ascendeix el capital concedit inicialment?`,
+        modelAnswer: `21.035,42 €`,
+        zone: `zone-loan`,
+        hint: `Cerca la dada «CAPITAL CONCEDIDO» a la columna de conceptes de l'esquerra.`,
+        matchGroups: [[`21035,42`, `21.035,42`, `21035.42`, `21.035.42`]]
+      },
+      {
+        type: 'L',
+        prompt: `Quina quantitat total s'ha pagat en aquest rebut (Total adeudado)?`,
+        modelAnswer: `205,17 € (equivalents a 34.137 pessetes).`,
+        zone: `zone-amounts`,
+        hint: `Observa la casella «TOTAL ADEUDADO» sota el desglossament d'imports.`,
+        matchGroups: [[`205,17`, `205.17`]]
+      },
+      {
+        type: 'L',
+        prompt: `Quin saldo posterior queda encara pendent de pagar del préstec?`,
+        modelAnswer: `7.307,03 € (equivalents a 1.215.787 pessetes).`,
+        zone: `zone-summary`,
+        hint: `Comprova la columna «SALDO POSTERIOR» dins el quadre «RESUMEN LIQUIDACION».`,
+        matchGroups: [[`7307,03`, `7.307,03`, `7307.03`, `7.307.03`]]
+      },
+      {
+        type: 'L',
+        prompt: `Quina entitat bancària emet el rebut i quina oficina hi consta?`,
+        modelAnswer: `CajaSur, oficina POZOBLANCO-FLEMING.`,
+        zone: `zone-header`,
+        hint: `Fixa't en la capçalera superior del rebut, on figuren l'entitat i l'oficina.`,
+        matchGroups: [[`cajasur`], [`pozoblanco`, `fleming`]]
+      },
+      {
+        type: 'L',
+        prompt: `Quin és el número del préstec i en quina data es va formalitzar?`,
+        modelAnswer: `Número de préstec 599.0124092000.7, formalitzat el 17/06/1998 (17.06.1998).`,
+        zone: `zone-header`,
+        hint: `Consulta «NUMERO DE PRESTAMO» a l'esquerra i «FECHA FORMALIZ.» a la dreta.`,
+        matchGroups: [[`599.0124092000.7`, `59901240920007`], [`17.06.1998`, `17/06/1998`, `17 de juny de 1998`]]
+      },
+      {
+        type: 'L',
+        prompt: `Quin període de liquidació comprèn aquest rebut?`,
+        modelAnswer: `Del 17.01.2008 al 17.02.2008 (del 17 de gener al 17 de febrer de 2008).`,
+        zone: `zone-header`,
+        hint: `Llegeix el camp «PERIODO DE LIQUIDACION» a la part superior dreta.`,
+        matchGroups: [[`17.01.2008`, `17/01/2008`, `17 de gener`], [`17.02.2008`, `17/02/2008`, `17 de febrer`]]
+      },
+      {
+        type: 'L',
+        prompt: `Quin tipus d'interès i quina C.E.R. s'apliquen en aquesta liquidació?`,
+        modelAnswer: `Interès del 6,950% i C.E.R. del 7,17%.`,
+        zone: `zone-amounts`,
+        hint: `Trobaràs el percentatge d'interès a «INTERES VTO.» i la «C.E.R.» damunt la línia del total.`,
+        matchGroups: [[`6,950`, `6,95`, `6.950`, `6.95`], [`7,17`, `7.17`]]
+      },
+      {
+        type: 'L',
+        prompt: `Quant correspon a capital amortitzat i quant a interessos deutors en aquesta quota?`,
+        modelAnswer: `161,91 € de capital i 43,26 € d'interessos deutors.`,
+        zone: `zone-amounts`,
+        hint: `Mira el quadre «IMPORTES» amb els conceptes «CAPITAL» i «INT. DEUDORES».`,
+        matchGroups: [[`161,91`, `161.91`], [`43,26`, `43.26`]]
+      },
+      {
+        type: 'L',
+        prompt: `Quin és el codi complet del compte corrent (C.C.C.) amb què s'ha pagat el rebut?`,
+        modelAnswer: `2024 0054 23 3045025356`,
+        zone: `zone-payment`,
+        hint: `Revisa les quatre caselles de «FORMA DE PAGO — C.C.C.» a la cantonada inferior dreta.`,
+        matchGroups: [[`2024`], [`0054`], [`23`], [`3045025356`]]
+      },
+      {
+        type: 'I',
+        prompt: `Per què el saldo pendent del préstec només ha baixat 161,91 € (de 7.468,94 € a 7.307,03 €) si el titular ha pagat 205,17 €?`,
+        modelAnswer: `Perquè dels 205,17 € pagats, només 161,91 € amortitzen capital i redueixen el deute (7.468,94 − 161,91 = 7.307,03 €); els altres 43,26 € corresponen a interessos deutors que retribueixen el banc i no rebaixen el capital pendent.`,
+        zone: `zone-summary`,
+        hint: `Compara la diferència entre el saldo anterior i el posterior amb els dos imports de «RESUMEN LIQUIDACION».`,
+        matchGroups: [[`interessos`, `interes`, `43,26`, `43.26`], [`capital`, `161,91`, `161.91`, `deute`, `amortitz`]]
+      },
+      {
+        type: 'I',
+        prompt: `Quin percentatge aproximat del capital concedit inicialment ja havia retornat el titular després d'aquest rebut, i com ho pots calcular?`,
+        modelAnswer: `Havia retornat 13.728,39 € (21.035,42 € − 7.307,03 €), cosa que representa aproximadament un 65,3% (prop de dues terceres parts) del capital concedit inicialment.`,
+        zone: `zone-loan`,
+        hint: `Resta el «SALDO POSTERIOR» (7.307,03 €) del «CAPITAL CONCEDIDO» (21.035,42 €) i divideix el resultat entre 21.035,42.`,
+        matchGroups: [[`65`, `65,2`, `65,3`, `65.2`, `65.3`, `dues terceres`, `dos tercos`, `13728`, `13.728`]]
+      },
+      {
+        type: 'I',
+        prompt: `En quina moneda es va formalitzar originalment aquest préstec i per què el rebut del 2008 encara mostra xifres en pessetes?`,
+        modelAnswer: `Es va formalitzar en pessetes el 17/06/1998, quatre anys abans de la posada en circulació de l'euro (2002); de fet, 21.035,42 € equivalen exactament a 3.500.000 pessetes. El 2008 el banc encara hi afegia el contravalor en pessetes com a referència informativa per al client.`,
+        zone: `zone-header`,
+        hint: `Fixa't en l'any de la «FECHA FORMALIZ.» (1998) i en les abreviatures «P» o «Pts» del total i dels saldos.`,
+        matchGroups: [[`pesset`, `peset`], [`1998`, `2002`, `euro`, `3.500.000`, `3500000`, `referencia`, `informativ`, `equival`]]
+      },
+      {
+        type: 'I',
+        prompt: `El compte bancari de pagament pertany al mateix banc que cobra el préstec? I el rebut es va emetre amb algun recàrrec per demora tot i tenir data posterior al venciment?`,
+        modelAnswer: `Sí, pertany a la mateixa CajaSur (codi d'entitat 2024) i a la mateixa oficina Pozoblanco-Fleming (0054). Tot i que el venciment era el 17.02.2008 i la data del rebut és el 19/02/2008 (dos dies després), l'import de «DEMORAS» és nul (no hi ha cap recàrrec).`,
+        zone: `zone-payment`,
+        hint: `Observa els primers quatre dígits del C.C.C. (2024 i 0054), compara «VENCIMIENTO» amb «Fecha» i comprova la fila «DEMORAS».`,
+        matchGroups: [[`cajasur`, `mateix banc`, `mateixa entitat`, `mateixa oficina`, `2024`, `0054`], [`cap`, `no`, `zero`, `0`, `sense recarrec`, `sense demora`, `buit`, `buid`]]
+      }
+    ];
+
+    let appState = {
+      title: DEFAULT_TITLE,
+      instructions: DEFAULT_INSTRUCTIONS,
+      showTypeBadges: true,
+      allowSelfCheck: true,
+      allowHints: true,
+      questions: cloneQuestions(DEFAULT_QUESTIONS),
+      answers: {},
+      checkedIndividual: {},
+      checkedAll: false,
+      filter: 'all',
+      inlineZoom: 1,
+      modalZoom: 1.25,
+      activeHintIndex: null,
+      teacherOpen: false
+    };
+
+    function cloneQuestions(list) {
+      return list.map(function (q) {
+        return {
+          type: q.type,
+          prompt: q.prompt,
+          modelAnswer: q.modelAnswer || '',
+          zone: q.zone || 'zone-header',
+          hint: q.hint || '',
+          matchGroups: q.matchGroups ? q.matchGroups.map(function (g) { return g.slice(); }) : []
+        };
+      });
+    }
+
+    function normalizeText(str) {
+      if (!str) return '';
+      return String(str)
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[€]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function stripDotsInNumbers(str) {
+      return str.replace(/(\d)\.(\d{3})/g, '$1$2');
+    }
+
+    function evaluateAnswer(question, rawAnswer) {
+      const cleaned = normalizeText(rawAnswer);
+      if (!cleaned) {
+        return { status: 'empty', label: 'Sense resposta', detail: `Escriu una resposta abans de comprovar.` };
+      }
+
+      if (question.matchGroups && question.matchGroups.length > 0) {
+        const normalizedNoThousands = stripDotsInNumbers(cleaned);
+        let hits = 0;
+        for (let i = 0; i < question.matchGroups.length; i++) {
+          const group = question.matchGroups[i];
+          const groupMatched = group.some(function (token) {
+            const normToken = stripDotsInNumbers(normalizeText(token));
+            return normalizedNoThousands.indexOf(normToken) !== -1 || cleaned.indexOf(normalizeText(token)) !== -1;
+          });
+          if (groupMatched) hits++;
+        }
+        if (hits === question.matchGroups.length) {
+          return {
+            status: 'correct',
+            label: 'Resposta encertada',
+            detail: question.modelAnswer ? `Resposta model: ${question.modelAnswer}` : `Molt ben localitzat i raonat.`
+          };
+        }
+        return {
+          status: 'review',
+          label: 'Revisa els detalls al document',
+          detail: question.modelAnswer ? `Resposta model: ${question.modelAnswer}` : `Comprova les xifres i dades del rebut.`
+        };
+      }
+
+      if (question.modelAnswer) {
+        const modelNorm = stripDotsInNumbers(normalizeText(question.modelAnswer));
+        const ansNorm = stripDotsInNumbers(cleaned);
+        const keyTokens = modelNorm.split(' ').filter(function (w) { return w.length >= 3; });
+        let matched = 0;
+        for (let i = 0; i < keyTokens.length; i++) {
+          if (ansNorm.indexOf(keyTokens[i]) !== -1) matched++;
+        }
+        const ratio = keyTokens.length > 0 ? matched / keyTokens.length : 1;
+        if (ratio >= 0.5) {
+          return {
+            status: 'correct',
+            label: 'Resposta encertada',
+            detail: `Resposta model: ${question.modelAnswer}`
+          };
+        }
+        return {
+          status: 'review',
+          label: 'Compara amb la resposta model',
+          detail: `Resposta model: ${question.modelAnswer}`
+        };
+      }
+
+      return {
+        status: 'info',
+        label: 'Resposta enregistrada',
+        detail: `Aquesta pregunta personalitzada queda desada per a la revisió docent.`
+      };
+    }
+
+    function buildReceiptMarkup(zoomValue, activeZone) {
+      const z = function (zoneName) {
+        return activeZone === zoneName ? `receipt-zone is-highlighted` : `receipt-zone`;
+      };
+      return `
+        <div class="receipt-sheet" style="--doc-zoom: ${zoomValue};">
+          <div class="${z('zone-header')}" data-zone="zone-header">
+            <div class="receipt-top">
+              <div>
+                <div class="bank-mark">CajaSur</div>
+                <div class="bank-sub">Oficina: POZOBLANCO-FLEMING</div>
+                <div class="receipt-kv-row">
+                  <div>
+                    <span class="r-label">Número de préstamo</span>
+                    <span class="r-val">599.0124092000.7</span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="receipt-doc-title">RECIBO AMORTIZACION PRESTAMO EN EUROS</div>
+                <div class="receipt-meta-grid">
+                  <div>
+                    <span class="r-label">Vencimiento</span>
+                    <span class="r-val">17.02.2008</span>
+                  </div>
+                  <div>
+                    <span class="r-label">Fecha</span>
+                    <span class="r-val">19/02/2008</span>
+                  </div>
+                  <div>
+                    <span class="r-label">Fecha formaliz.</span>
+                    <span class="r-val">17.06.1998</span>
+                  </div>
+                </div>
+                <div>
+                  <span class="r-label">Periodo de liquidación</span>
+                  <span class="r-val">DEL 17.01.2008 AL 17.02.2008</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="receipt-body-grid">
+            <div class="receipt-box ${z('zone-loan')}" data-zone="zone-loan">
+              <div class="receipt-box-head">
+                <span>Conceptos</span>
+                <span>Detalle</span>
+              </div>
+              <div class="receipt-box-body">
+                <div class="r-line">
+                  <span>CUOTA DE CAPITAL VTO.</span>
+                  <span class="r-num">161,91</span>
+                </div>
+                <div class="r-line">
+                  <span>INTERES VTO. 6,950% 5/</span>
+                  <span class="r-num">43,26</span>
+                </div>
+                <div class="r-line">
+                  <span>BASE / PLAZO</span>
+                  <span class="r-num">7468,94 · 1 MES</span>
+                </div>
+                <div class="r-line">
+                  <span class="r-label">Capital concedido</span>
+                  <span class="r-num">21.035,42 E</span>
+                </div>
+                <div class="receipt-validation-strip">
+                  2250000 · 23-24 · 4400942 · 0001421 · 24022008
+                </div>
+              </div>
+            </div>
+
+            <div class="receipt-box ${z('zone-amounts')}" data-zone="zone-amounts">
+              <div class="receipt-box-head">
+                <span>Concepto liquidado</span>
+                <span>Importes (€)</span>
+              </div>
+              <div class="receipt-box-body">
+                <div class="r-line">
+                  <span>CAPITAL</span>
+                  <span class="r-num">161,91</span>
+                </div>
+                <div class="r-line">
+                  <span>INT. DEUDORES</span>
+                  <span class="r-num">43,26</span>
+                </div>
+                <div class="r-line">
+                  <span>COMISIONES</span>
+                  <span class="r-num">—</span>
+                </div>
+                <div class="r-line">
+                  <span>DEMORAS</span>
+                  <span class="r-num">—</span>
+                </div>
+                <div class="r-line">
+                  <span>SUBVENCIONES</span>
+                  <span class="r-num">—</span>
+                </div>
+              </div>
+              <div class="receipt-total-bar">
+                <div class="receipt-total-cell">
+                  <span class="r-label">Hoja</span>
+                  <span class="r-val">01</span>
+                </div>
+                <div class="receipt-total-cell">
+                  <span class="r-label">C.E.R.</span>
+                  <span class="r-val">7,17%</span>
+                </div>
+                <div class="receipt-total-cell">
+                  <span class="r-label">Total adeudado</span>
+                  <span class="r-val">205,17 € · 34.137 Pts</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="receipt-bottom-grid">
+            <div class="receipt-holder-box ${z('zone-holder')}" data-zone="zone-holder">
+              <div>
+                <span class="r-label">Titular del préstamo</span>
+                <div class="r-val">ANTONIO MARTÍNEZ LUENGO</div>
+                <div class="r-val">30.427.355K</div>
+              </div>
+              <div class="receipt-legal-note">
+                El total de la presente liquidación ha sido pagado con esta fecha en la forma que se indica.
+              </div>
+              <div class="receipt-stamp">CajaSur · PAGADO</div>
+            </div>
+
+            <div class="receipt-box">
+              <div class="${z('zone-summary')}" data-zone="zone-summary">
+                <div class="receipt-box-head">
+                  <span>Resumen liquidación</span>
+                  <span>161,91 E / 43,26 E</span>
+                </div>
+                <div class="receipt-box-body">
+                  <div class="r-line">
+                    <span>SALDO ANTERIOR</span>
+                    <span class="r-num">7.468,94 E · 1.242.727 P</span>
+                  </div>
+                  <div class="r-line">
+                    <span>SALDO POSTERIOR</span>
+                    <span class="r-num">7.307,03 E · 1.215.787 P</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="${z('zone-payment')}" data-zone="zone-payment">
+                <div class="receipt-box-head">
+                  <span>Forma de pago</span>
+                  <span>C.C.C.</span>
+                </div>
+                <div class="ccc-grid">
+                  <div class="ccc-cell">
+                    <span class="r-label">Entidad</span>
+                    <span class="r-val">2024</span>
+                  </div>
+                  <div class="ccc-cell">
+                    <span class="r-label">Oficina</span>
+                    <span class="r-val">0054</span>
+                  </div>
+                  <div class="ccc-cell">
+                    <span class="r-label">D C</span>
+                    <span class="r-val">23</span>
+                  </div>
+                  <div class="ccc-cell">
+                    <span class="r-label">Núm. cuenta</span>
+                    <span class="r-val">3045025356</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="receipt-footnote">
+            Caja de Ahorros y Monte de Piedad de Córdoba, Ronda de los Tejares, 18-24. CÓRDOBA. R. M. de Córdoba, Tomo 569, Folio 1, Hoja CO-2.423, Inscr. 1ª. N.I.F.: G-14004485.
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReceipts() {
+      const inlineMount = document.getElementById('inline-receipt-mount');
+      const modalMount = document.getElementById('modal-receipt-mount');
+      const inlineZoomLabel = document.getElementById('inline-zoom-label');
+      const modalZoomLabel = document.getElementById('modal-zoom-label');
+      const activeZone = appState.activeHintIndex !== null && appState.questions[appState.activeHintIndex]
+        ? appState.questions[appState.activeHintIndex].zone
+        : null;
+
+      if (inlineMount) {
+        inlineMount.innerHTML = buildReceiptMarkup(appState.inlineZoom, activeZone);
+      }
+      if (modalMount) {
+        modalMount.innerHTML = buildReceiptMarkup(appState.modalZoom, activeZone);
+      }
+      if (inlineZoomLabel) {
+        inlineZoomLabel.textContent = `${Math.round(appState.inlineZoom * 100)}%`;
+      }
+      if (modalZoomLabel) {
+        modalZoomLabel.textContent = `${Math.round(appState.modalZoom * 100)}%`;
+      }
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderHeaderAndStats() {
+      const titleEl = document.getElementById('worksheet-title');
+      const instEl = document.getElementById('worksheet-instructions');
+      const metaEl = document.getElementById('header-meta-count');
+      const breakdownEl = document.getElementById('stat-breakdown');
+      const modeTagEl = document.getElementById('mode-indicator-tag');
+      const btnCheckAll = document.getElementById('btn-check-all');
+
+      if (titleEl) titleEl.textContent = appState.title;
+      if (instEl) instEl.textContent = appState.instructions;
+
+      const countL = appState.questions.filter(function (q) { return q.type === 'L'; }).length;
+      const countI = appState.questions.filter(function (q) { return q.type === 'I'; }).length;
+      const total = appState.questions.length;
+
+      if (metaEl) metaEl.textContent = `${countL} localització directa · ${countI} inferència`;
+      if (breakdownEl) breakdownEl.textContent = `${countL} L · ${countI} I`;
+
+      const countAllSpan = document.getElementById('count-all');
+      const countLSpan = document.getElementById('count-L');
+      const countISpan = document.getElementById('count-I');
+      if (countAllSpan) countAllSpan.textContent = String(total);
+      if (countLSpan) countLSpan.textContent = String(countL);
+      if (countISpan) countISpan.textContent = String(countI);
+
+      if (modeTagEl) {
+        modeTagEl.textContent = appState.allowSelfCheck ? `Pràctica amb autocorrecció` : `Mode d'avaluació (sense autocorrecció)`;
+      }
+      if (btnCheckAll) {
+        btnCheckAll.style.display = appState.allowSelfCheck ? '' : 'none';
+      }
+
+      updateProgressCounters();
+    }
+
+    function updateProgressCounters() {
+      const total = appState.questions.length;
+      let answered = 0;
+      let correct = 0;
+      let autoGradable = 0;
+
+      for (let i = 0; i < total; i++) {
+        const val = (appState.answers[i] || '').trim();
+        if (val.length > 0) answered++;
+
+        if (appState.allowSelfCheck && (appState.checkedAll || appState.checkedIndividual[i])) {
+          const res = evaluateAnswer(appState.questions[i], val);
+          if (res.status === 'correct' || res.status === 'review') {
+            autoGradable++;
+            if (res.status === 'correct') correct++;
+          }
+        }
+      }
+
+      const statAnswered = document.getElementById('stat-answered');
+      const statScore = document.getElementById('stat-score');
+      if (statAnswered) statAnswered.textContent = `${answered} / ${total}`;
+      if (statScore) {
+        if (!appState.allowSelfCheck) {
+          statScore.textContent = `Ocult`;
+        } else if (autoGradable === 0) {
+          statScore.textContent = `—`;
+        } else {
+          statScore.textContent = `${correct} / ${autoGradable}`;
+        }
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      if (!container) return;
+
+      if (appState.questions.length === 0) {
+        container.innerHTML = `<li class="empty-state">No hi ha cap pregunta configurada. Obre la configuració docent per afegir-ne amb la sintaxi [L] o [I].</li>`;
+        return;
+      }
+
+      let html = '';
+      let visibleCount = 0;
+
+      for (let i = 0; i < appState.questions.length; i++) {
+        const q = appState.questions[i];
+        const isVisible = appState.filter === 'all' || appState.filter === q.type;
+        if (isVisible) visibleCount++;
+
+        const val = appState.answers[i] || '';
+        const typeBadge = appState.showTypeBadges
+          ? `<span class="status-tag ${q.type === 'I' ? 'status-tag--inference' : ''}">${q.type === 'L' ? '[L] Localització directa' : '[I] Inferència indirecta'}</span>`
+          : '';
+
+        const hintBtn = appState.allowHints && q.hint
+          ? `<button type="button" class="button button--secondary button--compact" onclick="toggleHint(${i})">${appState.activeHintIndex === i ? 'Amaga la pista' : 'Pista al document'}</button>`
+          : '';
+
+        const checkOneBtn = appState.allowSelfCheck
+          ? `<button type="button" class="button button--secondary button--compact" onclick="checkSingleAnswer(${i})">Comprova</button>`
+          : '';
+
+        const hintBlock = appState.allowHints && appState.activeHintIndex === i && q.hint
+          ? `<div class="hint-panel"><strong>Pista de lectura:</strong> ${escapeHtml(q.hint)}</div>`
+          : '';
+
+        let feedbackBlock = '';
+        if (appState.allowSelfCheck && (appState.checkedAll || appState.checkedIndividual[i])) {
+          const ev = evaluateAnswer(q, val);
+          let panelClass = 'feedback-panel--info';
+          let statusClass = 'feedback-status--info';
+          if (ev.status === 'correct') {
+            panelClass = 'feedback-panel--correct';
+            statusClass = 'feedback-status--correct';
+          } else if (ev.status === 'review' || ev.status === 'empty') {
+            panelClass = 'feedback-panel--review';
+            statusClass = 'feedback-status--review';
+          }
+          feedbackBlock = `
+            <div class="feedback-panel ${panelClass}">
+              <span class="feedback-status ${statusClass}">${escapeHtml(ev.label)}</span>
+              <span>${escapeHtml(ev.detail)}</span>
+            </div>
+          `;
+        }
+
+        html += `
+          <li class="question-item ${isVisible ? '' : 'is-hidden'}" data-index="${i}">
+            <div class="question-top">
+              <span class="step-badge">${i + 1}</span>
+              <div class="question-title-wrap">
+                ${typeBadge ? `<div>${typeBadge}</div>` : ''}
+                <label class="question-prompt" for="answer-input-${i}">${escapeHtml(q.prompt)}</label>
+              </div>
+            </div>
+            <div class="question-input-row">
+              <textarea
+                id="answer-input-${i}"
+                class="answer-field"
+                rows="2"
+                oninput="handleAnswerInput(${i}, this.value)"
+              >${escapeHtml(val)}</textarea>
+              <div class="question-actions-row">
+                ${checkOneBtn}
+                ${hintBtn}
+              </div>
+              ${hintBlock}
+              <div id="feedback-slot-${i}">${feedbackBlock}</div>
+            </div>
+          </li>
+        `;
+      }
+
+      if (visibleCount === 0) {
+        html += `<li class="empty-state">No hi ha preguntes d'aquest tipus en la configuració actual. Selecciona «Totes» per veure-les.</li>`;
+      }
+
+      container.innerHTML = html;
+      updateProgressCounters();
+    }
+
+    function updateFilterButtons() {
+      const ids = ['all', 'L', 'I'];
+      for (let i = 0; i < ids.length; i++) {
+        const btn = document.getElementById(`filter-${ids[i]}`);
+        if (btn) {
+          btn.setAttribute('aria-pressed', appState.filter === ids[i] ? 'true' : 'false');
+        }
+      }
+    }
+
+    function setQuestionFilter(filterType) {
+      appState.filter = filterType;
+      updateFilterButtons();
+      renderQuestions();
+      persistState();
+    }
+
+    function handleAnswerInput(index, value) {
+      appState.answers[index] = value;
+      updateProgressCounters();
+      if (appState.allowSelfCheck && (appState.checkedAll || appState.checkedIndividual[index])) {
+        const slot = document.getElementById(`feedback-slot-${index}`);
+        if (slot) {
+          const ev = evaluateAnswer(appState.questions[index], value);
+          let panelClass = 'feedback-panel--info';
+          let statusClass = 'feedback-status--info';
+          if (ev.status === 'correct') {
+            panelClass = 'feedback-panel--correct';
+            statusClass = 'feedback-status--correct';
+          } else if (ev.status === 'review' || ev.status === 'empty') {
+            panelClass = 'feedback-panel--review';
+            statusClass = 'feedback-status--review';
+          }
+          slot.innerHTML = `
+            <div class="feedback-panel ${panelClass}">
+              <span class="feedback-status ${statusClass}">${escapeHtml(ev.label)}</span>
+              <span>${escapeHtml(ev.detail)}</span>
+            </div>
+          `;
+        }
+      }
+      persistState();
+    }
+
+    function checkSingleAnswer(index) {
+      appState.checkedIndividual[index] = true;
+      renderQuestions();
+      persistState();
+    }
+
+    function checkAllAnswers() {
+      appState.checkedAll = true;
+      renderQuestions();
+      persistState();
+    }
+
+    function resetAllAnswers(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('button--danger-armed');
+        btn.textContent = `Clica un altre cop per confirmar`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('button--danger-armed');
+            btn.textContent = `Reinicia les respostes`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.classList.remove('button--danger-armed');
+        btn.textContent = `Reinicia les respostes`;
+      }
+      appState.answers = {};
+      appState.checkedIndividual = {};
+      appState.checkedAll = false;
+      appState.activeHintIndex = null;
+      renderReceipts();
+      renderQuestions();
+      persistState();
+    }
+
+    function toggleHint(index) {
+      appState.activeHintIndex = appState.activeHintIndex === index ? null : index;
+      renderReceipts();
+      renderQuestions();
+      if (appState.activeHintIndex !== null) {
+        const zoneName = appState.questions[index] ? appState.questions[index].zone : null;
+        if (zoneName) {
+          const highlighted = document.querySelector(`#inline-receipt-mount [data-zone="${zoneName}"]`);
+          if (highlighted && typeof highlighted.scrollIntoView === 'function') {
+            highlighted.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+      }
+    }
+
+    function adjustDocZoom(delta) {
+      const next = Math.min(1.8, Math.max(0.75, Math.round((appState.inlineZoom + delta) * 100) / 100));
+      appState.inlineZoom = next;
+      renderReceipts();
+      persistState();
+    }
+
+    function adjustModalZoom(delta) {
+      const next = Math.min(2.2, Math.max(0.85, Math.round((appState.modalZoom + delta) * 100) / 100));
+      appState.modalZoom = next;
+      renderReceipts();
+      persistState();
+    }
+
+    function openExpandedDoc() {
+      const modal = document.getElementById('doc-modal');
+      if (!modal) return;
+      modal.hidden = false;
+      renderReceipts();
+      const closeBtn = document.getElementById('btn-close-modal');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeExpandedDoc() {
+      const modal = document.getElementById('doc-modal');
+      if (!modal) return;
+      modal.hidden = true;
+    }
+
+    function serializeQuestionsSyntax(questions) {
+      return questions.map(function (q) {
+        const ans = q.modelAnswer ? ` :: ${q.modelAnswer}` : '';
+        return `[${q.type}] ${q.prompt}${ans}`;
+      }).join('\n');
+    }
+
+    function parseQuestionsSyntax(rawText) {
+      const lines = String(rawText || '').split('\n');
+      const parsed = [];
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) continue;
+        const type = match[1].toUpperCase();
+        const body = match[2].trim();
+        const sepIdx = body.indexOf('::');
+        let prompt = body;
+        let modelAnswer = '';
+        if (sepIdx !== -1) {
+          prompt = body.slice(0, sepIdx).trim();
+          modelAnswer = body.slice(sepIdx + 2).trim();
+        }
+        if (!prompt) continue;
+
+        const existing = DEFAULT_QUESTIONS.find(function (dq) {
+          return normalizeText(dq.prompt) === normalizeText(prompt);
+        });
+        parsed.push({
+          type: type,
+          prompt: prompt,
+          modelAnswer: modelAnswer || (existing ? existing.modelAnswer : ''),
+          zone: existing ? existing.zone : 'zone-header',
+          hint: existing ? existing.hint : '',
+          matchGroups: existing && (!modelAnswer || normalizeText(modelAnswer) === normalizeText(existing.modelAnswer))
+            ? existing.matchGroups.map(function (g) { return g.slice(); })
+            : []
+        });
+      }
+      return parsed;
+    }
+
+    function syncTeacherInputsFromState() {
+      const editor = document.getElementById('teacher-questions-editor');
+      const titleInput = document.getElementById('teacher-title-input');
+      const instInput = document.getElementById('teacher-instructions-input');
+      const optBadges = document.getElementById('opt-show-badges');
+      const optCheck = document.getElementById('opt-allow-check');
+      const optHints = document.getElementById('opt-allow-hints');
+
+      if (editor) editor.value = serializeQuestionsSyntax(appState.questions);
+      if (titleInput) titleInput.value = appState.title;
+      if (instInput) instInput.value = appState.instructions;
+      if (optBadges) optBadges.checked = Boolean(appState.showTypeBadges);
+      if (optCheck) optCheck.checked = Boolean(appState.allowSelfCheck);
+      if (optHints) optHints.checked = Boolean(appState.allowHints);
+      updateTeacherSyntaxPreview();
+    }
+
+    function updateTeacherSyntaxPreview() {
+      const editor = document.getElementById('teacher-questions-editor');
+      const preview = document.getElementById('teacher-parse-preview');
+      if (!editor || !preview) return;
+      const parsed = parseQuestionsSyntax(editor.value);
+      const countL = parsed.filter(function (q) { return q.type === 'L'; }).length;
+      const countI = parsed.filter(function (q) { return q.type === 'I'; }).length;
+      preview.textContent = `Detectades: ${countL} [L] · ${countI} [I] · Total: ${parsed.length}`;
+    }
+
+    function toggleTeacherPanel(forceState) {
+      const panel = document.getElementById('teacher-panel');
+      const btn = document.getElementById('btn-toggle-teacher');
+      if (!panel) return;
+      const nextOpen = typeof forceState === 'boolean' ? forceState : panel.hidden;
+      appState.teacherOpen = nextOpen;
+      panel.hidden = !nextOpen;
+      if (btn) btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      if (nextOpen) {
+        syncTeacherInputsFromState();
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function applyTeacherConfig() {
+      const editor = document.getElementById('teacher-questions-editor');
+      const titleInput = document.getElementById('teacher-title-input');
+      const instInput = document.getElementById('teacher-instructions-input');
+      const optBadges = document.getElementById('opt-show-badges');
+      const optCheck = document.getElementById('opt-allow-check');
+      const optHints = document.getElementById('opt-allow-hints');
+      const statusMsg = document.getElementById('teacher-status-msg');
+
+      const parsed = editor ? parseQuestionsSyntax(editor.value) : [];
+      if (parsed.length === 0) {
+        if (statusMsg) {
+          statusMsg.className = 'inline-msg inline-msg--error';
+          statusMsg.textContent = `Cal incloure almenys una línia vàlida amb prefix [L] o [I].`;
+        }
+        return;
+      }
+
+      appState.questions = parsed;
+      if (titleInput && titleInput.value.trim()) appState.title = titleInput.value.trim();
+      if (instInput && instInput.value.trim()) appState.instructions = instInput.value.trim();
+      appState.showTypeBadges = optBadges ? optBadges.checked : true;
+      appState.allowSelfCheck = optCheck ? optCheck.checked : true;
+      appState.allowHints = optHints ? optHints.checked : true;
+      appState.activeHintIndex = null;
+
+      if (statusMsg) {
+        statusMsg.className = 'inline-msg';
+        statusMsg.textContent = `Configuració aplicada (${parsed.length} preguntes actives).`;
+      }
+
+      renderHeaderAndStats();
+      renderReceipts();
+      renderQuestions();
+      persistState();
+    }
+
+    function restoreDefaultConfig(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('button--danger-armed');
+        btn.textContent = `Clica un altre cop per restaurar`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('button--danger-armed');
+            btn.textContent = `Restaura la fitxa original`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.classList.remove('button--danger-armed');
+        btn.textContent = `Restaura la fitxa original`;
+      }
+
+      appState.title = DEFAULT_TITLE;
+      appState.instructions = DEFAULT_INSTRUCTIONS;
+      appState.showTypeBadges = true;
+      appState.allowSelfCheck = true;
+      appState.allowHints = true;
+      appState.questions = cloneQuestions(DEFAULT_QUESTIONS);
+      appState.activeHintIndex = null;
+      appState.filter = 'all';
+
+      syncTeacherInputsFromState();
+      updateFilterButtons();
+      renderHeaderAndStats();
+      renderReceipts();
+      renderQuestions();
+
+      const statusMsg = document.getElementById('teacher-status-msg');
+      if (statusMsg) {
+        statusMsg.className = 'inline-msg';
+        statusMsg.textContent = `Fitxa original restaurada (10 [L] + 4 [I]).`;
+      }
+      persistState();
+    }
+
+    function exportSummaryFile() {
+      const lines = [
+        `FITXA DE LECTURA NÚM. 62 — ${appState.title}`,
+        `==================================================`,
+        ``
+      ];
+      for (let i = 0; i < appState.questions.length; i++) {
+        const q = appState.questions[i];
+        const ans = (appState.answers[i] || '').trim() || `(sense resposta)`;
+        lines.push(`${i + 1}. [${q.type}] ${q.prompt}`);
+        lines.push(`   Resposta alumne: ${ans}`);
+        if (q.modelAnswer) {
+          lines.push(`   Resposta model: ${q.modelAnswer}`);
+        }
+        lines.push(``);
+      }
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'fitxa_lectura_62_resum.txt'
+        });
+      }
+    }
+
+    function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      const payload = {
+        title: appState.title,
+        instructions: appState.instructions,
+        showTypeBadges: appState.showTypeBadges,
+        allowSelfCheck: appState.allowSelfCheck,
+        allowHints: appState.allowHints,
+        questions: appState.questions,
+        answers: appState.answers,
+        checkedIndividual: appState.checkedIndividual,
+        checkedAll: appState.checkedAll,
+        filter: appState.filter,
+        inlineZoom: appState.inlineZoom,
+        modalZoom: appState.modalZoom
+      };
+      window.notebookAppApi.setAppState(payload).catch(function () {});
+    }
+
+    function restoreFromSavedState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (typeof saved.title === 'string' && saved.title.trim()) appState.title = saved.title;
+      if (typeof saved.instructions === 'string' && saved.instructions.trim()) appState.instructions = saved.instructions;
+      if (typeof saved.showTypeBadges === 'boolean') appState.showTypeBadges = saved.showTypeBadges;
+      if (typeof saved.allowSelfCheck === 'boolean') appState.allowSelfCheck = saved.allowSelfCheck;
+      if (typeof saved.allowHints === 'boolean') appState.allowHints = saved.allowHints;
+      if (Array.isArray(saved.questions) && saved.questions.length > 0) appState.questions = saved.questions;
+      if (saved.answers && typeof saved.answers === 'object') appState.answers = saved.answers;
+      if (saved.checkedIndividual && typeof saved.checkedIndividual === 'object') appState.checkedIndividual = saved.checkedIndividual;
+      if (typeof saved.checkedAll === 'boolean') appState.checkedAll = saved.checkedAll;
+      if (saved.filter === 'all' || saved.filter === 'L' || saved.filter === 'I') appState.filter = saved.filter;
+      if (typeof saved.inlineZoom === 'number') appState.inlineZoom = saved.inlineZoom;
+      if (typeof saved.modalZoom === 'number') appState.modalZoom = saved.modalZoom;
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('doc-modal');
+        if (modal && !modal.hidden) {
+          closeExpandedDoc();
+        }
+      }
+      if (e.ctrlKey && e.shiftKey && (e.key === 'D' || e.key === 'd')) {
+        e.preventDefault();
+        toggleTeacherPanel();
+      }
+    });
+
+    const docModalEl = document.getElementById('doc-modal');
+    if (docModalEl) {
+      docModalEl.addEventListener('click', function (e) {
+        if (e.target === docModalEl) {
+          closeExpandedDoc();
+        }
+      });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            restoreFromSavedState(saved);
+          }
+        }
+      } catch (err) {
+        // Fallback silently to default state
+      }
+
+      updateFilterButtons();
+      renderHeaderAndStats();
+      renderReceipts();
+      renderQuestions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

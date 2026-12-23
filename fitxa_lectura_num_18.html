@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Fitxa de lectura · Cartellera de cinemes de Còrdova</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Newspaper facsimile & semantic feedback tokens */
+      --clipping-bg: #fffdf8;
+      --clipping-border: #c8c4b8;
+      --clipping-rule: #2a2c30;
+      --clipping-tint: #f4f1ea;
+      --positive: #1f6b47;
+      --positive-bg: #eaf5ef;
+      --positive-border: #a7d7be;
+      --warning: #8a5600;
+      --warning-bg: #fdf5e4;
+      --warning-border: #e7c98b;
+      --error-bg: #fceceb;
+      --error-border: #e6b4b0;
+      --info-bg: #e9f2f5;
+      --info-border: #b6d1db;
+      --badge-l-bg: #e9f2f5;
+      --badge-l-fg: #1f4e5f;
+      --badge-i-bg: #fdf3d7;
+      --badge-i-fg: #785008;
+      --backdrop-bg: rgba(23, 24, 26, 0.72);
+      --shadow-modal: 0 24px 56px rgba(23, 24, 26, 0.28);
+      --shadow-clipping: 0 2px 10px rgba(23, 24, 26, 0.06);
+
+      /* Focus ring */
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Header / Dossier Bar */
+    .dossier-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .dossier-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .header-main {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-top: var(--space-xs);
+    }
+
+    .title-block {
+      max-width: 65ch;
+    }
+
+    h1.title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      line-height: 1.4;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--button-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-subtle {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-subtle:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* KPI / Progress Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .figure-card .fig-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-card .fig-value {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .figure-card .fig-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Teacher Hidden Configuration Panel */
+    .teacher-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-left: var(--card-border);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .teacher-panel[hidden] {
+      display: none;
+    }
+
+    .teacher-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .teacher-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: var(--heading-tracking);
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .teacher-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .teacher-textarea {
+      width: 100%;
+      min-height: 290px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--button-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .teacher-options {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .syntax-guide {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .syntax-code {
+      font-family: var(--font-label);
+      background: var(--surface-container);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      color: var(--on-surface);
+      font-size: 0.78rem;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    .teacher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      border: 1px solid transparent;
+    }
+    .status-banner.is-success {
+      background: var(--positive-bg);
+      border-color: var(--positive-border);
+      color: var(--positive);
+    }
+    .status-banner.is-error {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+
+    /* Main Split Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .workspace-grid * {
+      min-width: 0;
+    }
+
+    /* Left Pane: Expandable Original Document */
+    .doc-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--card-border);
+    }
+
+    .panel-title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .panel-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      min-width: 3.2rem;
+      text-align: center;
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .doc-viewport {
+      padding: var(--space-md);
+      background: var(--surface-container-high);
+      max-height: 760px;
+      overflow: auto;
+    }
+
+    .doc-scale-wrapper {
+      transform-origin: top left;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Faithful Newspaper Facsimile (Ficha 18) */
+    .newspaper-sheet {
+      background: var(--clipping-bg);
+      border: 1px solid var(--clipping-border);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      line-height: 1.42;
+      box-shadow: var(--shadow-clipping);
+    }
+
+    .clip-masthead {
+      border-bottom: 2px solid var(--clipping-rule);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-md);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .clip-masthead-title {
+      font-family: var(--font-headline);
+      font-size: 1.65em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .clip-masthead-sub {
+      font-family: var(--font-label);
+      font-size: 0.92em;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .clip-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .cinema-block {
+      border-top: 1.5px solid var(--clipping-rule);
+      padding-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .cinema-name {
+      font-family: var(--font-headline);
+      font-size: 1.17em;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 0 0 2px 0;
+      color: var(--on-surface);
+    }
+
+    .cinema-location {
+      font-weight: 700;
+      font-size: 0.94em;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .cinema-info {
+      font-size: 0.91em;
+      line-height: 1.38;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .film-list {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92em;
+    }
+
+    .film-list tr {
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .film-list tr:last-child {
+      border-bottom: 1px solid var(--clipping-rule);
+    }
+
+    .film-list td {
+      padding: 3px 4px 3px 0;
+      vertical-align: top;
+    }
+
+    .film-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      padding-right: var(--space-sm);
+    }
+
+    .film-times {
+      font-family: var(--font-label);
+      font-size: 0.94em;
+      text-align: right;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .still-caption-box {
+      margin-top: var(--space-sm);
+      border: 1px solid var(--clipping-border);
+      background: var(--clipping-tint);
+      padding: var(--space-xs) var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .still-caption-text {
+      font-size: 0.9em;
+      font-style: italic;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Right Pane: Interactive Comprehension Questionnaire */
+    .quiz-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-toolbar {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .filter-tab {
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-tab:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .filter-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .question-card.state-correct {
+      border-left: 4px solid var(--positive);
+    }
+    .question-card.state-partial {
+      border-left: 4px solid var(--warning);
+    }
+    .question-card.state-incorrect {
+      border-left: 4px solid var(--error);
+    }
+    .question-card.state-info {
+      border-left: 4px solid var(--secondary);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .type-badge {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .type-badge.is-l {
+      background: var(--badge-l-bg);
+      color: var(--badge-l-fg);
+    }
+
+    .type-badge.is-i {
+      background: var(--badge-i-bg);
+      color: var(--badge-i-fg);
+    }
+
+    .q-prompt {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.45;
+      display: block;
+    }
+
+    .answer-row {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .input-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .input-caption {
+      font-family: var(--font-label);
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .answer-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--button-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .answer-input:focus {
+      background: var(--surface-container-low);
+      border-color: var(--secondary);
+    }
+
+    .q-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      line-height: 1.48;
+      border: 1px solid transparent;
+    }
+
+    .q-feedback.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive-border);
+      color: var(--positive);
+    }
+    .q-feedback.is-partial {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+    .q-feedback.is-incorrect {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+    .q-feedback.is-info {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+      color: var(--secondary);
+    }
+
+    .q-feedback strong {
+      display: inline-block;
+      margin-right: var(--space-xs);
+    }
+
+    .quiz-footer-actions {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .footer-action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Fullscreen Expandable Modal for Original Document */
+    .doc-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-bg);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+    }
+
+    .doc-modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .doc-modal {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-modal);
+      width: 100%;
+      max-width: 1120px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .doc-modal-body {
+      padding: var(--space-lg);
+      background: var(--surface-container-high);
+      overflow: auto;
+      flex: 1;
+    }
+
+    .doc-modal-scale {
+      margin: 0 auto;
+      transform-origin: top center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .teacher-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-md) var(--space-sm);
+      }
+      .summary-strip {
+        grid-template-columns: 1fr;
+      }
+      .clip-columns {
+        grid-template-columns: 1fr;
+      }
+      .answer-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .doc-modal-backdrop {
+        padding: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Fitxa de lectura</span>
+          <span class="dossier-meta">Núm. 18 · Comprensió lectora en català</span>
+        </div>
+        <button
+          type="button"
+          id="btn-toggle-teacher"
+          class="btn btn-subtle btn-sm"
+          aria-expanded="false"
+          aria-controls="teacher-panel"
+          onclick="toggleTeacherPanel()"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Configuració docent</span>
+        </button>
+      </div>
+
+      <div class="header-main">
+        <div class="title-block">
+          <h1 class="title">Cartellera de cinemes de Còrdova</h1>
+          <p class="standfirst">Observa el retall original, amplia'l si cal i respon les qüestions de localització directa i inferència indirecta.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hidden Teacher Configuration Panel -->
+    <section id="teacher-panel" class="teacher-panel" hidden aria-label="Configuració docent">
+      <div class="teacher-head">
+        <div>
+          <span class="dossier-meta">Panell docent amagat · Sintaxi [L] / [I]</span>
+          <h2>Editor de preguntes i opcions d'aula</h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleTeacherPanel()">Tancar panell</button>
+      </div>
+
+      <div class="teacher-grid">
+        <div class="teacher-field">
+          <label for="teacher-dsl-input" class="field-label">Llista de preguntes en sintaxi [L] / [I]</label>
+          <textarea
+            id="teacher-dsl-input"
+            class="teacher-textarea"
+            spellcheck="false"
+            aria-describedby="teacher-syntax-help"
+          ></textarea>
+          <div class="teacher-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="applyTeacherConfig()">Aplicar canvis</button>
+            <button type="button" id="btn-restore-defaults" class="btn btn-secondary btn-sm" onclick="restoreDefaultQuestions(this)">Restaurar 14 preguntes originals</button>
+          </div>
+          <div id="teacher-status" class="status-banner" hidden role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="teacher-options">
+          <div>
+            <div class="field-label">Guia ràpida de sintaxi</div>
+            <p id="teacher-syntax-help" class="syntax-guide">
+              Escriu una pregunta per línia començant per <span class="syntax-code">[L]</span> (localització directa) o <span class="syntax-code">[I]</span> (inferència indirecta).<br><br>
+              Format complet:<br>
+              <span class="syntax-code">[L] Pregunta :: Resposta clau :: Explicació</span><br><br>
+              Si ometeu <span class="syntax-code">:: Resposta clau</span>, la pregunta quedarà com a resposta oberta per a revisió docent.
+            </p>
+          </div>
+
+          <div>
+            <div class="field-label">Opcions per a l'alumnat</div>
+            <label class="toggle-row">
+              <input type="checkbox" id="opt-show-type-badges" checked onchange="updateTeacherOptions()">
+              <span>Mostrar les etiquetes [L] i [I] a l'alumnat</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="opt-enable-autocheck" checked onchange="updateTeacherOptions()">
+              <span>Permetre autocorrecció immediata</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Metrics -->
+    <section class="summary-strip" aria-label="Resum de progrés">
+      <div class="figure-card">
+        <span class="fig-label">Progrés total</span>
+        <span id="stat-answered" class="fig-value">0 / 14</span>
+        <div class="progress-track" aria-hidden="true">
+          <div id="stat-progress-bar" class="progress-fill"></div>
+        </div>
+      </div>
+      <div class="figure-card">
+        <span class="fig-label">Localització directa [L]</span>
+        <span id="stat-l-count" class="fig-value">10 preguntes</span>
+        <span class="fig-note">Dades explícites al document</span>
+      </div>
+      <div class="figure-card">
+        <span class="fig-label">Inferència indirecta [I]</span>
+        <span id="stat-i-count" class="fig-value">4 preguntes</span>
+        <span class="fig-note">Deducció, càlcul i comparació</span>
+      </div>
+      <div class="figure-card">
+        <span class="fig-label">Encerts comprovats</span>
+        <span id="stat-score" class="fig-value">0 / 14</span>
+        <span id="stat-score-note" class="fig-note">Prem «Comprovar» per validar</span>
+      </div>
+    </section>
+
+    <!-- Main Split Workspace -->
+    <main class="workspace-grid">
+      <!-- Left: Expandable Original Document -->
+      <section class="doc-panel" aria-label="Document original ampliable">
+        <div class="panel-toolbar">
+          <div class="panel-title-group">
+            <span class="panel-kicker">Document original</span>
+          </div>
+          <div class="zoom-controls">
+            <button type="button" class="btn btn-secondary btn-sm" aria-label="Reduir zoom del document" onclick="adjustZoom(-15)">−</button>
+            <span id="zoom-readout" class="zoom-readout">100%</span>
+            <button type="button" class="btn btn-secondary btn-sm" aria-label="Augmentar zoom del document" onclick="adjustZoom(15)">+</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="setZoom(100)">100%</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openDocModal()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+              <span>Ampliar document</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="doc-viewport">
+          <div id="doc-scale-wrapper" class="doc-scale-wrapper">
+            <article id="original-document-content" class="newspaper-sheet" lang="es">
+              <div class="clip-masthead">
+                <h2 class="clip-masthead-title">CINES</h2>
+                <span class="clip-masthead-sub">CÓRDOBA. Salas</span>
+              </div>
+
+              <div class="clip-columns">
+                <!-- Column 1 -->
+                <div>
+                  <section class="cinema-block">
+                    <h3 class="cinema-name">CINESUR ALKÁZAR</h3>
+                    <p class="cinema-location">Calle Reyes Católicos, 15</p>
+                    <p class="cinema-info">
+                      6 salas. Teléfono: 957.47.89.92. Venta de entradas: en el teléfono 902.50.41.50 y en www.cinesur.com. Sesiones numeradas todos los días. Madrugadas (viernes, sábados y vísperas de festivo). De lunes a domingo: día del espectador.
+                    </p>
+                    <table class="film-list">
+                      <tbody>
+                        <tr><td class="film-title">Jumper</td><td class="film-times">18.30 y 20.30</td></tr>
+                        <tr><td class="film-title">En un mundo libre...</td><td class="film-times">22.30</td></tr>
+                        <tr><td class="film-title">27 vestidos</td><td class="film-times">17.45, 20.00 y 22.15</td></tr>
+                        <tr><td class="film-title">El último justo</td><td class="film-times">18.00, 20.10 y 22.20</td></tr>
+                        <tr><td class="film-title">En el valle de Elah</td><td class="film-times">17.30, 19.45 y 22.00</td></tr>
+                        <tr><td class="film-title">This is enganld V.O.S.E.</td><td class="film-times">18.00, 20.00 y 22.00</td></tr>
+                        <tr><td class="film-title">En el punto de mira</td><td class="film-times">18.15, 20.15 y 22.15</td></tr>
+                      </tbody>
+                    </table>
+                  </section>
+
+                  <section class="cinema-block">
+                    <h3 class="cinema-name">CINESUR EL TABLERO</h3>
+                    <p class="cinema-location">Centro de ocio El Tablero</p>
+                    <p class="cinema-info">
+                      15 salas. Teléfono: 957.40.52.59. Venta de entradas: en el teléfono 902.22.16.22 y en www.cinesur.com. Sesiones numeradas todos los días. De lunes a jueves: día del espectador (excepto festivos y vísperas de festivos). Sesiones matinales: sábados, domingos y festivos. Sesiones de madrugada: viernes, sábados y vísperas de festivo. Precios especiales para la tercera edad, carnet joven y carnet de estudiante. (Ofertas no acumulables).
+                    </p>
+                    <table class="film-list">
+                      <tbody>
+                        <tr><td class="film-title">Astérix en los juegos olímpicos</td><td class="film-times">12.15, 16.15, 18.45 y 21.30</td></tr>
+                        <tr><td class="film-title">Jumper</td><td class="film-times">12.00, 16.00, 18.00, 18.30, 20.00, 20.30, 22.00 y 22.30</td></tr>
+                        <tr><td class="film-title">Juno</td><td class="film-times">12.15, 15.50, 18.00, 20.10 y 22.20</td></tr>
+                        <tr><td class="film-title">No es país para viejos</td><td class="film-times">12.00, 16.30, 19.00 y 21.30</td></tr>
+                        <tr><td class="film-title">Franklin y el tesoro del lago</td><td class="film-times">12.15, 15.50 y 17.45</td></tr>
+                        <tr><td class="film-title">Ahora o nunca</td><td class="film-times">19.45 y 21.45</td></tr>
+                        <tr><td class="film-title">La guerra de Charlie Wilson</td><td class="film-times">12.00, 16.00, 18.05, 20.10 y 22.15</td></tr>
+                        <tr><td class="film-title">Rise. Cazadora de sangre</td><td class="film-times">12.15, 16.10, 18.15, 20.20 y 22.25</td></tr>
+                        <tr><td class="film-title">En el punto de mira</td><td class="film-times">12.00, 12.30, 16.00, 16.30, 18.00, 18.30, 20.00, 20.30, 22.00 y 22.30</td></tr>
+                        <tr><td class="film-title">Wax</td><td class="film-times">12.30, 15.50, 17.45, 19.45 y 21.45</td></tr>
+                        <tr><td class="film-title">Las hermanas Bolena</td><td class="film-times">12.30, 16.30, 19.00 y 21.30</td></tr>
+                        <tr><td class="film-title">27 vestidos</td><td class="film-times">12.30, 15.50, 18.00, 20.10 y 22.20</td></tr>
+                        <tr><td class="film-title">Parking 2</td><td class="film-times">12.30, 15.50 y 20.10</td></tr>
+                        <tr><td class="film-title">Los crímenes de Oxford</td><td class="film-times">18.00 y 22.20</td></tr>
+                        <tr><td class="film-title">Mortadelo y Filemón 2</td><td class="film-times">12.30 y 16.30</td></tr>
+                      </tbody>
+                    </table>
+                  </section>
+                </div>
+
+                <!-- Column 2 -->
+                <div>
+                  <section class="cinema-block">
+                    <h3 class="cinema-name">MULTICINES ARCÁNGEL</h3>
+                    <p class="cinema-location">Centro comercial El Arcángel</p>
+                    <p class="cinema-info">
+                      10 salas. Teléfono: 957.75.00.90. Venta de entradas: en el teléfono 902.22.16.22 y en www.entradas.com. Precios: 5,50 euros viernes, sábados, domingos y vísperas de festivos y festivos. 4,20 euros de lunes a jueves no festivos ni vísperas, matinales, golfas y entrada dorada (carnet estudiante, mayores 55 años, carnet joven, menores 9 años inclusive).
+                    </p>
+                    <table class="film-list">
+                      <tbody>
+                        <tr><td class="film-title">Jumper</td><td class="film-times">12.15, 16.30, 18.30, 20.30 y 22.30</td></tr>
+                        <tr><td class="film-title">Franklin y el tesoro del lago</td><td class="film-times">12.15, 16.00, 17.40 y 19.10</td></tr>
+                        <tr><td class="film-title">En un mundo libre</td><td class="film-times">20.40 y 22.30</td></tr>
+                        <tr><td class="film-title">Km 31</td><td class="film-times">22.00</td></tr>
+                        <tr><td class="film-title">Wax</td><td class="film-times">12.15, 16.00, 18.00, 20.00 y 22.00</td></tr>
+                        <tr><td class="film-title">30 días de oscuridad</td><td class="film-times">20.00 y 22.05</td></tr>
+                        <tr><td class="film-title">Caramel</td><td class="film-times">18.15 y 22.30</td></tr>
+                        <tr><td class="film-title">Asterix en los juegos olímpicos</td><td class="film-times">12.00, 16.00, 18.10, 20.20 y 22.15</td></tr>
+                        <tr><td class="film-title">27 vestidos</td><td class="film-times">12.00, 16.00, 18.05, 20.10 y 22.15</td></tr>
+                        <tr><td class="film-title">La soledad</td><td class="film-times">12.00, 16.00 y 20.00</td></tr>
+                        <tr><td class="film-title">El niño de Marte</td><td class="film-times">22.30</td></tr>
+                        <tr><td class="film-title">En el punto de mira</td><td class="film-times">12.15, 16.30, 18.30, 20.30 y 22.30</td></tr>
+                        <tr><td class="film-title">Mortadelo y Filemón 2</td><td class="film-times">12.00, 16.00, 18.00 y 20.00</td></tr>
+                        <tr><td class="film-title">El último justo</td><td class="film-times">12.15, 16.15, 18.15, 20.15 y 22.15</td></tr>
+                        <tr><td class="film-title">Sweeney Told. El barbero diábolico en la calle Fleet</td><td class="film-times">12.00, 16.30, 19.00 y 21.30</td></tr>
+                      </tbody>
+                    </table>
+                  </section>
+
+                  <section class="cinema-block">
+                    <h3 class="cinema-name">MULTICINES GUADALQUIVIR</h3>
+                    <p class="cinema-location">Parque comercial Guadalquivir</p>
+                    <p class="cinema-info">
+                      10 salas. Teléfono: 957.42.13.26. Venta de entradas: en el teléfono 902.22.16.22 y en www.entradas.com. Precios: 5,50 euros viernes, sábados, domingos y vísperas de festivos y festivos. 4,20 euros de lunes a jueves no festivos ni vísperas, matinales, golfas y entrada dorada (carnet estudiante, mayores 55 años, carnet joven, menores 9 años inclusive).
+                    </p>
+                    <table class="film-list">
+                      <tbody>
+                        <tr><td class="film-title">En el punto de mira</td><td class="film-times">12.15, 16.30, 18.30, 20.30 y 22.30</td></tr>
+                        <tr><td class="film-title">Las hermanas Bolena</td><td class="film-times">12.00, 16.00, 18.05, 20.15 y 22.20</td></tr>
+                        <tr><td class="film-title">27 vestidos</td><td class="film-times">12.00, 16.00, 18.10, 20.20 y 22.30</td></tr>
+                        <tr><td class="film-title">Rise. Cazadores de sangre</td><td class="film-times">12.00, 16.00, 18.05, 20.15 y 22.20</td></tr>
+                        <tr><td class="film-title">Sweeney Todd. El barbero diábolico de la calle Fleet</td><td class="film-times">22.20</td></tr>
+                        <tr><td class="film-title">Jumper</td><td class="film-times">12.15, 16.45, 17.40, 18.30, 19.20, 20.15, 21.10 y 22.00</td></tr>
+                        <tr><td class="film-title">No es país para viejos</td><td class="film-times">12.00, 16.00, 18.05, 20.15 y 22.20</td></tr>
+                        <tr><td class="film-title">Astérix en los juegos olímpicos</td><td class="film-times">12.00, 16.00, 18.05 y 20.15</td></tr>
+                        <tr><td class="film-title">Pozos de ambición</td><td class="film-times">12.00, 16.00 y 19.00</td></tr>
+                        <tr><td class="film-title">30 días de oscuridad</td><td class="film-times">22.00</td></tr>
+                        <tr><td class="film-title">La guerra de Charlie Wilson</td><td class="film-times">12.15, 18.00 y 22.00</td></tr>
+                      </tbody>
+                    </table>
+
+                    <div class="still-caption-box">
+                      <svg width="46" height="32" viewBox="0 0 46 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <rect x="1" y="1" width="44" height="30" rx="2"></rect>
+                        <rect x="4" y="4" width="4" height="4"></rect>
+                        <rect x="4" y="14" width="4" height="4"></rect>
+                        <rect x="4" y="24" width="4" height="4"></rect>
+                        <rect x="38" y="4" width="4" height="4"></rect>
+                        <rect x="38" y="14" width="4" height="4"></rect>
+                        <rect x="38" y="24" width="4" height="4"></rect>
+                        <circle cx="20" cy="14" r="4"></circle>
+                        <path d="M12 26c2-5 14-5 16 0"></path>
+                      </svg>
+                      <p class="still-caption-text">Fotograma de <em>La soledad</em> (detall del retall original).</p>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Questions & Comprehension Feedback -->
+      <section class="quiz-panel" aria-label="Qüestions de comprensió lectora">
+        <div class="quiz-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar per tipus de pregunta">
+            <button type="button" id="tab-all" class="filter-tab is-active" onclick="setQuestionFilter('ALL')">Totes (14)</button>
+            <button type="button" id="tab-l" class="filter-tab" onclick="setQuestionFilter('L')">Localització [L] (10)</button>
+            <button type="button" id="tab-i" class="filter-tab" onclick="setQuestionFilter('I')">Inferència [I] (4)</button>
+          </div>
+          <button type="button" id="btn-check-all" class="btn btn-primary btn-sm" onclick="checkAllQuestions()">Comprovar tot</button>
+        </div>
+
+        <div id="questions-container" class="questions-list"></div>
+
+        <div class="quiz-footer-actions">
+          <div class="footer-action-group">
+            <button type="button" id="btn-reset-answers" class="btn btn-secondary btn-sm" onclick="resetStudentAnswers(this)">Esborrar respostes</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportStudentResults()">Exportar resultats (CSV)</button>
+          </div>
+          <span id="footer-status" class="dossier-meta">Desament automàtic actiu</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Expanded Document Modal -->
+  <div id="doc-modal-backdrop" class="doc-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+    <div class="doc-modal">
+      <div class="panel-toolbar">
+        <div class="panel-title-group">
+          <span id="doc-modal-title" class="panel-kicker">Vista ampliada · Document original</span>
+        </div>
+        <div class="zoom-controls">
+          <button type="button" class="btn btn-secondary btn-sm" aria-label="Reduir zoom ampliat" onclick="adjustModalZoom(-15)">−</button>
+          <span id="modal-zoom-readout" class="zoom-readout">125%</span>
+          <button type="button" class="btn btn-secondary btn-sm" aria-label="Augmentar zoom ampliat" onclick="adjustModalZoom(15)">+</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="closeDocModal()">Tancar (Esc)</button>
+        </div>
+      </div>
+      <div class="doc-modal-body">
+        <div id="doc-modal-scale" class="doc-modal-scale"></div>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const DEFAULT_QUESTIONS_DSL = `[L] A quin cinema haurem d'anar si volem veure la pel·lícula "La soledad"? :: Multicines Arcángel :: Al bloc de MULTICINES ARCÁNGEL hi figura "La soledad" amb sessions a les 12.00, 16.00 i 20.00 h.
+[L] A quines hores projecten la pel·lícula "Parking 2"? :: 12.30, 15.50 i 20.10 :: A CINESUR EL TABLERO, "Parking 2" s'hi projecta a les 12.30, 15.50 i 20.10 h.
+[L] Quantes sales té el cinema Cinesur El Tablero? :: 15 sales :: A la capçalera informativa de CINESUR EL TABLERO s'hi especifica "15 salas".
+[L] Quina adreça té el cinema Cinesur Alkázar? :: Calle Reyes Católicos, 15 :: Sota el títol de CINESUR ALKÁZAR hi consta l'adreça "Calle Reyes Católicos, 15".
+[L] Quins dies és el «dia de l'espectador» a Cinesur El Tablero? :: De dilluns a dijous (excepte festius i vigílies de festius) :: Al text de CINESUR EL TABLERO s'hi llegeix: "De lunes a jueves: día del espectador (excepto festivos y vísperas de festivos)".
+[L] Quin és el telèfon directe del cinema Multicines Guadalquivir? :: 957.42.13.26 :: El telèfon propi de MULTICINES GUADALQUIVIR és el 957.42.13.26 (el 902.22.16.22 és per a venda d'entrades).
+[L] A través de quin lloc web es poden comprar entrades per a Cinesur Alkázar? :: www.cinesur.com :: A l'apartat de venda d'entrades de CINESUR ALKÁZAR s'hi indica www.cinesur.com.
+[L] Quant costa una entrada un dissabte a Multicines Arcángel (tarifa general)? :: 5,50 euros :: La tarifa general de divendres, dissabtes, diumenges, festius i vigílies de festius és de 5,50 euros.
+[L] A quina hora s'emet l'única sessió de "Km 31" a Multicines Arcángel? :: 22.00 :: A MULTICINES ARCÁNGEL, "Km 31" només apareix programada a les 22.00 h.
+[L] En quin cinema de la cartellera projecten "Pozos de ambición"? :: Multicines Guadalquivir :: "Pozos de ambición" només apareix a la llista de MULTICINES GUADALQUIVIR (12.00, 16.00 i 19.00 h).
+[I] Si volem veure "Jumper" al matí a les 12.00 h en punt, a quin cinema haurem d'anar? :: Cinesur El Tablero :: Alkázar no fa sessions matinals; Arcángel i Guadalquivir la fan a les 12.15 h, i només Cinesur El Tablero la projecta a les 12.00 h.
+[I] Un estudiant amb carnet d'estudiant i un infant de 8 anys van junts un diumenge a Multicines Guadalquivir. Quant pagaran en total per les dues entrades? :: 8,40 euros :: Tots dos tenen dret a l'"entrada dorada" (4,20 € cadascun per carnet d'estudiant i menor de 9 anys). En total: 4,20 + 4,20 = 8,40 euros.
+[I] Quines dues diferències principals té Cinesur Alkázar respecte als altres tres cinemes pel que fa al «dia de l'espectador» i a les sessions matinals? :: Dia de l'espectador tots els dies (de dilluns a diumenge) i no fa sessions matinals :: A Alkázar el dia de l'espectador s'aplica de dilluns a diumenge i totes les sessions comencen a la tarda (a partir de les 17.30 h), sense matinals.
+[I] Quines tres pel·lícules es projecten als quatre cinemes de la cartellera alhora? :: Jumper, 27 vestidos i En el punto de mira :: Si creuem tots quatre llistats, només aquests tres títols apareixen tant a Alkázar, El Tablero, Arcángel com Guadalquivir.`;
+
+    const BUILTIN_MATCHERS = [
+      { groups: [['arcangel']], hint: `Revisa quin cinema té la pel·lícula "La soledad" al seu llistat.` },
+      { groups: [['1230', '12.30', '12:30'], ['1550', '15.50', '15:50'], ['2010', '20.10', '20:10']], hint: `Comprova les tres hores que surten al costat de "Parking 2" a Cinesur El Tablero.` },
+      { groups: [['15', 'quinze']], hint: `Mira la primera frase informativa de Cinesur El Tablero.` },
+      { groups: [['reyes catolicos', 'reis catolics']], hint: `Llegeix la línia sota el nom de Cinesur Alkázar.` },
+      { groups: [['dilluns', 'lunes'], ['dijous', 'jueves']], hint: `Consulta el text introductori de Cinesur El Tablero sobre el "día del espectador".` },
+      { groups: [['957421326']], digitsOnly: true, wrongIf: [['902221622', `El 902.22.16.22 és el telèfon de venda d'entrades; busca el telèfon directe del cinema.`]] },
+      { groups: [['cinesur.com', 'cinesur']], hint: `Fixa't en l'adreça web indicada a "Venta de entradas" de Cinesur Alkázar.` },
+      { groups: [['550', '5,50', '5.50', '5,5', '5.5']], hint: `Revisa el preu per a divendres, dissabtes i diumenges a Multicines Arcángel.` },
+      { groups: [['2200', '22.00', '22:00', '22h', '22 h', '22']], hint: `Busca "Km 31" dins la llista de Multicines Arcángel.` },
+      { groups: [['guadalquivir']], hint: `Recorre les llistes de tots quatre cinemes buscant "Pozos de ambición".` },
+      { groups: [['tablero']], hint: `Compara l'hora exactament matinal de "Jumper" a cada cinema: 12.00 h vs 12.15 h.` },
+      { groups: [['840', '8,40', '8.40', '8,4', '8.4']], wrongIf: [['11', `Recorda que tant l'estudiant com el menor de 9 anys tenen tarifa reduïda ("entrada dorada" a 4,20 €)!`]], hint: `Comprova qui té dret a l'"entrada dorada" a Multicines Guadalquivir i suma les dues entrades.` },
+      { groups: [['dilluns a diumenge', 'lunes a domingo', 'tots els dies', 'cada dia', 'set dies', '7 dies'], ['no te matinal', 'sense matinal', 'no fa matinal', 'no te sessions matinals', 'no fa sessions al mati', 'no te mati', 'tarda', '17.30', '17:30', 'cap matinal', 'no hi ha matinal', 'no ofereix matinal', 'mati no']], hint: `Fes atenció a dos aspectes a Cinesur Alkázar: quins dies és el dia de l'espectador i a quina hora comença la primera sessió.` },
+      { groups: [['jumper'], ['27 vestidos', '27'], ['punto de mira']], hint: `Comprova quins títols es repeteixen a Alkázar, El Tablero, Arcángel i Guadalquivir.` }
+    ];
+
+    let appState = {
+      dslText: DEFAULT_QUESTIONS_DSL,
+      showTypeBadges: true,
+      enableAutocheck: true,
+      filter: 'ALL',
+      zoom: 100,
+      modalZoom: 125,
+      answers: {},
+      checked: {}
+    };
+
+    let parsedQuestions = [];
+
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[«»""''"']/g, '')
+        .trim();
+    }
+
+    function parseQuestionsFromDSL(dsl) {
+      const lines = String(dsl || '').split('\n');
+      const result = [];
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i].trim();
+        if (!raw) continue;
+        const match = raw.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) continue;
+        const type = match[1].toUpperCase();
+        const rest = match[2];
+        const parts = rest.split('::').map(function(p) { return p.trim(); });
+        const prompt = parts[0] || '';
+        const answer = parts[1] || '';
+        const explanation = parts[2] || '';
+        if (!prompt) continue;
+        result.push({
+          id: `q_${result.length}`,
+          index: result.length,
+          type: type,
+          prompt: prompt,
+          answer: answer,
+          explanation: explanation
+        });
+      }
+      return result;
+    }
+
+    function evaluateQuestion(q, userAnswerRaw) {
+      const trimmed = String(userAnswerRaw || '').trim();
+      if (!trimmed) {
+        return { status: 'empty', label: `Resposta buida`, message: `Escriu una resposta abans de comprovar.` };
+      }
+
+      if (!q.answer && !BUILTIN_MATCHERS[q.index]) {
+        return {
+          status: 'info',
+          label: `Registrada`,
+          message: `Resposta desada per a revisió docent.`
+        };
+      }
+
+      const normUser = normalizeText(trimmed);
+      const digitsUser = trimmed.replace(/\D/g, '');
+
+      // Check if question still matches a built-in default prompt or index
+      const defaultLines = parseQuestionsFromDSL(DEFAULT_QUESTIONS_DSL);
+      const matchingDefault = defaultLines.find(function(d) {
+        return normalizeText(d.prompt) === normalizeText(q.prompt);
+      });
+
+      if (matchingDefault && BUILTIN_MATCHERS[matchingDefault.index]) {
+        const matcher = BUILTIN_MATCHERS[matchingDefault.index];
+        if (matcher.wrongIf) {
+          for (let w = 0; w < matcher.wrongIf.length; w++) {
+            const pair = matcher.wrongIf[w];
+            if (digitsUser.includes(pair[0]) || normUser.includes(pair[0])) {
+              return {
+                status: 'incorrect',
+                label: `Cal revisar`,
+                message: pair[1]
+              };
+            }
+          }
+        }
+
+        let hits = 0;
+        for (let g = 0; g < matcher.groups.length; g++) {
+          const synonyms = matcher.groups[g];
+          const matched = synonyms.some(function(tok) {
+            if (matcher.digitsOnly) {
+              return digitsUser.includes(tok);
+            }
+            const normTok = normalizeText(tok);
+            if (normUser.includes(normTok)) return true;
+            const tokDigits = tok.replace(/\D/g, '');
+            return tokDigits.length >= 2 && digitsUser.includes(tokDigits);
+          });
+          if (matched) hits++;
+        }
+
+        if (hits === matcher.groups.length) {
+          return {
+            status: 'correct',
+            label: `Correcte`,
+            message: q.explanation || `Resposta correcta: ${q.answer}.`
+          };
+        }
+        if (hits > 0 && matcher.groups.length > 1) {
+          return {
+            status: 'partial',
+            label: `Parcial (${hits}/${matcher.groups.length})`,
+            message: `${matcher.hint || `Completa tots els elements de la resposta.`} (${q.explanation || q.answer})`
+          };
+        }
+        return {
+          status: 'incorrect',
+          label: `Revisa el document`,
+          message: matcher.hint || `Torna a consultar la cartellera per trobar la dada exacta.`
+        };
+      }
+
+      // Generic custom question evaluation from [L]/[I] :: Answer :: Explanation
+      const expectedNorm = normalizeText(q.answer);
+      if (normUser === expectedNorm || normUser.includes(expectedNorm) || (expectedNorm.length > 4 && expectedNorm.includes(normUser))) {
+        return {
+          status: 'correct',
+          label: `Correcte`,
+          message: q.explanation || `Resposta esperada: ${q.answer}.`
+        };
+      }
+
+      const keywords = expectedNorm.split(/[\s,;]+/).filter(function(w) { return w.length >= 3; });
+      if (keywords.length > 0) {
+        let kwHits = 0;
+        for (let k = 0; k < keywords.length; k++) {
+          if (normUser.includes(keywords[k])) kwHits++;
+        }
+        const ratio = kwHits / keywords.length;
+        if (ratio >= 0.7) {
+          return {
+            status: 'correct',
+            label: `Correcte`,
+            message: q.explanation || `Resposta esperada: ${q.answer}.`
+          };
+        }
+        if (ratio >= 0.35) {
+          return {
+            status: 'partial',
+            label: `Parcial`,
+            message: `Resposta incompleta. Referència: ${q.answer}${q.explanation ? ` — ${q.explanation}` : ``}`
+          };
+        }
+      }
+
+      return {
+        status: 'incorrect',
+        label: `Revisa el document`,
+        message: `Torna a comprovar el retall. Resposta de referència: ${q.answer}.`
+      };
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderSummary() {
+      const total = parsedQuestions.length;
+      const lCount = parsedQuestions.filter(function(q) { return q.type === 'L'; }).length;
+      const iCount = parsedQuestions.filter(function(q) { return q.type === 'I'; }).length;
+
+      let answered = 0;
+      let correct = 0;
+      for (let i = 0; i < parsedQuestions.length; i++) {
+        const q = parsedQuestions[i];
+        const ans = appState.answers[q.id];
+        if (ans && String(ans).trim().length > 0) answered++;
+        const chk = appState.checked[q.id];
+        if (chk && chk.status === 'correct') correct++;
+      }
+
+      const statAnswered = document.getElementById('stat-answered');
+      const statProgressBar = document.getElementById('stat-progress-bar');
+      const statLCount = document.getElementById('stat-l-count');
+      const statICount = document.getElementById('stat-i-count');
+      const statScore = document.getElementById('stat-score');
+
+      if (statAnswered) statAnswered.textContent = `${answered} / ${total}`;
+      if (statProgressBar) statProgressBar.style.width = total > 0 ? `${Math.round((answered / total) * 100)}%` : `0%`;
+      if (statLCount) statLCount.textContent = `${lCount} ${lCount === 1 ? 'pregunta' : 'preguntes'}`;
+      if (statICount) statICount.textContent = `${iCount} ${iCount === 1 ? 'pregunta' : 'preguntes'}`;
+      if (statScore) statScore.textContent = `${correct} / ${total}`;
+
+      const tabAll = document.getElementById('tab-all');
+      const tabL = document.getElementById('tab-l');
+      const tabI = document.getElementById('tab-i');
+      if (tabAll) tabAll.textContent = `Totes (${total})`;
+      if (tabL) tabL.textContent = `Localització [L] (${lCount})`;
+      if (tabI) tabI.textContent = `Inferència [I] (${iCount})`;
+
+      const checkAllBtn = document.getElementById('btn-check-all');
+      if (checkAllBtn) {
+        checkAllBtn.style.display = appState.enableAutocheck ? '' : 'none';
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      if (!container) return;
+
+      const filtered = parsedQuestions.filter(function(q) {
+        if (appState.filter === 'ALL') return true;
+        return q.type === appState.filter;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="figure-card"><p class="fig-note">No hi ha cap pregunta en aquest filtre. Comprova la configuració docent o selecciona «Totes».</p></div>`;
+        renderSummary();
+        return;
+      }
+
+      let html = '';
+      for (let i = 0; i < filtered.length; i++) {
+        const q = filtered[i];
+        const numStr = String(q.index + 1).padStart(2, '0');
+        const userVal = appState.answers[q.id] || '';
+        const chk = appState.checked[q.id] || null;
+        const cardStateClass = chk && chk.status ? `state-${chk.status}` : '';
+        const badgeHtml = appState.showTypeBadges
+          ? `<span class="type-badge ${q.type === 'L' ? 'is-l' : 'is-i'}">${q.type === 'L' ? '[L] Localització' : '[I] Inferència'}</span>`
+          : '';
+
+        const checkBtnHtml = appState.enableAutocheck
+          ? `<button type="button" class="btn btn-secondary" onclick="checkSingleQuestion('${q.id}')">Comprovar</button>`
+          : '';
+
+        let feedbackHtml = '';
+        if (chk && chk.message) {
+          const fbClass = chk.status === 'correct'
+            ? 'is-correct'
+            : (chk.status === 'partial'
+              ? 'is-partial'
+              : (chk.status === 'info' ? 'is-info' : 'is-incorrect'));
+          feedbackHtml = `<div class="q-feedback ${fbClass}" role="status" aria-live="polite"><strong>${escapeHTML(chk.label)}:</strong>${escapeHTML(chk.message)}</div>`;
+        }
+
+        html += `
+          <article class="question-card ${cardStateClass}" id="card_${q.id}">
+            <div class="q-header">
+              <div class="q-meta-left">
+                <span class="index-num">${numStr}</span>
+                ${badgeHtml}
+              </div>
+            </div>
+            <label for="input_${q.id}" class="q-prompt">${escapeHTML(q.prompt)}</label>
+            <div class="answer-row">
+              <div class="input-wrap">
+                <span class="input-caption">La teva resposta</span>
+                <input
+                  type="text"
+                  id="input_${q.id}"
+                  class="answer-input"
+                  value="${escapeHTML(userVal)}"
+                  placeholder="Escriu la resposta…"
+                  oninput="handleAnswerInput('${q.id}', this.value)"
+                  onkeydown="handleInputKeydown(event, '${q.id}')"
+                >
+              </div>
+              ${checkBtnHtml}
+            </div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }
+
+      container.innerHTML = html;
+      renderSummary();
+    }
+
+    function updateFilterTabsUI() {
+      const tabAll = document.getElementById('tab-all');
+      const tabL = document.getElementById('tab-l');
+      const tabI = document.getElementById('tab-i');
+      if (tabAll) tabAll.classList.toggle('is-active', appState.filter === 'ALL');
+      if (tabL) tabL.classList.toggle('is-active', appState.filter === 'L');
+      if (tabI) tabI.classList.toggle('is-active', appState.filter === 'I');
+    }
+
+    function setQuestionFilter(filterCode) {
+      appState.filter = filterCode;
+      updateFilterTabsUI();
+      renderQuestions();
+      persistState();
+    }
+
+    function handleAnswerInput(qId, val) {
+      appState.answers[qId] = val;
+      if (appState.checked[qId]) {
+        delete appState.checked[qId];
+        const card = document.getElementById(`card_${qId}`);
+        if (card) {
+          card.classList.remove('state-correct', 'state-partial', 'state-incorrect', 'state-info');
+          const oldFb = card.querySelector('.q-feedback');
+          if (oldFb) oldFb.remove();
+        }
+      }
+      renderSummary();
+      persistState();
+    }
+
+    function handleInputKeydown(evt, qId) {
+      if (evt.key === 'Enter' && appState.enableAutocheck) {
+        evt.preventDefault();
+        checkSingleQuestion(qId);
+      }
+    }
+
+    function checkSingleQuestion(qId) {
+      const q = parsedQuestions.find(function(item) { return item.id === qId; });
+      if (!q) return;
+      const val = appState.answers[qId] || '';
+      const res = evaluateQuestion(q, val);
+      appState.checked[qId] = res;
+      renderQuestions();
+      persistState();
+    }
+
+    function checkAllQuestions() {
+      for (let i = 0; i < parsedQuestions.length; i++) {
+        const q = parsedQuestions[i];
+        const val = appState.answers[q.id] || '';
+        appState.checked[q.id] = evaluateQuestion(q, val);
+      }
+      renderQuestions();
+      persistState();
+    }
+
+    function resetStudentAnswers(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = `Clica de nou per confirmar`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            btn.textContent = `Esborrar respostes`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.textContent = `Esborrar respostes`;
+      appState.answers = {};
+      appState.checked = {};
+      renderQuestions();
+      persistState();
+    }
+
+    function exportStudentResults() {
+      const rows = [`Num,Tipus,Pregunta,Resposta alumne,Estat`];
+      for (let i = 0; i < parsedQuestions.length; i++) {
+        const q = parsedQuestions[i];
+        const ans = String(appState.answers[q.id] || '').replace(/"/g, '""');
+        const promptClean = q.prompt.replace(/"/g, '""');
+        const chk = appState.checked[q.id] ? appState.checked[q.id].label : 'Sense comprovar';
+        rows.push(`${i + 1},"[${q.type}]","${promptClean}","${ans}","${chk}"`);
+      }
+      const csv = rows.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'fitxa_lectura_18_resultats.csv'
+        });
+      }
+    }
+
+    /* Zoom & Expandable Document Controls */
+    function applyZoomUI() {
+      const wrapper = document.getElementById('doc-scale-wrapper');
+      const readout = document.getElementById('zoom-readout');
+      const scale = appState.zoom / 100;
+      if (wrapper) {
+        wrapper.style.width = `${Math.max(100, appState.zoom)}%`;
+      }
+      if (readout) readout.textContent = `${appState.zoom}%`;
+
+      const sheet = document.getElementById('original-document-content');
+      if (sheet) {
+        sheet.style.fontSize = `${0.8125 * scale}rem`;
+      }
+    }
+
+    function setZoom(val) {
+      appState.zoom = Math.max(85, Math.min(175, val));
+      applyZoomUI();
+      persistState();
+    }
+
+    function adjustZoom(delta) {
+      setZoom(appState.zoom + delta);
+    }
+
+    function applyModalZoomUI() {
+      const readout = document.getElementById('modal-zoom-readout');
+      const modalScale = document.getElementById('doc-modal-scale');
+      const scale = appState.modalZoom / 100;
+      if (readout) readout.textContent = `${appState.modalZoom}%`;
+      if (modalScale) {
+        const sheet = modalScale.querySelector('.newspaper-sheet');
+        if (sheet) {
+          sheet.style.fontSize = `${0.85 * scale}rem`;
+        }
+      }
+    }
+
+    function adjustModalZoom(delta) {
+      appState.modalZoom = Math.max(90, Math.min(185, appState.modalZoom + delta));
+      applyModalZoomUI();
+      persistState();
+    }
+
+    function openDocModal() {
+      const backdrop = document.getElementById('doc-modal-backdrop');
+      const modalScale = document.getElementById('doc-modal-scale');
+      const original = document.getElementById('original-document-content');
+      if (!backdrop || !modalScale || !original) return;
+      modalScale.innerHTML = original.outerHTML;
+      const cloned = modalScale.querySelector('#original-document-content');
+      if (cloned) cloned.removeAttribute('id');
+      backdrop.hidden = false;
+      applyModalZoomUI();
+    }
+
+    function closeDocModal() {
+      const backdrop = document.getElementById('doc-modal-backdrop');
+      if (backdrop) backdrop.hidden = true;
+    }
+
+    /* Hidden Teacher Panel */
+    function toggleTeacherPanel() {
+      const panel = document.getElementById('teacher-panel');
+      const btn = document.getElementById('btn-toggle-teacher');
+      if (!panel || !btn) return;
+      const isHidden = panel.hidden;
+      panel.hidden = !isHidden;
+      btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    }
+
+    function showTeacherStatus(msg, isError) {
+      const banner = document.getElementById('teacher-status');
+      if (!banner) return;
+      banner.hidden = false;
+      banner.className = `status-banner ${isError ? 'is-error' : 'is-success'}`;
+      banner.textContent = msg;
+    }
+
+    function applyTeacherConfig() {
+      const textarea = document.getElementById('teacher-dsl-input');
+      if (!textarea) return;
+      const candidate = parseQuestionsFromDSL(textarea.value);
+      if (candidate.length === 0) {
+        showTeacherStatus(`No s'ha detectat cap pregunta vàlida. Comença cada línia amb [L] o [I].`, true);
+        return;
+      }
+      appState.dslText = textarea.value;
+      parsedQuestions = candidate;
+      appState.checked = {};
+      renderQuestions();
+      persistState();
+      showTeacherStatus(`Configuració aplicada: ${parsedQuestions.length} preguntes actives.`, false);
+    }
+
+    function restoreDefaultQuestions(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = `Clica de nou per restaurar`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            btn.textContent = `Restaurar 14 preguntes originals`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.textContent = `Restaurar 14 preguntes originals`;
+
+      appState.dslText = DEFAULT_QUESTIONS_DSL;
+      const textarea = document.getElementById('teacher-dsl-input');
+      if (textarea) textarea.value = DEFAULT_QUESTIONS_DSL;
+      parsedQuestions = parseQuestionsFromDSL(DEFAULT_QUESTIONS_DSL);
+      appState.checked = {};
+      renderQuestions();
+      persistState();
+      showTeacherStatus(`S'han restaurat les 14 preguntes originals (10 [L] + 4 [I]).`, false);
+    }
+
+    function updateTeacherOptions() {
+      const showBadgesEl = document.getElementById('opt-show-type-badges');
+      const enableCheckEl = document.getElementById('opt-enable-autocheck');
+      if (showBadgesEl) appState.showTypeBadges = !!showBadgesEl.checked;
+      if (enableCheckEl) appState.enableAutocheck = !!enableCheckEl.checked;
+      renderQuestions();
+      persistState();
+    }
+
+    async function persistState() {
+      const footerStatus = document.getElementById('footer-status');
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (footerStatus) footerStatus.textContent = `Progrés desat automàticament`;
+        } catch (err) {
+          if (footerStatus) footerStatus.textContent = `No s'ha pogut desar l'estat`;
+        }
+      }
+    }
+
+    document.addEventListener('keydown', function(evt) {
+      if (evt.key === 'Escape') {
+        closeDocModal();
+      }
+    });
+
+    const modalBackdrop = document.getElementById('doc-modal-backdrop');
+    if (modalBackdrop) {
+      modalBackdrop.addEventListener('click', function(evt) {
+        if (evt.target === modalBackdrop) closeDocModal();
+      });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.dslText === 'string' && saved.dslText.trim()) appState.dslText = saved.dslText;
+            if (typeof saved.showTypeBadges === 'boolean') appState.showTypeBadges = saved.showTypeBadges;
+            if (typeof saved.enableAutocheck === 'boolean') appState.enableAutocheck = saved.enableAutocheck;
+            if (typeof saved.filter === 'string') appState.filter = saved.filter;
+            if (typeof saved.zoom === 'number') appState.zoom = saved.zoom;
+            if (typeof saved.modalZoom === 'number') appState.modalZoom = saved.modalZoom;
+            if (saved.answers && typeof saved.answers === 'object') appState.answers = saved.answers;
+            if (saved.checked && typeof saved.checked === 'object') appState.checked = saved.checked;
+          }
+        } catch (err) {
+          // Fallback to defaults silently
+        }
+      }
+
+      const dslEl = document.getElementById('teacher-dsl-input');
+      if (dslEl) dslEl.value = appState.dslText;
+
+      const showBadgesEl = document.getElementById('opt-show-type-badges');
+      if (showBadgesEl) showBadgesEl.checked = appState.showTypeBadges;
+
+      const enableCheckEl = document.getElementById('opt-enable-autocheck');
+      if (enableCheckEl) enableCheckEl.checked = appState.enableAutocheck;
+
+      parsedQuestions = parseQuestionsFromDSL(appState.dslText);
+      updateFilterTabsUI();
+      applyZoomUI();
+      renderQuestions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="atelier">
+  <title>Fitxa de lectura núm. 46 — Relació d'obres i autoria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Atelier palette & tokens */
+      --background: #fafaf8;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+
+      --data-1: #111111;
+      --data-2: #7a5c48;
+      --data-3: #948a7d;
+      --data-4: #55657a;
+      --data-context: #cfc9bf;
+
+      --font-headline: 'Bodoni Moda', serif;
+      --font-body: 'Jost', sans-serif;
+      --font-label: 'Jost', sans-serif;
+
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      --rule-ink: 1px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.22em;
+
+      /* 2. Semantic tokens harmonized with Atelier */
+      --positive: #275338;
+      --on-positive: #fafaf8;
+      --positive-container: #e7efe9;
+      --warning: #825316;
+      --warning-container: #f5efe2;
+      --error-container: #f7e9e8;
+      --focus: #111111;
+
+      /* 3. Type scale (Focused Tool + Editorial Atelier readability) */
+      --display-size: clamp(2.1rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.85rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* 4. Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* 6. Artwork SVG pigment tokens */
+      --art-baroque-bg: #261b12;
+      --art-baroque-shadow: #17100b;
+      --art-ochre: #b58447;
+      --art-warm-skin: #d8ad85;
+      --art-linen: #c9bfa9;
+      --art-stone-step: #7c6954;
+      --art-gold-light: #e7c88a;
+      --art-tunic-dark: #4a3726;
+
+      --art-sand: #c9b99b;
+      --art-ash: #a59d8e;
+      --art-earth: #786a58;
+      --art-charcoal: #1c1916;
+      --art-chalk: #eae4d8;
+
+      --art-night: #12151e;
+      --art-hill: #4b3d2d;
+      --art-lantern: #f7df79;
+      --art-shirt: #f3f1ea;
+      --art-trousers: #c9a145;
+      --art-uniform: #2d343e;
+      --art-crimson: #8f2d24;
+
+      --art-sky-top: #7b9fb8;
+      --art-sky-bot: #d8ceb8;
+      --art-sphere-light: #f0d7bf;
+      --art-sphere-mid: #c69c7a;
+      --art-sphere-dark: #6b4937;
+      --art-hair: #38251d;
+      --art-lip: #9f4139;
+
+      --art-paper: #f6f4ee;
+      --art-ink: #161616;
+      --art-red: #c93228;
+      --art-blue: #1f5399;
+      --art-yellow: #e5b726;
+
+      /* 7. Dynamic document zoom scale */
+      --doc-scale: 1;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-xl) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+      transition: max-width var(--dur-long) var(--ease-out);
+    }
+    .page-grid.is-wide {
+      max-width: 1360px;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Atelier Typography Treatments */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      font-optical-sizing: auto;
+      margin: 0;
+    }
+    .display em, .section-heading em {
+      font-style: italic;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      line-height: 1.4;
+    }
+
+    .kicker {
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+    }
+
+    .lede {
+      font-weight: 300;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.6;
+      max-width: 65ch;
+      margin: var(--space-md) 0 0;
+      color: var(--on-surface);
+    }
+
+    /* Masthead & KPI strip */
+    .masthead {
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-ink);
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .ruled-top {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      background: transparent;
+    }
+    .ruled-top .label {
+      display: block;
+      color: var(--on-surface-variant);
+    }
+    .ruled-top .value {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-top: var(--space-xs);
+      line-height: 1.15;
+    }
+    .ruled-top .note {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--rule-ink);
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out),
+                  opacity var(--dur-micro) var(--ease-in-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn:active:not(:disabled) {
+      opacity: 0.82;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-surface-variant);
+      color: var(--on-primary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+    }
+    .btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-danger-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .btn-danger-armed:hover:not(:disabled) {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Section chrome */
+    .section-block {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+    }
+
+    .section-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Primary Expandable Document (Fitxa 46) */
+    .doc-folio {
+      border: var(--rule-ink);
+      background-color: var(--background);
+      padding: var(--space-lg);
+      transition: padding var(--dur-long) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-in-out);
+    }
+    .doc-folio.is-expanded {
+      background-color: var(--surface-container-low);
+      padding: var(--space-xl);
+    }
+
+    .doc-folio-header {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .doc-folio-consigna {
+      max-width: 68ch;
+      margin: var(--space-sm) 0 0;
+      color: var(--on-surface-variant);
+      font-size: calc(var(--body-size) * var(--doc-scale));
+      line-height: 1.6;
+    }
+
+    .doc-sublabel {
+      margin: var(--space-lg) 0 var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-stone);
+      color: var(--secondary);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .doc-folio.is-expanded .gallery-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-xl);
+    }
+
+    .artwork-plate {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--background);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+    }
+    .doc-folio.is-expanded .artwork-plate {
+      padding: var(--space-md);
+      border: var(--rule-stone);
+      border-top: var(--rule-ink);
+    }
+
+    .plate-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .plate-num {
+      font-family: var(--font-headline);
+      font-size: calc(1.2rem * var(--doc-scale));
+      font-weight: 400;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .plate-zoom-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-stone);
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out);
+    }
+    .plate-zoom-btn:hover {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .plate-frame {
+      border: var(--rule-ink);
+      background-color: var(--surface-container-low);
+      padding: var(--space-xs);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+      overflow: hidden;
+    }
+    .plate-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .artwork-plate figcaption {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: calc(0.92rem * var(--doc-scale));
+      line-height: 1.55;
+    }
+    .artwork-plate figcaption .label {
+      display: block;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Inline Plate Inspector (Magnified view inside document) */
+    .plate-inspector {
+      margin-top: var(--space-lg);
+      border: var(--rule-ink);
+      background-color: var(--background);
+      padding: var(--space-lg);
+    }
+    .plate-inspector-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .plate-inspector-frame {
+      border: var(--rule-ink);
+      padding: var(--space-sm);
+      background-color: var(--surface-container-low);
+      aspect-ratio: 4 / 3;
+    }
+    .plate-inspector-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Catalogue list inside Primary Document */
+    .catalogue-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .catalogue-item {
+      border-top: var(--rule-stone);
+      padding: var(--space-md) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: baseline;
+    }
+    .catalogue-item:last-child {
+      border-bottom: var(--rule-stone);
+    }
+    .catalogue-author {
+      font-family: var(--font-headline);
+      font-size: calc(1.125rem * var(--doc-scale));
+      font-weight: 400;
+      color: var(--on-surface);
+    }
+    .catalogue-title {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+    .catalogue-desc {
+      margin: 0;
+      font-size: calc(0.95rem * var(--doc-scale));
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+      max-width: 65ch;
+    }
+
+    /* Activity 1: Matching Model (Fitxa 46) */
+    .matching-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .match-slots {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .match-slot-wrapper {
+      container-type: inline-size;
+    }
+
+    .match-slot {
+      border-top: var(--rule-ink);
+      padding: var(--space-md) 0;
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      background: transparent;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .match-slot.is-active-slot {
+      background-color: var(--surface-container-low);
+      padding-inline: var(--space-sm);
+    }
+    .match-slot.is-correct {
+      background-color: var(--positive-container);
+      padding-inline: var(--space-sm);
+    }
+    .match-slot.is-wrong {
+      background-color: var(--error-container);
+      padding-inline: var(--space-sm);
+    }
+
+    .slot-thumb {
+      width: 88px;
+      height: 66px;
+      border: var(--rule-ink);
+      background: var(--surface-container-low);
+      padding: 2px;
+    }
+    .slot-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .slot-controls {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .slot-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .slot-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+
+    .atelier-select {
+      width: 100%;
+      min-height: 44px;
+      background-color: transparent;
+      border: none;
+      border-bottom: var(--rule-ink);
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-xs);
+      font-size: 0.95rem;
+      cursor: pointer;
+      border-radius: var(--rounded);
+    }
+    .atelier-select:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .author-bank {
+      border: var(--rule-stone);
+      border-top: var(--rule-ink);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .author-chip {
+      min-height: 44px;
+      width: 100%;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out);
+    }
+    .author-chip:hover {
+      background-color: var(--surface-container-high);
+    }
+    .author-chip.is-used {
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .author-chip-title {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+    }
+    .author-chip-work {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--secondary);
+    }
+    .author-chip.is-used .author-chip-work {
+      color: var(--on-surface-variant);
+    }
+
+    /* Status pill / inline feedback */
+    .status-note {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+      margin-top: var(--space-xs);
+    }
+    .status-note.is-positive { color: var(--positive); }
+    .status-note.is-error { color: var(--error); }
+    .status-note.is-neutral { color: var(--secondary); }
+
+    .feedback-banner {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-top: var(--rule-ink);
+      background-color: var(--surface-container-low);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .feedback-banner.is-positive {
+      background-color: var(--positive-container);
+      border-top-color: var(--positive);
+    }
+    .feedback-banner.is-warning {
+      background-color: var(--warning-container);
+      border-top-color: var(--warning);
+    }
+
+    /* Activity 2: Comprehension Questions (10 [L] + 4 [I]) */
+    .questions-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .question-card {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .taxonomy-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 2px var(--space-sm);
+      border: var(--rule-ink);
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+    }
+    .taxonomy-tag.is-inference {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background-color: transparent;
+    }
+
+    .question-prompt {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 400;
+      line-height: 1.35;
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule-stone);
+      background-color: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out);
+    }
+    .option-btn:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .option-btn.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .option-btn.is-correct-choice {
+      background-color: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .option-btn.is-wrong-choice {
+      background-color: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .option-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .question-explanation {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--outline);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+    .question-explanation.is-positive {
+      background-color: var(--positive-container);
+      border-left-color: var(--positive);
+      color: var(--positive);
+    }
+    .question-explanation.is-error {
+      background-color: var(--error-container);
+      border-left-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Actions bar */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    /* Footer & Hidden Teacher Config Panel */
+    .site-footer {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .source-credit {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .teacher-panel {
+      border: var(--rule-ink);
+      background-color: var(--surface-container-low);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .teacher-panel[hidden] {
+      display: none;
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .syntax-box {
+      width: 100%;
+      min-height: 220px;
+      padding: var(--space-md);
+      border: var(--rule-ink);
+      background-color: var(--background);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .teacher-key-box {
+      background-color: var(--background);
+      border: var(--rule-ink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .teacher-key-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.92rem;
+    }
+
+    /* Container queries */
+    @container (max-width: 440px) {
+      .match-slot {
+        grid-template-columns: 1fr;
+      }
+      .slot-thumb {
+        width: 120px;
+        height: 90px;
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .kpi-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+      .matching-workspace,
+      .plate-inspector-grid,
+      .options-grid,
+      .teacher-grid,
+      .catalogue-item {
+        grid-template-columns: 1fr;
+      }
+      .doc-folio,
+      .doc-folio.is-expanded,
+      .teacher-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid" id="page-root">
+    <!-- Masthead -->
+    <header class="masthead">
+      <h1 class="display">Relació d'obres <em>i</em> autoria</h1>
+      <p class="label kicker">Fitxa de lectura núm. 46 · Comprensió visual i lectora</p>
+      <p class="lede">
+        Observa amb detall les cinc pintures i estampes numerades al document d'exposició, enllaça cada número amb l'autor i el títol corresponents i resol el qüestionari de localització i inferència.
+      </p>
+
+      <div class="kpi-row" aria-label="Resum de progrés">
+        <div class="ruled-top">
+          <span class="label">Relacions</span>
+          <span class="value" id="kpi-match">0 / 5</span>
+          <span class="note" id="kpi-match-note">Obres per enllaçar</span>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Localització</span>
+          <span class="value" id="kpi-l">0 / 10</span>
+          <span class="note" id="kpi-l-note">Dades directes del text</span>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Inferència</span>
+          <span class="value" id="kpi-i">0 / 4</span>
+          <span class="note" id="kpi-i-note">Deducció i síntesi</span>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Resultat global</span>
+          <span class="value" id="kpi-total">—</span>
+          <span class="note" id="kpi-total-note">Pendent de correcció</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Expandable Primary Document -->
+    <section class="section-block" aria-labelledby="doc-heading">
+      <div class="section-header-bar">
+        <div>
+          <h2 class="section-heading" id="doc-heading">Document principal <em>ampliable</em></h2>
+          <p class="label kicker">Fitxa núm. 46 · Làmines numerades i catàleg d'autors</p>
+        </div>
+        <div class="toolbar-group" role="group" aria-label="Controls d'ampliació del document">
+          <button type="button" class="btn btn-sm" id="zoom-100" aria-pressed="true" onclick="setDocZoom(100)">100%</button>
+          <button type="button" class="btn btn-sm" id="zoom-125" aria-pressed="false" onclick="setDocZoom(125)">125%</button>
+          <button type="button" class="btn btn-sm" id="zoom-150" aria-pressed="false" onclick="setDocZoom(150)">150%</button>
+          <button type="button" class="btn btn-sm" id="btn-expand-doc" aria-pressed="false" onclick="toggleDocExpand()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <span id="expand-doc-label">Amplia el document</span>
+          </button>
+        </div>
+      </div>
+
+      <article class="doc-folio" id="doc-folio">
+        <div class="doc-folio-header">
+          <span class="label">Observo i contesto · Fitxa de lectura núm. 46</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Relaciona cada obra amb el seu autor</h3>
+          <p class="doc-folio-consigna">
+            Observa les cinc obres d'art numerades de l'1 al 5 i llegeix les notes del catàleg d'exposició. Cada obra presenta unes característiques visuals i tècniques pròpies que et permetran identificar qui l'ha creada i quin n'és el títol.
+          </p>
+        </div>
+
+        <p class="label doc-sublabel">I. Galeria d'obres numerades (1 – 5)</p>
+        <div class="gallery-grid" id="gallery-grid"></div>
+
+        <!-- Inline Magnified Plate Inspector -->
+        <div class="plate-inspector" id="plate-inspector" hidden>
+          <div class="section-header-bar" style="margin-bottom: var(--space-md);">
+            <div>
+              <span class="label" style="color: var(--secondary);">Inspecció ampliada de làmina</span>
+              <h4 class="subhead" id="inspector-title">Obra 1</h4>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="closePlateInspector()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              <span>Tanca l'ampliació</span>
+            </button>
+          </div>
+          <div class="plate-inspector-grid">
+            <div class="plate-inspector-frame" id="inspector-svg"></div>
+            <div>
+              <span class="label" id="inspector-tech" style="display: block; color: var(--secondary); margin-bottom: var(--space-sm);"></span>
+              <p id="inspector-desc" style="margin: 0; line-height: 1.65;"></p>
+              <p style="margin-top: var(--space-md); font-size: 0.9rem; color: var(--on-surface-variant);">
+                Pista de lectura: compara els elements d'aquesta làmina amb les descripcions del catàleg d'autors de la secció II.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="label doc-sublabel">II. Catàleg d'autors i obres de la mostra</p>
+        <ul class="catalogue-list" id="catalogue-list"></ul>
+      </article>
+    </section>
+
+    <!-- Section 2: Interactive Matching Model (Fitxa 46) -->
+    <section class="section-block" id="matching-section" aria-labelledby="match-heading">
+      <div class="section-header-bar">
+        <div>
+          <h2 class="section-heading" id="match-heading">Activitat 1: <em>Relaciona</em> obra i autor</h2>
+          <p class="label kicker">Model interactiu de la Fitxa núm. 46 · Emparellament 1 a 5</p>
+        </div>
+      </div>
+
+      <div class="matching-workspace">
+        <div class="match-slots" id="match-slots" aria-label="Làmines per relacionar"></div>
+
+        <aside class="author-bank" aria-label="Llista d'autors i obres">
+          <span class="label" style="color: var(--secondary);">Autors i obres disponibles</span>
+          <p style="margin: 0 0 var(--space-xs); font-size: 0.9rem; color: var(--on-surface-variant);">
+            Selecciona primer una obra (1–5) i fes clic sobre l'autor corresponent, o utilitza el desplegable de cada fila.
+          </p>
+          <div id="author-bank-list" style="display: grid; gap: var(--space-sm);"></div>
+        </aside>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" onclick="checkMatches()">Comprova les relacions</button>
+        <button type="button" class="btn" id="btn-reset-match" onclick="resetMatches(this)">Reinicia les relacions</button>
+      </div>
+
+      <div class="feedback-banner" id="match-feedback" hidden aria-live="polite"></div>
+    </section>
+
+    <!-- Section 3: 10 [L] + 4 [I] Comprehension Questions -->
+    <section class="section-block" id="questions-section" aria-labelledby="questions-heading">
+      <div class="section-header-bar">
+        <div>
+          <h2 class="section-heading" id="questions-heading">Activitat 2: Preguntes de <em>comprensió</em></h2>
+          <p class="label kicker" id="questions-subtitle">10 preguntes de localització directa i 4 d'inferència indirecta</p>
+        </div>
+      </div>
+
+      <div class="questions-list" id="questions-list"></div>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" onclick="checkQuestions()">Comprova les preguntes</button>
+        <button type="button" class="btn" id="btn-reset-quiz" onclick="resetQuestions(this)">Reinicia les respostes</button>
+      </div>
+
+      <div class="feedback-banner" id="quiz-feedback" hidden aria-live="polite"></div>
+    </section>
+
+    <!-- Footer & Hidden Teacher Configuration Panel -->
+    <footer class="site-footer">
+      <div class="footer-bar">
+        <p class="source-credit">
+          Material adaptat en català a partir de la Fitxa de lectura núm. 46 (relació d'obres de Goya, Dalí, Miró, Murillo i Tàpies).
+        </p>
+        <button type="button" class="btn btn-sm" id="btn-toggle-teacher" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          <span>Configuració docent</span>
+        </button>
+      </div>
+
+      <section class="teacher-panel" id="teacher-panel" hidden aria-labelledby="teacher-heading">
+        <div class="section-header-bar" style="margin-bottom: 0;">
+          <div>
+            <span class="label" style="color: var(--secondary);">Àrea reservada per al professorat</span>
+            <h2 class="section-heading" id="teacher-heading">Configuració docent · Sintaxi <em>[L] / [I]</em></h2>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="exportCsvResults()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Exporta resum (CSV)</span>
+          </button>
+        </div>
+
+        <div class="teacher-grid">
+          <div style="display: grid; gap: var(--space-xs);">
+            <span class="label" style="color: var(--secondary); margin-bottom: var(--space-xs);">Opcions de visibilitat</span>
+            <label class="check-row">
+              <input type="checkbox" id="cfg-show-badges" onchange="onTeacherToggleChange()">
+              <span>Mostra les etiquetes <strong>[L]</strong> i <strong>[I]</strong> a cada pregunta</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="cfg-enable-match" checked onchange="onTeacherToggleChange()">
+              <span>Activa l'activitat de relació d'obres i autors (Fitxa 46)</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="cfg-enable-l" checked onchange="onTeacherToggleChange()">
+              <span>Inclou el bloc <strong>[L]</strong> — Localització directa</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="cfg-enable-i" checked onchange="onTeacherToggleChange()">
+              <span>Inclou el bloc <strong>[I]</strong> — Inferència indirecta</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="cfg-show-key" onchange="onTeacherToggleChange()">
+              <span>Mostra el solucionari complet docent</span>
+            </label>
+          </div>
+
+          <div style="display: grid; gap: var(--space-sm); align-content: start;">
+            <span class="label" style="color: var(--secondary);">Convenció de sintaxi [L] / [I]</span>
+            <p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+              Cada línia del banc comença amb <code>[L]</code> (localització directa) o <code>[I]</code> (inferència indirecta). Separa l'enunciat i les opcions amb <code>|</code> i marca la resposta correcta amb un asterisc <code>*</code> al davant.
+            </p>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--secondary);">
+              Exemple: <code>[L] Quina tècnica utilitza Miró? | Oli | *Litografia | Aquarel·la | Fresc</code>
+            </p>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: var(--space-xs);">
+          <label for="teacher-syntax-input" class="label">Banc editable de preguntes en sintaxi [L] / [I]</label>
+          <textarea id="teacher-syntax-input" class="syntax-box" spellcheck="false"></textarea>
+          <div class="actions-row" style="margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-primary btn-sm" onclick="applyTeacherSyntax()">Aplica la sintaxi [L] / [I]</button>
+            <button type="button" class="btn btn-sm" onclick="restoreDefaultQuestions()">Restaura les 14 preguntes (10 [L] + 4 [I])</button>
+          </div>
+          <p id="teacher-syntax-status" class="status-note is-neutral" aria-live="polite" style="margin: var(--space-xs) 0 0;"></p>
+        </div>
+
+        <div class="teacher-key-box" id="teacher-key-box" hidden>
+          <span class="label" style="color: var(--secondary);">Solucionari docent</span>
+          <div>
+            <p style="margin: 0 0 var(--space-xs); font-weight: 500;">Relació d'obres i autors (Fitxa 46):</p>
+            <ol class="teacher-key-list" id="teacher-match-key"></ol>
+          </div>
+          <div>
+            <p style="margin: 0 0 var(--space-xs); font-weight: 500;">Preguntes [L] i [I]:</p>
+            <ol class="teacher-key-list" id="teacher-quiz-key"></ol>
+          </div>
+        </div>
+      </section>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const ARTWORKS = [
+      {
+        num: 1,
+        correctAuthorId: `murillo`,
+        tech: `Oli sobre llenç · Clarobscur barroc`,
+        caption: `Escena quotidiana amb llum càlida i contrastada. Dos infants amb robes humils seuen damunt d'uns esglaons de pedra al costat d'un cistell de vímet.`,
+        svg: `
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Obra 1: escena barroca amb dos infants humils asseguts sobre esglaons de pedra">
+            <defs>
+              <radialGradient id="murilloLight" cx="46%" cy="48%" r="55%">
+                <stop offset="0%" stop-color="var(--art-gold-light)" stop-opacity="0.36" />
+                <stop offset="65%" stop-color="var(--art-baroque-bg)" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="var(--art-baroque-shadow)" />
+              </radialGradient>
+            </defs>
+            <rect width="400" height="300" fill="var(--art-baroque-shadow)" />
+            <rect width="400" height="300" fill="url(#murilloLight)" />
+            <!-- Stone architecture & steps -->
+            <polygon points="0,210 270,210 245,250 0,250" fill="var(--art-stone-step)" />
+            <polygon points="0,250 315,250 295,300 0,300" fill="var(--art-tunic-dark)" />
+            <rect x="275" y="130" width="125" height="170" fill="var(--art-baroque-bg)" />
+            <line x1="0" y1="210" x2="270" y2="210" stroke="var(--art-ochre)" stroke-width="1.5" opacity="0.5" />
+            <!-- Wicker basket -->
+            <ellipse cx="95" cy="212" rx="34" ry="18" fill="var(--art-ochre)" />
+            <ellipse cx="95" cy="202" rx="31" ry="9" fill="var(--art-tunic-dark)" />
+            <path d="M68,205 Q95,180 122,205" fill="none" stroke="var(--art-gold-light)" stroke-width="2" />
+            <circle cx="88" cy="199" r="6" fill="var(--art-crimson)" />
+            <circle cx="101" cy="200" r="6" fill="var(--art-ochre)" />
+            <!-- Left boy seated -->
+            <path d="M126,182 Q122,145 148,140 Q174,142 178,185 L188,225 L130,225 Z" fill="var(--art-linen)" />
+            <path d="M138,148 L168,150 L165,188 L135,188 Z" fill="var(--art-tunic-dark)" opacity="0.72" />
+            <circle cx="152" cy="122" r="18" fill="var(--art-warm-skin)" />
+            <path d="M134,120 Q138,98 156,101 Q171,105 169,123 Q155,112 134,120 Z" fill="var(--art-baroque-shadow)" />
+            <!-- Arm & bread -->
+            <path d="M168,156 L195,172 L188,180 L163,166 Z" fill="var(--art-warm-skin)" />
+            <ellipse cx="195" cy="173" rx="9" ry="6" fill="var(--art-gold-light)" />
+            <!-- Barefoot legs -->
+            <path d="M140,224 L132,262 L145,264 L154,225 Z" fill="var(--art-warm-skin)" />
+            <path d="M162,224 L166,258 L178,258 L176,225 Z" fill="var(--art-warm-skin)" />
+            <!-- Right boy crouching -->
+            <path d="M210,176 Q220,146 246,152 Q265,164 260,215 L206,216 Z" fill="var(--art-ochre)" />
+            <circle cx="232" cy="134" r="17" fill="var(--art-warm-skin)" />
+            <path d="M216,130 Q224,110 245,116 Q253,126 248,138 Q234,125 216,130 Z" fill="var(--art-baroque-shadow)" />
+            <path d="M212,175 L198,195 L208,200 L222,182 Z" fill="var(--art-warm-skin)" />
+            <!-- Small dog at lower right -->
+            <ellipse cx="298" cy="242" rx="28" ry="15" fill="var(--art-stone-step)" />
+            <circle cx="272" cy="228" r="11" fill="var(--art-stone-step)" />
+            <polygon points="264,220 268,208 275,218" fill="var(--art-tunic-dark)" />
+            <circle cx="268" cy="226" r="2" fill="var(--art-baroque-shadow)" />
+          </svg>
+        `
+      },
+      {
+        num: 2,
+        correctAuthorId: `tapies`,
+        tech: `Tècnica mixta i matèria sobre tela · Art matèric`,
+        caption: `Superfície texturada en tons pedra, ocres i grisos. Destaquen una gran creu negra, incisions sobre la matèria rugosa i dos plans oposats.`,
+        svg: `
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Obra 2: composició informalista matèrica en tons sorra i pedra amb una creu negra i incisions">
+            <rect width="400" height="300" fill="var(--art-sand)" />
+            <!-- Two opposed planes (front & back / cara i dors) -->
+            <polygon points="18,18 214,22 206,280 20,282" fill="var(--art-ash)" opacity="0.88" />
+            <polygon points="214,22 382,18 380,282 206,280" fill="var(--art-earth)" opacity="0.65" />
+            <!-- Layered linen/paper relief -->
+            <rect x="44" y="42" width="142" height="214" fill="var(--art-chalk)" opacity="0.55" />
+            <rect x="228" y="46" width="128" height="206" fill="var(--art-sand)" opacity="0.72" />
+            <line x1="210" y1="16" x2="206" y2="284" stroke="var(--art-charcoal)" stroke-width="2.5" stroke-dasharray="12 4" />
+            <!-- Heavy black calligraphic cross on left plane -->
+            <path d="M115,82 L117,196" stroke="var(--art-charcoal)" stroke-width="14" stroke-linecap="square" />
+            <path d="M64,136 L168,132" stroke="var(--art-charcoal)" stroke-width="13" stroke-linecap="square" />
+            <!-- Scratched incisions and matter marks on right plane -->
+            <path d="M245,96 L336,192 M334,94 L244,194" stroke="var(--art-charcoal)" stroke-width="4" opacity="0.85" />
+            <circle cx="290" cy="144" r="32" fill="none" stroke="var(--art-charcoal)" stroke-width="3" opacity="0.65" />
+            <!-- Subtle gestural drips & texture lines -->
+            <path d="M50,224 Q108,230 176,220" fill="none" stroke="var(--art-earth)" stroke-width="3" />
+            <path d="M240,226 L342,222" fill="none" stroke="var(--art-chalk)" stroke-width="3" />
+            <circle cx="84" cy="72" r="5" fill="var(--art-charcoal)" />
+            <circle cx="330" cy="68" r="4" fill="var(--art-charcoal)" />
+          </svg>
+        `
+      },
+      {
+        num: 3,
+        correctAuthorId: `goya`,
+        tech: `Oli sobre llenç · Escena històrica nocturna`,
+        caption: `Escena nocturna il·luminada per un fanal quadrat situat a terra. Un personatge amb camisa blanca alça els braços davant d'una filera de soldats que apunten amb fusells.`,
+        svg: `
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Obra 3: escena nocturna amb un fanal a terra, un home de camisa blanca amb els braços alçats i una filera de soldats">
+            <rect width="400" height="300" fill="var(--art-night)" />
+            <!-- Distant dark hill & architectural silhouettes -->
+            <path d="M0,130 Q110,85 235,128 L400,115 L400,300 L0,300 Z" fill="var(--art-hill)" />
+            <polygon points="0,190 400,205 400,300 0,300" fill="var(--art-baroque-bg)" />
+            <!-- Lantern glow on ground -->
+            <polygon points="150,248 228,232 228,268 150,275" fill="var(--art-lantern)" opacity="0.24" />
+            <rect x="208" y="226" width="22" height="28" fill="var(--art-lantern)" stroke="var(--art-night)" stroke-width="2" />
+            <line x1="219" y1="226" x2="219" y2="254" stroke="var(--art-night)" stroke-width="1.5" />
+            <!-- Fallen figures in foreground -->
+            <ellipse cx="105" cy="264" rx="46" ry="14" fill="var(--art-crimson)" opacity="0.82" />
+            <ellipse cx="152" cy="268" rx="34" ry="10" fill="var(--art-ochre)" opacity="0.7" />
+            <!-- Central man in white shirt with raised arms -->
+            <path d="M104,136 L74,116 L80,108 L112,128 Z" fill="var(--art-shirt)" />
+            <path d="M144,136 L174,114 L168,106 L136,128 Z" fill="var(--art-shirt)" />
+            <polygon points="108,132 142,132 146,192 104,192" fill="var(--art-shirt)" />
+            <polygon points="102,192 148,192 156,238 96,238" fill="var(--art-trousers)" />
+            <circle cx="125" cy="116" r="13" fill="var(--art-warm-skin)" />
+            <path d="M113,112 Q125,99 137,112 Z" fill="var(--art-hair)" />
+            <!-- Kneeling companions beside him -->
+            <path d="M52,165 Q68,145 86,162 L88,225 L48,225 Z" fill="var(--art-tunic-dark)" />
+            <circle cx="68" cy="146" r="11" fill="var(--art-warm-skin)" />
+            <path d="M158,175 Q172,158 186,174 L188,225 L154,225 Z" fill="var(--art-stone-step)" />
+            <circle cx="171" cy="158" r="10" fill="var(--art-warm-skin)" />
+            <!-- Line of soldiers aiming rifles from the right -->
+            <g fill="var(--art-uniform)">
+              <polygon points="272,140 302,138 308,242 268,242" />
+              <rect x="278" y="116" width="16" height="16" />
+              <polygon points="306,136 336,134 342,246 302,246" />
+              <rect x="312" y="112" width="16" height="16" />
+              <polygon points="340,132 374,130 382,250 338,250" />
+              <rect x="346" y="108" width="18" height="17" />
+            </g>
+            <!-- Rifles pointing left -->
+            <line x1="286" y1="154" x2="188" y2="148" stroke="var(--art-chalk)" stroke-width="3" />
+            <line x1="316" y1="150" x2="212" y2="144" stroke="var(--art-chalk)" stroke-width="3" />
+            <line x1="348" y1="146" x2="238" y2="140" stroke="var(--art-chalk)" stroke-width="3" />
+          </svg>
+        `
+      },
+      {
+        num: 4,
+        correctAuthorId: `dali`,
+        tech: `Oli sobre llenç · Retrat fragmentat en perspectiva`,
+        caption: `Retrat femení d'estil surrealista format per desenes d'esferes flotants suspeses a l'espai, ordenades per suggerir volum i profunditat.`,
+        svg: `
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Obra 4: retrat femení compost per desenes d'esferes suspeses en profunditat">
+            <defs>
+              <linearGradient id="daliSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--art-sky-top)" />
+                <stop offset="68%" stop-color="var(--art-sky-bot)" />
+                <stop offset="100%" stop-color="var(--art-ochre)" />
+              </linearGradient>
+              <radialGradient id="sphereSkin" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="var(--art-sphere-light)" />
+                <stop offset="60%" stop-color="var(--art-sphere-mid)" />
+                <stop offset="100%" stop-color="var(--art-sphere-dark)" />
+              </radialGradient>
+              <radialGradient id="sphereHair" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="var(--art-ochre)" />
+                <stop offset="65%" stop-color="var(--art-hair)" />
+                <stop offset="100%" stop-color="var(--art-night)" />
+              </radialGradient>
+            </defs>
+            <rect width="400" height="300" fill="url(#daliSky)" />
+            <!-- Horizon & distant plain -->
+            <line x1="0" y1="224" x2="400" y2="224" stroke="var(--art-sphere-dark)" stroke-width="1" opacity="0.4" />
+            <!-- Outer ring of hair spheres -->
+            <circle cx="140" cy="70" r="18" fill="url(#sphereHair)" />
+            <circle cx="170" cy="52" r="19" fill="url(#sphereHair)" />
+            <circle cx="200" cy="46" r="20" fill="url(#sphereHair)" />
+            <circle cx="230" cy="52" r="19" fill="url(#sphereHair)" />
+            <circle cx="260" cy="70" r="18" fill="url(#sphereHair)" />
+            <circle cx="122" cy="102" r="17" fill="url(#sphereHair)" />
+            <circle cx="278" cy="102" r="17" fill="url(#sphereHair)" />
+            <circle cx="118" cy="138" r="16" fill="url(#sphereHair)" />
+            <circle cx="282" cy="138" r="16" fill="url(#sphereHair)" />
+            <circle cx="126" cy="174" r="15" fill="url(#sphereHair)" />
+            <circle cx="274" cy="174" r="15" fill="url(#sphereHair)" />
+            <!-- Forehead & cheeks spheres -->
+            <circle cx="170" cy="86" r="15" fill="url(#sphereSkin)" />
+            <circle cx="200" cy="82" r="16" fill="url(#sphereSkin)" />
+            <circle cx="230" cy="86" r="15" fill="url(#sphereSkin)" />
+            <circle cx="152" cy="116" r="14" fill="url(#sphereSkin)" />
+            <circle cx="248" cy="116" r="14" fill="url(#sphereSkin)" />
+            <circle cx="156" cy="152" r="13" fill="url(#sphereSkin)" />
+            <circle cx="244" cy="152" r="13" fill="url(#sphereSkin)" />
+            <!-- Eyes (receding dark spheres) -->
+            <circle cx="176" cy="122" r="10" fill="var(--art-night)" />
+            <circle cx="174" cy="120" r="3" fill="var(--art-chalk)" />
+            <circle cx="224" cy="122" r="10" fill="var(--art-night)" />
+            <circle cx="222" cy="120" r="3" fill="var(--art-chalk)" />
+            <!-- Nose bridge receding smaller spheres -->
+            <circle cx="200" cy="118" r="9" fill="url(#sphereSkin)" />
+            <circle cx="200" cy="136" r="8" fill="url(#sphereSkin)" />
+            <circle cx="200" cy="152" r="7" fill="url(#sphereSkin)" />
+            <!-- Inner cheek & mouth spheres -->
+            <circle cx="178" cy="152" r="10" fill="url(#sphereSkin)" />
+            <circle cx="222" cy="152" r="10" fill="url(#sphereSkin)" />
+            <circle cx="188" cy="176" r="7" fill="var(--art-lip)" />
+            <circle cx="200" cy="178" r="8" fill="var(--art-lip)" />
+            <circle cx="212" cy="176" r="7" fill="var(--art-lip)" />
+            <!-- Chin & neck spheres -->
+            <circle cx="200" cy="204" r="12" fill="url(#sphereSkin)" />
+            <circle cx="184" cy="232" r="13" fill="url(#sphereSkin)" />
+            <circle cx="216" cy="232" r="13" fill="url(#sphereSkin)" />
+            <circle cx="200" cy="242" r="14" fill="url(#sphereSkin)" />
+            <circle cx="172" cy="264" r="15" fill="url(#sphereSkin)" />
+            <circle cx="200" cy="268" r="15" fill="url(#sphereSkin)" />
+            <circle cx="228" cy="264" r="15" fill="url(#sphereSkin)" />
+          </svg>
+        `
+      },
+      {
+        num: 5,
+        correctAuthorId: `miro`,
+        tech: `Litografia sobre paper · Colors primaris i signes`,
+        caption: `Estampa d'art modern sobre fons clar amb traços negres sinuosos, punts estel·lars i formes planes de colors primaris: vermell, blau i groc.`,
+        svg: `
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Obra 5: litografia moderna sobre paper blanc amb línies negres sinuoses, estrelles i formes vermella, blava i groga">
+            <rect width="400" height="300" fill="var(--art-paper)" />
+            <!-- Subtle lithograph plate margin -->
+            <rect x="20" y="16" width="360" height="268" fill="none" stroke="var(--outline-variant)" stroke-width="1" />
+            <!-- Primary color flat organic shapes -->
+            <circle cx="132" cy="96" r="34" fill="var(--art-red)" />
+            <path d="M236,162 Q285,120 318,166 Q330,214 272,226 Q226,214 236,162 Z" fill="var(--art-blue)" />
+            <ellipse cx="145" cy="212" rx="44" ry="26" fill="var(--art-yellow)" />
+            <!-- Bold black fluid biomorphic contours -->
+            <path d="M84,234 C76,160 112,118 164,126 C214,134 218,188 186,232 C152,256 96,262 84,234 Z" fill="none" stroke="var(--art-ink)" stroke-width="6" stroke-linecap="round" />
+            <path d="M168,128 C196,74 256,56 296,86 C320,106 284,134 236,136" fill="none" stroke="var(--art-ink)" stroke-width="5.5" stroke-linecap="round" />
+            <!-- Sinuous calligraphic line & eye/sculptor motif -->
+            <circle cx="212" cy="108" r="11" fill="none" stroke="var(--art-ink)" stroke-width="4" />
+            <circle cx="212" cy="108" r="4" fill="var(--art-ink)" />
+            <path d="M62,74 Q94,54 114,82" fill="none" stroke="var(--art-ink)" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Star-like points & crosses -->
+            <g stroke="var(--art-ink)" stroke-width="2.5" stroke-linecap="round">
+              <line x1="312" y1="54" x2="332" y2="74" />
+              <line x1="332" y1="54" x2="312" y2="74" />
+              <line x1="322" y1="48" x2="322" y2="80" />
+              <line x1="74" y1="138" x2="90" y2="154" />
+              <line x1="90" y1="138" x2="74" y2="154" />
+            </g>
+            <circle cx="256" cy="248" r="6" fill="var(--art-ink)" />
+            <circle cx="332" cy="116" r="5" fill="var(--art-ink)" />
+            <circle cx="66" cy="202" r="4" fill="var(--art-red)" />
+          </svg>
+        `
+      }
+    ];
+
+    const AUTHORS = [
+      {
+        id: `goya`,
+        name: `Francisco de Goya`,
+        title: `«Els afusellaments»`,
+        catalogueDesc: `Pintor aragonès situat entre el segle XVIII i el XIX. Retrata amb cruesa un episodi bèl·lic nocturn de la Guerra del Francès a Madrid, contraposant la llum d'un fanal sobre una camisa blanca amb la foscor de les armes.`
+      },
+      {
+        id: `dali`,
+        name: `Salvador Dalí`,
+        title: `«Galatea de les esferes»`,
+        catalogueDesc: `Pintor empordanès vinculat al surrealisme. En aquesta obra de 1952 representa el rostre de la seva esposa Gala descompost en partícules esfèriques inspirades en l'estructura atòmica de la matèria.`
+      },
+      {
+        id: `miro`,
+        name: `Joan Miró`,
+        title: `Litografia «Escultor Italy»`,
+        catalogueDesc: `Artista barceloní reconegut per un llenguatge poètic i abstracte. Aquesta estampa litogràfica combina línies negres espontànies, signes estel·lars i taques pures de colors primaris damunt paper blanc.`
+      },
+      {
+        id: `murillo`,
+        name: `Bartolomé Esteban Murillo`,
+        title: `«Els captaires»`,
+        catalogueDesc: `Pintor sevillà del Barroc espanyol (segle XVII). La seva obra destaca pel naturalisme càlid i el tractament tendre de la infància humil als carrers, mitjançant jocs d'ombres i llum daurada.`
+      },
+      {
+        id: `tapies`,
+        name: `Antoni Tàpies`,
+        title: `«Cara i dors»`,
+        catalogueDesc: `Pintor barceloní referent de l'informalisme i l'art matèric del segle XX. Treballa amb pigments densos, terres, creus negres i textures aspres per mostrar tant l'anvers com el revers del suport artístic.`
+      }
+    ];
+
+    const DEFAULT_QUESTIONS = [
+      {
+        id: `q1`,
+        type: `L`,
+        prompt: `Quants autors i obres diferents s'han de relacionar en aquesta fitxa de lectura?`,
+        options: [`Tres`, `Quatre`, `Cinc`, `Sis`],
+        correct: 2,
+        explanation: `La fitxa presenta cinc obres numerades de l'1 al 5 per relacionar-les amb cinc autors del catàleg.`
+      },
+      {
+        id: `q2`,
+        type: `L`,
+        prompt: `Quina obra de la mostra està realitzada amb la tècnica de la litografia?`,
+        options: [
+          `«Els afusellaments» de Francisco de Goya`,
+          `«Escultor Italy» de Joan Miró`,
+          `«Galatea de les esferes» de Salvador Dalí`,
+          `«Els captaires» de Bartolomé Esteban Murillo`
+        ],
+        correct: 1,
+        explanation: `El catàleg identifica explícitament Joan Miró com a autor de la litografia «Escultor Italy».`
+      },
+      {
+        id: `q3`,
+        type: `L`,
+        prompt: `En quina ciutat i context històric s'emmarca l'obra «Els afusellaments» de Francisco de Goya?`,
+        options: [
+          `En un carrer de Sevilla durant el segle XVII`,
+          `A la Guerra del Francès a Madrid`,
+          `A l'Empordà a mitjan segle XX`,
+          `A Barcelona durant l'any 1952`
+        ],
+        correct: 1,
+        explanation: `La fitxa de Goya indica que retrata un episodi bèl·lic nocturn de la Guerra del Francès a Madrid.`
+      },
+      {
+        id: `q4`,
+        type: `L`,
+        prompt: `A qui pertany el rostre representat a l'obra «Galatea de les esferes»?`,
+        options: [
+          `A una figura anònima del segle XVII`,
+          `A un escultor italià`,
+          `A Gala, l'esposa de Salvador Dalí`,
+          `A la germana d'Antoni Tàpies`
+        ],
+        correct: 2,
+        explanation: `El catàleg especifica que Dalí representa el rostre de la seva esposa Gala descompost en esferes.`
+      },
+      {
+        id: `q5`,
+        type: `L`,
+        prompt: `Quins tres colors primaris apareixen esmentats en la descripció visual de l'Obra 5?`,
+        options: [
+          `Verd, taronja i violat`,
+          `Vermell, blau i groc`,
+          `Blanc, gris i ocre`,
+          `Rosa, marró i negre`
+        ],
+        correct: 1,
+        explanation: `La làmina 5 assenyala formes planes de colors primaris: vermell, blau i groc.`
+      },
+      {
+        id: `q6`,
+        type: `L`,
+        prompt: `Quin element il·lumina l'escena nocturna de l'Obra 3?`,
+        options: [
+          `Un fanal quadrat situat a terra`,
+          `Una espelma sobre una taula`,
+          `Un focus elèctric elevat`,
+          `La llum del sol entre els núvols`
+        ],
+        correct: 0,
+        explanation: `A la descripció de l'Obra 3 s'indica que l'escena és il·luminada per un fanal quadrat situat a terra.`
+      },
+      {
+        id: `q7`,
+        type: `L`,
+        prompt: `A quin segle i moviment artístic pertany Bartolomé Esteban Murillo segons el catàleg?`,
+        options: [
+          `Segle XVII, Barroc espanyol`,
+          `Segle XVIII, Neoclassicisme`,
+          `Segle XIX, Romanticisme`,
+          `Segle XX, Informalisme`
+        ],
+        correct: 0,
+        explanation: `El catàleg descriu Murillo com un pintor sevillà del Barroc espanyol del segle XVII.`
+      },
+      {
+        id: `q8`,
+        type: `L`,
+        prompt: `Quin objecte acompanya els dos infants damunt dels esglaons de pedra a l'Obra 1?`,
+        options: [
+          `Un llibre obert`,
+          `Un cistell de vímet`,
+          `Un tambor militar`,
+          `Una gerra metàl·lica`
+        ],
+        correct: 1,
+        explanation: `La nota visual de l'Obra 1 precisa que els dos infants seuen al costat d'un cistell de vímet.`
+      },
+      {
+        id: `q9`,
+        type: `L`,
+        prompt: `Com es titula l'obra d'Antoni Tàpies inclosa en aquesta mostra?`,
+        options: [
+          `«Escultor Italy»`,
+          `«Els captaires»`,
+          `«Cara i dors»`,
+          `«Galatea de les esferes»`
+        ],
+        correct: 2,
+        explanation: `El títol associat a Antoni Tàpies al catàleg és «Cara i dors».`
+      },
+      {
+        id: `q10`,
+        type: `L`,
+        prompt: `Quin signe destacat apareix damunt la superfície texturada de l'Obra 2?`,
+        options: [
+          `Una estrella daurada`,
+          `Una gran creu negra`,
+          `Un triangle blau`,
+          `Una espiral vermella`
+        ],
+        correct: 1,
+        explanation: `La descripció de l'Obra 2 destaca una gran creu negra, incisions i dos plans oposats.`
+      },
+      {
+        id: `q11`,
+        type: `I`,
+        prompt: `Si ordenéssim les cinc obres cronològicament des de la més antiga fins a les del segle XX, quina situaríem en primer lloc?`,
+        options: [
+          `L'Obra 3 («Els afusellaments», situada entre el segle XVIII i el XIX)`,
+          `L'Obra 1 («Els captaires», del Barroc del segle XVII)`,
+          `L'Obra 4 («Galatea de les esferes», de 1952)`,
+          `L'Obra 5 (Litografia «Escultor Italy», de Miró)`
+        ],
+        correct: 1,
+        explanation: `En relacionar l'Obra 1 amb Murillo (segle XVII), es dedueix que és la més antiga de tota la selecció.`
+      },
+      {
+        id: `q12`,
+        type: `I`,
+        prompt: `Per què el títol «Cara i dors» descriu de manera coherent la proposta visual de l'Obra 2?`,
+        options: [
+          `Perquè mostra dues cares somrients dibuixades amb llapis`,
+          `Perquè contraposa dos plans de matèria que suggereixen l'anvers i el revers del suport`,
+          `Perquè és un retrat doble d'un soldat i un infant`,
+          `Perquè representa dues finestres obertes sobre un paisatge marí`
+        ],
+        correct: 1,
+        explanation: `El catàleg explica que Tàpies mostra l'anvers i el revers del suport, fet visible en els dos plans oposats de l'Obra 2.`
+      },
+      {
+        id: `q13`,
+        type: `I`,
+        prompt: `Quina funció expressiva té vestir la figura central de l'Obra 3 amb una camisa blanca just davant del fanal?`,
+        options: [
+          `Amagar el personatge entre les ombres nocturnes`,
+          `Concentrar la llum i l'atenció de l'espectador sobre la víctima indefensa davant les armes`,
+          `Identificar el personatge com a part de la filera de soldats`,
+          `Representar una celebració festiva a l'aire lliure`
+        ],
+        correct: 1,
+        explanation: `El contrast entre la llum intensa sobre la camisa blanca i la foscor dels soldats subratlla el dramatisme de l'escena.`
+      },
+      {
+        id: `q14`,
+        type: `I`,
+        prompt: `En què coincideixen les propostes de l'Obra 4 (Dalí) i l'Obra 5 (Miró) respecte a les obres anteriors al segle XX?`,
+        options: [
+          `Totes dues utilitzen el clarobscur barroc per descriure la pobresa urbana`,
+          `Totes dues s'allunyen del realisme tradicional per explorar formes modernes i imaginatives`,
+          `Totes dues representen batalles nocturnes de la Guerra del Francès`,
+          `Totes dues renuncien completament a qualsevol color diferent del negre`
+        ],
+        correct: 1,
+        explanation: `Tant la fragmentació atòmica en esferes de Dalí com els signes abstractes de Miró trenquen amb el naturalisme clàssic i històric.`
+      }
+    ];
+
+    /* Runtime state */
+    let activeQuestions = cloneQuestions(DEFAULT_QUESTIONS);
+    let state = {
+      matches: { '1': '', '2': '', '3': '', '4': '', '5': '' },
+      matchChecked: false,
+      activeSlot: '1',
+      answers: {},
+      questionsChecked: false,
+      docExpanded: false,
+      docZoom: 100,
+      inspectedPlate: null,
+      teacherOpen: false,
+      teacherConfig: {
+        showBadges: false,
+        enableMatch: true,
+        enableL: true,
+        enableI: true,
+        showKey: false,
+        customSyntaxText: serializeQuestionsToSyntax(DEFAULT_QUESTIONS)
+      }
+    };
+
+    function cloneQuestions(list) {
+      return list.map(function (q) {
+        return {
+          id: q.id,
+          type: q.type,
+          prompt: q.prompt,
+          options: q.options.slice(),
+          correct: q.correct,
+          explanation: q.explanation
+        };
+      });
+    }
+
+    function serializeQuestionsToSyntax(list) {
+      return list.map(function (q) {
+        const opts = q.options.map(function (opt, idx) {
+          return idx === q.correct ? `*${opt}` : opt;
+        }).join(` | `);
+        return `[${q.type}] ${q.prompt} | ${opts}`;
+      }).join(`\n`);
+    }
+
+    function parseQuestionsFromSyntax(text) {
+      const lines = text.split(`\n`).map(function (l) { return l.trim(); }).filter(Boolean);
+      const parsed = [];
+      let errors = [];
+
+      lines.forEach(function (line, i) {
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) {
+          errors.push(`Línia ${i + 1}: ha de començar per [L] o [I].`);
+          return;
+        }
+        const type = match[1].toUpperCase();
+        const parts = match[2].split(`|`).map(function (p) { return p.trim(); }).filter(Boolean);
+        if (parts.length < 3) {
+          errors.push(`Línia ${i + 1}: cal l'enunciat i com a mínim 2 opcions separades per |.`) ;
+          return;
+        }
+        const prompt = parts[0];
+        let correctIdx = 0;
+        let foundStar = false;
+        const options = parts.slice(1).map(function (rawOpt, idx) {
+          if (rawOpt.startsWith(`*`)) {
+            if (!foundStar) {
+              correctIdx = idx;
+              foundStar = true;
+            }
+            return rawOpt.slice(1).trim();
+          }
+          return rawOpt;
+        });
+        parsed.push({
+          id: `q_custom_${i + 1}`,
+          type: type,
+          prompt: prompt,
+          options: options,
+          correct: correctIdx,
+          explanation: foundStar
+            ? `Resposta marcada com a correcta pel docent: ${options[correctIdx]}.`
+            : `No s'ha indicat asterisc (*); s'ha pres la primera opció com a referència.`
+        });
+      });
+
+      return { parsed: parsed, errors: errors };
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            matches: state.matches,
+            matchChecked: state.matchChecked,
+            answers: state.answers,
+            questionsChecked: state.questionsChecked,
+            docExpanded: state.docExpanded,
+            docZoom: state.docZoom,
+            teacherConfig: state.teacherConfig
+          });
+        } catch (err) {
+          /* Ignore transient host persistence warnings */
+        }
+      }
+    }
+
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.matches && typeof saved.matches === `object`) {
+              state.matches = Object.assign({ '1': '', '2': '', '3': '', '4': '', '5': '' }, saved.matches);
+            }
+            if (typeof saved.matchChecked === `boolean`) state.matchChecked = saved.matchChecked;
+            if (saved.answers && typeof saved.answers === `object`) state.answers = saved.answers;
+            if (typeof saved.questionsChecked === `boolean`) state.questionsChecked = saved.questionsChecked;
+            if (typeof saved.docExpanded === `boolean`) state.docExpanded = saved.docExpanded;
+            if (typeof saved.docZoom === `number`) state.docZoom = saved.docZoom;
+            if (saved.teacherConfig && typeof saved.teacherConfig === `object`) {
+              state.teacherConfig = Object.assign(state.teacherConfig, saved.teacherConfig);
+              if (state.teacherConfig.customSyntaxText) {
+                const res = parseQuestionsFromSyntax(state.teacherConfig.customSyntaxText);
+                if (res.parsed.length > 0 && res.errors.length === 0) {
+                  activeQuestions = res.parsed;
+                }
+              }
+            }
+          }
+        } catch (err) {
+          /* Fall back cleanly to initial state */
+        }
+      }
+    }
+
+    /* Document Rendering & Zoom/Expand */
+    function renderDocument() {
+      const gallery = document.getElementById(`gallery-grid`);
+      if (gallery) {
+        gallery.innerHTML = ARTWORKS.map(function (art) {
+          return `
+            <figure class="artwork-plate">
+              <div class="plate-top-row">
+                <span class="plate-num">Obra ${art.num}</span>
+                <button type="button" class="plate-zoom-btn" onclick="openPlateInspector(${art.num})" aria-label="Amplia la làmina ${art.num}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                  <span>Amplia</span>
+                </button>
+              </div>
+              <div class="plate-frame">${art.svg}</div>
+              <figcaption>
+                <span class="label">${art.tech}</span>
+                ${art.caption}
+              </figcaption>
+            </figure>
+          `;
+        }).join(``);
+      }
+
+      const catList = document.getElementById(`catalogue-list`);
+      if (catList) {
+        catList.innerHTML = AUTHORS.map(function (au) {
+          return `
+            <li class="catalogue-item">
+              <div>
+                <span class="catalogue-author">${au.name}</span>
+                <span class="catalogue-title">${au.title}</span>
+              </div>
+              <p class="catalogue-desc">${au.catalogueDesc}</p>
+            </li>
+          `;
+        }).join(``);
+      }
+
+      applyDocViewState();
+    }
+
+    function applyDocViewState() {
+      const root = document.getElementById(`page-root`);
+      const folio = document.getElementById(`doc-folio`);
+      const expandBtn = document.getElementById(`btn-expand-doc`);
+      const expandLabel = document.getElementById(`expand-doc-label`);
+
+      if (root) root.classList.toggle(`is-wide`, state.docExpanded);
+      if (folio) folio.classList.toggle(`is-expanded`, state.docExpanded);
+      if (expandBtn) expandBtn.setAttribute(`aria-pressed`, String(state.docExpanded));
+      if (expandLabel) expandLabel.textContent = state.docExpanded ? `Vista compacta` : `Amplia el document`;
+
+      const scaleMap = { 100: `1`, 125: `1.12`, 150: `1.24` };
+      document.documentElement.style.setProperty(`--doc-scale`, scaleMap[state.docZoom] || `1`);
+
+      [100, 125, 150].forEach(function (z) {
+        const btn = document.getElementById(`zoom-${z}`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(state.docZoom === z));
+      });
+    }
+
+    function setDocZoom(zoomVal) {
+      state.docZoom = zoomVal;
+      applyDocViewState();
+      persistState();
+    }
+
+    function toggleDocExpand() {
+      state.docExpanded = !state.docExpanded;
+      applyDocViewState();
+      persistState();
+    }
+
+    function openPlateInspector(num) {
+      const art = ARTWORKS.find(function (a) { return a.num === num; });
+      if (!art) return;
+      state.inspectedPlate = num;
+      const box = document.getElementById(`plate-inspector`);
+      const title = document.getElementById(`inspector-title`);
+      const svgBox = document.getElementById(`inspector-svg`);
+      const tech = document.getElementById(`inspector-tech`);
+      const desc = document.getElementById(`inspector-desc`);
+      if (title) title.textContent = `Obra ${art.num}`;
+      if (svgBox) svgBox.innerHTML = art.svg;
+      if (tech) tech.textContent = art.tech;
+      if (desc) desc.textContent = art.caption;
+      if (box) {
+        box.hidden = false;
+        box.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function closePlateInspector() {
+      state.inspectedPlate = null;
+      const box = document.getElementById(`plate-inspector`);
+      if (box) box.hidden = true;
+    }
+
+    /* Activity 1: Matching Rendering & Logic */
+    function renderMatching() {
+      const section = document.getElementById(`matching-section`);
+      if (section) section.hidden = !state.teacherConfig.enableMatch;
+
+      const slotsContainer = document.getElementById(`match-slots`);
+      if (slotsContainer) {
+        slotsContainer.innerHTML = ARTWORKS.map(function (art) {
+          const numKey = String(art.num);
+          const selectedId = state.matches[numKey] || ``;
+          const isActive = state.activeSlot === numKey;
+          let slotStateClass = ``;
+          let feedbackHtml = ``;
+
+          if (state.matchChecked && selectedId) {
+            if (selectedId === art.correctAuthorId) {
+              slotStateClass = `is-correct`;
+              const au = AUTHORS.find(function (a) { return a.id === selectedId; });
+              feedbackHtml = `<span class="status-note is-positive">Correcte: ${au ? `${au.name} · ${au.title}` : ``}</span>`;
+            } else {
+              slotStateClass = `is-wrong`;
+              const correctAu = AUTHORS.find(function (a) { return a.id === art.correctAuthorId; });
+              feedbackHtml = `<span class="status-note is-error">Incorrecte. Revisa les pistes visuals de l'Obra ${art.num} (${correctAu ? `correspon a ${correctAu.name}` : ``}).</span>`;
+            }
+          } else if (state.matchChecked && !selectedId) {
+            slotStateClass = `is-wrong`;
+            feedbackHtml = `<span class="status-note is-error">Falta seleccionar un autor per a aquesta obra.</span>`;
+          }
+
+          const optionsHtml = [`<option value="">Selecciona autor i obra…</option>`].concat(
+            AUTHORS.map(function (au) {
+              const sel = selectedId === au.id ? ` selected` : ``;
+              return `<option value="${au.id}"${sel}>${au.name} — ${au.title}</option>`;
+            })
+          ).join(``);
+
+          return `
+            <div class="match-slot-wrapper">
+              <div class="match-slot ${isActive ? `is-active-slot` : ``} ${slotStateClass}" data-slot="${numKey}">
+                <div class="slot-thumb">${art.svg}</div>
+                <div class="slot-controls">
+                  <div class="slot-header">
+                    <span class="subhead">Obra ${art.num}</span>
+                    <button type="button" class="btn btn-sm" onclick="selectMatchSlot('${numKey}')" aria-pressed="${isActive ? `true` : `false`}">
+                      ${isActive ? `Obra activa` : `Selecciona obra`}
+                    </button>
+                  </div>
+                  <div class="slot-input-row">
+                    <div class="field-group">
+                      <label for="select-match-${numKey}" class="label">Autor i títol assignats</label>
+                      <select id="select-match-${numKey}" class="atelier-select" onchange="assignMatch('${numKey}', this.value)">
+                        ${optionsHtml}
+                      </select>
+                    </div>
+                  </div>
+                  ${feedbackHtml}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      const bankList = document.getElementById(`author-bank-list`);
+      if (bankList) {
+        const usedMap = {};
+        Object.keys(state.matches).forEach(function (k) {
+          if (state.matches[k]) usedMap[state.matches[k]] = k;
+        });
+
+        bankList.innerHTML = AUTHORS.map(function (au) {
+          const assignedTo = usedMap[au.id] || ``;
+          return `
+            <button type="button" class="author-chip ${assignedTo ? `is-used` : ``}" onclick="assignAuthorToActiveSlot('${au.id}')">
+              <div>
+                <span class="author-chip-title">${au.name}</span>
+                <span class="author-chip-work">${au.title}</span>
+              </div>
+              <span class="label" style="color: var(--secondary);">${assignedTo ? `Obra ${assignedTo}` : `Assigna`}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      renderMatchBanner();
+      updateKpis();
+    }
+
+    function selectMatchSlot(numKey) {
+      state.activeSlot = numKey;
+      renderMatching();
+    }
+
+    function assignMatch(numKey, authorId) {
+      if (authorId) {
+        Object.keys(state.matches).forEach(function (k) {
+          if (k !== numKey && state.matches[k] === authorId) {
+            state.matches[k] = ``;
+          }
+        });
+      }
+      state.matches[numKey] = authorId;
+      state.matchChecked = false;
+      renderMatching();
+      persistState();
+    }
+
+    function assignAuthorToActiveSlot(authorId) {
+      const targetSlot = state.activeSlot || `1`;
+      assignMatch(targetSlot, authorId);
+      const nextNum = (Number(targetSlot) % 5) + 1;
+      state.activeSlot = String(nextNum);
+      renderMatching();
+    }
+
+    function checkMatches() {
+      state.matchChecked = true;
+      renderMatching();
+      persistState();
+    }
+
+    function renderMatchBanner() {
+      const banner = document.getElementById(`match-feedback`);
+      if (!banner) return;
+      if (!state.matchChecked) {
+        banner.hidden = true;
+        return;
+      }
+      let correctCount = 0;
+      ARTWORKS.forEach(function (art) {
+        if (state.matches[String(art.num)] === art.correctAuthorId) correctCount += 1;
+      });
+      banner.hidden = false;
+      banner.className = `feedback-banner ${correctCount === 5 ? `is-positive` : `is-warning`}`;
+      banner.innerHTML = `
+        <div>
+          <span class="label" style="display: block;">Resultat de l'activitat de relació</span>
+          <strong>${correctCount} de 5 relacions correctes.</strong>
+          ${correctCount === 5
+            ? `Has identificat totes les obres de Goya, Dalí, Miró, Murillo i Tàpies.`
+            : `Comprova les obres marcades en vermell i compara-les amb les descripcions del catàleg.`}
+        </div>
+      `;
+    }
+
+    function resetMatches(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `Confirma el reinici`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.classList.remove(`btn-danger-armed`);
+        btn.textContent = `Reinicia les relacions`;
+      }
+      state.matches = { '1': '', '2': '', '3': '', '4': '', '5': '' };
+      state.matchChecked = false;
+      state.activeSlot = `1`;
+      renderMatching();
+      persistState();
+    }
+
+    /* Activity 2: Comprehension Questions Rendering & Logic */
+    function getVisibleQuestions() {
+      return activeQuestions.filter(function (q) {
+        if (q.type === `L` && !state.teacherConfig.enableL) return false;
+        if (q.type === `I` && !state.teacherConfig.enableI) return false;
+        return true;
+      });
+    }
+
+    function renderQuestions() {
+      const visible = getVisibleQuestions();
+      const lCount = visible.filter(function (q) { return q.type === `L`; }).length;
+      const iCount = visible.filter(function (q) { return q.type === `I`; }).length;
+
+      const subtitle = document.getElementById(`questions-subtitle`);
+      if (subtitle) {
+        subtitle.textContent = `${lCount} preguntes de localització directa i ${iCount} d'inferència indirecta`;
+      }
+
+      const listEl = document.getElementById(`questions-list`);
+      if (listEl) {
+        if (visible.length === 0) {
+          listEl.innerHTML = `<p style="color: var(--on-surface-variant);">No hi ha cap bloc de preguntes actiu a la configuració docent.</p>`;
+        } else {
+          const letters = [`A`, `B`, `C`, `D`, `E`, `F`];
+          listEl.innerHTML = visible.map(function (q, index) {
+            const chosen = state.answers[q.id];
+            const showBadges = state.teacherConfig.showBadges;
+            const badgeHtml = showBadges
+              ? `<span class="taxonomy-tag ${q.type === `I` ? `is-inference` : ``}">[${q.type}] ${q.type === `L` ? `Localització directa` : `Inferència indirecta`}</span>`
+              : ``;
+
+            const optionsHtml = q.options.map(function (optText, optIdx) {
+              const isSelected = chosen === optIdx;
+              let cls = `option-btn`;
+              if (state.questionsChecked) {
+                if (optIdx === q.correct) {
+                  cls += ` is-correct-choice`;
+                } else if (isSelected && optIdx !== q.correct) {
+                  cls += ` is-wrong-choice`;
+                }
+              } else if (isSelected) {
+                cls += ` is-selected`;
+              }
+              return `
+                <button type="button" class="${cls}" onclick="selectAnswer('${q.id}', ${optIdx})" aria-pressed="${isSelected ? `true` : `false`}">
+                  <span class="option-letter">${letters[optIdx] || optIdx + 1}.</span>
+                  <span>${optText}</span>
+                </button>
+              `;
+            }).join(``);
+
+            let explanationHtml = ``;
+            if (state.questionsChecked) {
+              const isCorrect = chosen === q.correct;
+              const isUnanswered = typeof chosen !== `number`;
+              explanationHtml = `
+                <div class="question-explanation ${isCorrect ? `is-positive` : `is-error`}">
+                  <strong>${isCorrect ? `Correcte.` : isUnanswered ? `Sense resposta.` : `Incorrecte.`}</strong>
+                  ${q.explanation}
+                </div>
+              `;
+            }
+
+            return `
+              <article class="question-card" id="card-${q.id}">
+                <div class="question-meta">
+                  <span class="label" style="color: var(--secondary);">Pregunta ${String(index + 1).padStart(2, `0`)}</span>
+                  ${badgeHtml}
+                </div>
+                <h3 class="question-prompt">${q.prompt}</h3>
+                <div class="options-grid" role="group" aria-label="Opcions de resposta per a la pregunta ${index + 1}">
+                  ${optionsHtml}
+                </div>
+                ${explanationHtml}
+              </article>
+            `;
+          }).join(``);
+        }
+      }
+
+      renderQuizBanner();
+      updateKpis();
+    }
+
+    function selectAnswer(qId, optIdx) {
+      state.answers[qId] = optIdx;
+      state.questionsChecked = false;
+      renderQuestions();
+      persistState();
+    }
+
+    function checkQuestions() {
+      state.questionsChecked = true;
+      renderQuestions();
+      persistState();
+    }
+
+    function renderQuizBanner() {
+      const banner = document.getElementById(`quiz-feedback`);
+      if (!banner) return;
+      if (!state.questionsChecked) {
+        banner.hidden = true;
+        return;
+      }
+      const visible = getVisibleQuestions();
+      const total = visible.length;
+      let correct = 0;
+      let lCorrect = 0;
+      let lTotal = 0;
+      let iCorrect = 0;
+      let iTotal = 0;
+
+      visible.forEach(function (q) {
+        const ok = state.answers[q.id] === q.correct;
+        if (ok) correct += 1;
+        if (q.type === `L`) {
+          lTotal += 1;
+          if (ok) lCorrect += 1;
+        } else {
+          iTotal += 1;
+          if (ok) iCorrect += 1;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      banner.hidden = false;
+      banner.className = `feedback-banner ${pct >= 70 ? `is-positive` : `is-warning`}`;
+      banner.innerHTML = `
+        <div>
+          <span class="label" style="display: block;">Resultat del qüestionari</span>
+          <strong>${correct} de ${total} preguntes encertades (${pct}%).</strong>
+          Localització directa: ${lCorrect}/${lTotal} · Inferència indirecta: ${iCorrect}/${iTotal}.
+        </div>
+      `;
+    }
+
+    function resetQuestions(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `Confirma el reinici`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.classList.remove(`btn-danger-armed`);
+        btn.textContent = `Reinicia les respostes`;
+      }
+      state.answers = {};
+      state.questionsChecked = false;
+      renderQuestions();
+      persistState();
+    }
+
+    /* KPI Strip Updates */
+    function updateKpis() {
+      const visible = getVisibleQuestions();
+      const lQs = visible.filter(function (q) { return q.type === `L`; });
+      const iQs = visible.filter(function (q) { return q.type === `I`; });
+
+      const matchedFilled = Object.keys(state.matches).filter(function (k) { return Boolean(state.matches[k]); }).length;
+      let matchCorrect = 0;
+      ARTWORKS.forEach(function (art) {
+        if (state.matches[String(art.num)] === art.correctAuthorId) matchCorrect += 1;
+      });
+
+      const lAnswered = lQs.filter(function (q) { return typeof state.answers[q.id] === `number`; }).length;
+      const lCorrect = lQs.filter(function (q) { return state.answers[q.id] === q.correct; }).length;
+      const iAnswered = iQs.filter(function (q) { return typeof state.answers[q.id] === `number`; }).length;
+      const iCorrect = iQs.filter(function (q) { return state.answers[q.id] === q.correct; }).length;
+
+      const kMatch = document.getElementById(`kpi-match`);
+      const kMatchNote = document.getElementById(`kpi-match-note`);
+      if (kMatch) {
+        kMatch.textContent = state.matchChecked ? `${matchCorrect} / 5` : `${matchedFilled} / 5`;
+      }
+      if (kMatchNote) {
+        kMatchNote.textContent = state.matchChecked ? `Encerts verificats` : `Obres enllaçades`;
+      }
+
+      const kL = document.getElementById(`kpi-l`);
+      const kLNote = document.getElementById(`kpi-l-note`);
+      if (kL) {
+        kL.textContent = state.questionsChecked ? `${lCorrect} / ${lQs.length}` : `${lAnswered} / ${lQs.length}`;
+      }
+      if (kLNote) {
+        kLNote.textContent = state.questionsChecked ? `Encerts directes` : `Dades directes del text`;
+      }
+
+      const kI = document.getElementById(`kpi-i`);
+      const kINote = document.getElementById(`kpi-i-note`);
+      if (kI) {
+        kI.textContent = state.questionsChecked ? `${iCorrect} / ${iQs.length}` : `${iAnswered} / ${iQs.length}`;
+      }
+      if (kINote) {
+        kINote.textContent = state.questionsChecked ? `Encerts d'inferència` : `Deducció i síntesi`;
+      }
+
+      const kTotal = document.getElementById(`kpi-total`);
+      const kTotalNote = document.getElementById(`kpi-total-note`);
+      if (kTotal && kTotalNote) {
+        const matchPart = state.teacherConfig.enableMatch ? 5 : 0;
+        const maxPoints = matchPart + visible.length;
+        if (state.questionsChecked || state.matchChecked) {
+          const earned = (state.teacherConfig.enableMatch && state.matchChecked ? matchCorrect : 0)
+            + (state.questionsChecked ? lCorrect + iCorrect : 0);
+          const denom = (state.teacherConfig.enableMatch && state.matchChecked ? 5 : 0)
+            + (state.questionsChecked ? visible.length : 0);
+          const pct = denom > 0 ? Math.round((earned / denom) * 100) : 0;
+          kTotal.textContent = `${pct}%`;
+          kTotalNote.textContent = `${earned} de ${denom} punts comprovats`;
+        } else {
+          kTotal.textContent = `${matchedFilled + lAnswered + iAnswered} / ${maxPoints}`;
+          kTotalNote.textContent = `Progrés sense corregir`;
+        }
+      }
+    }
+
+    /* Hidden Teacher Configuration Panel */
+    function toggleTeacherPanel() {
+      state.teacherOpen = !state.teacherOpen;
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (panel) panel.hidden = !state.teacherOpen;
+      if (btn) btn.setAttribute(`aria-expanded`, String(state.teacherOpen));
+      if (state.teacherOpen && panel) {
+        panel.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function syncTeacherInputs() {
+      const cfg = state.teacherConfig;
+      const b = document.getElementById(`cfg-show-badges`);
+      const m = document.getElementById(`cfg-enable-match`);
+      const l = document.getElementById(`cfg-enable-l`);
+      const i = document.getElementById(`cfg-enable-i`);
+      const k = document.getElementById(`cfg-show-key`);
+      const ta = document.getElementById(`teacher-syntax-input`);
+
+      if (b) b.checked = Boolean(cfg.showBadges);
+      if (m) m.checked = Boolean(cfg.enableMatch);
+      if (l) l.checked = Boolean(cfg.enableL);
+      if (i) i.checked = Boolean(cfg.enableI);
+      if (k) k.checked = Boolean(cfg.showKey);
+      if (ta) ta.value = cfg.customSyntaxText || serializeQuestionsToSyntax(activeQuestions);
+
+      renderTeacherKey();
+    }
+
+    function onTeacherToggleChange() {
+      const b = document.getElementById(`cfg-show-badges`);
+      const m = document.getElementById(`cfg-enable-match`);
+      const l = document.getElementById(`cfg-enable-l`);
+      const i = document.getElementById(`cfg-enable-i`);
+      const k = document.getElementById(`cfg-show-key`);
+
+      state.teacherConfig.showBadges = b ? b.checked : false;
+      state.teacherConfig.enableMatch = m ? m.checked : true;
+      state.teacherConfig.enableL = l ? l.checked : true;
+      state.teacherConfig.enableI = i ? i.checked : true;
+      state.teacherConfig.showKey = k ? k.checked : false;
+
+      renderMatching();
+      renderQuestions();
+      renderTeacherKey();
+      persistState();
+    }
+
+    function renderTeacherKey() {
+      const box = document.getElementById(`teacher-key-box`);
+      if (!box) return;
+      box.hidden = !state.teacherConfig.showKey;
+      if (!state.teacherConfig.showKey) return;
+
+      const matchKey = document.getElementById(`teacher-match-key`);
+      if (matchKey) {
+        matchKey.innerHTML = ARTWORKS.map(function (art) {
+          const au = AUTHORS.find(function (a) { return a.id === art.correctAuthorId; });
+          return `<li><strong>Obra ${art.num}:</strong> ${au ? `${au.name} — ${au.title}` : ``}</li>`;
+        }).join(``);
+      }
+
+      const quizKey = document.getElementById(`teacher-quiz-key`);
+      if (quizKey) {
+        quizKey.innerHTML = activeQuestions.map(function (q) {
+          return `<li><strong>[${q.type}]</strong> ${q.prompt} → <em>${q.options[q.correct]}</em></li>`;
+        }).join(``);
+      }
+    }
+
+    function applyTeacherSyntax() {
+      const ta = document.getElementById(`teacher-syntax-input`);
+      const status = document.getElementById(`teacher-syntax-status`);
+      if (!ta) return;
+
+      const res = parseQuestionsFromSyntax(ta.value);
+      if (res.errors.length > 0) {
+        if (status) {
+          status.className = `status-note is-error`;
+          status.textContent = res.errors[0];
+        }
+        return;
+      }
+      if (res.parsed.length === 0) {
+        if (status) {
+          status.className = `status-note is-error`;
+          status.textContent = `Afegeix almenys una línia vàlida amb [L] o [I].`;
+        }
+        return;
+      }
+
+      activeQuestions = res.parsed;
+      state.teacherConfig.customSyntaxText = ta.value;
+      state.answers = {};
+      state.questionsChecked = false;
+
+      const lC = activeQuestions.filter(function (q) { return q.type === `L`; }).length;
+      const iC = activeQuestions.filter(function (q) { return q.type === `I`; }).length;
+      if (status) {
+        status.className = `status-note is-positive`;
+        status.textContent = `Aplicat correctament: ${lC} preguntes [L] i ${iC} preguntes [I].`;
+      }
+
+      renderQuestions();
+      renderTeacherKey();
+      persistState();
+    }
+
+    function restoreDefaultQuestions() {
+      activeQuestions = cloneQuestions(DEFAULT_QUESTIONS);
+      const defaultText = serializeQuestionsToSyntax(DEFAULT_QUESTIONS);
+      state.teacherConfig.customSyntaxText = defaultText;
+      state.answers = {};
+      state.questionsChecked = false;
+
+      const ta = document.getElementById(`teacher-syntax-input`);
+      if (ta) ta.value = defaultText;
+
+      const status = document.getElementById(`teacher-syntax-status`);
+      if (status) {
+        status.className = `status-note is-positive`;
+        status.textContent = `Restaurat el banc original: 10 preguntes [L] i 4 preguntes [I].`;
+      }
+
+      renderQuestions();
+      renderTeacherKey();
+      persistState();
+    }
+
+    function exportCsvResults() {
+      const rows = [`Seccio,Tipus,Element,Seleccio,Correcte`];
+      ARTWORKS.forEach(function (art) {
+        const chosenId = state.matches[String(art.num)] || ``;
+        const chosenAu = AUTHORS.find(function (a) { return a.id === chosenId; });
+        const ok = chosenId === art.correctAuthorId ? `Si` : `No`;
+        rows.push(`Relacio,46,"Obra ${art.num}","${chosenAu ? `${chosenAu.name} - ${chosenAu.title}` : `Sense resposta`}",${ok}`);
+      });
+      getVisibleQuestions().forEach(function (q, idx) {
+        const ansIdx = state.answers[q.id];
+        const ansText = typeof ansIdx === `number` ? q.options[ansIdx] : `Sense resposta`;
+        const ok = ansIdx === q.correct ? `Si` : `No`;
+        rows.push(`Pregunta,${q.type},"P${idx + 1}: ${q.prompt.replace(/"/g, `'`)}","${ansText.replace(/"/g, `'`)}",${ok}`);
+      });
+
+      const csv = rows.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `fitxa_46_resultats.csv`
+        });
+      }
+    }
+
+    /* Keyboard shortcut Esc to close inline plate inspector */
+    document.addEventListener(`keydown`, function (ev) {
+      if (ev.key === `Escape` && state.inspectedPlate !== null) {
+        closePlateInspector();
+      }
+    });
+
+    async function initApp() {
+      await loadPersistedState();
+      renderDocument();
+      renderMatching();
+      renderQuestions();
+      syncTeacherInputs();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

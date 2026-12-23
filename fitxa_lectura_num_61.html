@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Fitxa de lectura núm. 61 — Preu del barril de petroli (2000–2005)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing palette & tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-muted: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-tint: #eaf2f5;
+      --tertiary: #785008;
+      --tertiary-tint: #f8edd1;
+      --error: #b42318;
+      --error-tint: #fdecea;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+      --backdrop-scrim: rgba(23, 24, 26, 0.72);
+
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'Geist Mono', ui-monospace, monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared tokens */
+      --positive: #2b6e52;
+      --positive-tint: #e7f3ed;
+      --warning: #9a6700;
+      --focus: #1f4e5f;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header */
+    .dossier-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--body-size);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-muted);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary[aria-expanded="true"],
+    .btn-secondary.is-active {
+      background-color: var(--secondary-tint);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .btn-danger-outline {
+      background-color: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--outline-muted);
+    }
+    .btn-danger-outline:hover {
+      background-color: var(--error-tint);
+      border-color: var(--error);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .icon-svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Hidden Teacher Configuration Panel */
+    .teacher-panel {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-left: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .teacher-panel[hidden] {
+      display: none;
+    }
+
+    .teacher-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+
+    .teacher-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .teacher-sub {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .teacher-box {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .teacher-box-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .select-input, .text-area-input {
+      width: 100%;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-muted);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .select-input {
+      min-height: 44px;
+      padding-right: var(--space-xl);
+    }
+
+    .text-area-input {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      min-height: 190px;
+      resize: vertical;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .syntax-list {
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+
+    .syntax-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .syntax-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .inline-status.is-success {
+      background-color: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .inline-status.is-error {
+      background-color: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Answer Key Table inside Teacher Panel */
+    .key-table-wrap {
+      overflow-x: auto;
+    }
+    .key-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .key-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm);
+    }
+    .key-table td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .workspace-grid.is-expanded-doc {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Document Figure Card */
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .doc-sticky {
+      position: sticky;
+      top: var(--space-md);
+    }
+
+    .workspace-grid.is-expanded-doc .doc-sticky {
+      position: static;
+    }
+
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .doc-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 48px;
+      text-align: center;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-stage {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      padding: var(--space-md);
+      overflow: auto;
+      min-height: 360px;
+    }
+
+    .chart-zoom-wrap {
+      transform-origin: top left;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .chart-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 var(--space-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .svg-grid-major {
+      stroke: var(--outline-variant);
+      stroke-width: 1.2;
+    }
+    .svg-grid-minor {
+      stroke: var(--outline-variant);
+      stroke-width: 0.8;
+      stroke-dasharray: 3 4;
+    }
+    .svg-axis-line {
+      stroke: var(--on-surface);
+      stroke-width: 1.5;
+    }
+    .svg-tick-label {
+      font-family: var(--font-label);
+      font-size: 13px;
+      fill: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .svg-tick-label.is-highlighted {
+      fill: var(--tertiary);
+      font-weight: 600;
+    }
+    .svg-axis-title {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+    .svg-stem {
+      stroke: var(--outline-variant);
+      stroke-width: 1.2;
+      stroke-dasharray: 3 3;
+    }
+    .svg-series-area {
+      fill: var(--secondary-tint);
+      opacity: 0.55;
+    }
+    .svg-series-line {
+      fill: none;
+      stroke: var(--data-1);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .svg-ruler-line {
+      stroke: var(--data-2);
+      stroke-width: 1.75;
+      stroke-dasharray: 5 4;
+      pointer-events: none;
+    }
+    .svg-point-hit {
+      fill: transparent;
+      cursor: pointer;
+    }
+    .svg-point-dot {
+      fill: var(--surface-container-low);
+      stroke: var(--data-1);
+      stroke-width: 3;
+      transition: r var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+      cursor: pointer;
+    }
+    .svg-point-group:hover .svg-point-dot,
+    .svg-point-group:focus-visible .svg-point-dot,
+    .svg-point-group.is-active .svg-point-dot {
+      stroke: var(--data-2);
+      fill: var(--primary-container);
+    }
+    .svg-point-value {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--secondary);
+    }
+
+    .chart-helper-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .ruler-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Summary Strip & Questions Column */
+    .questions-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .score-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .score-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-tile {
+      border-top: var(--section-rule);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .progress-track {
+      height: 8px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .progress-fill-l {
+      background-color: var(--data-1);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .progress-fill-i {
+      background-color: var(--data-2);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .score-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Section Headers for [L] and [I] Blocks */
+    .block-divider {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .block-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .block-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* Question Cards */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .question-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .question-card.is-correct {
+      border-color: var(--positive);
+    }
+
+    .question-card.is-incorrect {
+      border-color: var(--error);
+    }
+
+    .question-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+    }
+
+    .type-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: var(--badge-radius);
+      letter-spacing: 0.04em;
+    }
+
+    .type-badge.is-l {
+      background-color: var(--secondary-tint);
+      color: var(--secondary);
+    }
+
+    .type-badge.is-i {
+      background-color: var(--tertiary-tint);
+      color: var(--tertiary);
+    }
+
+    .question-prompt {
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    @container (max-width: 520px) {
+      .options-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .score-stats {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-muted);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      font-weight: 500;
+      line-height: 1.35;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .option-btn.is-selected {
+      background-color: var(--secondary-tint);
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+
+    .option-btn.is-correct-choice {
+      background-color: var(--positive-tint);
+      border-color: var(--positive);
+      box-shadow: inset 0 0 0 1px var(--positive);
+      color: var(--on-surface);
+    }
+
+    .option-btn.is-wrong-choice {
+      background-color: var(--error-tint);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+
+    .option-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      font-size: 0.9rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--outline-muted);
+      background-color: var(--surface-container);
+    }
+
+    .feedback-box.is-correct {
+      background-color: var(--positive-tint);
+      border-left-color: var(--positive);
+    }
+
+    .feedback-box.is-incorrect {
+      background-color: var(--error-tint);
+      border-left-color: var(--error);
+    }
+
+    /* Fullscreen Lightbox Overlay for Enlargeable Main Document */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: var(--backdrop-scrim);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+    }
+
+    .lightbox-overlay[hidden] {
+      display: none;
+    }
+
+    .lightbox-dialog {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      width: min(1160px, 100%);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      overflow: hidden;
+    }
+
+    .lightbox-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .lightbox-body {
+      overflow: auto;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      min-height: 400px;
+    }
+
+    .empty-state {
+      background-color: var(--surface-container);
+      border: 1px dashed var(--outline-muted);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .footer-note {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .doc-sticky {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .figure-card,
+      .question-card,
+      .score-panel,
+      .teacher-panel {
+        padding: var(--space-md);
+      }
+      .score-stats {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .lightbox-overlay {
+        padding: var(--space-sm);
+      }
+      .lightbox-dialog {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Dossier Header (without any school header or PLAN DE LECTURA) -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Fitxa de lectura 61</span>
+          <span class="dossier-meta">Comprensió gràfica · 10 [L] + 4 [I]</span>
+        </div>
+        <div class="header-actions">
+          <span class="dossier-meta" id="header-score-pill">Encerts: 0 / 14</span>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            id="btn-toggle-teacher"
+            aria-expanded="false"
+            aria-controls="teacher-panel"
+            onclick="toggleTeacherPanel()"
+          >
+            <i data-lucide="sliders-horizontal" class="icon-svg" aria-hidden="true"></i>
+            <span>Configuració docent</span>
+          </button>
+        </div>
+      </div>
+      <h1 class="title">Evolució del preu del barril de petroli (2000–2005)</h1>
+      <p class="standfirst">Observa el gràfic en dòlars per barril, amplia'l si cal per llegir l'escala amb precisió i respon les catorze qüestions.</p>
+    </header>
+
+    <!-- Hidden Teacher Configuration Panel with [L] / [I] Syntax -->
+    <section class="teacher-panel" id="teacher-panel" hidden aria-label="Panell de configuració docent">
+      <div class="teacher-header">
+        <div>
+          <h2 class="teacher-title">Panell de configuració docent · Sintaxi [L] / [I]</h2>
+          <p class="teacher-sub">
+            Gestiona la visibilitat de les etiquetes, el mode de correcció, el filtre de preguntes i el banc editable mitjançant la sintaxi <code>[L]</code> (localització directa) i <code>[I]</code> (inferència indirecta).
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleTeacherPanel()">
+          <i data-lucide="x" class="icon-svg" aria-hidden="true"></i>
+          <span>Amaga el panell</span>
+        </button>
+      </div>
+
+      <div class="teacher-grid">
+        <!-- Box 1: Modes & Visual Options -->
+        <div class="teacher-box">
+          <h3 class="teacher-box-title">01 · Comportament i visor</h3>
+
+          <div class="field-group">
+            <label class="field-label" for="select-correction-mode">Mode de correcció</label>
+            <select id="select-correction-mode" class="select-input" onchange="changeCorrectionMode(this.value)">
+              <option value="immediate">Correcció immediata (en triar opció)</option>
+              <option value="exam">Mode avaluació (corregeix en acabar)</option>
+            </select>
+          </div>
+
+          <label class="toggle-row">
+            <input type="checkbox" id="chk-show-badges" onchange="toggleShowBadges(this.checked)">
+            <span>Mostra les etiquetes [L] i [I] a la vista de l'alumnat</span>
+          </label>
+
+          <label class="toggle-row">
+            <input type="checkbox" id="chk-show-ruler" onchange="toggleShowRuler(this.checked)">
+            <span>Activa el regle guia horitzontal al gràfic</span>
+          </label>
+
+          <label class="toggle-row">
+            <input type="checkbox" id="chk-show-values" onchange="toggleShowValues(this.checked)">
+            <span>Mostra els valors numèrics damunt dels punts del gràfic</span>
+          </label>
+
+          <div class="field-group">
+            <span class="field-label">Filtre de preguntes actives</span>
+            <div class="chip-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="filter-all" onclick="setQuestionFilter('all')">Totes (14)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="filter-L" onclick="setQuestionFilter('L')">Només [L] (10)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="filter-I" onclick="setQuestionFilter('I')">Només [I] (4)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 2: Individual [L]/[I] Question Activation -->
+        <div class="teacher-box">
+          <h3 class="teacher-box-title">02 · Selecció ràpida [L] / [I]</h3>
+          <p class="field-hint">Marca o desmarca qüestions concretes sense perdre la classificació original:</p>
+          <div class="syntax-list" id="teacher-question-checklist"></div>
+        </div>
+      </div>
+
+      <!-- Box 3: [L] / [I] Syntax Bank Editor -->
+      <div class="teacher-box">
+        <h3 class="teacher-box-title">03 · Editor amb sintaxi [L] / [I]</h3>
+        <div class="field-group">
+          <label class="field-label" for="syntax-editor">Banc de preguntes (una línia per pregunta)</label>
+          <p class="field-hint">
+            Format: <code>[L] Enunciat | *Opció correcta | Opció 2 | Opció 3 | Opció 4 | Explicació</code> (marca amb <code>*</code> la resposta correcta).
+          </p>
+          <textarea id="syntax-editor" class="text-area-input" spellcheck="false"></textarea>
+        </div>
+        <div class="chip-row">
+          <button type="button" class="btn btn-primary btn-sm" onclick="applySyntaxEditor()">
+            <i data-lucide="check" class="icon-svg" aria-hidden="true"></i>
+            <span>Aplica sintaxi [L] / [I]</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="restoreDefaultQuestions()">
+            <i data-lucide="rotate-ccw" class="icon-svg" aria-hidden="true"></i>
+            <span>Restaura les 14 preguntes originals</span>
+          </button>
+        </div>
+        <div class="inline-status" id="syntax-status" hidden></div>
+      </div>
+
+      <!-- Box 4: Teacher Answer Key -->
+      <div class="teacher-box">
+        <h3 class="teacher-box-title">04 · Solucionari docent</h3>
+        <div class="key-table-wrap">
+          <table class="key-table">
+            <thead>
+              <tr>
+                <th>Núm.</th>
+                <th>Tipus</th>
+                <th>Pregunta</th>
+                <th>Resposta correcta</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-key-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Workspace -->
+    <main class="workspace-grid" id="workspace-grid">
+      <!-- Left Column: Expandable Main Document (Oil Price Chart) -->
+      <aside class="figure-card doc-sticky" aria-label="Document principal: Gràfic d'evolució del preu del petroli">
+        <div class="doc-toolbar">
+          <span class="doc-kicker">Document principal · Gràfic</span>
+          <div class="zoom-controls">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="adjustZoom(-25)" aria-label="Redueix el zoom del gràfic">
+              <i data-lucide="zoom-out" class="icon-svg" aria-hidden="true"></i>
+            </button>
+            <span class="zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="adjustZoom(25)" aria-label="Augmenta el zoom del gràfic">
+              <i data-lucide="zoom-in" class="icon-svg" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-inline-expand" onclick="toggleInlineExpand()">
+              <i data-lucide="move-horizontal" class="icon-svg" aria-hidden="true"></i>
+              <span>Amplia columna</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openLightbox()">
+              <i data-lucide="maximize-2" class="icon-svg" aria-hidden="true"></i>
+              <span>Pantalla completa</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="chart-stage" id="chart-stage">
+          <div class="chart-zoom-wrap" id="chart-zoom-wrap">
+            <h2 class="chart-title">Preu del barril de petroli</h2>
+            <p class="chart-subtitle">Dòlars per barril · Evolució anual 2000–2005</p>
+            <div id="inline-chart-host"></div>
+          </div>
+        </div>
+
+        <div class="chart-helper-bar">
+          <span id="ruler-status-text" class="ruler-status">Passa el cursor o prem un any del gràfic per projectar la línia guia a l'eix.</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-zoom" onclick="resetZoom()">100%</button>
+        </div>
+      </aside>
+
+      <!-- Right Column: Interactive Reading Comprehension Questions -->
+      <section class="questions-column" aria-label="Qüestionari de comprensió lectora">
+        <div class="score-panel">
+          <div class="score-stats">
+            <div class="stat-tile">
+              <span class="stat-label">Progrés total</span>
+              <span class="stat-value" id="stat-progress">0 / 14</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Localització [L]</span>
+              <span class="stat-value" id="stat-score-l">0 / 10</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Inferència [I]</span>
+              <span class="stat-value" id="stat-score-i">0 / 4</span>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-label="Barra de progrés d'encerts">
+            <div class="progress-fill-l" id="progress-fill-l" style="width: 0%;"></div>
+            <div class="progress-fill-i" id="progress-fill-i" style="width: 0%;"></div>
+          </div>
+
+          <div class="score-actions">
+            <div class="chip-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-check-all" onclick="checkAllAnswers()">
+                <i data-lucide="check-circle-2" class="icon-svg" aria-hidden="true"></i>
+                <span>Comprova totes les respostes</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exportResultsCsv()">
+                <i data-lucide="download" class="icon-svg" aria-hidden="true"></i>
+                <span>Exporta CSV</span>
+              </button>
+            </div>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset-sheet" onclick="resetSheet(this)">
+              <i data-lucide="rotate-ccw" class="icon-svg" aria-hidden="true"></i>
+              <span>Reinicia fitxa</span>
+            </button>
+          </div>
+          <div class="inline-status" id="global-feedback" hidden></div>
+        </div>
+
+        <div id="questions-container"></div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      <span>Fitxa de lectura interactiva núm. 61 · Dades basades en l'evolució del preu del barril (2000–2005).</span>
+      <span id="footer-mode-label">Mode: Correcció immediata</span>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Expandable Document Overlay -->
+  <div class="lightbox-overlay" id="lightbox-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div>
+          <span class="dossier-pill">Document ampliat</span>
+          <h2 class="chart-title" id="lightbox-title" style="margin-top: 0.25rem;">Preu del barril de petroli (2000–2005)</h2>
+        </div>
+        <div class="zoom-controls">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="adjustLightboxZoom(-25)" aria-label="Redueix ampliació">
+            <i data-lucide="zoom-out" class="icon-svg" aria-hidden="true"></i>
+          </button>
+          <span class="zoom-readout" id="lightbox-zoom-readout">125%</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="adjustLightboxZoom(25)" aria-label="Augmenta ampliació">
+            <i data-lucide="zoom-in" class="icon-svg" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="closeLightbox()">
+            <i data-lucide="x" class="icon-svg" aria-hidden="true"></i>
+            <span>Tanca (Esc)</span>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <div class="chart-zoom-wrap" id="lightbox-zoom-wrap">
+          <p class="chart-subtitle">Dòlars per barril · Passa o prem qualsevol punt per projectar la guia sobre l'eix vertical</p>
+          <div id="lightbox-chart-host"></div>
+        </div>
+      </div>
+      <div class="chart-helper-bar">
+        <span class="ruler-status" id="lightbox-ruler-status">Prem o passa el cursor sobre un any per comprovar el valor exacte a l'eix.</span>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const CHART_DATA = [
+      { year: `2000`, label: `any 2000`, price: 28 },
+      { year: `2001`, label: `any 2001`, price: 24 },
+      { year: `2002`, label: `any 2002`, price: 26 },
+      { year: `2003`, label: `any 2003`, price: 30 },
+      { year: `2004`, label: `any 2004`, price: 38 },
+      { year: `2005`, label: `any 2005`, price: 56 }
+    ];
+
+    const DEFAULT_QUESTIONS = [
+      {
+        id: `q1`,
+        type: `L`,
+        prompt: `Quants dòlars costava el barril de petroli l'any 2002?`,
+        options: [`24 dòlars`, `26 dòlars`, `28 dòlars`, `30 dòlars`],
+        correctIndex: 1,
+        explanation: `Si segueixes la vertical de l'any 2002 fins al punt i mires l'eix esquerre, queda just al mig entre 24 i 28: 26 dòlars.`
+      },
+      {
+        id: `q2`,
+        type: `L`,
+        prompt: `Quin preu tenia el barril de petroli l'any 2005?`,
+        options: [`52 dòlars`, `54 dòlars`, `56 dòlars`, `60 dòlars`],
+        correctIndex: 2,
+        explanation: `A la dreta del gràfic, el punt de l'any 2005 coincideix exactament amb la línia horitzontal de 56 dòlars.`
+      },
+      {
+        id: `q3`,
+        type: `L`,
+        prompt: `En quina unitat s'expressa el preu a l'eix vertical del gràfic?`,
+        options: [`Euros per litre`, `Dòlars per barril`, `Dòlars per tona`, `Cèntims per litre`],
+        correctIndex: 1,
+        explanation: `La llegenda superior de l'eix vertical indica explícitament «dòlars per barril».`
+      },
+      {
+        id: `q4`,
+        type: `L`,
+        prompt: `Quin període d'anys abasta aquest gràfic d'evolució?`,
+        options: [`Del 1999 al 2004`, `Del 2000 al 2005`, `Del 2001 al 2006`, `Del 2000 al 2008`],
+        correctIndex: 1,
+        explanation: `L'eix horitzontal comença a l'any 2000 i acaba a l'any 2005.`
+      },
+      {
+        id: `q5`,
+        type: `L`,
+        prompt: `Quin preu marcava el barril de petroli l'any 2000?`,
+        options: [`24 dòlars`, `26 dòlars`, `28 dòlars`, `32 dòlars`],
+        correctIndex: 2,
+        explanation: `El primer punt de la sèrie (any 2000) se situa directament sobre la línia de 28 dòlars.`
+      },
+      {
+        id: `q6`,
+        type: `L`,
+        prompt: `En quin any del període representat va assolir el barril el preu més baix?`,
+        options: [`Any 2000`, `Any 2001`, `Any 2002`, `Any 2003`],
+        correctIndex: 1,
+        explanation: `El punt més baix de tota la línia correspon a l'any 2001, amb 24 dòlars per barril.`
+      },
+      {
+        id: `q7`,
+        type: `L`,
+        prompt: `Quin preu tenia el barril de petroli l'any 2003?`,
+        options: [`28 dòlars`, `30 dòlars`, `32 dòlars`, `34 dòlars`],
+        correctIndex: 1,
+        explanation: `El punt de l'any 2003 queda just a la meitat entre les línies de 28 i 32, és a dir, a 30 dòlars.`
+      },
+      {
+        id: `q8`,
+        type: `L`,
+        prompt: `De quant en quant avancen les xifres principals de l'eix vertical (20, 24, 28…)?`,
+        options: [`De 2 en 2 dòlars`, `De 4 en 4 dòlars`, `De 5 en 5 dòlars`, `De 10 en 10 dòlars`],
+        correctIndex: 1,
+        explanation: `Cada marca principal de l'eix vertical augmenta 4 unitats (20, 24, 28, 32, 36, 40…).`
+      },
+      {
+        id: `q9`,
+        type: `L`,
+        prompt: `Quin era el preu del barril l'any 2004?`,
+        options: [`34 dòlars`, `36 dòlars`, `38 dòlars`, `40 dòlars`],
+        correctIndex: 2,
+        explanation: `El punt de l'any 2004 se situa a mig camí entre 36 i 40 dòlars, que correspon a 38 dòlars.`
+      },
+      {
+        id: `q10`,
+        type: `L`,
+        prompt: `Quin és el valor màxim que apareix retolat a dalt de tot de l'eix vertical?`,
+        options: [`56`, `58`, `60`, `64`],
+        correctIndex: 2,
+        explanation: `La línia superior de l'eix vertical arriba fins al valor 60.`
+      },
+      {
+        id: `q11`,
+        type: `I`,
+        prompt: `Quants dòlars va pujar el preu del barril entre l'any 2001 i l'any 2004?`,
+        options: [`10 dòlars`, `12 dòlars`, `14 dòlars`, `16 dòlars`],
+        correctIndex: 2,
+        explanation: `L'any 2001 costava 24 dòlars i l'any 2004 va arribar a 38 dòlars. La diferència és 38 − 24 = 14 dòlars.`
+      },
+      {
+        id: `q12`,
+        type: `I`,
+        prompt: `Entre quins dos anys consecutius es va produir la pujada de preu més forta de tot el període?`,
+        options: [`Entre el 2001 i el 2002`, `Entre el 2002 i el 2003`, `Entre el 2003 i el 2004`, `Entre el 2004 i el 2005`],
+        correctIndex: 3,
+        explanation: `Del 2004 (38 $) al 2005 (56 $) el barril va pujar 18 dòlars en un sol any, molt més que en cap altre tram.`
+      },
+      {
+        id: `q13`,
+        type: `I`,
+        prompt: `Si comparem el preu de l'any 2000 (28 $) amb el de l'any 2005 (56 $), quina relació hi ha entre tots dos?`,
+        options: [
+          `El preu del 2005 va ser exactament el doble que el del 2000`,
+          `El preu del 2005 va augmentar només la meitat`,
+          `El preu es va multiplicar per tres respecte al 2000`,
+          `Va pujar exactament 20 dòlars entre tots dos anys`
+        ],
+        correctIndex: 0,
+        explanation: `56 dòlars és exactament 28 × 2: en cinc anys el preu del barril es va duplicar.`
+      },
+      {
+        id: `q14`,
+        type: `I`,
+        prompt: `Quina tendència general descriu l'evolució del preu del petroli des de l'any 2001 fins al 2005?`,
+        options: [
+          `Es manté pràcticament estable sense canvis notables`,
+          `Baixa de manera constant any rere any des del 2001`,
+          `Puja cada any de manera sostinguda i cada cop més ràpida`,
+          `Alterna pujades i baixades cada dos anys`
+        ],
+        correctIndex: 2,
+        explanation: `Després del descens del 2000 al 2001, els increments anuals són positius i creixents (+2 $, +4 $, +8 $ i +18 $).`
+      }
+    ];
+
+    let appState = {
+      teacherOpen: false,
+      correctionMode: `immediate`,
+      showBadges: true,
+      showRuler: true,
+      showValues: false,
+      activeFilter: `all`,
+      disabledIds: [],
+      answers: {},
+      checked: {},
+      zoom: 100,
+      lightboxZoom: 125,
+      inlineExpanded: false,
+      activeYearIndex: null,
+      questions: cloneQuestions(DEFAULT_QUESTIONS)
+    };
+
+    function cloneQuestions(list) {
+      return list.map(function (q) {
+        return {
+          id: q.id,
+          type: q.type,
+          prompt: q.prompt,
+          options: q.options.slice(),
+          correctIndex: q.correctIndex,
+          explanation: q.explanation
+        };
+      });
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function questionsToSyntax(list) {
+      return list.map(function (q) {
+        const opts = q.options.map(function (opt, idx) {
+          return idx === q.correctIndex ? `*${opt}` : opt;
+        }).join(` | `);
+        return `[${q.type}] ${q.prompt} | ${opts} | ${q.explanation}`;
+      }).join(`\n`);
+    }
+
+    function parseSyntaxToQuestions(rawText) {
+      const lines = rawText.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+      if (lines.length === 0) {
+        return { ok: false, error: `Escriu com a mínim una línia amb el format [L] o [I].` };
+      }
+      const parsed = [];
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) {
+          return { ok: false, error: `Línia ${i + 1}: ha de començar per [L] o [I].` };
+        }
+        const type = match[1].toUpperCase();
+        const parts = match[2].split(`|`).map(function (p) { return p.trim(); });
+        if (parts.length < 4) {
+          return { ok: false, error: `Línia ${i + 1}: cal enunciat, com a mínim 2 opcions i explicació separats per "|".` };
+        }
+        const prompt = parts[0];
+        const explanation = parts[parts.length - 1];
+        const rawOptions = parts.slice(1, parts.length - 1);
+        let correctIndex = -1;
+        const cleanOptions = rawOptions.map(function (opt, idx) {
+          if (opt.startsWith(`*`)) {
+            if (correctIndex === -1) correctIndex = idx;
+            return opt.slice(1).trim();
+          }
+          return opt;
+        });
+        if (correctIndex === -1) {
+          return { ok: false, error: `Línia ${i + 1}: marca l'opció correcta amb un asterisc (*) al davant.` };
+        }
+        if (cleanOptions.some(function (o) { return o.length === 0; })) {
+          return { ok: false, error: `Línia ${i + 1}: hi ha una opció buida.` };
+        }
+        parsed.push({
+          id: `q${i + 1}`,
+          type: type,
+          prompt: prompt,
+          options: cleanOptions,
+          correctIndex: correctIndex,
+          explanation: explanation
+        });
+      }
+      return { ok: true, questions: parsed };
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          correctionMode: appState.correctionMode,
+          showBadges: appState.showBadges,
+          showRuler: appState.showRuler,
+          showValues: appState.showValues,
+          activeFilter: appState.activeFilter,
+          disabledIds: appState.disabledIds,
+          answers: appState.answers,
+          checked: appState.checked,
+          zoom: appState.zoom,
+          lightboxZoom: appState.lightboxZoom,
+          inlineExpanded: appState.inlineExpanded,
+          questions: appState.questions
+        });
+      } catch (err) {
+        // Silent fail if outside host
+      }
+    }
+
+    function getVisibleQuestions() {
+      return appState.questions.filter(function (q) {
+        if (appState.disabledIds.indexOf(q.id) !== -1) return false;
+        if (appState.activeFilter === `L` && q.type !== `L`) return false;
+        if (appState.activeFilter === `I` && q.type !== `I`) return false;
+        return true;
+      });
+    }
+
+    function renderChartInto(containerId) {
+      const host = document.getElementById(containerId);
+      if (!host) return;
+
+      const W = 560;
+      const H = 370;
+      const padL = 56;
+      const padR = 28;
+      const padT = 30;
+      const padB = 48;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const minVal = 20;
+      const maxVal = 60;
+
+      function xAt(idx) {
+        return padL + (idx * (plotW / (CHART_DATA.length - 1)));
+      }
+      function yAt(val) {
+        return padT + ((maxVal - val) / (maxVal - minVal)) * plotH;
+      }
+
+      const activePt = appState.activeYearIndex !== null ? CHART_DATA[appState.activeYearIndex] : null;
+      let svgParts = [];
+      svgParts.push(`<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gràfic d'evolució del preu del barril de petroli entre 2000 i 2005">`);
+
+      // Y-axis unit label
+      svgParts.push(`<text x="${padL - 8}" y="${padT - 12}" text-anchor="start" class="svg-axis-title">dòlars × barril</text>`);
+
+      // Minor midpoint gridlines (22, 26, ..., 58)
+      for (let v = 22; v <= 58; v += 4) {
+        const y = yAt(v).toFixed(1);
+        svgParts.push(`<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" class="svg-grid-minor" />`);
+        svgParts.push(`<line x1="${padL - 4}" y1="${y}" x2="${padL}" y2="${y}" class="svg-axis-line" />`);
+      }
+
+      // Major gridlines & tick labels (20, 24, ..., 60)
+      for (let v = 20; v <= 60; v += 4) {
+        const y = yAt(v).toFixed(1);
+        const isHl = activePt && activePt.price === v;
+        svgParts.push(`<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" class="svg-grid-major" />`);
+        svgParts.push(`<text x="${padL - 10}" y="${(parseFloat(y) + 4).toFixed(1)}" text-anchor="end" class="svg-tick-label ${isHl ? `is-highlighted` : ``}">${v}</text>`);
+      }
+
+      // Axes baselines
+      svgParts.push(`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" class="svg-axis-line" />`);
+      svgParts.push(`<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" class="svg-axis-line" />`);
+
+      // Area under line + vertical stems
+      const pointsStr = CHART_DATA.map(function (d, i) {
+        return `${xAt(i).toFixed(1)},${yAt(d.price).toFixed(1)}`;
+      }).join(` `);
+
+      const areaStr = `${xAt(0).toFixed(1)},${(H - padB).toFixed(1)} ${pointsStr} ${xAt(CHART_DATA.length - 1).toFixed(1)},${(H - padB).toFixed(1)}`;
+      svgParts.push(`<polygon points="${areaStr}" class="svg-series-area" />`);
+
+      CHART_DATA.forEach(function (d, i) {
+        const x = xAt(i).toFixed(1);
+        const y = yAt(d.price).toFixed(1);
+        svgParts.push(`<line x1="${x}" y1="${y}" x2="${x}" y2="${H - padB}" class="svg-stem" />`);
+        const isYearHl = appState.activeYearIndex === i;
+        svgParts.push(`<text x="${x}" y="${H - padB + 22}" text-anchor="middle" class="svg-tick-label ${isYearHl ? `is-highlighted` : ``}">${d.label}</text>`);
+      });
+
+      // Series line
+      svgParts.push(`<polyline points="${pointsStr}" class="svg-series-line" />`);
+
+      // Active horizontal ruler guide
+      if (appState.showRuler && activePt !== null) {
+        const ax = xAt(appState.activeYearIndex).toFixed(1);
+        const ay = yAt(activePt.price).toFixed(1);
+        svgParts.push(`<line x1="${padL}" y1="${ay}" x2="${ax}" y2="${ay}" class="svg-ruler-line" />`);
+      }
+
+      // Interactive data nodes
+      CHART_DATA.forEach(function (d, i) {
+        const x = xAt(i).toFixed(1);
+        const y = yAt(d.price).toFixed(1);
+        const isActive = appState.activeYearIndex === i;
+        svgParts.push(
+          `<g class="svg-point-group ${isActive ? `is-active` : ``}" tabindex="0" role="button" aria-label="${d.label}: projecta guia horitzontal a l'eix" onmouseenter="setActiveYear(${i})" onmouseleave="clearActiveYear()" onfocus="setActiveYear(${i})" onclick="toggleActiveYear(${i})" onkeydown="handlePointKey(event, ${i})">`
+        );
+        svgParts.push(`<circle cx="${x}" cy="${y}" r="18" class="svg-point-hit" />`);
+        svgParts.push(`<circle cx="${x}" cy="${y}" r="${isActive ? 7.5 : 5.5}" class="svg-point-dot" />`);
+        if (appState.showValues) {
+          svgParts.push(`<text x="${x}" y="${(parseFloat(y) - 12).toFixed(1)}" text-anchor="middle" class="svg-point-value">${d.price} $</text>`);
+        }
+        svgParts.push(`</g>`);
+      });
+
+      svgParts.push(`</svg>`);
+      host.innerHTML = svgParts.join(``);
+    }
+
+    function renderCharts() {
+      renderChartInto(`inline-chart-host`);
+      const lightbox = document.getElementById(`lightbox-overlay`);
+      if (lightbox && !lightbox.hidden) {
+        renderChartInto(`lightbox-chart-host`);
+      }
+      updateRulerStatusText();
+    }
+
+    function updateRulerStatusText() {
+      const msg = appState.activeYearIndex !== null
+        ? `Guia activa: ${CHART_DATA[appState.activeYearIndex].label} — segueix la línia discontínua daurada fins a l'eix vertical.`
+        : `Passa el cursor o prem un punt del gràfic per projectar la guia sobre l'eix vertical.`;
+      const el1 = document.getElementById(`ruler-status-text`);
+      const el2 = document.getElementById(`lightbox-ruler-status`);
+      if (el1) el1.textContent = msg;
+      if (el2) el2.textContent = msg;
+    }
+
+    function setActiveYear(idx) {
+      if (!appState.showRuler) return;
+      appState.activeYearIndex = idx;
+      renderCharts();
+    }
+
+    function clearActiveYear() {
+      if (!appState.showRuler) return;
+      appState.activeYearIndex = null;
+      renderCharts();
+    }
+
+    function toggleActiveYear(idx) {
+      if (!appState.showRuler) return;
+      appState.activeYearIndex = appState.activeYearIndex === idx ? null : idx;
+      renderCharts();
+    }
+
+    function handlePointKey(event, idx) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        toggleActiveYear(idx);
+      }
+    }
+
+    function applyZoomStyles() {
+      const wrap = document.getElementById(`chart-zoom-wrap`);
+      const readout = document.getElementById(`zoom-readout`);
+      if (wrap) wrap.style.width = `${appState.zoom}%`;
+      if (readout) readout.textContent = `${appState.zoom}%`;
+
+      const lbWrap = document.getElementById(`lightbox-zoom-wrap`);
+      const lbReadout = document.getElementById(`lightbox-zoom-readout`);
+      if (lbWrap) lbWrap.style.width = `${appState.lightboxZoom}%`;
+      if (lbReadout) lbReadout.textContent = `${appState.lightboxZoom}%`;
+    }
+
+    function adjustZoom(delta) {
+      const next = Math.min(200, Math.max(100, appState.zoom + delta));
+      appState.zoom = next;
+      applyZoomStyles();
+      persistState();
+    }
+
+    function resetZoom() {
+      appState.zoom = 100;
+      applyZoomStyles();
+      persistState();
+    }
+
+    function adjustLightboxZoom(delta) {
+      const next = Math.min(200, Math.max(100, appState.lightboxZoom + delta));
+      appState.lightboxZoom = next;
+      applyZoomStyles();
+      persistState();
+    }
+
+    function toggleInlineExpand() {
+      appState.inlineExpanded = !appState.inlineExpanded;
+      applyInlineExpand();
+      persistState();
+    }
+
+    function applyInlineExpand() {
+      const grid = document.getElementById(`workspace-grid`);
+      const btn = document.getElementById(`btn-inline-expand`);
+      if (grid) grid.classList.toggle(`is-expanded-doc`, appState.inlineExpanded);
+      if (btn) {
+        btn.classList.toggle(`is-active`, appState.inlineExpanded);
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = appState.inlineExpanded ? `Vista en dues columnes` : `Amplia columna`;
+      }
+    }
+
+    function openLightbox() {
+      const overlay = document.getElementById(`lightbox-overlay`);
+      if (!overlay) return;
+      overlay.hidden = false;
+      renderChartInto(`lightbox-chart-host`);
+      applyZoomStyles();
+    }
+
+    function closeLightbox() {
+      const overlay = document.getElementById(`lightbox-overlay`);
+      if (!overlay) return;
+      overlay.hidden = true;
+    }
+
+    function selectOption(qId, optIndex) {
+      appState.answers[qId] = optIndex;
+      if (appState.correctionMode === `immediate`) {
+        appState.checked[qId] = true;
+      }
+      renderQuestions();
+      updateScoreBoard();
+      persistState();
+    }
+
+    function checkAllAnswers() {
+      const visible = getVisibleQuestions();
+      let answeredCount = 0;
+      visible.forEach(function (q) {
+        if (typeof appState.answers[q.id] === `number`) {
+          appState.checked[q.id] = true;
+          answeredCount++;
+        }
+      });
+      renderQuestions();
+      updateScoreBoard();
+
+      const fb = document.getElementById(`global-feedback`);
+      if (fb) {
+        fb.hidden = false;
+        if (answeredCount === 0) {
+          fb.className = `inline-status is-error`;
+          fb.textContent = `Selecciona com a mínim una resposta abans de corregir la fitxa.`;
+        } else {
+          const stats = computeStats();
+          fb.className = `inline-status is-success`;
+          fb.textContent = `Fitxa corregida: ${stats.correctTotal} encerts de ${stats.total} preguntes actives (${stats.correctL} de localització [L] i ${stats.correctI} d'inferència [I]).`;
+        }
+      }
+      persistState();
+    }
+
+    function resetSheet(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Prem de nou per confirmar`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Reinicia fitxa`;
+      }
+      appState.answers = {};
+      appState.checked = {};
+      const fb = document.getElementById(`global-feedback`);
+      if (fb) fb.hidden = true;
+      renderQuestions();
+      updateScoreBoard();
+      persistState();
+    }
+
+    function computeStats() {
+      const visible = getVisibleQuestions();
+      let answered = 0;
+      let totalL = 0;
+      let totalI = 0;
+      let correctL = 0;
+      let correctI = 0;
+
+      visible.forEach(function (q) {
+        if (q.type === `L`) totalL++;
+        else totalI++;
+
+        const chosen = appState.answers[q.id];
+        if (typeof chosen === `number`) answered++;
+
+        if (appState.checked[q.id] && chosen === q.correctIndex) {
+          if (q.type === `L`) correctL++;
+          else correctI++;
+        }
+      });
+
+      return {
+        total: visible.length,
+        answered: answered,
+        totalL: totalL,
+        totalI: totalI,
+        correctL: correctL,
+        correctI: correctI,
+        correctTotal: correctL + correctI
+      };
+    }
+
+    function updateScoreBoard() {
+      const s = computeStats();
+      const elProg = document.getElementById(`stat-progress`);
+      const elL = document.getElementById(`stat-score-l`);
+      const elI = document.getElementById(`stat-score-i`);
+      const elPill = document.getElementById(`header-score-pill`);
+      const barL = document.getElementById(`progress-fill-l`);
+      const barI = document.getElementById(`progress-fill-i`);
+      const modeLabel = document.getElementById(`footer-mode-label`);
+
+      if (elProg) elProg.textContent = `${s.answered} / ${s.total}`;
+      if (elL) elL.textContent = `${s.correctL} / ${s.totalL}`;
+      if (elI) elI.textContent = `${s.correctI} / ${s.totalI}`;
+      if (elPill) elPill.textContent = `Encerts: ${s.correctTotal} / ${s.total}`;
+
+      if (barL && barI) {
+        const denom = s.total > 0 ? s.total : 1;
+        barL.style.width = `${(s.correctL / denom) * 100}%`;
+        barI.style.width = `${(s.correctI / denom) * 100}%`;
+      }
+      if (modeLabel) {
+        modeLabel.textContent = appState.correctionMode === `immediate`
+          ? `Mode: Correcció immediata`
+          : `Mode: Avaluació final`;
+      }
+    }
+
+    function renderQuestionCard(q, numDisplay) {
+      const chosen = appState.answers[q.id];
+      const isChecked = !!appState.checked[q.id];
+      const isCorrect = isChecked && chosen === q.correctIndex;
+      const isIncorrect = isChecked && chosen !== q.correctIndex;
+
+      let cardClass = `question-card`;
+      if (isCorrect) cardClass += ` is-correct`;
+      else if (isIncorrect) cardClass += ` is-incorrect`;
+
+      const typeLabel = q.type === `L` ? `[L] Localització directa` : `[I] Inferència indirecta`;
+      const badgeHtml = appState.showBadges
+        ? `<span class="type-badge ${q.type === `L` ? `is-l` : `is-i`}">${typeLabel}</span>`
+        : ``;
+
+      const letters = [`A`, `B`, `C`, `D`, `E`, `F`];
+      const optionsHtml = q.options.map(function (opt, idx) {
+        let optClass = `option-btn`;
+        if (chosen === idx) optClass += ` is-selected`;
+        if (isChecked) {
+          if (idx === q.correctIndex) optClass += ` is-correct-choice`;
+          else if (chosen === idx && idx !== q.correctIndex) optClass += ` is-wrong-choice`;
+        }
+        return `
+          <button type="button" class="${optClass}" onclick="selectOption('${q.id}', ${idx})" aria-pressed="${chosen === idx ? `true` : `false`}">
+            <span class="option-letter">${letters[idx] || idx + 1}.</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let feedbackHtml = ``;
+      if (isChecked) {
+        const statusWord = isCorrect ? `Correcte.` : `Revisa la dada al gràfic.`;
+        feedbackHtml = `
+          <div class="feedback-box ${isCorrect ? `is-correct` : `is-incorrect`}">
+            <strong>${statusWord}</strong> ${escapeHtml(q.explanation)}
+          </div>
+        `;
+      }
+
+      return `
+        <article class="${cardClass}">
+          <div class="question-head">
+            <div class="question-meta">
+              <span class="index-num">${String(numDisplay).padStart(2, `0`)}</span>
+              ${badgeHtml}
+            </div>
+          </div>
+          <p class="question-prompt">${escapeHtml(q.prompt)}</p>
+          <div class="options-grid">
+            ${optionsHtml}
+          </div>
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      const visible = getVisibleQuestions();
+      if (visible.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p><strong>No hi ha cap pregunta activa amb el filtre actual.</strong></p>
+            <p>Restableix el filtre o activa preguntes des de Configuració docent.</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="setQuestionFilter('all')">Mostra totes les preguntes</button>
+          </div>
+        `;
+        return;
+      }
+
+      const lQuestions = visible.filter(function (q) { return q.type === `L`; });
+      const iQuestions = visible.filter(function (q) { return q.type === `I`; });
+
+      let html = ``;
+      let counter = 1;
+
+      if (lQuestions.length > 0) {
+        html += `
+          <div class="block-divider">
+            <h2 class="block-heading">Bloc A · Localització directa</h2>
+            <span class="block-count">${lQuestions.length} preguntes [L]</span>
+          </div>
+          <div class="question-list">
+            ${lQuestions.map(function (q) { return renderQuestionCard(q, counter++); }).join(``)}
+          </div>
+        `;
+      }
+
+      if (iQuestions.length > 0) {
+        html += `
+          <div class="block-divider" style="margin-top: var(--space-lg);">
+            <h2 class="block-heading">Bloc B · Inferència indirecta</h2>
+            <span class="block-count">${iQuestions.length} preguntes [I]</span>
+          </div>
+          <div class="question-list">
+            ${iQuestions.map(function (q) { return renderQuestionCard(q, counter++); }).join(``)}
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function toggleTeacherPanel() {
+      appState.teacherOpen = !appState.teacherOpen;
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (panel) panel.hidden = !appState.teacherOpen;
+      if (btn) btn.setAttribute(`aria-expanded`, appState.teacherOpen ? `true` : `false`);
+    }
+
+    function renderTeacherPanelControls() {
+      const selMode = document.getElementById(`select-correction-mode`);
+      const chkBadges = document.getElementById(`chk-show-badges`);
+      const chkRuler = document.getElementById(`chk-show-ruler`);
+      const chkValues = document.getElementById(`chk-show-values`);
+      const editor = document.getElementById(`syntax-editor`);
+
+      if (selMode) selMode.value = appState.correctionMode;
+      if (chkBadges) chkBadges.checked = appState.showBadges;
+      if (chkRuler) chkRuler.checked = appState.showRuler;
+      if (chkValues) chkValues.checked = appState.showValues;
+      if (editor) editor.value = questionsToSyntax(appState.questions);
+
+      const countL = appState.questions.filter(function (q) { return q.type === `L`; }).length;
+      const countI = appState.questions.filter(function (q) { return q.type === `I`; }).length;
+      const filterLabels = {
+        all: `Totes (${appState.questions.length})`,
+        L: `Només [L] (${countL})`,
+        I: `Només [I] (${countI})`
+      };
+      [`all`, `L`, `I`].forEach(function (f) {
+        const fBtn = document.getElementById(`filter-${f}`);
+        if (fBtn) {
+          fBtn.classList.toggle(`is-active`, appState.activeFilter === f);
+          fBtn.textContent = filterLabels[f];
+        }
+      });
+
+      const checklist = document.getElementById(`teacher-question-checklist`);
+      if (checklist) {
+        checklist.innerHTML = appState.questions.map(function (q, idx) {
+          const enabled = appState.disabledIds.indexOf(q.id) === -1;
+          return `
+            <label class="syntax-item">
+              <input type="checkbox" ${enabled ? `checked` : ``} onchange="toggleQuestionEnabled('${q.id}', this.checked)">
+              <span><strong>[${q.type}] ${idx + 1}.</strong> ${escapeHtml(q.prompt)}</span>
+            </label>
+          `;
+        }).join(``);
+      }
+
+      const keyTbody = document.getElementById(`teacher-key-tbody`);
+      if (keyTbody) {
+        keyTbody.innerHTML = appState.questions.map(function (q, idx) {
+          return `
+            <tr>
+              <td><strong>${idx + 1}</strong></td>
+              <td><span class="type-badge ${q.type === `L` ? `is-l` : `is-i`}">[${q.type}]</span></td>
+              <td>${escapeHtml(q.prompt)}</td>
+              <td><strong>${escapeHtml(q.options[q.correctIndex] || ``)}</strong></td>
+            </tr>
+          `;
+        }).join(``);
+      }
+    }
+
+    function changeCorrectionMode(mode) {
+      appState.correctionMode = mode;
+      updateScoreBoard();
+      persistState();
+    }
+
+    function toggleShowBadges(checked) {
+      appState.showBadges = !!checked;
+      renderQuestions();
+      persistState();
+    }
+
+    function toggleShowRuler(checked) {
+      appState.showRuler = !!checked;
+      if (!appState.showRuler) appState.activeYearIndex = null;
+      renderCharts();
+      persistState();
+    }
+
+    function toggleShowValues(checked) {
+      appState.showValues = !!checked;
+      renderCharts();
+      persistState();
+    }
+
+    function setQuestionFilter(filter) {
+      appState.activeFilter = filter;
+      renderTeacherPanelControls();
+      renderQuestions();
+      updateScoreBoard();
+      persistState();
+    }
+
+    function toggleQuestionEnabled(qId, enabled) {
+      const idx = appState.disabledIds.indexOf(qId);
+      if (!enabled && idx === -1) {
+        appState.disabledIds.push(qId);
+      } else if (enabled && idx !== -1) {
+        appState.disabledIds.splice(idx, 1);
+      }
+      renderQuestions();
+      updateScoreBoard();
+      persistState();
+    }
+
+    function applySyntaxEditor() {
+      const editor = document.getElementById(`syntax-editor`);
+      const status = document.getElementById(`syntax-status`);
+      if (!editor || !status) return;
+
+      const result = parseSyntaxToQuestions(editor.value);
+      status.hidden = false;
+      if (!result.ok) {
+        status.className = `inline-status is-error`;
+        status.textContent = result.error;
+        return;
+      }
+
+      appState.questions = result.questions;
+      appState.disabledIds = [];
+      appState.answers = {};
+      appState.checked = {};
+
+      const countL = result.questions.filter(function (q) { return q.type === `L`; }).length;
+      const countI = result.questions.filter(function (q) { return q.type === `I`; }).length;
+      status.className = `inline-status is-success`;
+      status.textContent = `Aplicat correctament: ${countL} preguntes [L] i ${countI} preguntes [I].`;
+
+      renderTeacherPanelControls();
+      renderQuestions();
+      updateScoreBoard();
+      persistState();
+    }
+
+    function restoreDefaultQuestions() {
+      appState.questions = cloneQuestions(DEFAULT_QUESTIONS);
+      appState.disabledIds = [];
+      appState.answers = {};
+      appState.checked = {};
+      appState.activeFilter = `all`;
+      const status = document.getElementById(`syntax-status`);
+      if (status) {
+        status.hidden = false;
+        status.className = `inline-status is-success`;
+        status.textContent = `S'han restaurat les 14 preguntes originals (10 [L] + 4 [I]).`;
+      }
+      renderTeacherPanelControls();
+      renderQuestions();
+      updateScoreBoard();
+      persistState();
+    }
+
+    function exportResultsCsv() {
+      const visible = getVisibleQuestions();
+      const rows = [[`Num`, `Tipus`, `Pregunta`, `Resposta_Alumne`, `Resposta_Correcta`, `Resultat`]];
+      visible.forEach(function (q, idx) {
+        const chosenIdx = appState.answers[q.id];
+        const chosenText = typeof chosenIdx === `number` ? q.options[chosenIdx] : `Sense resposta`;
+        const correctText = q.options[q.correctIndex];
+        const outcome = typeof chosenIdx !== `number`
+          ? `Pendent`
+          : (chosenIdx === q.correctIndex ? `Correcte` : `Incorrecte`);
+        rows.push([
+          String(idx + 1),
+          `[${q.type}]`,
+          q.prompt,
+          chosenText,
+          correctText,
+          outcome
+        ]);
+      });
+
+      const csv = rows.map(function (r) {
+        return r.map(function (cell) {
+          return `"${String(cell).replace(/"/g, `""`)}"`;
+        }).join(`,`);
+      }).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `fitxa-61-petroli-resultats.csv`
+        });
+      }
+    }
+
+    document.addEventListener(`keydown`, function (e) {
+      if (e.key === `Escape`) {
+        const lb = document.getElementById(`lightbox-overlay`);
+        if (lb && !lb.hidden) closeLightbox();
+      }
+    });
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.correctionMode === `immediate` || saved.correctionMode === `exam`) {
+              appState.correctionMode = saved.correctionMode;
+            }
+            if (typeof saved.showBadges === `boolean`) appState.showBadges = saved.showBadges;
+            if (typeof saved.showRuler === `boolean`) appState.showRuler = saved.showRuler;
+            if (typeof saved.showValues === `boolean`) appState.showValues = saved.showValues;
+            if (saved.activeFilter) appState.activeFilter = saved.activeFilter;
+            if (Array.isArray(saved.disabledIds)) appState.disabledIds = saved.disabledIds;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (saved.checked && typeof saved.checked === `object`) appState.checked = saved.checked;
+            if (typeof saved.zoom === `number`) appState.zoom = saved.zoom;
+            if (typeof saved.lightboxZoom === `number`) appState.lightboxZoom = saved.lightboxZoom;
+            if (typeof saved.inlineExpanded === `boolean`) appState.inlineExpanded = saved.inlineExpanded;
+            if (Array.isArray(saved.questions) && saved.questions.length > 0) {
+              appState.questions = saved.questions;
+            }
+          }
+        }
+      } catch (err) {
+        // Proceed with defaults
+      }
+
+      renderTeacherPanelControls();
+      renderCharts();
+      applyZoomStyles();
+      applyInlineExpand();
+      renderQuestions();
+      updateScoreBoard();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

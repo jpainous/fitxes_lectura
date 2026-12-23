@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Fitxa de lectura núm. 9 — Processó de Setmana Santa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Shared foundation tokens */
+      --positive: #00703c;
+      --positive-container: #e6f2ec;
+      --warning: #b54708;
+      --warning-container: #fef3c7;
+      --focus: var(--focus-yellow);
+
+      /* Document specimen tokens */
+      --doc-paper: #fcfbf9;
+      --doc-border: #2b2d2f;
+      --doc-rule: #d5d2cb;
+      --doc-band: #1f2430;
+      --doc-band-ink: #ffffff;
+      --doc-accent: #6b1d3a;
+      --doc-accent-soft: #f5eef1;
+      --backdrop: rgba(11, 12, 12, 0.56);
+
+      /* Type scale (Focused tool / worksheet) */
+      --display-size: clamp(1.625rem, 1.35rem + 1vw, 2.125rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Subtle corner teacher settings button */
+    .teacher-gear-btn {
+      position: fixed;
+      top: var(--space-md);
+      right: var(--space-md);
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .teacher-gear-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .teacher-gear-btn:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+      color: var(--on-surface);
+    }
+
+    /* Handbook top index bar & header */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .worksheet-header {
+      display: grid;
+      gap: var(--space-md);
+      padding-right: var(--space-2xl);
+    }
+
+    .worksheet-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+    }
+
+    .worksheet-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--subhead-size);
+    }
+
+    /* Adaptable student & school identification bar */
+    .meta-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr) minmax(0, 1.4fr);
+      gap: var(--space-md);
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      align-items: end;
+    }
+
+    .meta-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .meta-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+
+    .meta-display-value {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .meta-display-value.is-empty {
+      color: var(--on-surface-variant);
+      font-weight: 400;
+      border-style: dashed;
+      border-color: var(--outline-variant);
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .field-input:focus-visible,
+    .field-textarea:focus-visible,
+    .field-select:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Buttons (Handbook grounded buttons) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--body-size);
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover {
+      background: var(--on-primary-container);
+    }
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .button--compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    /* Section headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .section-sub {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Document inspection toolbar */
+    .zoom-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .zoom-chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .zoom-chip-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    .zoom-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      color: var(--tertiary);
+      border: 1px solid var(--outline-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .zoom-chip:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .zoom-chip:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Full-width primary document specimen (Spanish text verbatim) */
+    .program-sheet {
+      width: 100%;
+      background: var(--doc-paper);
+      border: 2px solid var(--doc-border);
+      color: var(--on-surface);
+    }
+
+    .program-banner {
+      background: var(--doc-band);
+      color: var(--doc-band-ink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: 4px solid var(--doc-accent);
+    }
+
+    .program-place {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.88;
+      margin-bottom: var(--space-xs);
+    }
+
+    .program-brotherhood {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .program-title-sub {
+      margin: var(--space-xs) 0 0;
+      font-size: var(--subhead-size);
+      font-weight: 600;
+    }
+
+    .program-day-card {
+      background: var(--doc-accent);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      text-align: right;
+    }
+    .program-day-card .day-name {
+      display: block;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .program-day-card .parish-name {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    .program-body {
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+    }
+
+    .program-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .program-block {
+      background: var(--background);
+      border: 1px solid var(--doc-rule);
+      border-top: 3px solid var(--doc-accent);
+      padding: var(--space-md);
+      position: relative;
+    }
+
+    .program-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--doc-rule);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    .program-block-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--doc-accent);
+    }
+
+    .block-zoom-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--doc-accent-soft);
+      color: var(--doc-accent);
+      border: 1px solid var(--doc-rule);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .block-zoom-trigger:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block-zoom-trigger:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    .schedule-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .schedule-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--doc-rule);
+    }
+    .schedule-row:last-child {
+      border-bottom: 0;
+    }
+    .schedule-time {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--on-surface);
+    }
+
+    .program-text {
+      margin: 0;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+    .program-text + .program-text {
+      margin-top: var(--space-sm);
+    }
+
+    .program-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Questions section */
+    .questions-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .question-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .question-card {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .question-card.is-inference {
+      border-left-color: var(--secondary);
+    }
+
+    .question-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .question-heading-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .question-prompt {
+      margin: 0;
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    .question-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .type-pill {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .type-pill--inference {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    .answer-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .field-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: var(--space-sm);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Printed blank lines mirror (visible only in print when answer is empty) */
+    .print-answer-mirror {
+      display: none;
+    }
+
+    .empty-state-box {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .inline-confirm-note {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--positive);
+    }
+
+    /* Zoom modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--backdrop);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .zoom-dialog {
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      background: var(--background);
+      border-top: var(--top-index-rule);
+      border: 2px solid var(--outline);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .zoom-dialog-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .zoom-dialog-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+    }
+
+    .zoom-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--background);
+    }
+
+    .zoom-tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .zoom-tab-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .zoom-tab-btn:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    .zoom-dialog-body {
+      padding: var(--space-xl);
+      overflow-y: auto;
+      background: var(--doc-paper);
+    }
+
+    .zoom-scale-125 { font-size: 1.25rem; line-height: 1.65; }
+    .zoom-scale-150 { font-size: 1.5rem; line-height: 1.65; }
+    .zoom-scale-175 { font-size: 1.75rem; line-height: 1.6; }
+    .zoom-scale-200 { font-size: 2rem; line-height: 1.55; }
+
+    /* Teacher configuration drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: var(--backdrop);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop[hidden] {
+      display: none;
+    }
+
+    .teacher-drawer {
+      width: 100%;
+      max-width: 560px;
+      height: 100%;
+      background: var(--background);
+      border-left: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xl);
+      align-content: start;
+    }
+
+    .drawer-section {
+      display: grid;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .drawer-section:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .drawer-section-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+
+    .field-hint {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+
+    .mode-radio-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .mode-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      cursor: pointer;
+    }
+    .mode-option.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+    .mode-option input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+    }
+
+    .checklist-box {
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 260px;
+      overflow-y: auto;
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-xs);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+    }
+
+    .custom-q-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .custom-q-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+    }
+
+    .form-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 5px solid var(--positive);
+      background: var(--positive-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+    .form-feedback.is-error {
+      border-left-color: var(--error);
+      background: var(--background);
+      color: var(--error);
+    }
+    .form-feedback[hidden] {
+      display: none;
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .worksheet-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .worksheet-header {
+        padding-right: 0;
+        padding-top: var(--space-xl);
+      }
+      .meta-strip {
+        grid-template-columns: 1fr;
+      }
+      .program-body {
+        grid-template-columns: 1fr;
+      }
+      .program-day-card {
+        text-align: left;
+      }
+      .zoom-dialog-body {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print / PDF export rules */
+    @media print {
+      @page {
+        margin: 14mm;
+      }
+      body {
+        background: var(--background);
+        font-size: 11pt;
+      }
+      .no-print,
+      .teacher-gear-btn,
+      .drawer-backdrop,
+      .modal-backdrop,
+      .zoom-toolbar,
+      .block-zoom-trigger,
+      .questions-controls,
+      .answer-label,
+      .field-textarea {
+        display: none !important;
+      }
+      .page-grid {
+        max-width: 100%;
+        padding: 0;
+        gap: var(--space-md);
+      }
+      .worksheet-header {
+        padding-right: 0;
+        padding-top: 0;
+      }
+      .meta-strip {
+        background: var(--background);
+        border: 1px solid var(--outline);
+        border-left: var(--inset-rule);
+        padding: var(--space-sm) var(--space-md);
+      }
+      .meta-display-value,
+      .field-input {
+        min-height: 28px;
+        border: 0;
+        border-bottom: 1px solid var(--outline);
+        padding: 2px 0;
+      }
+      .meta-display-value.is-empty {
+        color: transparent;
+        border-bottom: 1px solid var(--outline);
+      }
+      .program-sheet {
+        break-inside: avoid;
+      }
+      .program-body {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .question-card {
+        break-inside: avoid;
+        background: var(--background);
+        border: 1px solid var(--outline-variant);
+        border-left: var(--inset-rule);
+        padding: var(--space-sm) var(--space-md);
+      }
+      .print-answer-mirror {
+        display: block !important;
+        margin-top: var(--space-xs);
+      }
+      .print-answer-filled {
+        padding: var(--space-xs) 0;
+        border-bottom: 1px solid var(--outline-variant);
+        white-space: pre-wrap;
+      }
+      .print-writing-line {
+        height: 22px;
+        border-bottom: 1px solid var(--outline-variant);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Discrete teacher gear button -->
+  <button
+    type="button"
+    id="open-teacher-btn"
+    class="teacher-gear-btn no-print"
+    aria-label="Obre la configuració docent"
+    title="Configuració docent"
+    onclick="openTeacherDrawer()"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+
+  <main class="page-grid">
+
+    <!-- 1. Neutral & Adaptable Header -->
+    <header class="worksheet-header">
+      <div class="index-header">
+        <span>Fitxa de lectura núm. 9</span>
+        <span>Comprensió lectora · Text informatiu</span>
+      </div>
+
+      <div>
+        <h1 class="worksheet-title">Programa de Setmana Santa: La Soledad</h1>
+        <p class="worksheet-lede">Observa amb atenció el programa original de la processó i respon les preguntes de localització i comprensió.</p>
+      </div>
+
+      <div class="meta-strip">
+        <div class="meta-field">
+          <span class="meta-label">Centre educatiu</span>
+          <div id="header-school-display" class="meta-display-value is-empty">Espai per al centre educatiu</div>
+        </div>
+        <div class="meta-field">
+          <span class="meta-label">Curs / Nivell</span>
+          <div id="header-course-display" class="meta-display-value is-empty">Espai per al curs</div>
+        </div>
+        <div class="meta-field">
+          <label for="student-name-input" class="meta-label">Nom i cognoms de l'alumne/a</label>
+          <input
+            type="text"
+            id="student-name-input"
+            class="field-input"
+            autocomplete="name"
+            oninput="updateStudentName(this.value)"
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Full-Width Primary Document (Spanish verbatim, original school branding omitted) -->
+    <section aria-labelledby="doc-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="doc-heading" class="section-title">Document original per observar</h2>
+          <p class="section-sub">Llegeix el text complet en el seu format original o fes clic en una secció per ampliar-ne els detalls.</p>
+        </div>
+      </div>
+
+      <div class="zoom-toolbar no-print">
+        <div class="zoom-chip-group">
+          <span class="zoom-chip-label">Amplia per seccions:</span>
+          <button type="button" class="zoom-chip" onclick="openZoomModal('horarios')">Horaris</button>
+          <button type="button" class="zoom-chip" onclick="openZoomModal('itinerario')">Itinerari</button>
+          <button type="button" class="zoom-chip" onclick="openZoomModal('tunicas')">Túniques</button>
+          <button type="button" class="zoom-chip" onclick="openZoomModal('musica')">Música</button>
+          <button type="button" class="zoom-chip" onclick="openZoomModal('estrenos')">Estrenos</button>
+        </div>
+        <button type="button" class="button button--compact" onclick="openZoomModal('all')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+          <span>Amplia tot el programa</span>
+        </button>
+      </div>
+
+      <article class="program-sheet" lang="es" aria-label="Programa oficial en castellà">
+        <div class="program-banner">
+          <div>
+            <div class="program-place">Pozoblanco · Semana Santa 2008</div>
+            <h3 class="program-brotherhood">Hdad. de Ntra. Sra. de la Soledad</h3>
+            <p class="program-title-sub">La Soledad</p>
+          </div>
+          <div class="program-day-card">
+            <span class="day-name">Viernes Santo</span>
+            <span class="parish-name">Parroquia de San Sebastián</span>
+          </div>
+        </div>
+
+        <div class="program-body">
+          <div class="program-col">
+            <section class="program-block" aria-labelledby="prog-horarios">
+              <div class="program-block-head">
+                <h4 id="prog-horarios" class="program-block-title">Horarios</h4>
+                <button type="button" class="block-zoom-trigger no-print" onclick="openZoomModal('horarios')" aria-label="Amplia els horaris">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                  <span>Amplia</span>
+                </button>
+              </div>
+              <ul class="schedule-list">
+                <li class="schedule-row">
+                  <span>Hora salida del templo:</span>
+                  <span class="schedule-time">22'00</span>
+                </li>
+                <li class="schedule-row">
+                  <span>Hora entrada en el Templo:</span>
+                  <span class="schedule-time">01'55</span>
+                </li>
+                <li class="schedule-row">
+                  <span>Hora entrada Cruz de Guía en C.O.:</span>
+                  <span class="schedule-time">23'10</span>
+                </li>
+                <li class="schedule-row">
+                  <span>Hora salida último paso de C.O.:</span>
+                  <span class="schedule-time">00'30</span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="program-block" aria-labelledby="prog-musica">
+              <div class="program-block-head">
+                <h4 id="prog-musica" class="program-block-title">Música</h4>
+                <button type="button" class="block-zoom-trigger no-print" onclick="openZoomModal('musica')" aria-label="Amplia l'apartat de música">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                  <span>Amplia</span>
+                </button>
+              </div>
+              <p class="program-text">Banda de Cornetas y Tambores de la Hermandad tras el paso de Santo Sudario.</p>
+              <p class="program-text">Agrupación Nuestra Señora de la Soledad tras el paso de palio.</p>
+            </section>
+
+            <section class="program-block" aria-labelledby="prog-estrenos">
+              <div class="program-block-head">
+                <h4 id="prog-estrenos" class="program-block-title">Estrenos</h4>
+                <button type="button" class="block-zoom-trigger no-print" onclick="openZoomModal('estrenos')" aria-label="Amplia l'apartat d'estrenos">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                  <span>Amplia</span>
+                </button>
+              </div>
+              <ul class="program-list">
+                <li>8 ánforas de flores del paso de la Virgen.</li>
+                <li>2 bastones pertigueros.</li>
+              </ul>
+            </section>
+          </div>
+
+          <div class="program-col">
+            <section class="program-block" aria-labelledby="prog-itinerario">
+              <div class="program-block-head">
+                <h4 id="prog-itinerario" class="program-block-title">Itinerario</h4>
+                <button type="button" class="block-zoom-trigger no-print" onclick="openZoomModal('itinerario')" aria-label="Amplia l'itinerari">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                  <span>Amplia</span>
+                </button>
+              </div>
+              <p class="program-text">
+                San Sebastián, Santa Rita, Plaza del Cerro, Fernández Franco, Cronista Sepúlveda, <strong>CARRERA OFICIAL</strong>, Jacinto Benavente, José Estévez, Doctor Fleming, Jesús, Plaza de la Constitución, Ayuntamiento, Cronista Sepúlveda, Feria y San Sebastián.
+              </p>
+            </section>
+
+            <section class="program-block" aria-labelledby="prog-tunicas">
+              <div class="program-block-head">
+                <h4 id="prog-tunicas" class="program-block-title">Túnicas</h4>
+                <button type="button" class="block-zoom-trigger no-print" onclick="openZoomModal('tunicas')" aria-label="Amplia la descripció de les túniques">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                  <span>Amplia</span>
+                </button>
+              </div>
+              <p class="program-text">
+                <strong>Para las nazarenas</strong> negra, al igual que las sandalias. Cordón pasado por el cuello y atado a la cintura, calcetines blancos. Escudo de la Hermandad bordado en la solapa.
+              </p>
+              <p class="program-text">
+                <strong>Para los nazarenos</strong> túnica y calcetines blancos, cordón negro colgando por la parte de la izquierda hasta abajo, cubrerrostro, escapulario, guantes y sandalias negros.
+              </p>
+            </section>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. Comprehension Questions Section -->
+    <section aria-labelledby="questions-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="questions-heading" class="section-title">Observo i contesto</h2>
+          <p class="section-sub">Respon cada pregunta consultant el programa. Les preguntes de localització són dades directes; les d'inferència requereixen deduir o calcular.</p>
+        </div>
+
+        <div class="questions-controls no-print">
+          <span id="progress-badge" class="status-tag">0 de 14 respostes</span>
+          <button type="button" id="clear-answers-btn" class="button button--secondary button--compact" onclick="handleClearAnswers(this)">
+            Esborra respostes
+          </button>
+          <button type="button" class="button button--compact" onclick="printWorksheet()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>Imprimeix / Desa PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <ol id="questions-container" class="question-list"></ol>
+    </section>
+
+    <footer class="worksheet-footer">
+      Font del document original: Quadern de comprensió lectora, Fitxa núm. 9 (Programa de Setmana Santa de Pozoblanco 2008).
+    </footer>
+
+  </main>
+
+  <!-- Zoom / Detail Reader Modal -->
+  <div id="zoom-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="zoom-modal-title" hidden onclick="handleBackdropClose(event, 'zoom-modal')">
+    <div class="zoom-dialog" onclick="event.stopPropagation()">
+      <div class="zoom-dialog-header">
+        <h2 id="zoom-modal-title" class="zoom-dialog-title">Lectura ampliada del programa</h2>
+        <button type="button" class="button button--secondary button--compact" onclick="closeZoomModal()">Tanca</button>
+      </div>
+
+      <div class="zoom-controls-row">
+        <div class="zoom-chip-group" role="tablist" aria-label="Seccions del programa">
+          <button type="button" class="zoom-tab-btn" data-zoom-sec="all" onclick="setZoomSection('all')">Tot</button>
+          <button type="button" class="zoom-tab-btn" data-zoom-sec="horarios" onclick="setZoomSection('horarios')">Horaris</button>
+          <button type="button" class="zoom-tab-btn" data-zoom-sec="itinerario" onclick="setZoomSection('itinerario')">Itinerari</button>
+          <button type="button" class="zoom-tab-btn" data-zoom-sec="tunicas" onclick="setZoomSection('tunicas')">Túniques</button>
+          <button type="button" class="zoom-tab-btn" data-zoom-sec="musica" onclick="setZoomSection('musica')">Música</button>
+          <button type="button" class="zoom-tab-btn" data-zoom-sec="estrenos" onclick="setZoomSection('estrenos')">Estrenos</button>
+        </div>
+
+        <div class="zoom-chip-group" aria-label="Mida de la lletra">
+          <span class="zoom-chip-label">Zoom:</span>
+          <button type="button" class="zoom-tab-btn" data-zoom-lvl="125" onclick="setZoomLevel(125)">125%</button>
+          <button type="button" class="zoom-tab-btn" data-zoom-lvl="150" onclick="setZoomLevel(150)">150%</button>
+          <button type="button" class="zoom-tab-btn" data-zoom-lvl="175" onclick="setZoomLevel(175)">175%</button>
+          <button type="button" class="zoom-tab-btn" data-zoom-lvl="200" onclick="setZoomLevel(200)">200%</button>
+        </div>
+      </div>
+
+      <div id="zoom-dialog-body" class="zoom-dialog-body zoom-scale-150" lang="es"></div>
+    </div>
+  </div>
+
+  <!-- Hidden Teacher Configuration Drawer -->
+  <div id="teacher-drawer-backdrop" class="drawer-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="teacher-drawer-title" hidden onclick="handleBackdropClose(event, 'teacher-drawer-backdrop')">
+    <aside class="teacher-drawer" onclick="event.stopPropagation()">
+      <div class="drawer-header">
+        <h2 id="teacher-drawer-title" class="drawer-title">Configuració docent</h2>
+        <button type="button" class="button button--secondary button--compact" onclick="closeTeacherDrawer()">Tanca</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="teacher-feedback" class="form-feedback" role="status" hidden></div>
+
+        <!-- 1. Centre i curs -->
+        <section class="drawer-section" aria-labelledby="cfg-header-title">
+          <h3 id="cfg-header-title" class="drawer-section-title">1. Capçalera de la fitxa</h3>
+          <div class="field-group">
+            <label for="cfg-school-input" class="field-label">Nom del centre educatiu</label>
+            <input type="text" id="cfg-school-input" class="field-input" oninput="updateTeacherHeaderConfig()">
+            <p class="field-hint">Si ho deixes en blanc, es mostrarà un espai adaptable buit per escriure-hi.</p>
+          </div>
+          <div class="field-group">
+            <label for="cfg-course-input" class="field-label">Curs o grup</label>
+            <input type="text" id="cfg-course-input" class="field-input" oninput="updateTeacherHeaderConfig()">
+            <p class="field-hint">Exemple: 4t de Primària A, 1r d'ESO B…</p>
+          </div>
+        </section>
+
+        <!-- 2. Display mode -->
+        <section class="drawer-section" aria-labelledby="cfg-mode-title">
+          <h3 id="cfg-mode-title" class="drawer-section-title">2. Mode de visualització de preguntes</h3>
+          <div class="mode-radio-grid">
+            <label class="mode-option" id="mode-opt-default">
+              <input type="radio" name="q-mode" value="default" onchange="setQuestionMode('default')">
+              <div>
+                <strong>Per defecte</strong>
+                <p class="field-hint">Mostra les 14 preguntes base (10 de localització directa i 4 d'inferència indirecta).</p>
+              </div>
+            </label>
+            <label class="mode-option" id="mode-opt-manual">
+              <input type="radio" name="q-mode" value="manual" onchange="setQuestionMode('manual')">
+              <div>
+                <strong>Manual</strong>
+                <p class="field-hint">Mostra únicament les preguntes noves que hagis afegit manualment o en bloc.</p>
+              </div>
+            </label>
+            <label class="mode-option" id="mode-opt-mix">
+              <input type="radio" name="q-mode" value="mix" onchange="setQuestionMode('mix')">
+              <div>
+                <strong>Barreja (amb selecció individual)</strong>
+                <p class="field-hint">Combina les preguntes per defecte i les pròpies, i permet activar o desactivar cada pregunta.</p>
+              </div>
+            </label>
+          </div>
+
+          <div id="mix-checklist-panel" hidden>
+            <p class="field-label">Activa o desactiva preguntes en mode Barreja:</p>
+            <div class="row-actions" style="margin-bottom: var(--space-sm);">
+              <button type="button" class="button button--secondary button--compact" onclick="toggleMixPreset('all')">Activa-les totes</button>
+              <button type="button" class="button button--secondary button--compact" onclick="toggleMixPreset('L')">Només [L] Localització</button>
+              <button type="button" class="button button--secondary button--compact" onclick="toggleMixPreset('I')">Només [I] Inferència</button>
+            </div>
+            <div id="mix-checklist" class="checklist-box"></div>
+          </div>
+        </section>
+
+        <!-- 3. Add individual question -->
+        <section class="drawer-section" aria-labelledby="cfg-add-one-title">
+          <h3 id="cfg-add-one-title" class="drawer-section-title">3. Afegeix una pregunta manualment</h3>
+          <div class="field-group">
+            <label for="new-q-type" class="field-label">Tipus de pregunta</label>
+            <select id="new-q-type" class="field-select">
+              <option value="L">[L] Localització directa</option>
+              <option value="I">[I] Inferència indirecta</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="new-q-text" class="field-label">Enunciat de la pregunta (en català)</label>
+            <textarea id="new-q-text" class="field-textarea"></textarea>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="button button--compact" onclick="addSingleCustomQuestion()">Afegeix la pregunta</button>
+          </div>
+        </section>
+
+        <!-- 4. Bulk import with [L] and [I] -->
+        <section class="drawer-section" aria-labelledby="cfg-bulk-title">
+          <h3 id="cfg-bulk-title" class="drawer-section-title">4. Importació en bloc amb sintaxi [L] i [I]</h3>
+          <div class="field-group">
+            <label for="bulk-q-input" class="field-label">Escriu una pregunta per línia començant per [L] o [I]</label>
+            <textarea id="bulk-q-input" class="field-textarea" style="min-height: 110px;"></textarea>
+            <p class="field-hint">Exemple:<br>[L] A quina hora surt l'últim pas de la Carrera Oficial?<br>[I] Per què creus que la processó passa dues vegades per Cronista Sepúlveda?</p>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="button button--compact" onclick="importBulkQuestions()">Importa en bloc</button>
+          </div>
+        </section>
+
+        <!-- 5. Custom questions manager -->
+        <section class="drawer-section" aria-labelledby="cfg-custom-list-title">
+          <h3 id="cfg-custom-list-title" class="drawer-section-title">5. Preguntes pròpies afegides (<span id="custom-q-count">0</span>)</h3>
+          <div id="custom-q-list" class="custom-q-list"></div>
+        </section>
+
+        <!-- 6. Save, print & reset -->
+        <section class="drawer-section" aria-labelledby="cfg-actions-title">
+          <h3 id="cfg-actions-title" class="drawer-section-title">6. Desa i exporta</h3>
+          <div class="row-actions">
+            <button type="button" class="button" onclick="saveTeacherStateExplicit()">Desa la configuració</button>
+            <button type="button" class="button button--secondary" onclick="printWorksheetFromDrawer()">Imprimeix / Exporta PDF</button>
+          </div>
+          <div class="row-actions">
+            <button type="button" id="reset-cfg-btn" class="button button--secondary button--compact" onclick="handleResetTeacherConfig(this)">Restaura la configuració inicial</button>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const DEFAULT_QUESTIONS = [
+      { id: 'def-l1', type: 'L', text: `Quin dia se celebra la processó de la Hermandad de Ntra. Sra. de la Soledad?` },
+      { id: 'def-l2', type: 'L', text: `En quina localitat i en quin any correspon aquest programa de Setmana Santa?` },
+      { id: 'def-l3', type: 'L', text: `De quina parròquia surt la processó i a quina hora té prevista la sortida del temple?` },
+      { id: 'def-l4', type: 'L', text: `A quina hora entrarà la «Cruz de Guía» a la Carrera Oficial (C.O.)?` },
+      { id: 'def-l5', type: 'L', text: `A quina hora surt l'últim pas de la Carrera Oficial i a quina hora entra tota la processó al temple?` },
+      { id: 'def-l6', type: 'L', text: `Segons l'itinerari oficial, la processó passa pel carrer Mayor («calle Mayor»)? Quins són els dos primers carrers del recorregut?` },
+      { id: 'def-l7', type: 'L', text: `De quin color és la túnica de les natzarenes («nazarenas») i què porten brodat a la solapa?` },
+      { id: 'def-l8', type: 'L', text: `De quin color són la túnica, els mitjons i el cordó dels natzarens («nazarenos»)?` },
+      { id: 'def-l9', type: 'L', text: `Quina banda acompanya el «paso de Santo Sudario» i quina agrupació musical va darrere el «paso de palio»?` },
+      { id: 'def-l10', type: 'L', text: `Quins dos elements nous («Estrenos») s'incorporen enguany a la processó?` },
+      { id: 'def-i1', type: 'I', text: `Calcula quantes hores i minuts dura en total la processó, des que surt del temple fins que hi torna a entrar.` },
+      { id: 'def-i2', type: 'I', text: `Tenint en compte l'horari de la processó, en quina franja horària té lloc (matí, tarda o nit i matinada)? Com creus que això condiciona l'ambient del recorregut?` },
+      { id: 'def-i3', type: 'I', text: `Fixa't bé en l'itinerari: quin carrer apareix repetit dues vegades (sense comptar San Sebastián) i per què creus que hi passen tant a l'anada com a la tornada?` },
+      { id: 'def-i4', type: 'I', text: `Compara la vestimenta de les natzarenes i la dels natzarens: quines diferències principals hi ha i què tenen en comú?` }
+    ];
+
+    const PROGRAM_SECTIONS = {
+      all: {
+        title: `Programa complet`,
+        html: `
+          <div style="margin-bottom: 1.5rem; border-bottom: 2px solid var(--doc-accent); padding-bottom: 0.75rem;">
+            <div style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Pozoblanco · Semana Santa 2008 · Viernes Santo</div>
+            <div style="font-weight: 800; font-size: 1.2em; margin-top: 0.25rem;">Hdad. de Ntra. Sra. de la Soledad — La Soledad</div>
+            <div>Parroquia de San Sebastián</div>
+          </div>
+          <p><strong>Horarios:</strong><br>
+          • Hora salida del templo: 22'00<br>
+          • Hora entrada en el Templo: 01'55<br>
+          • Hora entrada Cruz de Guía en C.O.: 23'10<br>
+          • Hora salida último paso de C.O.: 00'30</p>
+          <p><strong>Itinerario:</strong><br>
+          San Sebastián, Santa Rita, Plaza del Cerro, Fernández Franco, Cronista Sepúlveda, CARRERA OFICIAL, Jacinto Benavente, José Estévez, Doctor Fleming, Jesús, Plaza de la Constitución, Ayuntamiento, Cronista Sepúlveda, Feria y San Sebastián.</p>
+          <p><strong>Túnicas:</strong><br>
+          Para las nazarenas negra, al igual que las sandalias. Cordón pasado por el cuello y atado a la cintura, calcetines blancos. Escudo de la Hermandad bordado en la solapa.<br>
+          Para los nazarenos túnica y calcetines blancos, cordón negro colgando por la parte de la izquierda hasta abajo, cubrerrostro, escapulario, guantes y sandalias negros.</p>
+          <p><strong>Música:</strong><br>
+          Banda de Cornetas y Tambores de la Hermandad tras el paso de Santo Sudario.<br>
+          Agrupación Nuestra Señora de la Soledad tras el paso de palio.</p>
+          <p><strong>Estrenos:</strong><br>
+          8 ánforas de flores del paso de la Virgen. · 2 bastones pertigueros.</p>
+        `
+      },
+      horarios: {
+        title: `Horarios`,
+        html: `
+          <p><strong>Parroquia de San Sebastián · Viernes Santo</strong></p>
+          <ul style="padding-left: 1.25rem; margin: 0;">
+            <li><strong>Hora salida del templo:</strong> 22'00</li>
+            <li><strong>Hora entrada en el Templo:</strong> 01'55</li>
+            <li><strong>Hora entrada Cruz de Guía en C.O.:</strong> 23'10</li>
+            <li><strong>Hora salida último paso de C.O.:</strong> 00'30</li>
+          </ul>
+        `
+      },
+      itinerario: {
+        title: `Itinerario`,
+        html: `
+          <p><strong>Recorrido completo:</strong></p>
+          <p>San Sebastián, Santa Rita, Plaza del Cerro, Fernández Franco, Cronista Sepúlveda, <strong>CARRERA OFICIAL</strong>, Jacinto Benavente, José Estévez, Doctor Fleming, Jesús, Plaza de la Constitución, Ayuntamiento, Cronista Sepúlveda, Feria y San Sebastián.</p>
+        `
+      },
+      tunicas: {
+        title: `Túnicas`,
+        html: `
+          <p><strong>Para las nazarenas:</strong><br>
+          Negra, al igual que las sandalias. Cordón pasado por el cuello y atado a la cintura, calcetines blancos. Escudo de la Hermandad bordado en la solapa.</p>
+          <p><strong>Para los nazarenos:</strong><br>
+          Túnica y calcetines blancos, cordón negro colgando por la parte de la izquierda hasta abajo, cubrerrostro, escapulario, guantes y sandalias negros.</p>
+        `
+      },
+      musica: {
+        title: `Música`,
+        html: `
+          <p><strong>Acompañamiento musical:</strong></p>
+          <ul style="padding-left: 1.25rem; margin: 0;">
+            <li>Banda de Cornetas y Tambores de la Hermandad tras el paso de Santo Sudario.</li>
+            <li>Agrupación Nuestra Señora de la Soledad tras el paso de palio.</li>
+          </ul>
+        `
+      },
+      estrenos: {
+        title: `Estrenos`,
+        html: `
+          <p><strong>Estrenos de la Hermandad:</strong></p>
+          <ul style="padding-left: 1.25rem; margin: 0;">
+            <li>8 ánforas de flores del paso de la Virgen.</li>
+            <li>2 bastones pertigueros.</li>
+          </ul>
+        `
+      }
+    };
+
+    let appState = {
+      schoolName: '',
+      courseName: '',
+      studentName: '',
+      mode: 'default',
+      customQuestions: [],
+      disabledInMix: {},
+      answers: {}
+    };
+
+    let currentZoomSection = 'all';
+    let currentZoomLevel = 150;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getAllKnownQuestions() {
+      return DEFAULT_QUESTIONS.concat(appState.customQuestions);
+    }
+
+    function getVisibleQuestions() {
+      if (appState.mode === 'manual') {
+        return appState.customQuestions.slice();
+      }
+      if (appState.mode === 'mix') {
+        return getAllKnownQuestions().filter(function(q) {
+          return !appState.disabledInMix[q.id];
+        });
+      }
+      return DEFAULT_QUESTIONS.slice();
+    }
+
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence errors if sandbox limit or standalone preview
+        }
+      }
+    }
+
+    function renderHeaderFields() {
+      const schoolEl = document.getElementById('header-school-display');
+      const courseEl = document.getElementById('header-course-display');
+      const studentInput = document.getElementById('student-name-input');
+      const cfgSchool = document.getElementById('cfg-school-input');
+      const cfgCourse = document.getElementById('cfg-course-input');
+
+      if (schoolEl) {
+        const val = (appState.schoolName || '').trim();
+        if (val) {
+          schoolEl.textContent = val;
+          schoolEl.classList.remove('is-empty');
+        } else {
+          schoolEl.textContent = `Espai per al centre educatiu`;
+          schoolEl.classList.add('is-empty');
+        }
+      }
+
+      if (courseEl) {
+        const val = (appState.courseName || '').trim();
+        if (val) {
+          courseEl.textContent = val;
+          courseEl.classList.remove('is-empty');
+        } else {
+          courseEl.textContent = `Espai per al curs`;
+          courseEl.classList.add('is-empty');
+        }
+      }
+
+      if (studentInput && studentInput.value !== (appState.studentName || '')) {
+        studentInput.value = appState.studentName || '';
+      }
+      if (cfgSchool && cfgSchool.value !== (appState.schoolName || '')) {
+        cfgSchool.value = appState.schoolName || '';
+      }
+      if (cfgCourse && cfgCourse.value !== (appState.courseName || '')) {
+        cfgCourse.value = appState.courseName || '';
+      }
+    }
+
+    function buildPrintMirrorHtml(answerText) {
+      const trimmed = (answerText || '').trim();
+      if (trimmed) {
+        return `<div class="print-answer-filled">${escapeHtml(trimmed)}</div>`;
+      }
+      return `
+        <div class="print-writing-line"></div>
+        <div class="print-writing-line"></div>
+        <div class="print-writing-line"></div>
+      `;
+    }
+
+    function updateProgressBadge() {
+      const badge = document.getElementById('progress-badge');
+      if (!badge) return;
+      const visible = getVisibleQuestions();
+      let answered = 0;
+      for (let i = 0; i < visible.length; i++) {
+        const a = appState.answers[visible[i].id];
+        if (a && a.trim().length > 0) answered++;
+      }
+      badge.textContent = `${answered} de ${visible.length} respostes`;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      if (!container) return;
+
+      const questions = getVisibleQuestions();
+      if (questions.length === 0) {
+        let msg = `No hi ha cap pregunta activa per mostrar en aquest mode.`;
+        if (appState.mode === 'manual') {
+          msg = `Has triat el mode Manual, però encara no has afegit cap pregunta pròpia. Obre la icona d'engranatge per afegir preguntes manualment o en bloc.`;
+        } else if (appState.mode === 'mix') {
+          msg = `En mode Barreja totes les preguntes estan desactivades. Obre la configuració docent per activar-ne com a mínim una.`;
+        }
+        container.innerHTML = `<li class="empty-state-box"><strong>Cap pregunta activa.</strong><p style="margin: 0.5rem 0 0;">${escapeHtml(msg)}</p></li>`;
+        updateProgressBadge();
+        return;
+      }
+
+      let html = '';
+      for (let i = 0; i < questions.length; i++) {
+        const q = questions[i];
+        const isInf = q.type === 'I';
+        const typeLabel = isInf ? `Inferència indirecta` : `Localització directa`;
+        const ans = appState.answers[q.id] || '';
+        const inputId = `ans-${q.id}`;
+        const mirrorId = `mirror-${q.id}`;
+
+        html += `
+          <li class="question-card ${isInf ? 'is-inference' : ''}">
+            <div class="question-top">
+              <span class="step-badge" aria-hidden="true">${i + 1}</span>
+              <div class="question-heading-wrap">
+                <p class="question-prompt">${escapeHtml(q.text)}</p>
+                <div class="question-meta-row">
+                  <span class="type-pill ${isInf ? 'type-pill--inference' : ''}">${typeLabel}</span>
+                </div>
+              </div>
+            </div>
+            <label for="${escapeHtml(inputId)}" class="answer-label">La teva resposta:</label>
+            <textarea
+              id="${escapeHtml(inputId)}"
+              class="field-textarea"
+              oninput="handleAnswerInput('${escapeHtml(q.id)}', this.value)"
+            >${escapeHtml(ans)}</textarea>
+            <div id="${escapeHtml(mirrorId)}" class="print-answer-mirror">${buildPrintMirrorHtml(ans)}</div>
+          </li>
+        `;
+      }
+
+      container.innerHTML = html;
+      updateProgressBadge();
+    }
+
+    function renderTeacherPanelControls() {
+      const modes = ['default', 'manual', 'mix'];
+      for (let i = 0; i < modes.length; i++) {
+        const m = modes[i];
+        const optEl = document.getElementById(`mode-opt-${m}`);
+        if (optEl) {
+          if (appState.mode === m) {
+            optEl.classList.add('is-selected');
+          } else {
+            optEl.classList.remove('is-selected');
+          }
+          const radio = optEl.querySelector('input[type="radio"]');
+          if (radio) radio.checked = (appState.mode === m);
+        }
+      }
+
+      const mixPanel = document.getElementById('mix-checklist-panel');
+      const mixList = document.getElementById('mix-checklist');
+      if (mixPanel && mixList) {
+        mixPanel.hidden = (appState.mode !== 'mix');
+        if (appState.mode === 'mix') {
+          const allQ = getAllKnownQuestions();
+          let listHtml = '';
+          for (let i = 0; i < allQ.length; i++) {
+            const q = allQ[i];
+            const checked = !appState.disabledInMix[q.id];
+            listHtml += `
+              <label class="check-row">
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMixQuestion('${escapeHtml(q.id)}', this.checked)">
+                <span><strong>[${q.type}]</strong> ${escapeHtml(q.text)}</span>
+              </label>
+            `;
+          }
+          mixList.innerHTML = listHtml;
+        }
+      }
+
+      const customCountEl = document.getElementById('custom-q-count');
+      const customListEl = document.getElementById('custom-q-list');
+      if (customCountEl) customCountEl.textContent = String(appState.customQuestions.length);
+      if (customListEl) {
+        if (appState.customQuestions.length === 0) {
+          customListEl.innerHTML = `<p class="field-hint">Encara no has afegit cap pregunta pròpia.</p>`;
+        } else {
+          let cHtml = '';
+          for (let i = 0; i < appState.customQuestions.length; i++) {
+            const cq = appState.customQuestions[i];
+            cHtml += `
+              <div class="custom-q-row">
+                <div><strong>[${cq.type}]</strong> ${escapeHtml(cq.text)}</div>
+                <button type="button" class="button button--secondary button--compact" onclick="removeCustomQuestion('${escapeHtml(cq.id)}')" aria-label="Elimina aquesta pregunta">Elimina</button>
+              </div>
+            `;
+          }
+          customListEl.innerHTML = cHtml;
+        }
+      }
+    }
+
+    function showTeacherFeedback(message, isError) {
+      const box = document.getElementById('teacher-feedback');
+      if (!box) return;
+      box.textContent = message;
+      if (isError) {
+        box.classList.add('is-error');
+      } else {
+        box.classList.remove('is-error');
+      }
+      box.hidden = false;
+    }
+
+    function clearTeacherFeedback() {
+      const box = document.getElementById('teacher-feedback');
+      if (box) box.hidden = true;
+    }
+
+    /* Hoisted event handlers */
+    function updateStudentName(val) {
+      appState.studentName = val;
+      persistAppState();
+    }
+
+    function handleAnswerInput(qId, val) {
+      appState.answers[qId] = val;
+      const mirror = document.getElementById(`mirror-${qId}`);
+      if (mirror) {
+        mirror.innerHTML = buildPrintMirrorHtml(val);
+      }
+      updateProgressBadge();
+      persistAppState();
+    }
+
+    function handleClearAnswers(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Clica de nou per confirmar`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Esborra respostes`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Esborra respostes`;
+      appState.answers = {};
+      renderQuestions();
+      persistAppState();
+    }
+
+    function printWorksheet() {
+      window.print();
+    }
+
+    function printWorksheetFromDrawer() {
+      closeTeacherDrawer();
+      setTimeout(function() {
+        window.print();
+      }, 150);
+    }
+
+    /* Zoom modal handlers */
+    function renderZoomModalContent() {
+      const body = document.getElementById('zoom-dialog-body');
+      const titleEl = document.getElementById('zoom-modal-title');
+      if (!body || !titleEl) return;
+
+      const sec = PROGRAM_SECTIONS[currentZoomSection] || PROGRAM_SECTIONS.all;
+      titleEl.textContent = `Lectura ampliada · ${sec.title}`;
+      body.innerHTML = sec.html;
+      body.className = `zoom-dialog-body zoom-scale-${currentZoomLevel}`;
+
+      const secTabs = document.querySelectorAll('[data-zoom-sec]');
+      for (let i = 0; i < secTabs.length; i++) {
+        const el = secTabs[i];
+        if (el.getAttribute('data-zoom-sec') === currentZoomSection) {
+          el.classList.add('is-active');
+        } else {
+          el.classList.remove('is-active');
+        }
+      }
+
+      const lvlTabs = document.querySelectorAll('[data-zoom-lvl]');
+      for (let i = 0; i < lvlTabs.length; i++) {
+        const el = lvlTabs[i];
+        if (Number(el.getAttribute('data-zoom-lvl')) === currentZoomLevel) {
+          el.classList.add('is-active');
+        } else {
+          el.classList.remove('is-active');
+        }
+      }
+    }
+
+    function openZoomModal(sectionKey) {
+      currentZoomSection = PROGRAM_SECTIONS[sectionKey] ? sectionKey : 'all';
+      renderZoomModalContent();
+      const modal = document.getElementById('zoom-modal');
+      if (modal) modal.hidden = false;
+    }
+
+    function closeZoomModal() {
+      const modal = document.getElementById('zoom-modal');
+      if (modal) modal.hidden = true;
+    }
+
+    function setZoomSection(sectionKey) {
+      currentZoomSection = PROGRAM_SECTIONS[sectionKey] ? sectionKey : 'all';
+      renderZoomModalContent();
+    }
+
+    function setZoomLevel(level) {
+      currentZoomLevel = level;
+      renderZoomModalContent();
+    }
+
+    /* Teacher drawer handlers */
+    function openTeacherDrawer() {
+      clearTeacherFeedback();
+      renderHeaderFields();
+      renderTeacherPanelControls();
+      const backdrop = document.getElementById('teacher-drawer-backdrop');
+      if (backdrop) backdrop.hidden = false;
+    }
+
+    function closeTeacherDrawer() {
+      const backdrop = document.getElementById('teacher-drawer-backdrop');
+      if (backdrop) backdrop.hidden = true;
+    }
+
+    function handleBackdropClose(ev, id) {
+      if (ev.target && ev.target.id === id) {
+        if (id === 'zoom-modal') closeZoomModal();
+        if (id === 'teacher-drawer-backdrop') closeTeacherDrawer();
+      }
+    }
+
+    function updateTeacherHeaderConfig() {
+      const cfgSchool = document.getElementById('cfg-school-input');
+      const cfgCourse = document.getElementById('cfg-course-input');
+      if (cfgSchool) appState.schoolName = cfgSchool.value;
+      if (cfgCourse) appState.courseName = cfgCourse.value;
+      renderHeaderFields();
+      persistAppState();
+    }
+
+    function setQuestionMode(mode) {
+      appState.mode = mode;
+      renderTeacherPanelControls();
+      renderQuestions();
+      persistAppState();
+    }
+
+    function toggleMixQuestion(qId, isEnabled) {
+      if (isEnabled) {
+        delete appState.disabledInMix[qId];
+      } else {
+        appState.disabledInMix[qId] = true;
+      }
+      renderQuestions();
+      persistAppState();
+    }
+
+    function toggleMixPreset(preset) {
+      const allQ = getAllKnownQuestions();
+      for (let i = 0; i < allQ.length; i++) {
+        const q = allQ[i];
+        if (preset === 'all') {
+          delete appState.disabledInMix[q.id];
+        } else if (q.type === preset) {
+          delete appState.disabledInMix[q.id];
+        } else {
+          appState.disabledInMix[q.id] = true;
+        }
+      }
+      renderTeacherPanelControls();
+      renderQuestions();
+      persistAppState();
+    }
+
+    function addSingleCustomQuestion() {
+      const typeEl = document.getElementById('new-q-type');
+      const textEl = document.getElementById('new-q-text');
+      if (!typeEl || !textEl) return;
+
+      const text = textEl.value.trim();
+      if (!text) {
+        showTeacherFeedback(`Escriu l'enunciat de la pregunta abans d'afegir-la.`, true);
+        return;
+      }
+      const qType = typeEl.value === 'I' ? 'I' : 'L';
+      const newId = `cust-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+      appState.customQuestions.push({ id: newId, type: qType, text: text });
+      textEl.value = '';
+      if (appState.mode === 'default') {
+        appState.mode = 'mix';
+      }
+      renderTeacherPanelControls();
+      renderQuestions();
+      persistAppState();
+      showTeacherFeedback(`Pregunta [${qType}] afegida correctament.`, false);
+    }
+
+    function importBulkQuestions() {
+      const bulkEl = document.getElementById('bulk-q-input');
+      if (!bulkEl) return;
+      const lines = bulkEl.value.split('\n');
+      const parsed = [];
+      const invalidLines = [];
+
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i].trim();
+        if (!raw) continue;
+        const match = raw.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (match && match[2].trim()) {
+          parsed.push({
+            id: `cust-${Date.now()}-${i}-${Math.floor(Math.random() * 1000)}`,
+            type: match[1].toUpperCase(),
+            text: match[2].trim()
+          });
+        } else {
+          invalidLines.push(i + 1);
+        }
+      }
+
+      if (invalidLines.length > 0) {
+        showTeacherFeedback(`Revisa les línies ${invalidLines.join(', ')}: han de començar amb [L] o [I] seguit del text de la pregunta.`, true);
+        return;
+      }
+      if (parsed.length === 0) {
+        showTeacherFeedback(`No s'ha trobat cap pregunta vàlida per importar.`, true);
+        return;
+      }
+
+      appState.customQuestions = appState.customQuestions.concat(parsed);
+      bulkEl.value = '';
+      if (appState.mode === 'default') {
+        appState.mode = 'mix';
+      }
+      renderTeacherPanelControls();
+      renderQuestions();
+      persistAppState();
+      showTeacherFeedback(`S'han importat ${parsed.length} preguntes en bloc correctament.`, false);
+    }
+
+    function removeCustomQuestion(qId) {
+      appState.customQuestions = appState.customQuestions.filter(function(q) {
+        return q.id !== qId;
+      });
+      delete appState.disabledInMix[qId];
+      renderTeacherPanelControls();
+      renderQuestions();
+      persistAppState();
+      showTeacherFeedback(`Pregunta eliminada.`, false);
+    }
+
+    async function saveTeacherStateExplicit() {
+      await persistAppState();
+      showTeacherFeedback(`Configuració desada correctament al navegador.`, false);
+    }
+
+    function handleResetTeacherConfig(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Clica de nou per restaurar`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Restaura la configuració inicial`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Restaura la configuració inicial`;
+      appState.schoolName = '';
+      appState.courseName = '';
+      appState.mode = 'default';
+      appState.customQuestions = [];
+      appState.disabledInMix = {};
+      renderHeaderFields();
+      renderTeacherPanelControls();
+      renderQuestions();
+      persistAppState();
+      showTeacherFeedback(`S'ha restaurat la configuració inicial per defecte.`, false);
+    }
+
+    document.addEventListener('keydown', function(ev) {
+      if (ev.key === 'Escape') {
+        const zoomModal = document.getElementById('zoom-modal');
+        if (zoomModal && !zoomModal.hidden) {
+          closeZoomModal();
+          return;
+        }
+        const drawer = document.getElementById('teacher-drawer-backdrop');
+        if (drawer && !drawer.hidden) {
+          closeTeacherDrawer();
+        }
+      }
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              schoolName: typeof saved.schoolName === 'string' ? saved.schoolName : '',
+              courseName: typeof saved.courseName === 'string' ? saved.courseName : '',
+              studentName: typeof saved.studentName === 'string' ? saved.studentName : '',
+              mode: (saved.mode === 'manual' || saved.mode === 'mix') ? saved.mode : 'default',
+              customQuestions: Array.isArray(saved.customQuestions) ? saved.customQuestions : [],
+              disabledInMix: (saved.disabledInMix && typeof saved.disabledInMix === 'object') ? saved.disabledInMix : {},
+              answers: (saved.answers && typeof saved.answers === 'object') ? saved.answers : {}
+            };
+          }
+        } catch (err) {
+          // Use default state on read failure
+        }
+      }
+
+      renderHeaderFields();
+      renderQuestions();
+      renderTeacherPanelControls();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

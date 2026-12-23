@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Fitxa 41 — Liquidació d'havers (Nòmina de març de 2008)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Shared semantic & document tokens */
+      --positive: #00703c;
+      --positive-bg: #eef7f2;
+      --error-bg: #fdf2f0;
+      --warning: #b56500;
+      --warning-bg: #fff8eb;
+      --focus: var(--primary);
+
+      /* Document facsimile tokens */
+      --doc-paper: #fcfbf7;
+      --doc-band: #ece9df;
+      --doc-ink: #141920;
+      --doc-muted: #464e58;
+      --doc-border: #253346;
+      --doc-border-soft: #9aa2ad;
+      --doc-accent-fill: #e3ecf6;
+      --doc-zone-ring: #1a569e;
+      --modal-backdrop: rgba(11, 12, 12, 0.78);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top index bar */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .index-header-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Headings */
+    .hero-block {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .hero-block h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Status KPI strip */
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .inset-stat {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .inset-stat--positive {
+      border-left-color: var(--positive);
+    }
+    .inset-stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .inset-stat-value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .inset-stat-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Buttons (Handbook grounded ledge) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      font: 600 0.9375rem/1.2 var(--font-label);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .button:hover:not(:disabled) {
+      background: var(--tertiary);
+    }
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .button--compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .button--active-toggle {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--tertiary);
+    }
+    .button--danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+      box-shadow: none;
+    }
+
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Hidden Teacher Config Panel */
+    .teacher-panel {
+      border: 2px solid var(--primary);
+      border-top-width: 6px;
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .teacher-panel[hidden] {
+      display: none;
+    }
+    .teacher-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+    .teacher-panel-head h2 {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+    }
+    .teacher-panel-sub {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      max-width: 70ch;
+    }
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .teacher-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .teacher-card h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .field-control {
+      width: 100%;
+      padding: var(--space-sm);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    textarea.field-control {
+      min-height: 220px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      resize: vertical;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      cursor: pointer;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .syntax-list {
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 320px;
+      overflow-y: auto;
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+    .syntax-item {
+      display: grid;
+      grid-template-columns: auto auto 1fr auto;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--surface-container);
+      font-size: 0.875rem;
+    }
+    .syntax-tag {
+      display: inline-block;
+      padding: 2px 6px;
+      font-size: var(--label-size);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--tertiary);
+    }
+    .syntax-tag--inf {
+      background: var(--warning-bg);
+      color: var(--on-surface);
+      border-color: var(--warning);
+    }
+
+    /* Main Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs);
+    }
+    .section-hint {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Document Viewer Column */
+    .doc-column {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+    }
+    .doc-toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .zoom-readout {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      min-width: 52px;
+      text-align: center;
+      font-size: 0.875rem;
+    }
+
+    .doc-viewport {
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      overflow: auto;
+      max-height: 760px;
+    }
+    .doc-scale-frame {
+      transform-origin: top left;
+      transition: transform var(--dur-short) var(--ease-out);
+      width: 680px;
+    }
+
+    /* Authentic Facsimile of Ficha 41 Payroll Document (without school header) */
+    .payroll-sheet {
+      background: var(--doc-paper);
+      color: var(--doc-ink);
+      border: 2px solid var(--doc-border);
+      padding: var(--space-md);
+      font-size: 11px;
+      line-height: 1.32;
+      font-variant-numeric: tabular-nums;
+      display: grid;
+      gap: var(--space-sm);
+      box-shadow: 0 2px 0 var(--doc-border-soft);
+    }
+    .doc-zone {
+      position: relative;
+      transition: background-color var(--dur-micro) var(--ease-out), outline-color var(--dur-micro) var(--ease-out);
+    }
+    .doc-zone--active {
+      background: var(--doc-accent-fill);
+      outline: 3px solid var(--doc-zone-ring);
+      outline-offset: 2px;
+    }
+    .doc-zone-badge {
+      display: none;
+      position: absolute;
+      top: -10px;
+      right: 4px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+    .doc-show-zones .doc-zone {
+      outline: 1px dashed var(--tertiary);
+      outline-offset: 1px;
+    }
+    .doc-show-zones .doc-zone-badge {
+      display: inline-block;
+    }
+
+    .pay-top {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: var(--space-sm);
+      border-bottom: 2px solid var(--doc-border);
+      padding-bottom: var(--space-sm);
+    }
+    .pay-org {
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+    .pay-org-sub {
+      font-weight: 700;
+      font-size: 10.5px;
+      color: var(--doc-ink);
+    }
+    .pay-box {
+      border: 1px solid var(--doc-border);
+      padding: 4px 6px;
+      background: var(--background);
+    }
+    .pay-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--doc-muted);
+      letter-spacing: 0.03em;
+      display: block;
+    }
+    .pay-val {
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--doc-ink);
+    }
+    .pay-val-lg {
+      font-weight: 800;
+      font-size: 12.5px;
+      color: var(--doc-ink);
+    }
+
+    .pay-meta-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1.2fr 1.15fr 0.65fr;
+      gap: 4px;
+    }
+    .pay-bank-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1.35fr 1.25fr 0.9fr;
+      gap: 4px;
+    }
+
+    .pay-body-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1.45fr;
+      gap: var(--space-sm);
+      align-items: start;
+    }
+    .pay-codes-col {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .pay-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--doc-border);
+      background: var(--background);
+    }
+    .pay-mini-table th {
+      background: var(--doc-band);
+      color: var(--doc-ink);
+      font-size: 9.5px;
+      font-weight: 800;
+      text-align: left;
+      padding: 3px 5px;
+      border-bottom: 1px solid var(--doc-border);
+      text-transform: uppercase;
+    }
+    .pay-mini-table td {
+      padding: 2px 5px;
+      border-bottom: 1px solid var(--doc-border-soft);
+      font-size: 9.8px;
+      vertical-align: top;
+    }
+    .pay-mini-table td.code-cell {
+      width: 26px;
+      font-weight: 800;
+      text-align: center;
+      border-right: 1px solid var(--doc-border-soft);
+    }
+
+    .pay-amounts-col {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .pay-ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--doc-border);
+      background: var(--background);
+    }
+    .pay-ledger-table th {
+      background: var(--doc-band);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 5px;
+      border-bottom: 1px solid var(--doc-border);
+      text-transform: uppercase;
+      text-align: left;
+    }
+    .pay-ledger-table th.num,
+    .pay-ledger-table td.num {
+      text-align: right;
+    }
+    .pay-ledger-table td {
+      padding: 3px 5px;
+      border-bottom: 1px solid var(--doc-border-soft);
+      font-size: 10.5px;
+    }
+    .pay-ledger-table td.code-cell {
+      font-weight: 800;
+      text-align: center;
+      width: 38px;
+      border-right: 1px solid var(--doc-border-soft);
+    }
+
+    .pay-extra-boxes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .pay-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: var(--space-sm);
+      border-top: 2px solid var(--doc-border);
+      padding-top: var(--space-xs);
+      align-items: stretch;
+    }
+    .pay-totals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .pay-box--liquid {
+      background: var(--doc-band);
+      border: 2px solid var(--doc-border);
+    }
+
+    /* Zone legend bar */
+    .zone-hint-bar {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Quiz Column */
+    .quiz-column {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .questions-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .q-card {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.8125rem;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .q-title-wrap {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1;
+    }
+    .q-text {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .q-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Options */
+    .options-grid {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      text-align: left;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .option-btn:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    .option-btn--selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .option-btn--correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    .option-btn--wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border: 1px solid currentColor;
+      font-weight: 700;
+      font-size: var(--label-size);
+      flex-shrink: 0;
+    }
+
+    /* Open answer input */
+    .open-answer-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Feedback callout (Handbook 5px inset rule) */
+    .q-feedback {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .q-feedback--correct {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .q-feedback--wrong {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
+    .q-feedback-status {
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .q-feedback--wrong .q-feedback-status {
+      color: var(--error);
+    }
+    .q-feedback--correct .q-feedback-status {
+      color: var(--positive);
+    }
+
+    .q-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .quiz-footer-actions {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .inline-status-msg {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    /* Fullscreen Zoom Modal */
+    .zoom-modal {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-md);
+      gap: var(--space-sm);
+    }
+    .zoom-modal[hidden] {
+      display: none;
+    }
+    .zoom-modal-bar {
+      background: var(--background);
+      border-top: var(--top-index-rule);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .zoom-modal-body {
+      flex: 1;
+      overflow: auto;
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      padding: var(--space-lg);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .zoom-modal-frame {
+      transform-origin: top center;
+      width: 680px;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    /* Empty state */
+    .empty-state {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .doc-viewport {
+        padding: var(--space-sm);
+        max-height: 520px;
+      }
+      .quiz-footer-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .zoom-modal {
+        padding: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top index bar -->
+    <header class="index-header">
+      <span>Comprensió lectora · Document administratiu</span>
+      <div class="index-header-right">
+        <span id="header-progress-pill" class="syntax-tag">0 / 14 respostes</span>
+        <button type="button" id="btn-toggle-teacher" class="button button--secondary button--compact" onclick="toggleTeacherPanel()" aria-expanded="false" aria-controls="teacher-panel">
+          Configuració docent
+        </button>
+      </div>
+    </header>
+
+    <!-- Main title & lede (no school header) -->
+    <section class="hero-block">
+      <h1>Liquidació d'havers: Nòmina de març de 2008</h1>
+      <p class="hero-lede">
+        Observa amb atenció aquest full oficial de liquidació salarial, amplia'n les caselles quan ho necessitis i respon les preguntes de comprensió lectora.
+      </p>
+    </section>
+
+    <!-- Live KPI Status Strip -->
+    <section class="status-strip" aria-label="Resum del progrés">
+      <div class="inset-stat">
+        <div class="inset-stat-label">Preguntes contestades</div>
+        <div class="inset-stat-value" id="stat-answered">0 / 14</div>
+        <div class="inset-stat-desc">Progrés actual en el qüestionari</div>
+      </div>
+      <div class="inset-stat inset-stat--positive">
+        <div class="inset-stat-label">Respostes verificades</div>
+        <div class="inset-stat-value" id="stat-correct">0 encerts</div>
+        <div class="inset-stat-desc" id="stat-correct-desc">Prem «Comprovar» o tria una opció per verificar</div>
+      </div>
+      <div class="inset-stat">
+        <div class="inset-stat-label">Ampliació del document</div>
+        <div class="inset-stat-value" id="stat-zoom">100%</div>
+        <div class="inset-stat-desc">Usa el zoom o la vista a pantalla completa</div>
+      </div>
+    </section>
+
+    <!-- Hidden Teacher Configuration Panel (toggled via button) -->
+    <section id="teacher-panel" class="teacher-panel" hidden aria-label="Panell de configuració docent">
+      <div class="teacher-panel-head">
+        <div>
+          <h2>Configuració docent · Sintaxi [L] / [I]</h2>
+          <p class="teacher-panel-sub">
+            Aquest panell roman amagat per a l'alumnat. Permet filtrar i gestionar les preguntes de localització directa (<strong>[L]</strong>) i d'inferència indirecta (<strong>[I]</strong>), activar pistes i editar blocs amb sintaxi <code>[L]</code> / <code>[I]</code>.
+          </p>
+        </div>
+        <button type="button" class="button button--secondary button--compact" onclick="toggleTeacherPanel()">
+          Amagar panell docent
+        </button>
+      </div>
+
+      <div class="teacher-grid">
+        <!-- Column 1: Pedagogical options & [L]/[I] distribution -->
+        <div class="teacher-card">
+          <h3>Opcions de l'activitat</h3>
+          <div class="inset-stat">
+            <div class="inset-stat-label">Distribució actual activa</div>
+            <div class="inset-stat-value" id="teacher-dist-value">10 [L] · 4 [I]</div>
+            <div class="inset-stat-desc">Total actiu al qüestionari de l'alumnat</div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="select-block-filter">Bloc de preguntes visible per a l'alumnat</label>
+            <select id="select-block-filter" class="field-control" onchange="updateTeacherSetting('blockFilter', this.value)">
+              <option value="all">Totes les preguntes actives ([L] + [I])</option>
+              <option value="L">Només localització directa ([L])</option>
+              <option value="I">Només inferència indirecta ([I])</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="select-response-mode">Format de resposta</label>
+            <select id="select-response-mode" class="field-control" onchange="updateTeacherSetting('responseMode', this.value)">
+              <option value="choice">Opció múltiple (autocorrecció immediata)</option>
+              <option value="open">Resposta oberta (redacció de l'alumne)</option>
+            </select>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="chk-show-badges" onchange="updateTeacherSetting('showTypeBadges', this.checked)">
+            <span><strong>Mostra les etiquetes [L] i [I]</strong> al costat de cada pregunta per a l'alumnat</span>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="chk-show-key" onchange="updateTeacherSetting('showAnswerKey', this.checked)">
+            <span><strong>Mostra el solucionari docent</strong> (resposta model visible sota cada ítem)</span>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="chk-allow-locate" onchange="updateTeacherSetting('allowLocateHint', this.checked)">
+            <span><strong>Activa el botó «Localitza al document»</strong> per ressaltar la zona de la nòmina</span>
+          </label>
+        </div>
+
+        <!-- Column 2: Question list & [L] / [I] Syntax Editor -->
+        <div class="teacher-card">
+          <h3>Gestió i edició amb sintaxi [L] / [I]</h3>
+          <p class="field-hint">
+            Activa o desactiva cada ítem, o bé edita directament la llista inferior mantenint el prefix <code>[L]</code> (localització) o <code>[I]</code> (inferència) i separant la resposta model amb <code>|</code>.
+          </p>
+
+          <div id="teacher-question-toggles" class="syntax-list" aria-label="Llista d'activació de preguntes"></div>
+
+          <div class="field-group">
+            <label class="field-label" for="teacher-syntax-editor">Editor ràpid en format [L] / [I]</label>
+            <textarea id="teacher-syntax-editor" class="field-control" spellcheck="false"></textarea>
+            <p class="field-hint">Exemple: <code>[L] Quin dia es va emetre? | Març de 2008</code></p>
+          </div>
+
+          <div class="q-actions-row">
+            <button type="button" class="button button--compact" onclick="applySyntaxEditor()">
+              Aplicar sintaxi [L] / [I]
+            </button>
+            <button type="button" id="btn-restore-defaults" class="button button--secondary button--compact" onclick="restoreDefaultQuestions(this)">
+              Restaurar 14 originals
+            </button>
+          </div>
+          <p id="teacher-editor-msg" class="inline-status-msg" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Interactive Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Column: Expandable Primary Document -->
+      <section class="doc-column" aria-label="Document principal ampliable">
+        <div>
+          <h2 class="section-title">1. Document oficial de liquidació</h2>
+          <p class="section-hint">Fes servir els controls d'ampliació per llegir les xifres petites o obre el document a pantalla completa.</p>
+        </div>
+
+        <div class="doc-toolbar">
+          <div class="doc-toolbar-group" role="group" aria-label="Controls d'ampliació del document">
+            <button type="button" class="button button--secondary button--compact" onclick="changeZoom(-0.15)" aria-label="Reduir document">
+              − Reduir
+            </button>
+            <span class="zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="button button--secondary button--compact" onclick="changeZoom(0.15)" aria-label="Ampliar document">
+              + Ampliar
+            </button>
+            <button type="button" class="button button--secondary button--compact" onclick="resetZoom()">
+              100%
+            </button>
+          </div>
+
+          <div class="doc-toolbar-group">
+            <button type="button" id="btn-toggle-zones" class="button button--secondary button--compact" onclick="toggleZoneOutlines()">
+              Zones del document
+            </button>
+            <button type="button" class="button button--secondary button--compact" onclick="openFullscreenModal()">
+              Pantalla completa
+            </button>
+          </div>
+        </div>
+
+        <div class="doc-viewport" id="doc-viewport">
+          <div class="doc-scale-frame" id="doc-scale-frame">
+            <!-- Template source cloned into fullscreen modal as well -->
+            <article class="payroll-sheet" id="payroll-document" aria-label="Liquidació d'havers de març de 2008">
+              <!-- Zone: header -->
+              <div class="doc-zone" data-zone="header">
+                <span class="doc-zone-badge">Capçalera i titular</span>
+                <div class="pay-top">
+                  <div>
+                    <div class="pay-org">JUNTA DE ANDALUCIA</div>
+                    <div class="pay-org-sub">CONSEJERÍA DE EDUCACIÓN Y CIENCIA</div>
+                    <div>AVDA. DOCTOR CORNEJO S/N · DOS TORRES</div>
+                  </div>
+                  <div class="pay-box">
+                    <span class="pay-label">Liquidación de haberes al mes de:</span>
+                    <span class="pay-val-lg">MARZO 2008</span>
+                  </div>
+                </div>
+
+                <div class="pay-meta-grid" style="margin-top: 6px;">
+                  <div class="pay-box">
+                    <span class="pay-label">C. Destino</span>
+                    <span class="pay-val">14003381 C.E.I.P. NTRA. SRA. DE LORETO</span>
+                  </div>
+                  <div class="pay-box">
+                    <span class="pay-label">Apellidos y nombre</span>
+                    <span class="pay-val">MARTIN ARENAS, JULIO</span>
+                  </div>
+                  <div class="pay-box">
+                    <span class="pay-label">N.R.P.</span>
+                    <span class="pay-val">AEC 214329</span>
+                  </div>
+                  <div class="pay-box">
+                    <span class="pay-label">Pág.</span>
+                    <span class="pay-val">2444</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Zone: bank -->
+              <div class="doc-zone" data-zone="bank">
+                <span class="doc-zone-badge">Dades bancàries</span>
+                <div class="pay-bank-grid">
+                  <div class="pay-box">
+                    <span class="pay-label">Centro pagador</span>
+                    <span class="pay-val">CONSEJERÍA DE EDUCACIÓN Y CIENCIA</span>
+                  </div>
+                  <div class="pay-box">
+                    <span class="pay-label">Entidad pagadora</span>
+                    <span class="pay-val">2024 CAJA DE AHORROS Y M.P. DE CÓRDOBA</span>
+                  </div>
+                  <div class="pay-box">
+                    <span class="pay-label">Sucursal</span>
+                    <span class="pay-val">0054 DR. FLEMING, 1 — POZOBLANCO</span>
+                  </div>
+                  <div class="pay-box">
+                    <span class="pay-label">C/C</span>
+                    <span class="pay-val">3045025365</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Center Body: Reference Codes + Earnings/Deductions -->
+              <div class="pay-body-grid">
+                <!-- Zone: codes -->
+                <div class="pay-codes-col doc-zone" data-zone="codes">
+                  <span class="doc-zone-badge">Taula de codis</span>
+                  <table class="pay-mini-table">
+                    <thead>
+                      <tr>
+                        <th colspan="2">Códigos de descuentos</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class="code-cell">01</td><td>I.R.P.F.</td></tr>
+                      <tr><td class="code-cell">02</td><td>PASIVOS</td></tr>
+                      <tr><td class="code-cell">03</td><td>CUOTA OBRERA</td></tr>
+                      <tr><td class="code-cell">05</td><td>4 ANTICIPOS</td></tr>
+                      <tr><td class="code-cell">10</td><td>PRÉSTAMOS MUFACE</td></tr>
+                      <tr><td class="code-cell">80</td><td>M.U.F.A.C.E.</td></tr>
+                      <tr><td class="code-cell">84</td><td>HIGIENE Y SEGURIDAD SOCIAL</td></tr>
+                    </tbody>
+                  </table>
+
+                  <table class="pay-mini-table">
+                    <thead>
+                      <tr>
+                        <th colspan="2">Códigos de conceptos retributivos</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class="code-cell">11</td><td>SUELDO</td></tr>
+                      <tr><td class="code-cell">12</td><td>TRIENIOS</td></tr>
+                      <tr><td class="code-cell">13</td><td>PAGA EXTRAORDINARIA</td></tr>
+                      <tr><td class="code-cell">15</td><td>COMPLEMENTO PERSONAL</td></tr>
+                      <tr><td class="code-cell">52</td><td>COMPLEMENTO DE DESTINO (DOCENTE)</td></tr>
+                      <tr><td class="code-cell">54</td><td>COMPLEMENTO ESPECÍFICO (DOCENTE)</td></tr>
+                      <tr><td class="code-cell">57</td><td>CLÁUSULA DE REVISIÓN SALARIAL</td></tr>
+                      <tr><td class="code-cell">59</td><td>COMP. ESPECÍFICO COMPO. PERIÓDICO</td></tr>
+                      <tr><td class="code-cell">65</td><td>COMPLEMENTO NIVELADOR</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Right Accounting Columns -->
+                <div class="pay-amounts-col">
+                  <!-- Zone: earnings -->
+                  <div class="doc-zone" data-zone="earnings">
+                    <span class="doc-zone-badge">Havers retributius</span>
+                    <table class="pay-ledger-table">
+                      <thead>
+                        <tr>
+                          <th>Cód.</th>
+                          <th>Concepto retributivo</th>
+                          <th class="num">Importe (€)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="code-cell">11</td>
+                          <td>SUELDO</td>
+                          <td class="num">890,00</td>
+                        </tr>
+                        <tr>
+                          <td class="code-cell">12</td>
+                          <td>TRIENIOS</td>
+                          <td class="num">225,68</td>
+                        </tr>
+                        <tr>
+                          <td class="code-cell">52</td>
+                          <td>COMPLEMENTO DE DESTINO (DOCENTE)</td>
+                          <td class="num">449,91</td>
+                        </tr>
+                        <tr>
+                          <td class="code-cell">54</td>
+                          <td>COMPLEMENTO ESPECÍFICO (DOCENTE)</td>
+                          <td class="num">378,45</td>
+                        </tr>
+                        <tr>
+                          <td class="code-cell">59</td>
+                          <td>COMP. ESPECÍFICO COMPO. PERIÓDICO</td>
+                          <td class="num">218,70</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- Zone: deductions -->
+                  <div class="doc-zone" data-zone="deductions">
+                    <span class="doc-zone-badge">Descomptes</span>
+                    <table class="pay-ledger-table">
+                      <thead>
+                        <tr>
+                          <th>Cód.</th>
+                          <th>Descuento / Base %</th>
+                          <th class="num">Importe (€)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="code-cell">01</td>
+                          <td>I.R.P.F. (12%)</td>
+                          <td class="num">259,53</td>
+                        </tr>
+                        <tr>
+                          <td class="code-cell">02</td>
+                          <td>PASIVOS</td>
+                          <td class="num">71,16</td>
+                        </tr>
+                        <tr>
+                          <td class="code-cell">80</td>
+                          <td>M.U.F.A.C.E.</td>
+                          <td class="num">31,16</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="pay-extra-boxes">
+                    <div class="pay-box">
+                      <span class="pay-label">Atrasos</span>
+                      <span class="pay-val">—</span>
+                    </div>
+                    <div class="pay-box">
+                      <span class="pay-label">Anticipos</span>
+                      <span class="pay-val">—</span>
+                    </div>
+                    <div class="pay-box">
+                      <span class="pay-label">Retención haberes</span>
+                      <span class="pay-val">—</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Zone: totals -->
+              <div class="doc-zone" data-zone="totals">
+                <span class="doc-zone-badge">Totals i NIF</span>
+                <div class="pay-bottom-grid">
+                  <div class="pay-box">
+                    <span class="pay-label">Identificación del perceptor</span>
+                    <span class="pay-val">NIF: 74321136M</span>
+                    <span class="pay-label" style="margin-top: 2px;">N.R.P.: AEC 214329</span>
+                  </div>
+                  <div class="pay-totals-grid">
+                    <div class="pay-box">
+                      <span class="pay-label">Total Bruto (A+B)</span>
+                      <span class="pay-val-lg">2.162,74 €</span>
+                    </div>
+                    <div class="pay-box">
+                      <span class="pay-label">Descuentos (C+D+E)</span>
+                      <span class="pay-val-lg">361,85 €</span>
+                    </div>
+                    <div class="pay-box pay-box--liquid">
+                      <span class="pay-label">Líquido a percibir</span>
+                      <span class="pay-val-lg">1.800,89 €</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="zone-hint-bar">
+          <span id="zone-active-label">Consell: fes clic a «Pantalla completa» si vols veure tota la nòmina sense desplaçament lateral.</span>
+          <button type="button" id="btn-clear-highlight" class="button button--secondary button--compact" onclick="clearZoneHighlight()" hidden>
+            Treure ressaltat
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Comprehension Questions -->
+      <section class="quiz-column" aria-label="Qüestionari de comprensió lectora">
+        <div>
+          <h2 class="section-title">2. Preguntes de comprensió</h2>
+          <p class="section-hint" id="quiz-subtitle">
+            Respon totes les preguntes consultant la liquidació d'havers.
+          </p>
+        </div>
+
+        <div class="quiz-controls-bar">
+          <div class="filter-tabs" role="group" aria-label="Filtra les preguntes">
+            <button type="button" id="tab-all" class="button button--secondary button--compact button--active-toggle" onclick="setViewFilter('all')">
+              Totes
+            </button>
+            <button type="button" id="tab-pending" class="button button--secondary button--compact" onclick="setViewFilter('pending')">
+              Pendents
+            </button>
+            <button type="button" id="tab-checked" class="button button--secondary button--compact" onclick="setViewFilter('checked')">
+              Verificades
+            </button>
+          </div>
+          <span id="quiz-visible-count" class="field-hint">14 preguntes</span>
+        </div>
+
+        <div id="questions-container" class="questions-list"></div>
+
+        <div class="quiz-footer-actions">
+          <button type="button" class="button" onclick="checkAllAnswers()">
+            Comprovar totes les respostes
+          </button>
+          <button type="button" id="btn-reset-quiz" class="button button--secondary" onclick="resetQuiz(this)">
+            Reiniciar qüestionari
+          </button>
+          <button type="button" class="button button--secondary" onclick="exportResultsCsv()">
+            Exportar resultats (.csv)
+          </button>
+        </div>
+        <p id="quiz-footer-msg" class="inline-status-msg" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fullscreen Zoom Modal -->
+  <div id="zoom-modal" class="zoom-modal" hidden role="dialog" aria-modal="true" aria-labelledby="zoom-modal-title">
+    <div class="zoom-modal-bar">
+      <strong id="zoom-modal-title">Vista ampliada · Liquidació d'havers (Març 2008)</strong>
+      <div class="doc-toolbar-group">
+        <button type="button" class="button button--secondary button--compact" onclick="changeModalZoom(-0.15)">− Reduir</button>
+        <span class="zoom-readout" id="modal-zoom-readout">135%</span>
+        <button type="button" class="button button--secondary button--compact" onclick="changeModalZoom(0.15)">+ Ampliar</button>
+        <button type="button" class="button button--compact" onclick="closeFullscreenModal()">Tancar vista ampliada</button>
+      </div>
+    </div>
+    <div class="zoom-modal-body" id="zoom-modal-body">
+      <div class="zoom-modal-frame" id="zoom-modal-frame"></div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const DEFAULT_QUESTIONS = [
+      {
+        id: `q1`,
+        type: `L`,
+        prompt: `Quina és l'entitat pagadora (caixa o banc) que consta a la nòmina?`,
+        options: [
+          `2024 Caja de Ahorros y M.P. de Córdoba`,
+          `Consejería de Educación y Ciencia`,
+          `C.E.I.P. Ntra. Sra. de Loreto`,
+          `Junta de Andalucía`
+        ],
+        correctIndex: 0,
+        answerText: `2024 Caja de Ahorros y M.P. de Córdoba`,
+        zone: `bank`,
+        explanation: `Al bloc bancari apareix «ENTIDAD PAGADORA: 2024 CAJA DE AHORROS Y M.P. DE CÓRDOBA». La Consejería figura com a «Centro pagador».`
+      },
+      {
+        id: `q2`,
+        type: `L`,
+        prompt: `A quin mes i any correspon aquesta liquidació d'havers?`,
+        options: [
+          `Febrer de 2008`,
+          `Març de 2008`,
+          `Abril de 2008`,
+          `Març de 2007`
+        ],
+        correctIndex: 1,
+        answerText: `Març de 2008 (Marzo 2008)`,
+        zone: `header`,
+        explanation: `A la casella superior dreta s'hi llegeix «LIQUIDACIÓN DE HABERES AL MES DE: MARZO 2008».`
+      },
+      {
+        id: `q3`,
+        type: `L`,
+        prompt: `En quina localitat es troba situada la sucursal bancària?`,
+        options: [
+          `Dos Torres`,
+          `Còrdova`,
+          `Pozoblanco`,
+          `Villanueva de Córdoba`
+        ],
+        correctIndex: 2,
+        answerText: `Pozoblanco`,
+        zone: `bank`,
+        explanation: `Al camp «SUCURSAL» hi posa «0054 DR. FLEMING, 1 — POZOBLANCO». Dos Torres és la localitat de la capçalera administrativa.`
+      },
+      {
+        id: `q4`,
+        type: `L`,
+        prompt: `Quins són el nom i els cognoms del treballador titular de la nòmina?`,
+        options: [
+          `Martín Arenas, Julio`,
+          `Arenas Martín, Julio`,
+          `Cornejo Martín, Julio`,
+          `Martín Fleming, Julio`
+        ],
+        correctIndex: 0,
+        answerText: `Martín Arenas, Julio`,
+        zone: `header`,
+        explanation: `A la casella «APELLIDOS Y NOMBRE» hi consta «MARTIN ARENAS, JULIO».`
+      },
+      {
+        id: `q5`,
+        type: `L`,
+        prompt: `A quin concepte retributiu correspon el codi 11?`,
+        options: [
+          `Triennis (Trienios)`,
+          `Sou (Sueldo)`,
+          `Paga extraordinària`,
+          `Complement de destí (docent)`
+        ],
+        correctIndex: 1,
+        answerText: `Sou (Sueldo)`,
+        zone: `codes`,
+        explanation: `A la taula «CÓDIGOS DE CONCEPTOS RETRIBUTIVOS», el codi 11 correspon a «SUELDO» (import de 890,00 €).`
+      },
+      {
+        id: `q6`,
+        type: `L`,
+        prompt: `Quin és el sou brut total (A+B) reflectit a la liquidació abans dels descomptes?`,
+        options: [
+          `890,00 €`,
+          `1.800,89 €`,
+          `2.162,74 €`,
+          `361,85 €`
+        ],
+        correctIndex: 2,
+        answerText: `2.162,74 €`,
+        zone: `totals`,
+        explanation: `Al quadre inferior de totals, sota «Total Bruto (A+B)», hi consta «2.162,74 €».`
+      },
+      {
+        id: `q7`,
+        type: `L`,
+        prompt: `A quin concepte fa referència la quantitat de 378,45 €?`,
+        options: [
+          `Codi 52 — Complement de destí (docent)`,
+          `Codi 54 — Complement específic (docent)`,
+          `Codi 59 — Complement específic periòdic`,
+          `Codi 12 — Triennis`
+        ],
+        correctIndex: 1,
+        answerText: `Complement específic (docent) — codi 54`,
+        zone: `earnings`,
+        explanation: `La quantitat de 378,45 € pertany al codi 54, que a la taula de codis retributius equival a «COMPLEMENTO ESPECÍFICO (DOCENTE)».`
+      },
+      {
+        id: `q8`,
+        type: `L`,
+        prompt: `A quant ascendeix la suma total dels descomptes aplicats (C+D+E)?`,
+        options: [
+          `259,53 €`,
+          `71,16 €`,
+          `31,16 €`,
+          `361,85 €`
+        ],
+        correctIndex: 3,
+        answerText: `361,85 €`,
+        zone: `totals`,
+        explanation: `Al resum inferior, la casella «Descuentos (C+D+E)» indica un total de «361,85 €».`
+      },
+      {
+        id: `q9`,
+        type: `L`,
+        prompt: `Quina és la quantitat neta (Líquido a percibir) que cobrarà finalment el treballador?`,
+        options: [
+          `1.800,89 €`,
+          `2.162,74 €`,
+          `1.903,21 €`,
+          `1.789,89 €`
+        ],
+        correctIndex: 0,
+        answerText: `1.800,89 €`,
+        zone: `totals`,
+        explanation: `A la casella final «Líquido a percibir» hi apareix «1.800,89 €».`
+      },
+      {
+        id: `q10`,
+        type: `L`,
+        prompt: `Quin és el NIF del titular que figura a la part inferior del document?`,
+        options: [
+          `AEC 214329`,
+          `74321136M`,
+          `14003381`,
+          `3045025365`
+        ],
+        correctIndex: 1,
+        answerText: `74321136M`,
+        zone: `totals`,
+        explanation: `Al quadre inferior esquerre d'identificació del perceptor hi posa «NIF: 74321136M».`
+      },
+      {
+        id: `q11`,
+        type: `I`,
+        prompt: `A partir del centre de destí i dels complements que cobra, quina professió podem deduir que exerceix Julio Martín Arenas?`,
+        options: [
+          `Empleat de banca a CajaSur`,
+          `Docent / mestre en un col·legi públic`,
+          `Inspector fiscal de la Delegació d'Hisenda`,
+          `Personal administratiu d'una oficina privada`
+        ],
+        correctIndex: 1,
+        answerText: `Docent / mestre en un col·legi públic`,
+        zone: `codes`,
+        explanation: `Es dedueix perquè l'organisme pagador és la Consejería de Educación y Ciencia, el destí és un C.E.I.P. i els codis 52 i 54 especifiquen «(DOCENTE)».`
+      },
+      {
+        id: `q12`,
+        type: `I`,
+        prompt: `Sabent que percep 225,68 € pel codi 12 (Triennis), què podem inferir sobre la seva antiguitat laboral?`,
+        options: [
+          `Acaba d'incorporar-se aquest mateix mes de març de 2008`,
+          `Porta més de tres anys treballant a l'Administració pública`,
+          `Treballa a temps parcial només unes hores a la setmana`,
+          `Li han aplicat un descompte per falta d'assistència`
+        ],
+        correctIndex: 1,
+        answerText: `Porta més de tres anys treballant a l'Administració pública`,
+        zone: `earnings`,
+        explanation: `Cada trienni es consolida després de tres anys complets de servei; cobrar aquest concepte demostra una antiguitat acumulada de diversos anys.`
+      },
+      {
+        id: `q13`,
+        type: `I`,
+        prompt: `Comparant els tres descomptes (01 IRPF: 259,53 €; 02 Pasivos: 71,16 €; 80 MUFACE: 31,16 €), quina afirmació és certa?`,
+        options: [
+          `L'IRPF concentra més del 70% de tot el que es descompta a la nòmina`,
+          `La quota de MUFACE és més alta que la de Pasivos`,
+          `Els tres descomptes sumen la meitat del sou brut`,
+          `Tots tres descomptes tenen gairebé el mateix pes`
+        ],
+        correctIndex: 0,
+        answerText: `L'IRPF concentra més del 70% de tots els descomptes (71,7%)`,
+        zone: `deductions`,
+        explanation: `259,53 € respecte als 361,85 € totals de descomptes suposa un 71,7%, molt per sobre de Pasivos (71,16 €) i MUFACE (31,16 €).`
+      },
+      {
+        id: `q14`,
+        type: `I`,
+        prompt: `Per què la quantitat que arriba al compte corrent (1.800,89 €) és inferior als havers generats (2.162,74 €)?`,
+        options: [
+          `Perquè el banc cobra 361,85 € de comissió per la transferència`,
+          `Perquè s'hi resten les retencions d'IRPF i les cotitzacions socials (Pasivos i MUFACE)`,
+          `Perquè hi falta sumar la paga extraordinària de març`,
+          `Perquè s'ha retingut un anticipi del mes anterior`
+        ],
+        correctIndex: 1,
+        answerText: `Perquè del brut (2.162,74 €) se'n resten 361,85 € de retencions obligatòries`,
+        zone: `totals`,
+        explanation: `La diferència exacta (2.162,74 − 361,85 = 1.800,89 €) correspon a les retencions fiscals i de protecció social obligatòries.`
+      }
+    ];
+
+    let appState = {
+      questions: cloneQuestions(DEFAULT_QUESTIONS),
+      disabledIds: [],
+      answers: {},
+      checkedIds: {},
+      openDrafts: {},
+      viewFilter: `all`,
+      zoom: 1,
+      modalZoom: 1.35,
+      showZones: false,
+      activeZone: null,
+      teacherOpen: false,
+      teacherConfig: {
+        blockFilter: `all`,
+        responseMode: `choice`,
+        showTypeBadges: false,
+        showAnswerKey: false,
+        allowLocateHint: true
+      }
+    };
+
+    function cloneQuestions(list) {
+      return list.map(function (q) {
+        return {
+          id: q.id,
+          type: q.type,
+          prompt: q.prompt,
+          options: q.options ? q.options.slice() : [],
+          correctIndex: typeof q.correctIndex === `number` ? q.correctIndex : -1,
+          answerText: q.answerText || ``,
+          zone: q.zone || `header`,
+          explanation: q.explanation || ``
+        };
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Ignore transient host state errors */
+        }
+      }
+    }
+
+    function getActiveQuestions() {
+      const disabledSet = {};
+      for (let i = 0; i < appState.disabledIds.length; i++) {
+        disabledSet[appState.disabledIds[i]] = true;
+      }
+      return appState.questions.filter(function (q) {
+        if (disabledSet[q.id]) return false;
+        if (appState.teacherConfig.blockFilter === `L` && q.type !== `L`) return false;
+        if (appState.teacherConfig.blockFilter === `I` && q.type !== `I`) return false;
+        return true;
+      });
+    }
+
+    function isQuestionAnswered(q) {
+      if (appState.teacherConfig.responseMode === `open` || !q.options || q.options.length === 0) {
+        const txt = appState.openDrafts[q.id];
+        return typeof txt === `string` && txt.trim().length > 0;
+      }
+      return typeof appState.answers[q.id] === `number`;
+    }
+
+    function isQuestionCorrect(q) {
+      if (appState.teacherConfig.responseMode === `open` || !q.options || q.options.length === 0) {
+        const txt = (appState.openDrafts[q.id] || ``).trim().toLowerCase();
+        const ref = (q.answerText || ``).trim().toLowerCase();
+        if (!txt || !ref) return false;
+        return txt === ref || ref.indexOf(txt) !== -1 && txt.length >= 4 || txt.indexOf(ref) !== -1;
+      }
+      return appState.answers[q.id] === q.correctIndex;
+    }
+
+    function renderStats() {
+      const active = getActiveQuestions();
+      let answered = 0;
+      let checkedCount = 0;
+      let correctCount = 0;
+
+      for (let i = 0; i < active.length; i++) {
+        const q = active[i];
+        if (isQuestionAnswered(q)) answered++;
+        if (appState.checkedIds[q.id]) {
+          checkedCount++;
+          if (isQuestionCorrect(q)) correctCount++;
+        }
+      }
+
+      const statAnswered = document.getElementById(`stat-answered`);
+      const statCorrect = document.getElementById(`stat-correct`);
+      const statCorrectDesc = document.getElementById(`stat-correct-desc`);
+      const pill = document.getElementById(`header-progress-pill`);
+
+      if (statAnswered) statAnswered.textContent = `${answered} / ${active.length}`;
+      if (statCorrect) statCorrect.textContent = `${correctCount} encerts`;
+      if (statCorrectDesc) {
+        statCorrectDesc.textContent = checkedCount > 0
+          ? `${checkedCount} de ${active.length} preguntes verificades`
+          : `Tria una opció o prem «Comprovar» per verificar`;
+      }
+      if (pill) pill.textContent = `${answered} / ${active.length} respostes`;
+
+      const lCount = active.filter(function (q) { return q.type === `L`; }).length;
+      const iCount = active.filter(function (q) { return q.type === `I`; }).length;
+      const teacherDist = document.getElementById(`teacher-dist-value`);
+      if (teacherDist) teacherDist.textContent = `${lCount} [L] · ${iCount} [I]`;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      const active = getActiveQuestions();
+      const filtered = active.filter(function (q) {
+        if (appState.viewFilter === `pending`) return !isQuestionAnswered(q);
+        if (appState.viewFilter === `checked`) return Boolean(appState.checkedIds[q.id]);
+        return true;
+      });
+
+      const countEl = document.getElementById(`quiz-visible-count`);
+      if (countEl) {
+        countEl.textContent = filtered.length === 1
+          ? `1 pregunta mostrada`
+          : `${filtered.length} preguntes mostrades`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <strong>No hi ha preguntes en aquest filtre.</strong>
+            <p class="field-hint">Canvia el filtre superior o revisa les preguntes actives des de la configuració docent.</p>
+            <div>
+              <button type="button" class="button button--secondary button--compact" onclick="setViewFilter('all')">
+                Mostrar totes les preguntes
+              </button>
+            </div>
+          </div>
+        `;
+        renderStats();
+        return;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let html = ``;
+
+      for (let i = 0; i < filtered.length; i++) {
+        const q = filtered[i];
+        const globalIdx = active.indexOf(q) + 1;
+        const checked = Boolean(appState.checkedIds[q.id]);
+        const isOpenMode = appState.teacherConfig.responseMode === `open` || !q.options || q.options.length === 0;
+        const showTypeBadge = appState.teacherConfig.showTypeBadges;
+        const showKey = appState.teacherConfig.showAnswerKey;
+        const allowLocate = appState.teacherConfig.allowLocateHint;
+
+        let badgeHtml = ``;
+        if (showTypeBadge) {
+          const typeLabel = q.type === `L` ? `[L] Localització directa` : `[I] Inferència indirecta`;
+          const tagClass = q.type === `I` ? `syntax-tag syntax-tag--inf` : `syntax-tag`;
+          badgeHtml = `<span class="${tagClass}">${typeLabel}</span>`;
+        }
+
+        let answerBody = ``;
+        if (isOpenMode) {
+          const val = appState.openDrafts[q.id] || ``;
+          answerBody = `
+            <div class="open-answer-wrap">
+              <label class="field-label" for="open-${q.id}">La teva resposta</label>
+              <input
+                type="text"
+                id="open-${q.id}"
+                class="field-control"
+                value="${escapeHtml(val)}"
+                placeholder="Escriu aquí la resposta..."
+                oninput="handleOpenInput('${q.id}', this.value)"
+              >
+            </div>
+          `;
+        } else {
+          let optsHtml = ``;
+          for (let oIdx = 0; oIdx < q.options.length; oIdx++) {
+            const isSelected = appState.answers[q.id] === oIdx;
+            let cls = `option-btn`;
+            if (checked) {
+              if (oIdx === q.correctIndex) {
+                cls += ` option-btn--correct`;
+              } else if (isSelected) {
+                cls += ` option-btn--wrong`;
+              }
+            } else if (isSelected) {
+              cls += ` option-btn--selected`;
+            }
+            optsHtml += `
+              <button
+                type="button"
+                class="${cls}"
+                onclick="selectOption('${q.id}', ${oIdx})"
+                aria-pressed="${isSelected ? `true` : `false`}"
+              >
+                <span class="option-letter">${letters[oIdx] || (oIdx + 1)}</span>
+                <span>${escapeHtml(q.options[oIdx])}</span>
+              </button>
+            `;
+          }
+          answerBody = `<div class="options-grid" role="group" aria-label="Opcions per a la pregunta ${globalIdx}">${optsHtml}</div>`;
+        }
+
+        let feedbackHtml = ``;
+        if (checked) {
+          if (isOpenMode) {
+            const ok = isQuestionCorrect(q);
+            const cls = ok ? `q-feedback q-feedback--correct` : `q-feedback`;
+            const statusText = ok
+              ? `Resposta coincident amb la referència!`
+              : `Compara la teva resposta amb la solució de referència:`;
+            feedbackHtml = `
+              <div class="${cls}">
+                <span class="q-feedback-status">${statusText}</span>
+                <span><strong>Resposta model:</strong> ${escapeHtml(q.answerText || `Consulta el document`)}</span>
+                ${q.explanation ? `<span>${escapeHtml(q.explanation)}</span>` : ``}
+              </div>
+            `;
+          } else {
+            const ok = isQuestionCorrect(q);
+            const cls = ok ? `q-feedback q-feedback--correct` : `q-feedback q-feedback--wrong`;
+            const statusText = ok ? `Correcte!` : `Revisa aquesta dada al document.`;
+            feedbackHtml = `
+              <div class="${cls}">
+                <span class="q-feedback-status">${statusText}</span>
+                ${!ok && q.answerText ? `<span><strong>Resposta correcta:</strong> ${escapeHtml(q.answerText)}</span>` : ``}
+                ${q.explanation ? `<span>${escapeHtml(q.explanation)}</span>` : ``}
+              </div>
+            `;
+          }
+        } else if (showKey) {
+          feedbackHtml = `
+            <div class="q-feedback">
+              <span class="q-feedback-status">Solucionari docent</span>
+              <span><strong>Resposta:</strong> ${escapeHtml(q.answerText)}</span>
+              ${q.explanation ? `<span>${escapeHtml(q.explanation)}</span>` : ``}
+            </div>
+          `;
+        }
+
+        const locateBtn = allowLocate
+          ? `<button type="button" class="button button--secondary button--compact" onclick="highlightZone('${q.zone}')">Localitza al document</button>`
+          : ``;
+
+        const verifySingleBtn = isOpenMode
+          ? `<button type="button" class="button button--secondary button--compact" onclick="verifySingle('${q.id}')">Comprovar</button>`
+          : ``;
+
+        html += `
+          <article class="q-card" id="card-${q.id}">
+            <div class="q-head">
+              <span class="step-badge">${globalIdx}</span>
+              <div class="q-title-wrap">
+                <p class="q-text">${escapeHtml(q.prompt)}</p>
+                ${badgeHtml ? `<div class="q-meta-row">${badgeHtml}</div>` : ``}
+              </div>
+            </div>
+            ${answerBody}
+            <div class="q-actions-row">
+              ${verifySingleBtn}
+              ${locateBtn}
+            </div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }
+
+      container.innerHTML = html;
+      renderStats();
+    }
+
+    function selectOption(qId, optionIdx) {
+      appState.answers[qId] = optionIdx;
+      appState.checkedIds[qId] = true;
+      renderQuestions();
+      persistState();
+    }
+
+    function handleOpenInput(qId, value) {
+      appState.openDrafts[qId] = value;
+      renderStats();
+      persistState();
+    }
+
+    function verifySingle(qId) {
+      appState.checkedIds[qId] = true;
+      renderQuestions();
+      persistState();
+    }
+
+    function checkAllAnswers() {
+      const active = getActiveQuestions();
+      let unanswered = 0;
+      for (let i = 0; i < active.length; i++) {
+        const q = active[i];
+        if (!isQuestionAnswered(q)) {
+          unanswered++;
+        } else {
+          appState.checkedIds[q.id] = true;
+        }
+      }
+      renderQuestions();
+      persistState();
+
+      const msg = document.getElementById(`quiz-footer-msg`);
+      if (msg) {
+        if (unanswered > 0) {
+          msg.textContent = `S'han verificat les respostes contestades. Encara queden ${unanswered} preguntes sense respondre.`;
+        } else {
+          msg.textContent = `Totes les ${active.length} preguntes han estat verificades.`;
+        }
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica un altre cop per reiniciar`;
+        btn.classList.add(`button--danger-armed`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar qüestionari`;
+      btn.classList.remove(`button--danger-armed`);
+
+      appState.answers = {};
+      appState.checkedIds = {};
+      appState.openDrafts = {};
+      const msg = document.getElementById(`quiz-footer-msg`);
+      if (msg) msg.textContent = `Qüestionari reiniciat.`;
+      renderQuestions();
+      persistState();
+    }
+
+    function setViewFilter(filterKey) {
+      appState.viewFilter = filterKey;
+      const tabs = [`all`, `pending`, `checked`];
+      for (let i = 0; i < tabs.length; i++) {
+        const el = document.getElementById(`tab-${tabs[i]}`);
+        if (el) {
+          if (tabs[i] === filterKey) el.classList.add(`button--active-toggle`);
+          else el.classList.remove(`button--active-toggle`);
+        }
+      }
+      renderQuestions();
+      persistState();
+    }
+
+    /* Zoom & Document Inspection */
+    function applyZoom() {
+      const frame = document.getElementById(`doc-scale-frame`);
+      const readout = document.getElementById(`zoom-readout`);
+      const statZoom = document.getElementById(`stat-zoom`);
+      const pct = Math.round(appState.zoom * 100);
+
+      if (frame) {
+        frame.style.transform = `scale(${appState.zoom})`;
+        const baseH = 540;
+        frame.style.marginBottom = `${Math.max(0, Math.round((appState.zoom - 1) * baseH))}px`;
+      }
+      if (readout) readout.textContent = `${pct}%`;
+      if (statZoom) statZoom.textContent = `${pct}%`;
+    }
+
+    function changeZoom(delta) {
+      const next = Math.min(1.85, Math.max(0.7, Math.round((appState.zoom + delta) * 100) / 100));
+      appState.zoom = next;
+      applyZoom();
+      persistState();
+    }
+
+    function resetZoom() {
+      appState.zoom = 1;
+      applyZoom();
+      persistState();
+    }
+
+    function toggleZoneOutlines() {
+      appState.showZones = !appState.showZones;
+      const doc = document.getElementById(`payroll-document`);
+      const btn = document.getElementById(`btn-toggle-zones`);
+      if (doc) {
+        if (appState.showZones) doc.classList.add(`doc-show-zones`);
+        else doc.classList.remove(`doc-show-zones`);
+      }
+      if (btn) {
+        if (appState.showZones) btn.classList.add(`button--active-toggle`);
+        else btn.classList.remove(`button--active-toggle`);
+      }
+      persistState();
+    }
+
+    function highlightZone(zoneName) {
+      appState.activeZone = zoneName;
+      const doc = document.getElementById(`payroll-document`);
+      if (doc) {
+        const zones = doc.querySelectorAll(`.doc-zone`);
+        for (let i = 0; i < zones.length; i++) {
+          if (zones[i].getAttribute(`data-zone`) === zoneName) {
+            zones[i].classList.add(`doc-zone--active`);
+            zones[i].scrollIntoView({ behavior: `smooth`, block: `nearest` });
+          } else {
+            zones[i].classList.remove(`doc-zone--active`);
+          }
+        }
+      }
+
+      const zoneNames = {
+        header: `Capçalera, destí laboral i mes de liquidació`,
+        bank: `Dades de l'entitat pagadora, sucursal i compte`,
+        codes: `Taules de codis de descomptes i conceptes retributius`,
+        earnings: `Desglossament d'havers retributius (brut)`,
+        deductions: `Descomptes aplicats (IRPF, Drets Passius i MUFACE)`,
+        totals: `Resum de totals (Brut, Descomptes, Líquid) i NIF`
+      };
+      const labelEl = document.getElementById(`zone-active-label`);
+      const clearBtn = document.getElementById(`btn-clear-highlight`);
+      if (labelEl) labelEl.textContent = `Zona ressaltada: ${zoneNames[zoneName] || zoneName}`;
+      if (clearBtn) clearBtn.hidden = false;
+    }
+
+    function clearZoneHighlight() {
+      appState.activeZone = null;
+      const doc = document.getElementById(`payroll-document`);
+      if (doc) {
+        const zones = doc.querySelectorAll(`.doc-zone`);
+        for (let i = 0; i < zones.length; i++) {
+          zones[i].classList.remove(`doc-zone--active`);
+        }
+      }
+      const labelEl = document.getElementById(`zone-active-label`);
+      const clearBtn = document.getElementById(`btn-clear-highlight`);
+      if (labelEl) labelEl.textContent = `Consell: fes clic a «Pantalla completa» si vols veure tota la nòmina sense desplaçament lateral.`;
+      if (clearBtn) clearBtn.hidden = true;
+    }
+
+    function openFullscreenModal() {
+      const modal = document.getElementById(`zoom-modal`);
+      const frame = document.getElementById(`zoom-modal-frame`);
+      const source = document.getElementById(`payroll-document`);
+      if (!modal || !frame || !source) return;
+
+      frame.innerHTML = source.outerHTML;
+      const cloned = frame.querySelector(`#payroll-document`);
+      if (cloned) cloned.removeAttribute(`id`);
+
+      modal.hidden = false;
+      applyModalZoom();
+    }
+
+    function closeFullscreenModal() {
+      const modal = document.getElementById(`zoom-modal`);
+      if (modal) modal.hidden = true;
+    }
+
+    function applyModalZoom() {
+      const frame = document.getElementById(`zoom-modal-frame`);
+      const readout = document.getElementById(`modal-zoom-readout`);
+      const pct = Math.round(appState.modalZoom * 100);
+      if (frame) {
+        frame.style.transform = `scale(${appState.modalZoom})`;
+      }
+      if (readout) readout.textContent = `${pct}%`;
+    }
+
+    function changeModalZoom(delta) {
+      appState.modalZoom = Math.min(2.1, Math.max(0.75, Math.round((appState.modalZoom + delta) * 100) / 100));
+      applyModalZoom();
+      persistState();
+    }
+
+    /* Hidden Teacher Configuration Panel */
+    function toggleTeacherPanel() {
+      appState.teacherOpen = !appState.teacherOpen;
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (panel) panel.hidden = !appState.teacherOpen;
+      if (btn) {
+        btn.setAttribute(`aria-expanded`, appState.teacherOpen ? `true` : `false`);
+        if (appState.teacherOpen) btn.classList.add(`button--active-toggle`);
+        else btn.classList.remove(`button--active-toggle`);
+      }
+      if (appState.teacherOpen) renderTeacherPanel();
+      persistState();
+    }
+
+    function renderTeacherPanel() {
+      const blockSel = document.getElementById(`select-block-filter`);
+      const modeSel = document.getElementById(`select-response-mode`);
+      const chkBadges = document.getElementById(`chk-show-badges`);
+      const chkKey = document.getElementById(`chk-show-key`);
+      const chkLocate = document.getElementById(`chk-allow-locate`);
+
+      if (blockSel) blockSel.value = appState.teacherConfig.blockFilter;
+      if (modeSel) modeSel.value = appState.teacherConfig.responseMode;
+      if (chkBadges) chkBadges.checked = Boolean(appState.teacherConfig.showTypeBadges);
+      if (chkKey) chkKey.checked = Boolean(appState.teacherConfig.showAnswerKey);
+      if (chkLocate) chkLocate.checked = Boolean(appState.teacherConfig.allowLocateHint);
+
+      const listEl = document.getElementById(`teacher-question-toggles`);
+      if (listEl) {
+        const disabledSet = {};
+        for (let i = 0; i < appState.disabledIds.length; i++) {
+          disabledSet[appState.disabledIds[i]] = true;
+        }
+        let html = ``;
+        for (let i = 0; i < appState.questions.length; i++) {
+          const q = appState.questions[i];
+          const isEnabled = !disabledSet[q.id];
+          const tagCls = q.type === `I` ? `syntax-tag syntax-tag--inf` : `syntax-tag`;
+          html += `
+            <div class="syntax-item">
+              <input type="checkbox" ${isEnabled ? `checked` : ``} onchange="toggleQuestionEnabled('${q.id}', this.checked)" aria-label="Activar pregunta ${i + 1}">
+              <span class="${tagCls}">[${q.type}]</span>
+              <span>${escapeHtml(q.prompt)}</span>
+              <button type="button" class="button button--secondary button--compact" onclick="toggleQuestionType('${q.id}')">
+                Canvia a [${q.type === `L` ? `I` : `L`}]
+              </button>
+            </div>
+          `;
+        }
+        listEl.innerHTML = html;
+      }
+
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      if (editor) {
+        const lines = appState.questions.map(function (q) {
+          return `[${q.type}] ${q.prompt} | ${q.answerText || ``}`;
+        });
+        editor.value = lines.join(`\n`);
+      }
+      renderStats();
+    }
+
+    function updateTeacherSetting(key, value) {
+      appState.teacherConfig[key] = value;
+      renderQuestions();
+      renderStats();
+      persistState();
+    }
+
+    function toggleQuestionEnabled(qId, enabled) {
+      const next = [];
+      for (let i = 0; i < appState.disabledIds.length; i++) {
+        if (appState.disabledIds[i] !== qId) next.push(appState.disabledIds[i]);
+      }
+      if (!enabled) next.push(qId);
+      appState.disabledIds = next;
+      renderQuestions();
+      renderStats();
+      persistState();
+    }
+
+    function toggleQuestionType(qId) {
+      for (let i = 0; i < appState.questions.length; i++) {
+        if (appState.questions[i].id === qId) {
+          appState.questions[i].type = appState.questions[i].type === `L` ? `I` : `L`;
+          break;
+        }
+      }
+      renderTeacherPanel();
+      renderQuestions();
+      persistState();
+    }
+
+    function applySyntaxEditor() {
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      const msg = document.getElementById(`teacher-editor-msg`);
+      if (!editor) return;
+
+      const rawLines = editor.value.split(`\n`);
+      const parsed = [];
+      const existingByPrompt = {};
+      for (let i = 0; i < appState.questions.length; i++) {
+        existingByPrompt[appState.questions[i].prompt.trim()] = appState.questions[i];
+      }
+
+      for (let i = 0; i < rawLines.length; i++) {
+        const line = rawLines[i].trim();
+        if (!line) continue;
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) {
+          if (msg) msg.textContent = `Error a la línia ${i + 1}: cada línia ha de començar per [L] o [I].`;
+          return;
+        }
+        const type = match[1].toUpperCase();
+        const rest = match[2];
+        const parts = rest.split(`|`);
+        const prompt = parts[0].trim();
+        const answerText = parts.length > 1 ? parts.slice(1).join(`|`).trim() : ``;
+
+        const prev = existingByPrompt[prompt];
+        if (prev && (!answerText || answerText === prev.answerText)) {
+          parsed.push({
+            id: `q_${i + 1}`,
+            type: type,
+            prompt: prompt,
+            options: prev.options.slice(),
+            correctIndex: prev.correctIndex,
+            answerText: answerText || prev.answerText,
+            zone: prev.zone,
+            explanation: prev.explanation
+          });
+        } else {
+          parsed.push({
+            id: `q_${i + 1}`,
+            type: type,
+            prompt: prompt,
+            options: [],
+            correctIndex: -1,
+            answerText: answerText,
+            zone: `header`,
+            explanation: ``
+          });
+        }
+      }
+
+      if (parsed.length === 0) {
+        if (msg) msg.textContent = `Afegeix almenys una pregunta amb el format [L] o [I].`;
+        return;
+      }
+
+      appState.questions = parsed;
+      appState.disabledIds = [];
+      if (msg) msg.textContent = `S'han aplicat ${parsed.length} preguntes amb sintaxi [L] / [I].`;
+      renderTeacherPanel();
+      renderQuestions();
+      persistState();
+    }
+
+    function restoreDefaultQuestions(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma restauració`;
+        btn.classList.add(`button--danger-armed`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Restaurar 14 originals`;
+      btn.classList.remove(`button--danger-armed`);
+
+      appState.questions = cloneQuestions(DEFAULT_QUESTIONS);
+      appState.disabledIds = [];
+      appState.answers = {};
+      appState.checkedIds = {};
+      appState.openDrafts = {};
+      const msg = document.getElementById(`teacher-editor-msg`);
+      if (msg) msg.textContent = `S'han restaurat les 14 preguntes originals (10 [L] i 4 [I]).`;
+      renderTeacherPanel();
+      renderQuestions();
+      persistState();
+    }
+
+    function exportResultsCsv() {
+      const active = getActiveQuestions();
+      const rows = [`Numero,Tipus,Pregunta,Resposta_Alumne,Correcte`];
+      for (let i = 0; i < active.length; i++) {
+        const q = active[i];
+        const isOpen = appState.teacherConfig.responseMode === `open` || !q.options || q.options.length === 0;
+        let userResp = ``;
+        if (isOpen) {
+          userResp = appState.openDrafts[q.id] || ``;
+        } else if (typeof appState.answers[q.id] === `number`) {
+          userResp = q.options[appState.answers[q.id]] || ``;
+        }
+        const ok = isQuestionAnswered(q) ? (isQuestionCorrect(q) ? `Si` : `No`) : `Sense respondre`;
+        const cleanPrompt = q.prompt.replace(/"/g, `""`);
+        const cleanResp = userResp.replace(/"/g, `""`);
+        rows.push(`${i + 1},[${q.type}],"${cleanPrompt}","${cleanResp}",${ok}`);
+      }
+      const csv = rows.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `fitxa_41_nomina_resultats.csv`
+        });
+      }
+      const msg = document.getElementById(`quiz-footer-msg`);
+      if (msg) msg.textContent = `Fitxer CSV generat per a la descàrrega.`;
+    }
+
+    async function initApp() {
+      document.addEventListener(`keydown`, function (e) {
+        if (e.key === `Escape`) closeFullscreenModal();
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.questions) && saved.questions.length > 0) {
+              appState.questions = saved.questions;
+            }
+            if (Array.isArray(saved.disabledIds)) appState.disabledIds = saved.disabledIds;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (saved.checkedIds && typeof saved.checkedIds === `object`) appState.checkedIds = saved.checkedIds;
+            if (saved.openDrafts && typeof saved.openDrafts === `object`) appState.openDrafts = saved.openDrafts;
+            if (typeof saved.viewFilter === `string`) appState.viewFilter = saved.viewFilter;
+            if (typeof saved.zoom === `number`) appState.zoom = saved.zoom;
+            if (typeof saved.modalZoom === `number`) appState.modalZoom = saved.modalZoom;
+            if (typeof saved.showZones === `boolean`) appState.showZones = saved.showZones;
+            if (typeof saved.teacherOpen === `boolean`) appState.teacherOpen = saved.teacherOpen;
+            if (saved.teacherConfig && typeof saved.teacherConfig === `object`) {
+              appState.teacherConfig = Object.assign({}, appState.teacherConfig, saved.teacherConfig);
+            }
+          }
+        } catch (err) {
+          /* Fallback to default state */
+        }
+      }
+
+      applyZoom();
+      if (appState.showZones) {
+        const doc = document.getElementById(`payroll-document`);
+        const btn = document.getElementById(`btn-toggle-zones`);
+        if (doc) doc.classList.add(`doc-show-zones`);
+        if (btn) btn.classList.add(`button--active-toggle`);
+      }
+
+      setViewFilter(appState.viewFilter);
+
+      const panel = document.getElementById(`teacher-panel`);
+      const tBtn = document.getElementById(`btn-toggle-teacher`);
+      if (panel) panel.hidden = !appState.teacherOpen;
+      if (tBtn) {
+        tBtn.setAttribute(`aria-expanded`, appState.teacherOpen ? `true` : `false`);
+        if (appState.teacherOpen) tBtn.classList.add(`button--active-toggle`);
+      }
+      if (appState.teacherOpen) renderTeacherPanel();
+
+      renderQuestions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

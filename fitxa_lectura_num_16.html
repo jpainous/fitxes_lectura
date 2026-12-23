@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="broadsheet">
+  <title>Fitxa de lectura núm. 16 — Música en vivo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --primary-hover: #7a0c31;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Semantic & Focus */
+      --positive: #1f6b43;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Print tokens */
+      --print-bg: #ffffff;
+      --print-ink: #111111;
+      --print-muted: #444444;
+      --print-rule: #999999;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale (tool form) */
+      --display-size: clamp(1.85rem, 1.45rem + 1.3vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.91rem + 0.16vw, 1.02rem);
+      --label-size: 0.75rem;
+
+      /* Document zoom variable */
+      --doc-scale: 1;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      font-optical-sizing: auto;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      border-radius: var(--rounded);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+    h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      line-height: 1.14;
+      margin: 0;
+    }
+    h2 { font-size: var(--headline-size); }
+    h3 { font-size: var(--subhead-size); }
+
+    .section-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    .tag-inference {
+      color: var(--primary);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.02em;
+      border: var(--rule-ink);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background-color: var(--surface-container-high); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+
+    .btn-subtle {
+      background-color: transparent;
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+    }
+    .btn-subtle:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-subtle[aria-expanded="true"] {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .btn-danger-armed {
+      background-color: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+    .btn-danger-armed:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* Masthead */
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+    }
+
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .masthead-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .masthead-title-row {
+      padding-bottom: var(--space-md);
+    }
+
+    /* Neutral Student / School Header */
+    .student-meta-wrapper {
+      container-type: inline-size;
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+
+    .student-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .meta-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .meta-field:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .meta-field:last-child {
+      padding-right: 0;
+    }
+
+    .meta-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .meta-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .meta-input:focus {
+      background-color: var(--on-primary);
+      outline: 2px solid var(--primary);
+      outline-offset: -1px;
+    }
+
+    @container (max-width: 720px) {
+      .student-meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+      .meta-field {
+        border-left: 0;
+        padding: 0;
+      }
+    }
+
+    @container (max-width: 420px) {
+      .student-meta-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Teacher Panel (Hidden by default) */
+    .teacher-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+    .teacher-panel[hidden] {
+      display: none;
+    }
+
+    .teacher-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl);
+    }
+
+    @container (max-width: 760px) {
+      .teacher-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+    }
+
+    .teacher-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .teacher-block-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-xs);
+      margin: 0;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .panel-input, .panel-select, .panel-textarea {
+      width: 100%;
+      padding: var(--space-sm);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+    }
+    .panel-input, .panel-select {
+      min-height: 44px;
+    }
+    .panel-select {
+      padding-right: var(--space-lg);
+    }
+    .panel-textarea {
+      min-height: 100px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .mode-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mode-option {
+      position: relative;
+    }
+    .mode-option input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+    .mode-option label {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-sm);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .mode-option input:checked + label {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .mode-option input:focus-visible + label {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+    .checkbox-row input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .syntax-example {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .manual-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: var(--rule-ink);
+    }
+
+    .manual-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+    }
+
+    .manual-item-main {
+      flex: 1 1 280px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .manual-item-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    .manual-item-actions {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    .btn-mini {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .btn-mini:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .teacher-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .teacher-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .status-msg {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--positive);
+      min-height: 1.4em;
+    }
+    .status-msg.is-error {
+      color: var(--error);
+    }
+
+    /* Sections */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .zoom-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .zoom-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .zoom-btn[aria-pressed="true"] {
+      background-color: var(--on-surface);
+      border-color: var(--on-surface);
+      color: var(--background);
+    }
+
+    /* Full-width Newspaper Clip (Original Spanish Document) */
+    .doc-container {
+      container-type: inline-size;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      background-color: var(--background);
+    }
+
+    .clip-sheet {
+      width: 100%;
+      font-size: calc(var(--body-size) * var(--doc-scale));
+      line-height: 1.56;
+    }
+
+    .clip-masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      border-bottom: var(--rule-section);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .clip-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: calc(1.75rem * var(--doc-scale));
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .clip-lang-note {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    .clip-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .clip-col {
+      border-left: var(--rule-column);
+      padding: 0 var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .clip-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .clip-col:last-child {
+      padding-right: 0;
+    }
+
+    @container (max-width: 820px) {
+      .clip-columns {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+      .clip-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0 0 0;
+      }
+      .clip-col:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+    }
+
+    .clip-genre-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: calc(1.05rem * var(--doc-scale));
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--primary);
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-xs);
+      margin: 0;
+    }
+
+    .concert-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .concert-entry {
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-column);
+    }
+    .concert-entry:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .concert-artist {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .clip-portraits {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-top: var(--rule-ink);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .portrait-card {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border-left: var(--rule-column);
+      padding-left: var(--space-md);
+    }
+    .portrait-card:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .portrait-frame {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-surface);
+    }
+
+    .portrait-caption {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: calc(0.9rem * var(--doc-scale));
+      color: var(--on-surface);
+    }
+
+    @container (max-width: 640px) {
+      .clip-portraits {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+      .portrait-card {
+        border-left: 0;
+        padding-left: 0;
+      }
+    }
+
+    /* Fullscreen Zoom Overlay */
+    .zoom-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: var(--background);
+      overflow-y: auto;
+      padding: var(--space-lg);
+    }
+    .zoom-overlay[hidden] {
+      display: none;
+    }
+
+    .zoom-overlay-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .zoom-overlay-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Questions Section */
+    .questions-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .progress-readout {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .question-block {
+      margin-top: var(--space-lg);
+    }
+
+    .question-block-header {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .question-block-desc {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .question-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .question-item {
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-md);
+    }
+    .question-item:last-child {
+      border-bottom: 0;
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .question-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--primary);
+    }
+
+    .question-prompt {
+      display: block;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.03rem;
+      line-height: 1.48;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+      max-width: 72ch;
+    }
+
+    .answer-box {
+      width: 100%;
+      min-height: 70px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--on-primary);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 2px solid var(--outline);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      resize: vertical;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .answer-box:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: -1px;
+    }
+
+    .print-answer-mirror {
+      display: none;
+    }
+
+    .empty-questions {
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    /* Footer */
+    .worksheet-footer {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile page-level rule */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .mode-group {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .teacher-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print / Export PDF Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 14mm 16mm 14mm;
+      }
+
+      html, body {
+        background-color: var(--print-bg) !important;
+        color: var(--print-ink) !important;
+        font-size: 10.5pt;
+        line-height: 1.42;
+      }
+
+      .no-print,
+      #teacher-panel,
+      #zoom-overlay {
+        display: none !important;
+      }
+
+      .page-grid {
+        max-width: 100%;
+        padding: 0;
+        gap: 10pt;
+        overflow: visible;
+      }
+
+      .masthead {
+        padding-bottom: 8pt;
+        border-bottom: 1pt solid var(--print-ink);
+      }
+
+      .masthead-line {
+        border-bottom: 2pt double var(--print-ink);
+        padding-bottom: 4pt;
+        margin-bottom: 6pt;
+      }
+
+      .student-meta-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 8pt !important;
+      }
+      .meta-field {
+        border-left: 0 !important;
+        padding: 0 !important;
+      }
+      .meta-input {
+        min-height: auto;
+        padding: 2pt 0;
+        border: 0;
+        border-bottom: 1pt solid var(--print-ink);
+        background: transparent;
+        font-size: 9.5pt;
+      }
+
+      .doc-container {
+        padding: 8pt 0;
+        border-top: 1pt solid var(--print-ink);
+        border-bottom: 1pt solid var(--print-ink);
+        background: var(--print-bg);
+        break-inside: avoid;
+      }
+
+      .clip-sheet {
+        font-size: 9.2pt !important;
+        line-height: 1.38;
+      }
+
+      .clip-title {
+        font-size: 15pt !important;
+      }
+
+      .clip-columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 0 !important;
+      }
+
+      .clip-col {
+        border-left: 0.75pt solid var(--print-rule) !important;
+        padding: 0 8pt !important;
+      }
+      .clip-col:first-child {
+        border-left: 0 !important;
+        padding-left: 0 !important;
+      }
+      .clip-col:last-child {
+        padding-right: 0 !important;
+      }
+
+      .clip-portraits {
+        margin-top: 8pt;
+        padding-top: 6pt;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      }
+
+      .portrait-frame {
+        width: 30px;
+        height: 30px;
+        background: var(--print-bg);
+      }
+
+      .section-open {
+        border-top: 1.5pt solid var(--print-ink);
+        padding-top: 8pt;
+      }
+
+      .question-item {
+        break-inside: avoid;
+        padding-bottom: 8pt;
+        border-bottom: 0.5pt solid var(--print-rule);
+      }
+
+      .answer-box {
+        display: none !important;
+      }
+
+      .print-answer-mirror {
+        display: block;
+        margin-top: 4pt;
+      }
+
+      .print-answer-text {
+        white-space: pre-wrap;
+        border-bottom: 0.75pt solid var(--print-rule);
+        padding: 2pt 0 4pt 0;
+        min-height: 18pt;
+      }
+
+      .print-blank-line {
+        height: 18pt;
+        border-bottom: 0.75pt solid var(--print-rule);
+      }
+
+      .worksheet-footer {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- MASTHEAD & NEUTRAL HEADER -->
+    <header class="masthead">
+      <div class="masthead-line">
+        <span class="masthead-kicker">Fitxa de lectura núm. 16 · Comprensió lectora</span>
+        <div class="masthead-actions no-print">
+          <button
+            type="button"
+            id="btn-toggle-teacher"
+            class="btn btn-subtle"
+            aria-expanded="false"
+            aria-controls="teacher-panel"
+            onclick="toggleTeacherPanel()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Configuració docent</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="printWorksheet()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>Imprimir / Exportar a PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="masthead-title-row">
+        <h1>Música en vivo</h1>
+        <p class="standfirst">Llegeix i consulta amb atenció la cartellera de concerts d'aquesta pàgina. Després, respon les preguntes de localització directa i d'inferència als espais corresponents.</p>
+      </div>
+
+      <div class="student-meta-wrapper">
+        <div class="student-meta-grid">
+          <div class="meta-field">
+            <label for="header-centre" class="meta-label">Centre educatiu</label>
+            <input type="text" id="header-centre" class="meta-input" oninput="onHeaderMetaChange()" autocomplete="organization">
+          </div>
+          <div class="meta-field">
+            <label for="header-curs" class="meta-label">Curs / Grup</label>
+            <input type="text" id="header-curs" class="meta-input" oninput="onHeaderMetaChange()">
+          </div>
+          <div class="meta-field">
+            <label for="header-alumne" class="meta-label">Nom i cognoms de l'alumne/a</label>
+            <input type="text" id="header-alumne" class="meta-input" oninput="onHeaderMetaChange()" autocomplete="name">
+          </div>
+          <div class="meta-field">
+            <label for="header-data" class="meta-label">Data</label>
+            <input type="text" id="header-data" class="meta-input" oninput="onHeaderMetaChange()">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- HIDDEN TEACHER CONFIGURATION PANEL -->
+    <aside id="teacher-panel" class="teacher-panel no-print" hidden aria-label="Configuració docent">
+      <div class="teacher-panel-head">
+        <div>
+          <span class="section-label">Eines del professorat</span>
+          <h2>Configuració de la fitxa</h2>
+        </div>
+        <button type="button" class="btn" onclick="toggleTeacherPanel()">Tancar panell</button>
+      </div>
+
+      <div class="teacher-grid">
+        <!-- Column 1: Centre, Curs, Mode & Display -->
+        <div class="teacher-block">
+          <h3 class="teacher-block-title">1. Capçalera neutra i versió de preguntes</h3>
+
+          <div class="field-row">
+            <div class="field-group" style="flex: 1 1 200px;">
+              <label for="cfg-centre" class="field-label">Nom del centre</label>
+              <input type="text" id="cfg-centre" class="panel-input" oninput="syncCentreFromConfig(this.value)">
+            </div>
+            <div class="field-group" style="flex: 1 1 140px;">
+              <label for="cfg-curs" class="field-label">Curs / Grup</label>
+              <input type="text" id="cfg-curs" class="panel-input" oninput="syncCursFromConfig(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Selecció de preguntes actives</span>
+            <div class="mode-group" role="radiogroup" aria-label="Versió de preguntes">
+              <div class="mode-option">
+                <input type="radio" name="q-mode" id="mode-default" value="default" onchange="setQuestionMode('default')">
+                <label for="mode-default">Per defecte (10 + 4)</label>
+              </div>
+              <div class="mode-option">
+                <input type="radio" name="q-mode" id="mode-manual" value="manual" onchange="setQuestionMode('manual')">
+                <label for="mode-manual">Només manuals</label>
+              </div>
+              <div class="mode-option">
+                <input type="radio" name="q-mode" id="mode-mix" value="mix" onchange="setQuestionMode('mix')">
+                <label for="mode-mix">Barreja (totes)</label>
+              </div>
+            </div>
+            <p class="field-hint" id="mode-summary"></p>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="cfg-show-tags" onchange="toggleTypeTags(this.checked)">
+            <span>Mostra les etiquetes [L] i [I] al costat de cada pregunta</span>
+          </label>
+
+          <h3 class="teacher-block-title" style="margin-top: var(--space-sm);">2. Afegir pregunta manual</h3>
+          <div class="field-row">
+            <div class="field-group" style="flex: 0 1 210px;">
+              <label for="cfg-new-type" class="field-label">Tipus</label>
+              <select id="cfg-new-type" class="panel-select">
+                <option value="L">[L] Localització directa</option>
+                <option value="I">[I] Inferència indirecta</option>
+              </select>
+            </div>
+            <div class="field-group" style="flex: 1 1 260px;">
+              <label for="cfg-new-text" class="field-label">Enunciat de la pregunta</label>
+              <input type="text" id="cfg-new-text" class="panel-input">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="addSingleManualQuestion()">Afegir pregunta</button>
+          </div>
+          <div id="single-add-feedback" class="status-msg" aria-live="polite"></div>
+        </div>
+
+        <!-- Column 2: Bulk import & Manual list -->
+        <div class="teacher-block">
+          <h3 class="teacher-block-title">3. Importació en bloc ([L] i [I])</h3>
+          <div class="field-group">
+            <label for="cfg-bulk-text" class="field-label">Preguntes en bloc (una per línia)</label>
+            <p class="field-hint">Comença cada línia amb <strong>[L]</strong> per a localització directa o <strong>[I]</strong> per a inferència indirecta.</p>
+            <pre class="syntax-example">[L] En quina data actua Tomatito a Madrid?
+[I] Per què creus que hi ha més concerts els dies 1 i 2?</pre>
+            <textarea id="cfg-bulk-text" class="panel-textarea" rows="4"></textarea>
+          </div>
+          <div class="field-row">
+            <button type="button" class="btn" onclick="importBulkQuestions()">Importar preguntes en bloc</button>
+            <span id="bulk-feedback" class="status-msg" aria-live="polite"></span>
+          </div>
+
+          <h3 class="teacher-block-title" style="margin-top: var(--space-sm);">4. Preguntes manuals desades (<span id="manual-count">0</span>)</h3>
+          <div id="manual-list-container"></div>
+        </div>
+      </div>
+
+      <div class="teacher-footer">
+        <div class="teacher-footer-actions">
+          <button type="button" class="btn btn-primary" onclick="saveTeacherConfig()">Desar configuració</button>
+          <button type="button" class="btn" onclick="printWorksheet()">Imprimir / Exportar a PDF</button>
+          <button type="button" id="btn-reset-config" class="btn" onclick="resetTeacherConfig(this)">Restablir valors per defecte</button>
+        </div>
+        <span id="save-feedback" class="status-msg" aria-live="polite"></span>
+      </div>
+    </aside>
+
+    <!-- FULL-WIDTH READING DOCUMENT (Original Spanish Text, No Original School Header) -->
+    <section id="reading-document" class="section-open" aria-labelledby="doc-section-heading">
+      <div class="section-header-row">
+        <div>
+          <span class="section-label">Document de lectura · Cartellera original</span>
+          <h2 id="doc-section-heading">Observo el programa d'actuacions</h2>
+        </div>
+        <div class="zoom-controls no-print" role="group" aria-label="Controls d'ampliació del document">
+          <button type="button" class="zoom-btn" id="zoom-100" aria-pressed="true" onclick="setDocScale(1)">Normal (100%)</button>
+          <button type="button" class="zoom-btn" id="zoom-120" aria-pressed="false" onclick="setDocScale(1.2)">Ampliat (120%)</button>
+          <button type="button" class="zoom-btn" id="zoom-140" aria-pressed="false" onclick="setDocScale(1.4)">Molt gran (140%)</button>
+          <button type="button" class="btn" onclick="openZoomOverlay()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <span>Ampliar document</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="doc-container">
+        <article id="primary-clip" class="clip-sheet" lang="es">
+          <!-- Rendered dynamically by JS so inline & fullscreen modal share exact single source of truth -->
+        </article>
+      </div>
+    </section>
+
+    <!-- COMPREHENSION QUESTIONS -->
+    <section id="questions-section" class="section-open" aria-labelledby="questions-heading">
+      <div class="section-header-row">
+        <div>
+          <span class="section-label">Observo i contesto</span>
+          <h2 id="questions-heading">Preguntes de comprensió lectora</h2>
+        </div>
+        <div class="questions-toolbar no-print">
+          <span id="progress-readout" class="progress-readout">Respostes completades: 0 / 14</span>
+          <button type="button" id="btn-clear-answers" class="btn btn-subtle" onclick="clearStudentAnswers(this)">Netejar respostes</button>
+        </div>
+      </div>
+
+      <div id="questions-container"></div>
+    </section>
+
+    <footer class="worksheet-footer no-print">
+      <span>Fitxa interactiva de comprensió lectora · Font del text original: Fitxa núm. 16 («Música en vivo»).</span>
+      <span>Pots ampliar el document per veure millor els detalls o exportar la fitxa en PDF.</span>
+    </footer>
+  </div>
+
+  <!-- FULLSCREEN ENLARGED DOCUMENT OVERLAY -->
+  <div id="zoom-overlay" class="zoom-overlay no-print" role="dialog" aria-modal="true" aria-labelledby="zoom-overlay-title" hidden>
+    <div class="zoom-overlay-inner">
+      <div class="zoom-overlay-bar">
+        <div>
+          <span class="section-label">Lectura ampliada · Detall de les actuacions</span>
+          <h2 id="zoom-overlay-title">Música en vivo (vista ampliada)</h2>
+        </div>
+        <div class="zoom-controls">
+          <button type="button" class="btn" onclick="printWorksheet()">Imprimir / PDF</button>
+          <button type="button" id="btn-close-zoom" class="btn btn-primary" onclick="closeZoomOverlay()">Tancar ampliació</button>
+        </div>
+      </div>
+      <div class="doc-container">
+        <article id="overlay-clip" class="clip-sheet" lang="es" style="--doc-scale: 1.28;"></article>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DEFAULT_QUESTIONS = [
+      {
+        id: `def-l1`,
+        type: `L`,
+        text: `En quina ciutat i en quin recinte actuarà el dia 4 Joan Manuel Serrat?`
+      },
+      {
+        id: `def-l2`,
+        type: `L`,
+        text: `En quina localitat i en quin espai actuarà José de la Tomasa el dia 2?`
+      },
+      {
+        id: `def-l3`,
+        type: `L`,
+        text: `On actuarà Joaquín Sabina el dia 8?`
+      },
+      {
+        id: `def-l4`,
+        type: `L`,
+        text: `Quins artistes actuaran juntament amb José Menese a Pegalajar (Jaén) el dia 2?`
+      },
+      {
+        id: `def-l5`,
+        type: `L`,
+        text: `On actuarà Paco Ibáñez el dia 2?`
+      },
+      {
+        id: `def-l6`,
+        type: `L`,
+        text: `En quin local i en quina adreça actuarà el grup Lobos Negros a Madrid, i quins dies ho farà?`
+      },
+      {
+        id: `def-l7`,
+        type: `L`,
+        text: `Quins dos grups de pop-rock comparteixen escenari a Gata de Gorgos (Alacant) el dia 1?`
+      },
+      {
+        id: `def-l8`,
+        type: `L`,
+        text: `Quines dues ciutats visitarà Amancio Prada i en quins dies hi actuarà?`
+      },
+      {
+        id: `def-l9`,
+        type: `L`,
+        text: `Com es diu el recinte de Cullera (València) on actuen Lorenzo González i María Dolores Pradera?`
+      },
+      {
+        id: `def-l10`,
+        type: `L`,
+        text: `Quins tres noms apareixen anunciats al Campo de Deportes d'Alzira (València) el dia 2?`
+      },
+      {
+        id: `def-i1`,
+        type: `I`,
+        text: `Si una persona vol assistir a un concert de flamenc el dia 1 dins d'Andalusia, quines dues poblacions i províncies pot triar? Per què descartaria l'actuació de Tomatito?`
+      },
+      {
+        id: `def-i2`,
+        type: `I`,
+        text: `Creuant totes les actuacions de l'apartat de flamenc, quins artistes actuen dos dies seguits (dia 1 i dia 2) en dues poblacions diferents? Indica les dues poblacions de cadascun.`
+      },
+      {
+        id: `def-i3`,
+        type: `I`,
+        text: `Fixa't en els tipus d'espais on es fan la majoria dels concerts (places de toros, parcs, camps d'esports, patis, casetes de fira). A quina època de l'any diries que correspon aquesta cartellera i per què?`
+      },
+      {
+        id: `def-i4`,
+        type: `I`,
+        text: `Si volguessis assistir a dos concerts d'artistes diferents en un mateix recinte durant dos dies consecutius sense canviar de ciutat, quin espai i quins dos artistes escolliries? Quin altre recinte acull dos concerts d'artistes diferents, encara que no siguin dies seguits?`
+      }
+    ];
+
+    const SOURCE_COLUMNS = [
+      {
+        heading: `CANCIÓN`,
+        entries: [
+          { artist: `Joan Manuel Serrat.`, details: `Plaza de toros. Santander. Día 4.` },
+          { artist: `Paco Ibáñez.`, details: `Teatro romano de Mérida. Día 2.` },
+          { artist: `Amancio Prada.`, details: `Plaza de toros. Almería. Día 2. Teatro romano. Mérida. Día 5.` },
+          { artist: `Lorenzo González.`, details: `Aquasol, Cullera (Valencia). Día 1.` },
+          { artist: `María Dolores Pradera.`, details: `Aquasol, Cullera (Valencia). Día 2.` }
+        ]
+      },
+      {
+        heading: `FLAMENCO`,
+        entries: [
+          { artist: `Tomatito.`, details: `Parque del Retiro. Madrid. Día 1.` },
+          {
+            artist: `Naranjito de Triana, Diego Clavel, Curro de Utrera, Tina Pavón, Pepe Galán, Curro Vázquez, Quiqui de Castiblanco, Valentín de María, José Joaquín...`,
+            details: `Campo Municipal de Deportes. Castilblanco de los Arroyos (Sevilla). Día 1.`
+          },
+          {
+            artist: `El Cabrero, Calixto Sánchez, José Mercé, José de la Tomasa, Curro Malena, Beni de Cádiz...`,
+            details: `Plaza del Fuerte. Las Gabias (Granada). Día 1.`
+          },
+          {
+            artist: `Curro Malena, El Cabrero, Niño Colchón, El Silverio y Juan J. Escudero.`,
+            details: `Patio del antiguo instituto de bachillerato. El Viso del Alcor (Sevilla). Día 2.`
+          },
+          {
+            artist: `José de la Tomasa, Luís de Córdoba, Ana Reverte, Joaquina Moreno, Angelita...`,
+            details: `Caseta de Feria de la Peña. El Viso de los Pedroches (Córdoba). Día 2.`
+          },
+          {
+            artist: `José Menese, Fernanda y Bernarda de Utrera, Chocolate, Agujetas, Diego Clavel, Juanito Villar.`,
+            details: `Parque Municipal. Pegalajar (Jaén). Día 2.`
+          }
+        ]
+      },
+      {
+        heading: `"POP ROCK"`,
+        entries: [
+          { artist: `Comité Cisne y Presuntos Implicados.`, details: `Gata de Gorgos (Alicante). Día 1.` },
+          { artist: `Ramoncín, Lunes de Hierro y Pantaix.`, details: `Campo de Deportes de Alzira (Valencia). Día 2.` },
+          { artist: `Joaquín Sabina.`, details: `Plaza de Toros de Huesca. Día 2. Caseta Municipal. Ceuta. Día 5. Plaza de Toros. Gijón. Día 8.` },
+          { artist: `Lobos Negros.`, details: `Komitte. Silva, 6. Madrid. Días 6, 7 y 8.` }
+        ]
+      }
+    ];
+
+    const FEATURED_PORTRAITS = [
+      {
+        name: `Joan Manuel Serrat`,
+        svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"></path><path d="M9 17v3M15 17v3"></path></svg>`
+      },
+      {
+        name: `Joaquín Sabina`,
+        svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 9h14"></path><path d="M7 9l1.2-4h7.6L17 9"></path><circle cx="12" cy="12.5" r="3.2"></circle><path d="M6 20.5c.8-2.6 3.1-4.2 6-4.2s5.2 1.6 6 4.2"></path></svg>`
+      },
+      {
+        name: `José Menese`,
+        svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"></circle><path d="M5.5 20c.5-3.4 3.2-5.5 6.5-5.5s6 2.1 6.5 5.5"></path><path d="M10 15.5l2 2 2-2"></path></svg>`
+      }
+    ];
+
+    let appState = {
+      centre: ``,
+      curs: ``,
+      alumne: ``,
+      data: ``,
+      mode: `default`,
+      showTags: true,
+      docScale: 1,
+      manualQuestions: [],
+      answers: {}
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function buildClipMarkup() {
+      const colsHtml = SOURCE_COLUMNS.map(function(col) {
+        const itemsHtml = col.entries.map(function(entry) {
+          return `<li class="concert-entry"><span class="concert-artist">${escapeHtml(entry.artist)}</span> ${escapeHtml(entry.details)}</li>`;
+        }).join(``);
+        return `
+          <section class="clip-col">
+            <h3 class="clip-genre-heading">${escapeHtml(col.heading)}</h3>
+            <ul class="concert-list">${itemsHtml}</ul>
+          </section>
+        `;
+      }).join(``);
+
+      const portraitsHtml = FEATURED_PORTRAITS.map(function(p) {
+        return `
+          <div class="portrait-card">
+            <div class="portrait-frame">${p.svg}</div>
+            <span class="portrait-caption">${escapeHtml(p.name)}</span>
+          </div>
+        `;
+      }).join(``);
+
+      return `
+        <div class="clip-masthead">
+          <h3 class="clip-title">MÚSICA EN VIVO</h3>
+          <span class="clip-lang-note">Text original en castellà</span>
+        </div>
+        <div class="clip-columns">${colsHtml}</div>
+        <div class="clip-portraits" aria-label="Artistes destacats a la cartellera">${portraitsHtml}</div>
+      `;
+    }
+
+    function renderReadingDocuments() {
+      const markup = buildClipMarkup();
+      const primary = document.getElementById(`primary-clip`);
+      const overlay = document.getElementById(`overlay-clip`);
+      if (primary) {
+        primary.innerHTML = markup;
+        primary.style.setProperty(`--doc-scale`, String(appState.docScale || 1));
+      }
+      if (overlay) {
+        overlay.innerHTML = markup;
+      }
+      updateZoomButtons();
+    }
+
+    function setDocScale(scale) {
+      appState.docScale = scale;
+      const primary = document.getElementById(`primary-clip`);
+      if (primary) {
+        primary.style.setProperty(`--doc-scale`, String(scale));
+      }
+      updateZoomButtons();
+      persistState();
+    }
+
+    function updateZoomButtons() {
+      const scales = [
+        { id: `zoom-100`, val: 1 },
+        { id: `zoom-120`, val: 1.2 },
+        { id: `zoom-140`, val: 1.4 }
+      ];
+      scales.forEach(function(item) {
+        const btn = document.getElementById(item.id);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, Math.abs((appState.docScale || 1) - item.val) < 0.05 ? `true` : `false`);
+        }
+      });
+    }
+
+    function openZoomOverlay() {
+      const overlay = document.getElementById(`zoom-overlay`);
+      if (!overlay) return;
+      overlay.hidden = false;
+      const closeBtn = document.getElementById(`btn-close-zoom`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeZoomOverlay() {
+      const overlay = document.getElementById(`zoom-overlay`);
+      if (!overlay) return;
+      overlay.hidden = true;
+    }
+
+    function getActiveQuestions() {
+      if (appState.mode === `manual`) {
+        return appState.manualQuestions.slice();
+      }
+      if (appState.mode === `mix`) {
+        return DEFAULT_QUESTIONS.concat(appState.manualQuestions);
+      }
+      return DEFAULT_QUESTIONS.slice();
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      const active = getActiveQuestions();
+      if (active.length === 0) {
+        container.innerHTML = `
+          <div class="empty-questions">
+            <strong>Encara no hi ha preguntes manuals en aquesta versió.</strong>
+            <p class="field-hint" style="margin-top: var(--space-xs);">Obre el botó discret <em>Configuració docent</em> a la capçalera per afegir preguntes individuals o importar-les en bloc amb [L] i [I], o bé canvia a la versió Per defecte o Barreja.</p>
+          </div>
+        `;
+        updateProgressReadout();
+        return;
+      }
+
+      const locQuestions = active.filter(function(q) { return q.type === `L`; });
+      const infQuestions = active.filter(function(q) { return q.type === `I`; });
+
+      let runningIndex = 0;
+      let html = ``;
+
+      if (locQuestions.length > 0) {
+        html += renderQuestionGroup(
+          `Bloc A · Localització directa`,
+          `Cerca la dada concreta directament dins de la cartellera d'actuacions i respon amb precisió.`,
+          locQuestions,
+          runningIndex
+        );
+        runningIndex += locQuestions.length;
+      }
+
+      if (infQuestions.length > 0) {
+        html += renderQuestionGroup(
+          `Bloc B · Inferència indirecta`,
+          `Relaciona diverses informacions del programa, compara dates o recintes i raona la teva resposta.`,
+          infQuestions,
+          runningIndex
+        );
+      }
+
+      container.innerHTML = html;
+      updateProgressReadout();
+    }
+
+    function renderQuestionGroup(title, description, items, startIdx) {
+      const listHtml = items.map(function(q, idx) {
+        const displayNum = startIdx + idx + 1;
+        const savedVal = appState.answers[q.id] || ``;
+        const tagClass = q.type === `I` ? `tag tag-inference` : `tag`;
+        const tagLabel = q.type === `I` ? `[I] Inferència indirecta` : `[L] Localització directa`;
+        const tagHtml = appState.showTags ? `<span class="${tagClass}">${tagLabel}</span>` : ``;
+
+        return `
+          <li class="question-item">
+            <div class="question-meta">
+              <span class="question-num">${displayNum}.</span>
+              ${tagHtml}
+            </div>
+            <label for="ans-${escapeHtml(q.id)}" class="question-prompt">${escapeHtml(q.text)}</label>
+            <textarea
+              id="ans-${escapeHtml(q.id)}"
+              class="answer-box"
+              rows="2"
+              oninput="onAnswerInput('${escapeHtml(q.id)}', this.value)">${escapeHtml(savedVal)}</textarea>
+            <div id="print-ans-${escapeHtml(q.id)}" class="print-answer-mirror">${buildPrintMirrorHtml(savedVal)}</div>
+          </li>
+        `;
+      }).join(``);
+
+      return `
+        <div class="question-block">
+          <div class="question-block-header">
+            <h3>${escapeHtml(title)} (${items.length})</h3>
+            <p class="question-block-desc">${escapeHtml(description)}</p>
+          </div>
+          <ol class="question-list">${listHtml}</ol>
+        </div>
+      `;
+    }
+
+    function buildPrintMirrorHtml(val) {
+      const trimmed = String(val || ``).trim();
+      if (trimmed.length > 0) {
+        return `<div class="print-answer-text">${escapeHtml(val)}</div>`;
+      }
+      return `<div class="print-blank-line"></div><div class="print-blank-line"></div>`;
+    }
+
+    function onAnswerInput(qId, val) {
+      appState.answers[qId] = val;
+      const mirror = document.getElementById(`print-ans-${qId}`);
+      if (mirror) {
+        mirror.innerHTML = buildPrintMirrorHtml(val);
+      }
+      updateProgressReadout();
+      persistState();
+    }
+
+    function updateProgressReadout() {
+      const readout = document.getElementById(`progress-readout`);
+      if (!readout) return;
+      const active = getActiveQuestions();
+      const answered = active.filter(function(q) {
+        return String(appState.answers[q.id] || ``).trim().length > 0;
+      }).length;
+      readout.textContent = `Respostes completades: ${answered} / ${active.length}`;
+    }
+
+    function clearStudentAnswers(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma que vols esborrar`;
+        btn.classList.add(`btn-danger-armed`);
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Netejar respostes`;
+            btn.classList.remove(`btn-danger-armed`);
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Netejar respostes`;
+      btn.classList.remove(`btn-danger-armed`);
+      appState.answers = {};
+      renderQuestions();
+      persistState();
+    }
+
+    /* Header & Teacher Panel Sync */
+    function onHeaderMetaChange() {
+      const centreEl = document.getElementById(`header-centre`);
+      const cursEl = document.getElementById(`header-curs`);
+      const alumneEl = document.getElementById(`header-alumne`);
+      const dataEl = document.getElementById(`header-data`);
+
+      if (centreEl) appState.centre = centreEl.value;
+      if (cursEl) appState.curs = cursEl.value;
+      if (alumneEl) appState.alumne = alumneEl.value;
+      if (dataEl) appState.data = dataEl.value;
+
+      const cfgCentre = document.getElementById(`cfg-centre`);
+      const cfgCurs = document.getElementById(`cfg-curs`);
+      if (cfgCentre && cfgCentre.value !== appState.centre) cfgCentre.value = appState.centre;
+      if (cfgCurs && cfgCurs.value !== appState.curs) cfgCurs.value = appState.curs;
+
+      persistState();
+    }
+
+    function syncCentreFromConfig(val) {
+      appState.centre = val;
+      const headerCentre = document.getElementById(`header-centre`);
+      if (headerCentre) headerCentre.value = val;
+      persistState();
+    }
+
+    function syncCursFromConfig(val) {
+      appState.curs = val;
+      const headerCurs = document.getElementById(`header-curs`);
+      if (headerCurs) headerCurs.value = val;
+      persistState();
+    }
+
+    function toggleTeacherPanel() {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (!panel || !btn) return;
+      const willOpen = panel.hidden;
+      panel.hidden = !willOpen;
+      btn.setAttribute(`aria-expanded`, willOpen ? `true` : `false`);
+      if (willOpen) {
+        syncTeacherFormInputs();
+      }
+    }
+
+    function syncTeacherFormInputs() {
+      const cfgCentre = document.getElementById(`cfg-centre`);
+      const cfgCurs = document.getElementById(`cfg-curs`);
+      const cfgTags = document.getElementById(`cfg-show-tags`);
+
+      if (cfgCentre) cfgCentre.value = appState.centre || ``;
+      if (cfgCurs) cfgCurs.value = appState.curs || ``;
+      if (cfgTags) cfgTags.checked = Boolean(appState.showTags);
+
+      const modeEl = document.getElementById(`mode-${appState.mode}`);
+      if (modeEl) modeEl.checked = true;
+
+      updateModeSummary();
+      renderManualList();
+    }
+
+    function setQuestionMode(mode) {
+      appState.mode = mode;
+      updateModeSummary();
+      renderQuestions();
+      persistState();
+    }
+
+    function toggleTypeTags(checked) {
+      appState.showTags = checked;
+      renderQuestions();
+      persistState();
+    }
+
+    function updateModeSummary() {
+      const el = document.getElementById(`mode-summary`);
+      if (!el) return;
+      const active = getActiveQuestions();
+      const lCount = active.filter(function(q) { return q.type === `L`; }).length;
+      const iCount = active.filter(function(q) { return q.type === `I`; }).length;
+      el.textContent = `Actualment actives a la fitxa: ${lCount} de localització directa [L] i ${iCount} d'inferència indirecta [I].`;
+    }
+
+    function createQuestionId() {
+      return `man-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function addSingleManualQuestion() {
+      const typeEl = document.getElementById(`cfg-new-type`);
+      const textEl = document.getElementById(`cfg-new-text`);
+      const fb = document.getElementById(`single-add-feedback`);
+      if (!typeEl || !textEl) return;
+
+      const text = textEl.value.trim();
+      if (text.length < 4) {
+        if (fb) {
+          fb.textContent = `Escriu l'enunciat de la pregunta abans d'afegir-la.`;
+          fb.classList.add(`is-error`);
+        }
+        textEl.focus();
+        return;
+      }
+
+      appState.manualQuestions.push({
+        id: createQuestionId(),
+        type: typeEl.value === `I` ? `I` : `L`,
+        text: text
+      });
+
+      textEl.value = ``;
+      if (fb) {
+        fb.textContent = `Pregunta afegida correctament.`;
+        fb.classList.remove(`is-error`);
+      }
+
+      if (appState.mode === `default`) {
+        appState.mode = `mix`;
+        const mixRadio = document.getElementById(`mode-mix`);
+        if (mixRadio) mixRadio.checked = true;
+      }
+
+      renderManualList();
+      updateModeSummary();
+      renderQuestions();
+      persistState();
+    }
+
+    function importBulkQuestions() {
+      const textarea = document.getElementById(`cfg-bulk-text`);
+      const fb = document.getElementById(`bulk-feedback`);
+      if (!textarea) return;
+
+      const lines = textarea.value.split(`\n`).map(function(line) {
+        return line.trim();
+      }).filter(function(line) {
+        return line.length > 0;
+      });
+
+      if (lines.length === 0) {
+        if (fb) {
+          fb.textContent = `Enganxa almenys una línia amb [L] o [I].`;
+          fb.classList.add(`is-error`);
+        }
+        return;
+      }
+
+      let addedL = 0;
+      let addedI = 0;
+      let invalidLines = 0;
+
+      lines.forEach(function(line) {
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (match && match[2].trim().length > 0) {
+          const type = match[1].toUpperCase();
+          appState.manualQuestions.push({
+            id: createQuestionId(),
+            type: type,
+            text: match[2].trim()
+          });
+          if (type === `L`) addedL += 1;
+          else addedI += 1;
+        } else {
+          invalidLines += 1;
+        }
+      });
+
+      if (addedL + addedI === 0) {
+        if (fb) {
+          fb.textContent = `Cap línia reconeguda. Recorda iniciar cada línia amb [L] o [I].`;
+          fb.classList.add(`is-error`);
+        }
+        return;
+      }
+
+      textarea.value = ``;
+      if (fb) {
+        let msg = `Importades ${addedL} [L] i ${addedI} [I].`;
+        if (invalidLines > 0) {
+          msg += ` (${invalidLines} línies omeses per falta de prefix [L]/[I]).`;
+        }
+        fb.textContent = msg;
+        fb.classList.remove(`is-error`);
+      }
+
+      if (appState.mode === `default`) {
+        appState.mode = `mix`;
+        const mixRadio = document.getElementById(`mode-mix`);
+        if (mixRadio) mixRadio.checked = true;
+      }
+
+      renderManualList();
+      updateModeSummary();
+      renderQuestions();
+      persistState();
+    }
+
+    function renderManualList() {
+      const container = document.getElementById(`manual-list-container`);
+      const countEl = document.getElementById(`manual-count`);
+      if (countEl) countEl.textContent = String(appState.manualQuestions.length);
+      if (!container) return;
+
+      if (appState.manualQuestions.length === 0) {
+        container.innerHTML = `<p class="field-hint">Encara no hi ha preguntes manuals. Pots afegir-ne una o importar-ne en bloc.</p>`;
+        return;
+      }
+
+      const rows = appState.manualQuestions.map(function(q, idx) {
+        const badgeText = q.type === `I` ? `[I] Inferència` : `[L] Localització`;
+        return `
+          <li class="manual-item">
+            <div class="manual-item-main">
+              <span class="manual-item-badge">${badgeText}</span>
+              <span>${escapeHtml(q.text)}</span>
+            </div>
+            <div class="manual-item-actions">
+              <button type="button" class="btn-mini" onclick="toggleManualType(${idx})" title="Canviar entre [L] i [I]">[L]/[I]</button>
+              <button type="button" class="btn-mini" onclick="moveManualQuestion(${idx}, -1)" ${idx === 0 ? `disabled` : ``} aria-label="Pujar pregunta">▲</button>
+              <button type="button" class="btn-mini" onclick="moveManualQuestion(${idx}, 1)" ${idx === appState.manualQuestions.length - 1 ? `disabled` : ``} aria-label="Baixar pregunta">▼</button>
+              <button type="button" class="btn-mini" onclick="deleteManualQuestion(${idx})" aria-label="Eliminar pregunta">✕</button>
+            </div>
+          </li>
+        `;
+      }).join(``);
+
+      container.innerHTML = `<ul class="manual-list">${rows}</ul>`;
+    }
+
+    function toggleManualType(idx) {
+      const item = appState.manualQuestions[idx];
+      if (!item) return;
+      item.type = item.type === `L` ? `I` : `L`;
+      renderManualList();
+      updateModeSummary();
+      renderQuestions();
+      persistState();
+    }
+
+    function moveManualQuestion(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= appState.manualQuestions.length) return;
+      const temp = appState.manualQuestions[idx];
+      appState.manualQuestions[idx] = appState.manualQuestions[target];
+      appState.manualQuestions[target] = temp;
+      renderManualList();
+      renderQuestions();
+      persistState();
+    }
+
+    function deleteManualQuestion(idx) {
+      const removed = appState.manualQuestions.splice(idx, 1);
+      if (removed.length > 0 && appState.answers[removed[0].id]) {
+        delete appState.answers[removed[0].id];
+      }
+      renderManualList();
+      updateModeSummary();
+      renderQuestions();
+      persistState();
+    }
+
+    async function saveTeacherConfig() {
+      const fb = document.getElementById(`save-feedback`);
+      await persistState();
+      if (fb) {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, `0`);
+        const mm = String(now.getMinutes()).padStart(2, `0`);
+        fb.textContent = `Configuració desada correctament (${hh}:${mm}).`;
+        fb.classList.remove(`is-error`);
+      }
+    }
+
+    function resetTeacherConfig(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Torna a clicar per restablir`;
+        btn.classList.add(`btn-danger-armed`);
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Restablir valors per defecte`;
+            btn.classList.remove(`btn-danger-armed`);
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `Restablir valors per defecte`;
+      btn.classList.remove(`btn-danger-armed`);
+
+      appState.centre = ``;
+      appState.curs = ``;
+      appState.mode = `default`;
+      appState.showTags = true;
+      appState.manualQuestions = [];
+
+      syncHeaderInputsFromState();
+      syncTeacherFormInputs();
+      renderQuestions();
+      persistState();
+
+      const fb = document.getElementById(`save-feedback`);
+      if (fb) {
+        fb.textContent = `Configuració restablerta als valors inicials.`;
+        fb.classList.remove(`is-error`);
+      }
+    }
+
+    function syncHeaderInputsFromState() {
+      const centreEl = document.getElementById(`header-centre`);
+      const cursEl = document.getElementById(`header-curs`);
+      const alumneEl = document.getElementById(`header-alumne`);
+      const dataEl = document.getElementById(`header-data`);
+
+      if (centreEl) centreEl.value = appState.centre || ``;
+      if (cursEl) cursEl.value = appState.curs || ``;
+      if (alumneEl) alumneEl.value = appState.alumne || ``;
+      if (dataEl) dataEl.value = appState.data || ``;
+    }
+
+    function printWorksheet() {
+      const overlay = document.getElementById(`zoom-overlay`);
+      if (overlay && !overlay.hidden) {
+        overlay.hidden = true;
+      }
+      window.print();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore transient host errors
+        }
+      }
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.centre === `string`) appState.centre = saved.centre;
+      if (typeof saved.curs === `string`) appState.curs = saved.curs;
+      if (typeof saved.alumne === `string`) appState.alumne = saved.alumne;
+      if (typeof saved.data === `string`) appState.data = saved.data;
+      if (saved.mode === `default` || saved.mode === `manual` || saved.mode === `mix`) {
+        appState.mode = saved.mode;
+      }
+      if (typeof saved.showTags === `boolean`) appState.showTags = saved.showTags;
+      if (typeof saved.docScale === `number`) appState.docScale = saved.docScale;
+      if (Array.isArray(saved.manualQuestions)) {
+        appState.manualQuestions = saved.manualQuestions.filter(function(q) {
+          return q && typeof q.id === `string` && typeof q.text === `string` && (q.type === `L` || q.type === `I`);
+        });
+      }
+      if (saved.answers && typeof saved.answers === `object`) {
+        appState.answers = saved.answers;
+      }
+    }
+
+    document.addEventListener(`keydown`, function(e) {
+      if (e.key === `Escape`) {
+        const overlay = document.getElementById(`zoom-overlay`);
+        if (overlay && !overlay.hidden) {
+          closeZoomOverlay();
+        }
+      }
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            restoreFromState(saved);
+          }
+        } catch (err) {
+          // Continue with default state
+        }
+      }
+
+      syncHeaderInputsFromState();
+      syncTeacherFormInputs();
+      renderReadingDocuments();
+      renderQuestions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

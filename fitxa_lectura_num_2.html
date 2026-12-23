@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Fitxa de lectura núm. 2 · Vocabulari i ortografia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2e7d4f;
+      --positive-bg: #e7f4ec;
+      --error-bg: #fceceb;
+      --warning: #b86e00;
+      --warning-bg: #fdf3e3;
+      --focus: #0f7c8a;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+      --scrim: rgb(27 43 51 / 0.36);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Shell */
+    .worksheet-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Header Card */
+    .sheet-header {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .sheet-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .kicker-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    .mode-pill {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Discreet Teacher Trigger Button in Corner */
+    .teacher-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      flex-shrink: 0;
+    }
+    .teacher-trigger:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .teacher-trigger:active {
+      background: var(--surface-container-high);
+    }
+
+    /* Student & School Metadata Strip */
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm) var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .meta-field {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-xs);
+      min-height: 1.75rem;
+    }
+
+    .meta-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .meta-value {
+      flex: 1;
+      font-weight: 700;
+      color: var(--on-surface);
+      border-bottom: 1px dashed var(--outline);
+      padding-bottom: 2px;
+      min-height: 1.4em;
+    }
+    .meta-value.is-empty {
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    /* Status & Control Bar */
+    .status-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-bar[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-bar[data-status="alert"] { border-left-color: var(--error); }
+
+    .status-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+
+    .status-metric {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .status-text {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-bg);
+      color: var(--secondary);
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-ghost[data-armed="true"] {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .btn-danger-text {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--outline-variant);
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+    }
+    .btn-danger-text:hover {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    /* Instructions Callout */
+    .callout-guide {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .callout-guide p {
+      margin: 0;
+      max-width: 72ch;
+    }
+
+    /* Main Matching Workspace: Asymmetric 2-column grid */
+    .activity-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Box A Sentences List */
+    .sentence-list {
+      display: grid;
+      gap: var(--space-md);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sentence-item {
+      border: 1px solid var(--outline-variant);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+      display: grid;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .sentence-item.is-active {
+      border-color: var(--primary);
+      border-left-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    .sentence-item[data-state="correct"] {
+      border-left-color: var(--tertiary);
+      background: var(--positive-bg);
+    }
+
+    .sentence-item[data-state="wrong"] {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .sentence-row-top {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .badge-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .sentence-text {
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .sentence-text u {
+      text-decoration: underline;
+      text-decoration-color: var(--primary);
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 4px;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .sentence-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-left: calc(30px + var(--space-sm));
+    }
+
+    .select-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex: 1 1 220px;
+    }
+
+    .select-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .match-select {
+      width: 100%;
+      max-width: 280px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 700;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .match-select:focus-visible {
+      border-color: var(--primary);
+    }
+
+    .row-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .row-feedback.is-correct { color: var(--secondary); }
+    .row-feedback.is-wrong { color: var(--error); }
+
+    /* Box B Words List */
+    .word-bank-sticky {
+      position: sticky;
+      top: var(--space-md);
+    }
+
+    .word-list {
+      display: grid;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .word-btn {
+      width: 100%;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .word-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    .word-btn.is-used {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .word-btn.is-target-ready {
+      border-style: dashed;
+      border-color: var(--primary);
+    }
+
+    .word-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .word-text {
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+
+    .word-assigned-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+
+    .bank-helper {
+      margin: var(--space-md) 0 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Answer Space Block (Table + Free Response) */
+    .answer-space-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .answer-table-wrap {
+      overflow-x: auto;
+    }
+
+    .answer-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .answer-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .answer-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+
+    .answer-box-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-width: 140px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-weight: 700;
+    }
+    .answer-box-cell.is-empty {
+      color: var(--on-surface-variant);
+      font-weight: 400;
+      background: var(--background);
+      border-style: dashed;
+    }
+
+    .notes-block {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 96px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .notes-textarea:focus-visible {
+      border-color: var(--primary);
+    }
+
+    /* Empty State */
+    .empty-state {
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      background: var(--surface-container-low);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+    .empty-state h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+    }
+    .empty-state p {
+      margin: 0;
+      max-width: 48ch;
+      color: var(--on-surface-variant);
+    }
+
+    /* Hidden Teacher Configuration Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--scrim);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .teacher-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(520px, 100vw);
+      background: var(--background);
+      border-left: 1px solid var(--outline-variant);
+      box-shadow: var(--card-lift);
+      z-index: 50;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      transform: translateX(100%);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .teacher-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      border-top: var(--top-bar);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .drawer-header h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+    }
+
+    .drawer-body {
+      padding: var(--space-lg);
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-xl);
+      align-content: start;
+    }
+
+    .drawer-section {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .drawer-section:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .drawer-section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-primary-container);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    .text-input:focus-visible {
+      border-color: var(--primary);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .checkbox-row input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+    }
+
+    /* Mode Selector Radio Cards */
+    .mode-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .mode-option {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-sm);
+      align-items: start;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      background: var(--background);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mode-option:hover {
+      background: var(--surface-container-low);
+    }
+    .mode-option.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .mode-option input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+    .mode-option-title {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .mode-option-desc {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Manual Items Manager */
+    .manual-items-list {
+      display: grid;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .manual-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .manual-item-info {
+      font-size: 0.9375rem;
+    }
+    .manual-item-pair {
+      font-size: 0.8125rem;
+      color: var(--on-primary-container);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .inline-msg {
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .inline-msg.is-error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .inline-msg.is-ok {
+      display: block;
+      background: var(--positive-bg);
+      color: var(--secondary);
+    }
+
+    .drawer-footer {
+      padding: var(--space-md) var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .print-only-lines {
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .activity-grid {
+        grid-template-columns: 1fr;
+      }
+      .word-bank-sticky {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .worksheet-shell {
+        padding: var(--space-sm) var(--space-xs) var(--space-xl);
+      }
+      .sheet-header, .status-bar, .panel-card, .answer-space-card {
+        padding: var(--space-md);
+      }
+      .status-bar {
+        grid-template-columns: 1fr;
+      }
+      .sentence-controls {
+        padding-left: 0;
+      }
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print & Clean PDF Export Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+      html, body {
+        background: var(--background) !important;
+        font-size: 10.5pt;
+        line-height: 1.45;
+      }
+      .worksheet-shell {
+        border-top: none;
+        padding: 0;
+        min-height: auto;
+      }
+      .page-grid {
+        gap: 12pt;
+        max-width: 100%;
+      }
+      .no-print,
+      .teacher-trigger,
+      .status-bar,
+      .actions-row,
+      .sentence-controls,
+      .word-assigned-tag,
+      .bank-helper,
+      .teacher-drawer,
+      .drawer-backdrop,
+      .mode-pill {
+        display: none !important;
+      }
+      .sheet-header,
+      .panel-card,
+      .answer-space-card {
+        border: 1px solid var(--outline);
+        box-shadow: none !important;
+        padding: 10pt 12pt;
+        break-inside: avoid;
+      }
+      .callout-guide {
+        background: var(--background);
+        border: 1px solid var(--outline);
+        border-left: 4px solid var(--primary);
+        padding: 8pt 10pt;
+      }
+      .activity-grid {
+        grid-template-columns: 1.45fr 1fr;
+        gap: 12pt;
+      }
+      .sentence-list, .word-list {
+        gap: 6pt;
+      }
+      .sentence-item, .word-btn {
+        border: 1px solid var(--outline-variant);
+        border-left: 1px solid var(--outline-variant);
+        padding: 6pt 8pt;
+        background: var(--background) !important;
+        min-height: auto;
+      }
+      .sentence-text, .word-text {
+        font-size: 10pt;
+      }
+      .badge-letter, .badge-num {
+        min-width: 22px;
+        height: 22px;
+        font-size: 9pt;
+      }
+      .meta-value.is-empty {
+        color: transparent;
+      }
+      .answer-space-card {
+        break-inside: avoid;
+      }
+      .notes-textarea {
+        display: none;
+      }
+      .print-only-lines {
+        display: grid;
+        gap: 18pt;
+        padding-top: 12pt;
+      }
+      .print-line {
+        border-bottom: 1px solid var(--outline);
+        height: 14pt;
+      }
+      body.print-clean .answer-box-cell {
+        background: var(--background) !important;
+        border: 1px solid var(--outline) !important;
+        color: transparent !important;
+        min-width: 90px;
+      }
+      body.print-clean .answer-box-cell span {
+        visibility: hidden;
+      }
+      body.print-clean .print-notes-text {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="worksheet-shell">
+    <main class="page-grid" id="main-app">
+      <!-- Header -->
+      <header class="sheet-header">
+        <div class="sheet-header-top">
+          <div>
+            <div class="kicker-row">
+              <span class="kicker">Fitxa de lectura núm. 2 · Vocabulari i ortografia</span>
+              <span class="mode-pill" id="active-mode-badge">Mode: Per defecte</span>
+            </div>
+            <h1 class="title">Vocabulari i ortografia: significat en context</h1>
+            <p class="lede">
+              Llegeix les frases del requadre A amb atenció i fixa't en les paraules subratllades.
+              Relaciona cadascuna amb la paraula del requadre B que tingui el mateix significat.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="teacher-trigger no-print"
+            id="open-teacher-btn"
+            onclick="openTeacherDrawer()"
+            aria-haspopup="dialog"
+            aria-controls="teacher-drawer"
+            aria-label="Obre la configuració docent"
+          >
+            <i data-lucide="sliders-horizontal" width="16" height="16" aria-hidden="true"></i>
+            <span>Configuració docent</span>
+          </button>
+        </div>
+
+        <div class="meta-strip" id="meta-strip" aria-label="Dades identificatives de la fitxa">
+          <div class="meta-field">
+            <span class="meta-label">Centre:</span>
+            <span class="meta-value is-empty" id="display-school">—</span>
+          </div>
+          <div class="meta-field">
+            <span class="meta-label">Curs:</span>
+            <span class="meta-value is-empty" id="display-course">—</span>
+          </div>
+          <div class="meta-field">
+            <span class="meta-label">Alumne/a:</span>
+            <span class="meta-value is-empty" id="display-student">—</span>
+          </div>
+          <div class="meta-field" id="meta-date-wrap">
+            <span class="meta-label">Data:</span>
+            <span class="meta-value is-empty" id="display-date">—</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Progress & Actions Status Card -->
+      <section class="status-bar no-print" id="status-bar" data-status="neutral" aria-live="polite">
+        <div class="status-summary">
+          <span class="status-metric" id="progress-metric">0 / 10</span>
+          <div>
+            <p class="status-text" id="progress-caption">
+              Tria una paraula del requadre B per a cada frase del requadre A.
+            </p>
+          </div>
+          <span class="chip" data-status="info" id="status-chip">En curs</span>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" id="check-btn" onclick="checkAnswers()">
+            <i data-lucide="check-circle-2" width="18" height="18" aria-hidden="true"></i>
+            <span>Comprova</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="print-clean-btn" onclick="printCleanWorksheet()">
+            <i data-lucide="printer" width="18" height="18" aria-hidden="true"></i>
+            <span>Imprimeix / PDF</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="reset-btn" onclick="handleResetClick(this)">
+            <i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i>
+            <span>Reinicia</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Instructions Note -->
+      <aside class="callout-guide" aria-label="Instruccions de l'activitat">
+        <i data-lucide="book-open" width="20" height="20" aria-hidden="true" style="flex-shrink:0; margin-top:2px;"></i>
+        <p>
+          <strong>Com s'hi juga:</strong> Pots seleccionar el número corresponent al desplegable de cada frase del
+          <strong>requadre A</strong>, o bé fer clic damunt d'una frase i després clicar la seva paraula equivalent al
+          <strong>requadre B</strong>.
+        </p>
+      </aside>
+
+      <!-- Main Activity Area -->
+      <section id="activity-area" aria-label="Activitat d'aparellament">
+        <div class="activity-grid" id="activity-grid">
+          <!-- Box A -->
+          <div class="panel-card">
+            <div class="panel-heading">
+              <h2 class="section-title">Requadre A · Frases del text</h2>
+              <span class="section-subtitle" id="count-a-label">10 frases</span>
+            </div>
+            <ol class="sentence-list" id="sentence-list"></ol>
+          </div>
+
+          <!-- Box B -->
+          <div class="panel-card word-bank-sticky">
+            <div class="panel-heading">
+              <h2 class="section-title">Requadre B · Significats</h2>
+              <span class="section-subtitle" id="count-b-label">10 paraules</span>
+            </div>
+            <ol class="word-list" id="word-list"></ol>
+            <p class="bank-helper no-print" id="bank-helper">
+              Consell: fes clic a una frase del requadre A per marcar-la i després prem una paraula d'aquesta llista per enllaçar-les.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Answer Space -->
+      <section class="answer-space-card" aria-label="Espai de resposta">
+        <div class="panel-heading" style="margin-bottom: 0;">
+          <h2 class="section-title">Espai de resposta</h2>
+          <span class="section-subtitle">Resum d'aparellaments i escriptura</span>
+        </div>
+
+        <div class="answer-table-wrap">
+          <table class="answer-table">
+            <thead>
+              <tr>
+                <th scope="col">Frase</th>
+                <th scope="col">Paraula subratllada (A)</th>
+                <th scope="col">Correspondència (B)</th>
+                <th scope="col" class="no-print">Estat</th>
+              </tr>
+            </thead>
+            <tbody id="answer-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="notes-block">
+          <label for="student-notes" class="field-label" id="notes-question-label">
+            Expressió escrita o anotacions de l'alumne/a
+          </label>
+          <p class="field-hint no-print" id="notes-question-hint">
+            Opcional: escriu una frase nova fent servir alguna de les paraules apreses o anota els teus dubtes.
+          </p>
+          <textarea
+            id="student-notes"
+            class="notes-textarea"
+            placeholder="Escriu aquí la teva resposta o anotacions..."
+            oninput="handleNotesInput(this.value)"
+          ></textarea>
+          <div class="print-notes-text" id="print-notes-preview" style="display:none;"></div>
+          <div class="print-only-lines" aria-hidden="true">
+            <div class="print-line"></div>
+            <div class="print-line"></div>
+            <div class="print-line"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Discreet Teacher Configuration Drawer -->
+  <div class="drawer-backdrop no-print" id="drawer-backdrop" onclick="closeTeacherDrawer()"></div>
+  <aside
+    class="teacher-drawer no-print"
+    id="teacher-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="teacher-drawer-title"
+  >
+    <div class="drawer-header">
+      <div>
+        <h2 id="teacher-drawer-title">Configuració docent</h2>
+      </div>
+      <button type="button" class="btn btn-ghost" onclick="closeTeacherDrawer()" aria-label="Tanca la configuració docent">
+        <i data-lucide="x" width="18" height="18" aria-hidden="true"></i>
+        <span>Tanca</span>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- 1. Customization -->
+      <section class="drawer-section" aria-labelledby="sec-custom-title">
+        <h3 class="drawer-section-title" id="sec-custom-title">1. Personalització de la fitxa</h3>
+        <div class="form-grid">
+          <div>
+            <label for="cfg-school" class="field-label">Nom del centre</label>
+            <input type="text" id="cfg-school" class="text-input" placeholder="Ex.: Escola Pau Casals" oninput="updateMetadataFromInputs()">
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label for="cfg-course" class="field-label">Curs</label>
+              <input type="text" id="cfg-course" class="text-input" placeholder="Ex.: 4t de Primària / 1r ESO" oninput="updateMetadataFromInputs()">
+            </div>
+            <div>
+              <label for="cfg-student" class="field-label">Nom de l'alumne/a</label>
+              <input type="text" id="cfg-student" class="text-input" placeholder="Nom i cognoms" oninput="updateMetadataFromInputs()">
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="cfg-show-date" onchange="updateMetadataFromInputs()">
+            <span>Mostra la data d'avui a la capçalera</span>
+          </label>
+          <div>
+            <label for="cfg-extra-question" class="field-label">Pregunta o instrucció per a l'espai de resposta (opcional)</label>
+            <input type="text" id="cfg-extra-question" class="text-input" placeholder="Ex.: Tria 3 paraules del requadre B i inventa una frase amb cadascuna." oninput="updateMetadataFromInputs()">
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Display Modes -->
+      <section class="drawer-section" aria-labelledby="sec-modes-title">
+        <h3 class="drawer-section-title" id="sec-modes-title">2. Mode de visualització</h3>
+        <div class="mode-options" role="radiogroup" aria-labelledby="sec-modes-title">
+          <label class="mode-option" id="mode-card-default">
+            <input type="radio" name="display-mode" value="default" onchange="setDisplayMode('default')">
+            <span>
+              <span class="mode-option-title">Versió per defecte</span>
+              <span class="mode-option-desc">Mostra les 10 frases originals (A–J) i les 10 paraules (1–10) en l'ordre de la fitxa.</span>
+            </span>
+          </label>
+
+          <label class="mode-option" id="mode-card-manual">
+            <input type="radio" name="display-mode" value="manual" onchange="setDisplayMode('manual')">
+            <span>
+              <span class="mode-option-title">Versió manual</span>
+              <span class="mode-option-desc">Mostra només les preguntes o ítems nous afegits manualment pel docent.</span>
+            </span>
+          </label>
+
+          <label class="mode-option" id="mode-card-mix">
+            <input type="radio" name="display-mode" value="mix" onchange="setDisplayMode('mix')">
+            <span>
+              <span class="mode-option-title">Versió de barreja</span>
+              <span class="mode-option-desc">Combina els ítems originals amb els manuals i barreja l'ordre de presentació.</span>
+            </span>
+          </label>
+        </div>
+
+        <button type="button" class="btn btn-secondary" onclick="reshuffleItems()" id="reshuffle-btn">
+          <i data-lucide="shuffle" width="18" height="18" aria-hidden="true"></i>
+          <span>Torna a barrejar l'ordre</span>
+        </button>
+      </section>
+
+      <!-- 3. Add Manual Items -->
+      <section class="drawer-section" aria-labelledby="sec-manual-title">
+        <h3 class="drawer-section-title" id="sec-manual-title">3. Afegeix preguntes o ítems nous</h3>
+        <div class="form-grid">
+          <div>
+            <label for="new-sentence" class="field-label">Frase (requadre A)</label>
+            <input type="text" id="new-sentence" class="text-input" placeholder="Ex.: El perro corría veloz por el sendero.">
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label for="new-underlined" class="field-label">Paraula subratllada</label>
+              <input type="text" id="new-underlined" class="text-input" placeholder="Ex.: veloz">
+            </div>
+            <div>
+              <label for="new-match" class="field-label">Paraula equivalent (B)</label>
+              <input type="text" id="new-match" class="text-input" placeholder="Ex.: Rápido">
+            </div>
+          </div>
+          <div id="manual-form-msg" class="inline-msg" role="status"></div>
+          <button type="button" class="btn btn-primary" onclick="addManualItem()">
+            <i data-lucide="plus" width="18" height="18" aria-hidden="true"></i>
+            <span>Afegeix ítem a la fitxa</span>
+          </button>
+        </div>
+
+        <div>
+          <span class="field-label">Ítems manuals afegits (<span id="manual-count">0</span>)</span>
+          <ul class="manual-items-list" id="manual-items-list"></ul>
+        </div>
+      </section>
+
+      <!-- 4. Print / Export PDF -->
+      <section class="drawer-section" aria-labelledby="sec-print-title">
+        <h3 class="drawer-section-title" id="sec-print-title">4. Impressió i exportació en PDF</h3>
+        <p class="field-hint">
+          Pots imprimir o desar en PDF la fitxa completament neta per repartir a l'aula (a la finestra d'impressió, selecciona «Desa com a PDF»).
+        </p>
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" onclick="printCleanWorksheet()">
+            <i data-lucide="file-down" width="18" height="18" aria-hidden="true"></i>
+            <span>Imprimeix / Exporta PDF (fitxa neta)</span>
+          </button>
+          <button type="button" class="btn btn-ghost" onclick="printAnsweredWorksheet()">
+            <i data-lucide="printer" width="18" height="18" aria-hidden="true"></i>
+            <span>Imprimeix amb respostes</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-ghost" id="reset-teacher-btn" onclick="handleTeacherReset(this)">
+        <span>Restableix configuració</span>
+      </button>
+      <button type="button" class="btn btn-secondary" onclick="closeTeacherDrawer()">
+        <span>Fet</span>
+      </button>
+    </div>
+  </aside>
+
+  <api-shim></api-shim>
+  <script>
+    const DEFAULT_ITEMS = [
+      {
+        id: `def-A`,
+        origLetter: `A`,
+        origNum: 4,
+        sentence: `Lorena se acurrucó entre las sábanas para seguir durmiendo.`,
+        underlined: `acurrucó`,
+        matchWord: `Encogió`
+      },
+      {
+        id: `def-B`,
+        origLetter: `B`,
+        origNum: 6,
+        sentence: `Era un día estupendo, de esos en los que no hay colegio.`,
+        underlined: `estupendo`,
+        matchWord: `Maravilloso`
+      },
+      {
+        id: `def-C`,
+        origLetter: `C`,
+        origNum: 1,
+        sentence: `Sonó el teléfono. La niña se desperezó en la cama, mientras su madre lo atendía.`,
+        underlined: `desperezó`,
+        matchWord: `Estiró`
+      },
+      {
+        id: `def-D`,
+        origLetter: `D`,
+        origNum: 9,
+        sentence: `Su mamá tenía que ir, de forma urgente, a un sitio donde los niños no pueden entrar.`,
+        underlined: `urgente`,
+        matchWord: `Apresurada`
+      },
+      {
+        id: `def-E`,
+        origLetter: `E`,
+        origNum: 2,
+        sentence: `¿Sabrás vestirte y desayunar sola? -le preguntó su mamá, algo preocupada.`,
+        underlined: `preocupada`,
+        matchWord: `Intranquila`
+      },
+      {
+        id: `def-F`,
+        origLetter: `F`,
+        origNum: 8,
+        sentence: `En un ratito vendrá Inés a cuidarte.`,
+        underlined: `ratito`,
+        matchWord: `Momentito`
+      },
+      {
+        id: `def-G`,
+        origLetter: `G`,
+        origNum: 3,
+        sentence: `Claro que sí -contestó Lorena contenta de poder demostrar que se había hecho mayor.`,
+        underlined: `demostrar`,
+        matchWord: `Manifestar`
+      },
+      {
+        id: `def-H`,
+        origLetter: `H`,
+        origNum: 5,
+        sentence: `Inés era una chica muy simpática que la llevaba al colegio por la mañana.`,
+        underlined: `simpática`,
+        matchWord: `Encantadora`
+      },
+      {
+        id: `def-I`,
+        origLetter: `I`,
+        origNum: 10,
+        sentence: `Lorena sólo tuvo que calentar el desayuno que le había dejado su madre.`,
+        underlined: `dejado`,
+        matchWord: `Preparado`
+      },
+      {
+        id: `def-J`,
+        origLetter: `J`,
+        origNum: 7,
+        sentence: `Oculto en la servilleta encontró un bombón.`,
+        underlined: `Oculto`,
+        matchWord: `Escondido`
+      }
+    ];
+
+    let appState = {
+      schoolName: ``,
+      course: ``,
+      studentName: ``,
+      showDate: false,
+      extraQuestion: ``,
+      mode: `default`, // 'default' | 'manual' | 'mix'
+      shuffleSeed: 42,
+      manualItems: [],
+      answers: {}, // { [itemId]: targetItemId }
+      notes: ``,
+      checked: false
+    };
+
+    let activeLeftId = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function highlightUnderlined(sentence, word) {
+      const safeSentence = escapeHtml(sentence);
+      const safeWord = escapeHtml(word);
+      if (!safeWord) return safeSentence;
+      const escapedRegex = safeWord.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+      const re = new RegExp(`(${escapedRegex})`, `i`);
+      if (re.test(safeSentence)) {
+        return safeSentence.replace(re, `<u>$1</u>`);
+      }
+      return safeSentence;
+    }
+
+    function seededShuffle(array, seed) {
+      const arr = array.slice();
+      let s = seed >>> 0;
+      for (let i = arr.length - 1; i > 0; i--) {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        const j = s % (i + 1);
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      return arr;
+    }
+
+    function indexToLetters(index) {
+      let n = index;
+      let label = ``;
+      do {
+        label = String.fromCharCode(65 + (n % 26)) + label;
+        n = Math.floor(n / 26) - 1;
+      } while (n >= 0);
+      return label;
+    }
+
+    function getActiveItems() {
+      let leftPool = [];
+      let rightPool = [];
+
+      if (appState.mode === `default`) {
+        leftPool = DEFAULT_ITEMS.slice();
+        rightPool = DEFAULT_ITEMS.slice().sort(function(a, b) {
+          return a.origNum - b.origNum;
+        });
+      } else if (appState.mode === `manual`) {
+        leftPool = appState.manualItems.slice();
+        rightPool = seededShuffle(appState.manualItems, appState.shuffleSeed + 17);
+      } else {
+        const combined = DEFAULT_ITEMS.concat(appState.manualItems);
+        leftPool = seededShuffle(combined, appState.shuffleSeed);
+        rightPool = seededShuffle(combined, appState.shuffleSeed + 97);
+      }
+
+      // Ensure B is never trivially aligned 1-to-1 with A when shuffled
+      if (rightPool.length > 1 && appState.mode !== `default`) {
+        const allSame = rightPool.every(function(item, idx) {
+          return item.id === leftPool[idx].id;
+        });
+        if (allSame) {
+          const first = rightPool.shift();
+          rightPool.push(first);
+        }
+      }
+
+      const leftList = leftPool.map(function(item, idx) {
+        return Object.assign({}, item, {
+          displayLetter: appState.mode === `default` ? item.origLetter : indexToLetters(idx)
+        });
+      });
+
+      const rightList = rightPool.map(function(item, idx) {
+        return Object.assign({}, item, {
+          displayNum: appState.mode === `default` ? item.origNum : (idx + 1)
+        });
+      });
+
+      return { leftList: leftList, rightList: rightList };
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence error in standalone preview
+      }
+    }
+
+    function applySavedState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.schoolName === `string`) appState.schoolName = saved.schoolName;
+      if (typeof saved.course === `string`) appState.course = saved.course;
+      if (typeof saved.studentName === `string`) appState.studentName = saved.studentName;
+      if (typeof saved.showDate === `boolean`) appState.showDate = saved.showDate;
+      if (typeof saved.extraQuestion === `string`) appState.extraQuestion = saved.extraQuestion;
+      if ([`default`, `manual`, `mix`].indexOf(saved.mode) !== -1) appState.mode = saved.mode;
+      if (typeof saved.shuffleSeed === `number`) appState.shuffleSeed = saved.shuffleSeed;
+      if (Array.isArray(saved.manualItems)) appState.manualItems = saved.manualItems;
+      if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+      if (typeof saved.notes === `string`) appState.notes = saved.notes;
+      if (typeof saved.checked === `boolean`) appState.checked = saved.checked;
+    }
+
+    function renderMetadata() {
+      const schoolEl = document.getElementById(`display-school`);
+      const courseEl = document.getElementById(`display-course`);
+      const studentEl = document.getElementById(`display-student`);
+      const dateWrap = document.getElementById(`meta-date-wrap`);
+      const dateEl = document.getElementById(`display-date`);
+
+      if (schoolEl) {
+        const val = appState.schoolName.trim();
+        schoolEl.textContent = val ? val : `\u00A0`;
+        schoolEl.classList.toggle(`is-empty`, !val);
+      }
+      if (courseEl) {
+        const val = appState.course.trim();
+        courseEl.textContent = val ? val : `\u00A0`;
+        courseEl.classList.toggle(`is-empty`, !val);
+      }
+      if (studentEl) {
+        const val = appState.studentName.trim();
+        studentEl.textContent = val ? val : `\u00A0`;
+        studentEl.classList.toggle(`is-empty`, !val);
+      }
+      if (dateWrap && dateEl) {
+        if (appState.showDate) {
+          const today = new Date();
+          const formatted = today.toLocaleDateString(`ca-ES`, {
+            day: `2-digit`,
+            month: `2-digit`,
+            year: `numeric`
+          });
+          dateEl.textContent = formatted;
+          dateEl.classList.remove(`is-empty`);
+        } else {
+          dateEl.textContent = `\u00A0`;
+          dateEl.classList.add(`is-empty`);
+        }
+      }
+
+      const modeBadge = document.getElementById(`active-mode-badge`);
+      if (modeBadge) {
+        const names = {
+          default: `Mode: Per defecte`,
+          manual: `Mode: Manual`,
+          mix: `Mode: Barreja`
+        };
+        modeBadge.textContent = names[appState.mode] || `Mode: Per defecte`;
+      }
+
+      const qLabel = document.getElementById(`notes-question-label`);
+      const qHint = document.getElementById(`notes-question-hint`);
+      if (qLabel && qHint) {
+        const customQ = appState.extraQuestion.trim();
+        if (customQ) {
+          qLabel.textContent = customQ;
+          qHint.textContent = `Pregunta personalitzada pel docent per a l'espai de resposta.`;
+        } else {
+          qLabel.textContent = `Expressió escrita o anotacions de l'alumne/a`;
+          qHint.textContent = `Opcional: escriu una frase nova fent servir alguna de les paraules apreses o anota els teus dubtes.`;
+        }
+      }
+    }
+
+    function renderTeacherInputs() {
+      const sInput = document.getElementById(`cfg-school`);
+      const cInput = document.getElementById(`cfg-course`);
+      const stInput = document.getElementById(`cfg-student`);
+      const dInput = document.getElementById(`cfg-show-date`);
+      const eqInput = document.getElementById(`cfg-extra-question`);
+
+      if (sInput) sInput.value = appState.schoolName;
+      if (cInput) cInput.value = appState.course;
+      if (stInput) stInput.value = appState.studentName;
+      if (dInput) dInput.checked = appState.showDate;
+      if (eqInput) eqInput.value = appState.extraQuestion;
+
+      const radios = document.querySelectorAll(`input[name="display-mode"]`);
+      radios.forEach(function(r) {
+        r.checked = r.value === appState.mode;
+      });
+      [`default`, `manual`, `mix`].forEach(function(m) {
+        const card = document.getElementById(`mode-card-${m}`);
+        if (card) card.classList.toggle(`is-selected`, appState.mode === m);
+      });
+
+      const reshuffleBtn = document.getElementById(`reshuffle-btn`);
+      if (reshuffleBtn) {
+        reshuffleBtn.disabled = appState.mode === `default`;
+      }
+
+      const listEl = document.getElementById(`manual-items-list`);
+      const countEl = document.getElementById(`manual-count`);
+      if (countEl) countEl.textContent = String(appState.manualItems.length);
+      if (listEl) {
+        if (appState.manualItems.length === 0) {
+          listEl.innerHTML = `<li class="field-hint" style="margin:0;">Encara no has afegit cap ítem manual.</li>`;
+        } else {
+          listEl.innerHTML = appState.manualItems.map(function(item) {
+            return `
+              <li class="manual-item-row">
+                <div class="manual-item-info">
+                  <div>${highlightUnderlined(item.sentence, item.underlined)}</div>
+                  <div class="manual-item-pair">${escapeHtml(item.underlined)} ↔ ${escapeHtml(item.matchWord)}</div>
+                </div>
+                <button type="button" class="btn btn-danger-text" onclick="deleteManualItem('${escapeHtml(item.id)}')" aria-label="Elimina l'ítem">
+                  Elimina
+                </button>
+              </li>
+            `;
+          }).join(``);
+        }
+      }
+    }
+
+    function renderActivity() {
+      const area = document.getElementById(`activity-area`);
+      const statusBar = document.getElementById(`status-bar`);
+      const progressMetric = document.getElementById(`progress-metric`);
+      const progressCaption = document.getElementById(`progress-caption`);
+      const statusChip = document.getElementById(`status-chip`);
+      const checkBtn = document.getElementById(`check-btn`);
+      const notesInput = document.getElementById(`student-notes`);
+
+      if (notesInput && notesInput.value !== appState.notes) {
+        notesInput.value = appState.notes;
+      }
+
+      const { leftList, rightList } = getActiveItems();
+
+      if (leftList.length === 0) {
+        if (area) {
+          area.innerHTML = `
+            <div class="empty-state">
+              <h3>Cap ítem manual creat</h3>
+              <p>Has seleccionat la «Versió manual», però encara no s'ha afegit cap pregunta nova. Obre la configuració docent per afegir-hi ítems o canvia a la versió per defecte.</p>
+              <button type="button" class="btn btn-primary" onclick="openTeacherDrawer()">Obre la configuració docent</button>
+            </div>
+          `;
+        }
+        if (progressMetric) progressMetric.textContent = `0 / 0`;
+        if (progressCaption) progressCaption.textContent = `No hi ha ítems actius en aquest mode.`;
+        if (statusChip) {
+          statusChip.textContent = `Sense ítems`;
+          statusChip.setAttribute(`data-status`, `info`);
+        }
+        if (statusBar) statusBar.setAttribute(`data-status`, `neutral`);
+        if (checkBtn) checkBtn.disabled = true;
+        renderAnswerTable([], []);
+        return;
+      }
+
+      if (checkBtn) checkBtn.disabled = false;
+
+      // Ensure grid markup exists in activity-area if previously replaced by empty state
+      if (area && !document.getElementById(`sentence-list`)) {
+        area.innerHTML = `
+          <div class="activity-grid" id="activity-grid">
+            <div class="panel-card">
+              <div class="panel-heading">
+                <h2 class="section-title">Requadre A · Frases del text</h2>
+                <span class="section-subtitle" id="count-a-label"></span>
+              </div>
+              <ol class="sentence-list" id="sentence-list"></ol>
+            </div>
+            <div class="panel-card word-bank-sticky">
+              <div class="panel-heading">
+                <h2 class="section-title">Requadre B · Significats</h2>
+                <span class="section-subtitle" id="count-b-label"></span>
+              </div>
+              <ol class="word-list" id="word-list"></ol>
+              <p class="bank-helper no-print" id="bank-helper">
+                Consell: fes clic a una frase del requadre A per marcar-la i després prem una paraula d'aquesta llista per enllaçar-les.
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      const countA = document.getElementById(`count-a-label`);
+      const countB = document.getElementById(`count-b-label`);
+      if (countA) countA.textContent = `${leftList.length} ${leftList.length === 1 ? `frase` : `frases`}`;
+      if (countB) countB.textContent = `${rightList.length} ${rightList.length === 1 ? `paraula` : `paraules`}`;
+
+      // Map rightId -> array of assigned leftLetters
+      const assignedByRight = {};
+      leftList.forEach(function(item) {
+        const chosenId = appState.answers[item.id];
+        if (chosenId) {
+          if (!assignedByRight[chosenId]) assignedByRight[chosenId] = [];
+          assignedByRight[chosenId].push(item.displayLetter);
+        }
+      });
+
+      const sentenceListEl = document.getElementById(`sentence-list`);
+      if (sentenceListEl) {
+        sentenceListEl.innerHTML = leftList.map(function(item) {
+          const selectedRightId = appState.answers[item.id] || ``;
+          const isCorrect = appState.checked && selectedRightId === item.id;
+          const isWrong = appState.checked && selectedRightId !== `` && selectedRightId !== item.id;
+          const isMissing = appState.checked && selectedRightId === ``;
+          let stateAttr = ``;
+          if (isCorrect) stateAttr = `correct`;
+          else if (isWrong) stateAttr = `wrong`;
+
+          const optionsHtml = rightList.map(function(rItem) {
+            const sel = selectedRightId === rItem.id ? `selected` : ``;
+            return `<option value="${escapeHtml(rItem.id)}" ${sel}>${rItem.displayNum}. ${escapeHtml(rItem.matchWord)}</option>`;
+          }).join(``);
+
+          let feedbackHtml = ``;
+          if (isCorrect) {
+            feedbackHtml = `<span class="row-feedback is-correct">✓ Encertat</span>`;
+          } else if (isWrong) {
+            feedbackHtml = `<span class="row-feedback is-wrong">✕ Revisa el significat de «${escapeHtml(item.underlined)}»</span>`;
+          } else if (isMissing) {
+            feedbackHtml = `<span class="row-feedback is-wrong">Falta respondre</span>`;
+          }
+
+          return `
+            <li class="sentence-item ${activeLeftId === item.id ? `is-active` : ``}" data-state="${stateAttr}">
+              <div class="sentence-row-top">
+                <span class="badge-letter">${escapeHtml(item.displayLetter)}</span>
+                <p class="sentence-text" onclick="selectLeftItem('${escapeHtml(item.id)}')">
+                  ${highlightUnderlined(item.sentence, item.underlined)}
+                </p>
+              </div>
+              <div class="sentence-controls">
+                <div class="select-group">
+                  <label class="select-label" for="sel-${escapeHtml(item.id)}">Relaciona:</label>
+                  <select
+                    id="sel-${escapeHtml(item.id)}"
+                    class="match-select"
+                    onchange="assignMatch('${escapeHtml(item.id)}', this.value)"
+                    aria-label="Tria la paraula del requadre B per a la frase ${escapeHtml(item.displayLetter)}"
+                  >
+                    <option value="">— Tria (1–${rightList.length}) —</option>
+                    ${optionsHtml}
+                  </select>
+                </div>
+                ${feedbackHtml}
+              </div>
+            </li>
+          `;
+        }).join(``);
+      }
+
+      const wordListEl = document.getElementById(`word-list`);
+      if (wordListEl) {
+        wordListEl.innerHTML = rightList.map(function(rItem) {
+          const assignedLetters = assignedByRight[rItem.id] || [];
+          const isUsed = assignedLetters.length > 0;
+          const tagHtml = isUsed
+            ? `<span class="word-assigned-tag">Frase ${escapeHtml(assignedLetters.join(`, `))}</span>`
+            : ``;
+
+          return `
+            <li>
+              <button
+                type="button"
+                class="word-btn ${isUsed ? `is-used` : ``} ${activeLeftId ? `is-target-ready` : ``}"
+                onclick="handleWordBankClick('${escapeHtml(rItem.id)}')"
+              >
+                <span class="word-left">
+                  <span class="badge-num">${rItem.displayNum}</span>
+                  <span class="word-text">${escapeHtml(rItem.matchWord)}</span>
+                </span>
+                ${tagHtml}
+              </button>
+            </li>
+          `;
+        }).join(``);
+      }
+
+      const bankHelper = document.getElementById(`bank-helper`);
+      if (bankHelper) {
+        if (activeLeftId) {
+          const activeItem = leftList.find(function(i) { return i.id === activeLeftId; });
+          if (activeItem) {
+            bankHelper.textContent = `Frase ${activeItem.displayLetter} seleccionada («${activeItem.underlined}»). Clica ara una paraula del requadre B per relacionar-les.`;
+          }
+        } else {
+          bankHelper.textContent = `Consell: fes clic a una frase del requadre A per marcar-la i després prem una paraula d'aquesta llista per enllaçar-les.`;
+        }
+      }
+
+      // Compute progress and feedback
+      const total = leftList.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      leftList.forEach(function(item) {
+        const chosen = appState.answers[item.id];
+        if (chosen) {
+          answeredCount++;
+          if (chosen === item.id) correctCount++;
+        }
+      });
+
+      if (appState.checked) {
+        if (progressMetric) progressMetric.textContent = `${correctCount} / ${total}`;
+        if (correctCount === total) {
+          if (statusBar) statusBar.setAttribute(`data-status`, `ok`);
+          if (statusChip) {
+            statusChip.textContent = `Tot correcte`;
+            statusChip.setAttribute(`data-status`, `ok`);
+          }
+          if (progressCaption) progressCaption.textContent = `Molt bona feina! Has relacionat correctament totes les paraules.`;
+        } else {
+          if (statusBar) statusBar.setAttribute(`data-status`, `alert`);
+          if (statusChip) {
+            statusChip.textContent = `${total - correctCount} per revisar`;
+            statusChip.setAttribute(`data-status`, `alert`);
+          }
+          if (progressCaption) progressCaption.textContent = `Revisa les frases marcades en vermell i torna a comprovar-ho.`;
+        }
+      } else {
+        if (progressMetric) progressMetric.textContent = `${answeredCount} / ${total}`;
+        if (statusBar) statusBar.setAttribute(`data-status`, `neutral`);
+        if (statusChip) {
+          statusChip.textContent = answeredCount === total ? `Llista per comprovar` : `En curs`;
+          statusChip.setAttribute(`data-status`, `info`);
+        }
+        if (progressCaption) {
+          progressCaption.textContent = answeredCount === total
+            ? `Ja has completat totes les parelles. Prem «Comprova» per validar-les.`
+            : `Tria una paraula del requadre B per a cada frase del requadre A.`;
+        }
+      }
+
+      renderAnswerTable(leftList, rightList);
+    }
+
+    function renderAnswerTable(leftList, rightList) {
+      const tbody = document.getElementById(`answer-table-body`);
+      if (!tbody) return;
+
+      if (leftList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--on-surface-variant);">Cap resposta disponible en aquest mode.</td></tr>`;
+        return;
+      }
+
+      const rightMap = {};
+      rightList.forEach(function(r) { rightMap[r.id] = r; });
+
+      tbody.innerHTML = leftList.map(function(item) {
+        const chosenId = appState.answers[item.id];
+        const chosenObj = chosenId ? rightMap[chosenId] : null;
+        const cellHtml = chosenObj
+          ? `<span class="answer-box-cell"><span>${chosenObj.displayNum}. ${escapeHtml(chosenObj.matchWord)}</span></span>`
+          : `<span class="answer-box-cell is-empty"><span>Sense seleccionar</span></span>`;
+
+        let statusHtml = `<span style="color:var(--on-surface-variant);">Pendent</span>`;
+        if (appState.checked) {
+          if (chosenId === item.id) {
+            statusHtml = `<span class="chip">Encert</span>`;
+          } else {
+            statusHtml = `<span class="chip" data-status="alert">Revisa</span>`;
+          }
+        }
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(item.displayLetter)}</strong></td>
+            <td><u>${escapeHtml(item.underlined)}</u></td>
+            <td>${cellHtml}</td>
+            <td class="no-print">${statusHtml}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function renderAll() {
+      renderMetadata();
+      renderTeacherInputs();
+      renderActivity();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* Interactive Handlers */
+    function selectLeftItem(itemId) {
+      activeLeftId = activeLeftId === itemId ? null : itemId;
+      renderActivity();
+    }
+
+    function assignMatch(leftId, rightId) {
+      if (rightId) {
+        appState.answers[leftId] = rightId;
+      } else {
+        delete appState.answers[leftId];
+      }
+      appState.checked = false;
+      if (activeLeftId === leftId) activeLeftId = null;
+      renderActivity();
+      persistState();
+    }
+
+    function handleWordBankClick(rightId) {
+      if (activeLeftId) {
+        assignMatch(activeLeftId, rightId);
+        return;
+      }
+      // If no sentence is selected, pick the first unanswered sentence automatically
+      const { leftList } = getActiveItems();
+      const firstUnanswered = leftList.find(function(item) {
+        return !appState.answers[item.id];
+      });
+      if (firstUnanswered) {
+        assignMatch(firstUnanswered.id, rightId);
+      } else if (leftList.length > 0) {
+        activeLeftId = leftList[0].id;
+        renderActivity();
+      }
+    }
+
+    function checkAnswers() {
+      appState.checked = true;
+      activeLeftId = null;
+      renderActivity();
+      persistState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Prem de nou per confirmar`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `Reinicia`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Reinicia`;
+      appState.answers = {};
+      appState.notes = ``;
+      appState.checked = false;
+      activeLeftId = null;
+      renderActivity();
+      persistState();
+    }
+
+    function handleNotesInput(val) {
+      appState.notes = val;
+      persistState();
+    }
+
+    /* Teacher Drawer Controls */
+    function openTeacherDrawer() {
+      const drawer = document.getElementById(`teacher-drawer`);
+      const backdrop = document.getElementById(`drawer-backdrop`);
+      if (drawer) drawer.classList.add(`is-open`);
+      if (backdrop) backdrop.classList.add(`is-open`);
+      const firstInput = document.getElementById(`cfg-school`);
+      if (firstInput) firstInput.focus();
+    }
+
+    function closeTeacherDrawer() {
+      const drawer = document.getElementById(`teacher-drawer`);
+      const backdrop = document.getElementById(`drawer-backdrop`);
+      if (drawer) drawer.classList.remove(`is-open`);
+      if (backdrop) backdrop.classList.remove(`is-open`);
+      const trigger = document.getElementById(`open-teacher-btn`);
+      if (trigger) trigger.focus();
+    }
+
+    function updateMetadataFromInputs() {
+      const sInput = document.getElementById(`cfg-school`);
+      const cInput = document.getElementById(`cfg-course`);
+      const stInput = document.getElementById(`cfg-student`);
+      const dInput = document.getElementById(`cfg-show-date`);
+      const eqInput = document.getElementById(`cfg-extra-question`);
+
+      if (sInput) appState.schoolName = sInput.value;
+      if (cInput) appState.course = cInput.value;
+      if (stInput) appState.studentName = stInput.value;
+      if (dInput) appState.showDate = dInput.checked;
+      if (eqInput) appState.extraQuestion = eqInput.value;
+
+      renderMetadata();
+      persistState();
+    }
+
+    function setDisplayMode(mode) {
+      appState.mode = mode;
+      appState.checked = false;
+      activeLeftId = null;
+      renderAll();
+      persistState();
+    }
+
+    function reshuffleItems() {
+      appState.shuffleSeed = Math.floor(Math.random() * 100000) + 1;
+      appState.checked = false;
+      activeLeftId = null;
+      renderActivity();
+      persistState();
+    }
+
+    function addManualItem() {
+      const sEl = document.getElementById(`new-sentence`);
+      const uEl = document.getElementById(`new-underlined`);
+      const mEl = document.getElementById(`new-match`);
+      const msgEl = document.getElementById(`manual-form-msg`);
+      if (!sEl || !uEl || !mEl || !msgEl) return;
+
+      const sentence = sEl.value.trim();
+      const underlined = uEl.value.trim();
+      const matchWord = mEl.value.trim();
+
+      msgEl.className = `inline-msg`;
+      msgEl.textContent = ``;
+
+      if (!sentence || !underlined || !matchWord) {
+        msgEl.className = `inline-msg is-error`;
+        msgEl.textContent = `Cal omplir els tres camps: frase, paraula subratllada i paraula equivalent.`;
+        return;
+      }
+
+      if (sentence.toLowerCase().indexOf(underlined.toLowerCase()) === -1) {
+        msgEl.className = `inline-msg is-error`;
+        msgEl.textContent = `La paraula subratllada «${underlined}» ha d'aparèixer escrita dins la frase.`;
+        return;
+      }
+
+      appState.manualItems.push({
+        id: `man-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        sentence: sentence,
+        underlined: underlined,
+        matchWord: matchWord
+      });
+
+      sEl.value = ``;
+      uEl.value = ``;
+      mEl.value = ``;
+      msgEl.className = `inline-msg is-ok`;
+      msgEl.textContent = `Ítem afegit correctament. Pots visualitzar-lo en mode Manual o Barreja.`;
+
+      if (appState.mode === `default`) {
+        appState.mode = `mix`;
+      }
+      appState.checked = false;
+      renderAll();
+      persistState();
+    }
+
+    function deleteManualItem(id) {
+      appState.manualItems = appState.manualItems.filter(function(item) {
+        return item.id !== id;
+      });
+      delete appState.answers[id];
+      Object.keys(appState.answers).forEach(function(k) {
+        if (appState.answers[k] === id) delete appState.answers[k];
+      });
+      appState.checked = false;
+      renderAll();
+      persistState();
+    }
+
+    function handleTeacherReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Confirma restablir`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `Restableix configuració`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Restableix configuració`;
+      appState = {
+        schoolName: ``,
+        course: ``,
+        studentName: ``,
+        showDate: false,
+        extraQuestion: ``,
+        mode: `default`,
+        shuffleSeed: 42,
+        manualItems: [],
+        answers: {},
+        notes: ``,
+        checked: false
+      };
+      activeLeftId = null;
+      renderAll();
+      persistState();
+    }
+
+    function printCleanWorksheet() {
+      document.body.classList.add(`print-clean`);
+      window.print();
+      setTimeout(function() {
+        document.body.classList.remove(`print-clean`);
+      }, 500);
+    }
+
+    function printAnsweredWorksheet() {
+      document.body.classList.remove(`print-clean`);
+      const preview = document.getElementById(`print-notes-preview`);
+      if (preview) {
+        if (appState.notes.trim()) {
+          preview.textContent = appState.notes;
+          preview.style.display = `block`;
+        } else {
+          preview.style.display = `none`;
+        }
+      }
+      window.print();
+      if (preview) preview.style.display = `none`;
+    }
+
+    document.addEventListener(`keydown`, function(e) {
+      if (e.key === `Escape`) {
+        const drawer = document.getElementById(`teacher-drawer`);
+        if (drawer && drawer.classList.contains(`is-open`)) {
+          closeTeacherDrawer();
+        }
+      }
+    });
+
+    window.addEventListener(`afterprint`, function() {
+      document.body.classList.remove(`print-clean`);
+    });
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) applySavedState(saved);
+        }
+      } catch (err) {
+        // Proceed with defaults
+      }
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

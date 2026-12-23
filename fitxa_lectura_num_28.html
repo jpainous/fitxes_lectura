@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="broadsheet">
+<title>Fitxa de lectura núm. 28 — Premsa esportiva</title>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* Page and surfaces (Broadsheet) */
+  --background: #f7f3eb;
+  --surface-container-low: #efe8da;
+  --surface-container: #e6ddcc;
+  --surface-container-high: #ddd2be;
+
+  /* Ink */
+  --on-surface: #1a1817;
+  --on-surface-variant: #4d4845;
+
+  /* Rules */
+  --outline: #33302e;
+  --outline-variant: #cdc3b2;
+
+  /* Accents */
+  --primary: #990f3d;
+  --primary-hover: #7a0b30;
+  --on-primary: #ffffff;
+  --primary-container: #f4dce2;
+  --on-primary-container: #6b0a2a;
+  --secondary: #0d7680;
+  --tertiary: #0f5499;
+  --error: #b3261e;
+  --on-error: #ffffff;
+  --error-container: #f9e0de;
+
+  /* Data series */
+  --data-1: #990f3d;
+  --data-2: #0d7680;
+  --data-3: #0f5499;
+  --data-4: #9a6312;
+  --data-context: #bfb5a4;
+
+  /* Fonts */
+  --font-headline: 'Bitter', serif;
+  --font-body: 'Source Serif 4', serif;
+  --font-label: 'Source Sans 3', sans-serif;
+
+  /* Shape */
+  --rounded: 0;
+  --rounded-lg: 0;
+  --rounded-full: 0;
+
+  /* Style effects */
+  --rule-masthead: 3px double var(--on-surface);
+  --rule-ink: 1px solid var(--on-surface);
+  --rule-section: 2px solid var(--outline);
+  --rule-column: 1px solid var(--outline-variant);
+
+  /* Shared semantic tokens */
+  --positive: #1f6b43;
+  --positive-container: #e0ede4;
+  --warning: #9a6312;
+  --warning-container: #f7ebd2;
+  --focus: var(--primary);
+
+  /* Type scale (Focused Tool) */
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* Document zoom variable */
+  --doc-scale: 1;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  border-radius: var(--rounded);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Masthead */
+.masthead-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  border-bottom: var(--rule-masthead);
+  padding-bottom: var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.masthead-desk {
+  color: var(--primary);
+}
+.masthead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+.masthead {
+  border-bottom: var(--rule-ink);
+  padding-block: var(--space-lg);
+}
+.masthead h1 {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--display-size);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--on-surface);
+}
+.masthead .lede {
+  font-family: var(--font-body);
+  font-size: var(--subhead-size);
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+  max-width: 64ch;
+  margin: 0;
+}
+
+/* Status bar (Key figures row with column hairlines) */
+.status-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: var(--rule-ink);
+  padding-bottom: var(--space-md);
+}
+.status-cell {
+  border-left: var(--rule-column);
+  padding: var(--space-xs) var(--space-lg);
+  background: transparent;
+}
+.status-cell:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.status-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs) 0;
+}
+.status-value {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.1;
+  color: var(--on-surface);
+  margin: 0;
+}
+.status-note {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--secondary);
+  margin: var(--space-xs) 0 0 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--outline);
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn:hover:not(:disabled) {
+  background-color: var(--surface-container);
+}
+.btn:active:not(:disabled) {
+  background-color: var(--surface-container-high);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+.btn-subtle {
+  background-color: transparent;
+  border: 1px solid var(--outline-variant);
+  color: var(--on-surface-variant);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.btn-subtle:hover:not(:disabled) {
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  border-color: var(--outline);
+}
+.btn-sm {
+  min-height: 44px;
+  min-width: 44px;
+  padding: var(--space-xs) var(--space-sm);
+}
+
+/* Teacher Panel (Hidden by default) */
+.teacher-panel {
+  border: var(--rule-section);
+  background-color: var(--surface-container-low);
+  padding: var(--space-lg);
+}
+.teacher-panel[hidden] {
+  display: none;
+}
+.teacher-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  border-bottom: var(--rule-ink);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.teacher-kicker {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  margin: 0 0 var(--space-xs) 0;
+}
+.teacher-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  margin: 0;
+}
+.teacher-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+.teacher-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.teacher-group-title {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface);
+  border-bottom: var(--rule-column);
+  padding-bottom: var(--space-xs);
+  margin: 0;
+}
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--on-surface);
+}
+.toggle-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.chip-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--outline);
+  background-color: var(--background);
+  color: var(--on-surface);
+  cursor: pointer;
+}
+.chip-btn[aria-pressed="true"] {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.teacher-breakdown {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-ink);
+  padding: var(--space-sm) 0;
+}
+.tb-stat-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+}
+.tb-stat-val {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--on-surface);
+}
+.teacher-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+/* Section Openers */
+.section-open {
+  border-top: var(--rule-section);
+  padding-top: var(--space-sm);
+}
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.section-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  margin: 0 0 var(--space-xs) 0;
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  line-height: 1.12;
+  margin: 0;
+}
+
+/* Document Toolbar & Expandable Press Sheet */
+.doc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.zoom-readout {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.875rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  min-width: 3.5rem;
+  text-align: center;
+  color: var(--on-surface);
+}
+
+.press-frame {
+  border: var(--rule-ink);
+  background-color: var(--background);
+  padding: var(--space-lg);
+  overflow-x: auto;
+}
+.press-sheet {
+  font-size: calc(1rem * var(--doc-scale));
+  transition: font-size var(--dur-short) var(--ease-out);
+}
+.press-sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  border-bottom: var(--rule-section);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.press-sheet-kicker {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+}
+.press-sheet-date {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+}
+
+/* Sport Categories Strip (1-4 from worksheet) */
+.sports-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-ink);
+  margin-bottom: var(--space-lg);
+}
+.sport-index-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-left: var(--rule-column);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.82em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface);
+}
+.sport-index-item:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.sport-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6em;
+  height: 1.6em;
+  border: 1px solid var(--on-surface);
+  font-variant-numeric: lining-nums tabular-nums;
+  flex-shrink: 0;
+}
+
+/* 4-Column Sports News Clippings */
+.news-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg) 0;
+}
+.news-article {
+  border-left: var(--rule-column);
+  padding: 0 var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.news-article:nth-child(odd) {
+  border-left: 0;
+  padding-left: 0;
+}
+.news-article:nth-child(n+3) {
+  border-top: var(--rule-column);
+  padding-top: var(--space-lg);
+}
+.news-letter {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--secondary);
+}
+.news-headline {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.28em;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--on-surface);
+}
+.news-body {
+  font-family: var(--font-body);
+  font-size: 0.96em;
+  line-height: 1.58;
+  margin: 0;
+  color: var(--on-surface);
+}
+.news-figure {
+  border-top: var(--rule-column);
+  border-bottom: var(--rule-column);
+  padding: var(--space-sm) 0;
+  margin: var(--space-xs) 0;
+}
+.news-caption {
+  font-family: var(--font-label);
+  font-size: 0.78em;
+  color: var(--on-surface-variant);
+  margin: var(--space-xs) 0 0 0;
+  line-height: 1.35;
+}
+.news-stat-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  border-top: var(--rule-column);
+  padding-top: var(--space-xs);
+  margin-top: auto;
+  font-family: var(--font-label);
+  font-size: 0.78em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--on-surface-variant);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Fullscreen Expand Overlay */
+.doc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: var(--background);
+  overflow-y: auto;
+  padding: var(--space-lg);
+}
+.doc-modal[hidden] {
+  display: none;
+}
+.doc-modal-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.doc-modal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  border-bottom: var(--rule-masthead);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.doc-modal-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  margin: 0;
+}
+
+/* Questions Area */
+.questions-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  border-bottom: var(--rule-ink);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.mode-banner {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--secondary);
+}
+
+.question-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+
+.q-card {
+  border-top: var(--rule-ink);
+  padding-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.q-card[hidden] {
+  display: none;
+}
+.q-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.q-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.q-num {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+}
+.q-source-hint {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--secondary);
+}
+.q-cog-tag {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  letter-spacing: 0.04em;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--outline);
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+}
+.q-cog-tag[data-type="I"] {
+  border-color: var(--primary);
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.q-cog-tag[hidden] {
+  display: none;
+}
+.q-prompt {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  line-height: 1.3;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+/* Multiple choice options */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  text-align: left;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--outline-variant);
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.45;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.option-btn:hover:not(:disabled) {
+  background-color: var(--surface-container-low);
+  border-color: var(--outline);
+}
+.option-btn[aria-pressed="true"] {
+  border-color: var(--on-surface);
+  background-color: var(--surface-container);
+  font-weight: 600;
+}
+.option-btn.is-correct {
+  border-color: var(--positive);
+  background-color: var(--positive-container);
+  color: var(--on-surface);
+}
+.option-btn.is-wrong {
+  border-color: var(--error);
+  background-color: var(--error-container);
+  color: var(--on-surface);
+}
+.option-key {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  min-width: 1.25rem;
+  padding-top: 2px;
+}
+
+/* Matching grid for Q1 */
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-xs);
+}
+.match-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.match-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface);
+}
+.match-select {
+  min-height: 44px;
+  padding: var(--space-xs) 2.25rem var(--space-xs) var(--space-sm);
+  border: 1px solid var(--outline);
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  cursor: pointer;
+}
+.match-select:focus {
+  border-color: var(--primary);
+}
+.match-select.is-correct {
+  border-color: var(--positive);
+  background-color: var(--positive-container);
+}
+.match-select.is-wrong {
+  border-color: var(--error);
+  background-color: var(--error-container);
+}
+
+.q-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+.q-feedback {
+  border-left: 3px solid var(--outline);
+  padding: var(--space-xs) var(--space-md);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+  margin-top: var(--space-xs);
+}
+.q-feedback[hidden] {
+  display: none;
+}
+.q-feedback.is-correct {
+  border-left-color: var(--positive);
+  background-color: var(--positive-container);
+}
+.q-feedback.is-wrong {
+  border-left-color: var(--error);
+  background-color: var(--error-container);
+}
+.q-feedback.is-solution {
+  border-left-color: var(--primary);
+  background-color: var(--surface-container-low);
+}
+.q-status-badge {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.q-status-badge.is-correct { color: var(--positive); }
+.q-status-badge.is-wrong { color: var(--error); }
+
+/* Final Exam Summary & Actions */
+.exam-footer {
+  border-top: var(--rule-section);
+  padding-top: var(--space-lg);
+  margin-top: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+.exam-message {
+  font-family: var(--font-body);
+  color: var(--on-surface);
+  margin: 0;
+}
+
+/* Page Footer */
+.page-footer {
+  border-top: var(--rule-ink);
+  padding-top: var(--space-md);
+  margin-top: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .news-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .news-article {
+    border-left: 0;
+    padding: var(--space-md) 0;
+    border-top: var(--rule-column);
+  }
+  .news-article:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .sports-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sport-index-item:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .sport-index-item:nth-child(n+3) {
+    border-top: var(--rule-column);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-md);
+  }
+  .status-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm) 0;
+  }
+  .status-cell:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .press-frame {
+    padding: var(--space-md);
+  }
+  .doc-modal {
+    padding: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+
+  <header>
+    <div class="masthead-line">
+      <span class="masthead-desk">Fitxa de lectura núm. 28 · Premsa esportiva</span>
+      <div class="masthead-actions">
+        <span id="masthead-progress">Progrés: 0 / 14</span>
+        <button type="button" class="btn btn-subtle" id="btn-teacher-toggle" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+          Configuració docent
+        </button>
+      </div>
+    </div>
+
+    <div class="masthead">
+      <h1>Notícies esportives: futbol, motociclisme, bàsquet i atletisme</h1>
+      <p class="lede">Llegeix amb atenció les quatre cròniques de la plana esportiva i respon les 14 qüestions de comprensió lectora. Pots ampliar el document o ajustar-ne la mida de lletra per consultar cada dada amb comoditat.</p>
+    </div>
+  </header>
+
+  <!-- Hidden Teacher Configuration Panel -->
+  <section id="teacher-panel" class="teacher-panel" hidden aria-label="Configuració docent">
+    <div class="teacher-header">
+      <div>
+        <p class="teacher-kicker">Panell reservat al professorat</p>
+        <h2 class="teacher-title">Configuració docent i etiquetatge [L] / [I]</h2>
+      </div>
+      <button type="button" class="btn" onclick="toggleTeacherPanel()">Amaga el panell</button>
+    </div>
+
+    <div class="teacher-grid">
+      <div class="teacher-group">
+        <h3 class="teacher-group-title">Etiquetatge cognitiu i solucionari</h3>
+        <label class="toggle-row" for="chk-show-tags">
+          <input type="checkbox" id="chk-show-tags" onchange="setTeacherOption('showTags', this.checked)">
+          <span>Mostra l'etiquetatge <strong>[L] / [I]</strong> a cada pregunta</span>
+        </label>
+        <label class="toggle-row" for="chk-show-solutions">
+          <input type="checkbox" id="chk-show-solutions" onchange="setTeacherOption('showSolutions', this.checked)">
+          <span>Mostra el solucionari i la justificació textual</span>
+        </label>
+        <label class="toggle-row" for="chk-exam-mode">
+          <input type="checkbox" id="chk-exam-mode" onchange="setTeacherOption('examMode', this.checked)">
+          <span>Mode examen (correcció conjunta al final)</span>
+        </label>
+      </div>
+
+      <div class="teacher-group">
+        <h3 class="teacher-group-title">Filtra per nivell de lectura</h3>
+        <div class="filter-row" role="group" aria-label="Filtre de preguntes">
+          <button type="button" class="chip-btn" id="filter-all" aria-pressed="true" onclick="setQuestionFilter('all')">Totes (14)</button>
+          <button type="button" class="chip-btn" id="filter-L" aria-pressed="false" onclick="setQuestionFilter('L')">[L] Localització (10)</button>
+          <button type="button" class="chip-btn" id="filter-I" aria-pressed="false" onclick="setQuestionFilter('I')">[I] Inferència (4)</button>
+        </div>
+        <p class="news-caption"><strong>[L]</strong> Localització directa de dades explícites · <strong>[I]</strong> Inferència indirecta, deducció i síntesi.</p>
+      </div>
+
+      <div class="teacher-group">
+        <h3 class="teacher-group-title">Seguiment desglossat per tipologia</h3>
+        <div class="teacher-breakdown">
+          <div>
+            <div class="tb-stat-label">[L] Localització directa</div>
+            <div class="tb-stat-val" id="stat-L-score">0 / 10</div>
+          </div>
+          <div>
+            <div class="tb-stat-label">[I] Inferència indirecta</div>
+            <div class="tb-stat-val" id="stat-I-score">0 / 4</div>
+          </div>
+        </div>
+        <div class="teacher-actions">
+          <button type="button" class="btn" onclick="exportResultsReport()">Exporta informe (.txt)</button>
+          <button type="button" class="btn" id="btn-teacher-reset" onclick="resetAllAnswers(this)">Reinicia respostes</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary Status Strip -->
+  <section class="status-strip" aria-label="Resum d'activitat">
+    <div class="status-cell">
+      <p class="status-label">Respostes marcades</p>
+      <p class="status-value" id="stat-answered">0 / 14</p>
+      <p class="status-note" id="stat-pending-note">14 pendents</p>
+    </div>
+    <div class="status-cell">
+      <p class="status-label">Encerts comprovats</p>
+      <p class="status-value" id="stat-correct">0 / 14</p>
+      <p class="status-note" id="stat-accuracy">Sense comprovar</p>
+    </div>
+    <div class="status-cell">
+      <p class="status-label">Cròniques del dossier</p>
+      <p class="status-value">4 notícies</p>
+      <p class="status-note">Seccions A · B · C · D</p>
+    </div>
+    <div class="status-cell">
+      <p class="status-label">Ampliació del text</p>
+      <p class="status-value" id="stat-zoom">100%</p>
+      <p class="status-note">Lectura adaptable</p>
+    </div>
+  </section>
+
+  <!-- Main Expandable Newspaper Document -->
+  <section class="section-open" aria-label="Document de lectura">
+    <div class="section-head-row">
+      <div>
+        <p class="section-label">Document principal · Suplement d'esports</p>
+        <h2 class="section-title">Plana de notícies esportives</h2>
+      </div>
+      <div class="doc-toolbar" role="toolbar" aria-label="Controls d'ampliació del document">
+        <button type="button" class="btn btn-sm" onclick="changeDocZoom(-0.15)" aria-label="Redueix la mida del document">−</button>
+        <span class="zoom-readout" id="zoom-readout">100%</span>
+        <button type="button" class="btn btn-sm" onclick="changeDocZoom(0.15)" aria-label="Augmenta la mida del document">+</button>
+        <button type="button" class="btn" onclick="resetDocZoom()">Mida original</button>
+        <button type="button" class="btn btn-primary" onclick="openDocModal()">Amplia el document</button>
+      </div>
+    </div>
+
+    <div class="press-frame" id="inline-doc-frame">
+      <div class="press-sheet" id="inline-press-sheet">
+        <div class="press-sheet-head">
+          <span class="press-sheet-kicker">Edició esportiva · Cròniques de la jornada</span>
+          <span class="press-sheet-date">Quatre disciplines en portada</span>
+        </div>
+
+        <div class="sports-index" aria-label="Modalitats esportives">
+          <div class="sport-index-item"><span class="sport-num">1</span> Atletisme</div>
+          <div class="sport-index-item"><span class="sport-num">2</span> Bàsquet</div>
+          <div class="sport-index-item"><span class="sport-num">3</span> Motociclisme</div>
+          <div class="sport-index-item"><span class="sport-num">4</span> Futbol</div>
+        </div>
+
+        <div class="news-columns">
+          <!-- Article A -->
+          <article class="news-article" id="article-A">
+            <span class="news-letter">Notícia A</span>
+            <h3 class="news-headline">Triomf sense brillantor</h3>
+            <p class="news-body">El Sevilla es va situar ahir molt més a prop dels llocs que es creu merèixer, encara que aquesta fos l'única alegria per a un equip escridassat pel públic per passar massa estona de partit a la corda fluixa i per a un club que ha optat per inventar-se conspiracions abans que intentar solucionar els problemes d'un conjunt que es va pensar i es va pagar per executar un futbol molt diferent del que és capaç d'oferir en l'actualitat.</p>
+            <p class="news-body">El Sevilla va patir ahir moltíssim fins a sentir el xiulet de l'àrbitre que donava per finalitzat el matx i assegurava els tres punts. Va ser l'amfitrió un conjunt cansat i frustrat després de la llarga i dolorosa eliminació a la Lliga de Campions de dimarts passat, i que encara arrossega dubtes defensius.</p>
+            <div class="news-stat-line">
+              <span>+3 punts</span>
+              <span>Eliminat dimarts a la Lliga de Campions</span>
+            </div>
+          </article>
+
+          <!-- Article B -->
+          <article class="news-article" id="article-B">
+            <span class="news-letter">Notícia B</span>
+            <h3 class="news-headline">Lorenzo enlluerna a Qatar en el seu debut a MotoGP</h3>
+            <div class="news-figure">
+              <svg width="100%" height="58" viewBox="0 0 320 58" aria-hidden="true">
+                <line x1="0" y1="44" x2="320" y2="44" stroke="var(--outline-variant)" stroke-width="1"/>
+                <rect x="10" y="18" width="90" height="26" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="55" y="35" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">2n · LORENZO</text>
+                <rect x="115" y="8" width="90" height="36" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+                <text x="160" y="30" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700" fill="var(--primary)">1r · STONER</text>
+                <rect x="220" y="24" width="90" height="20" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="265" y="38" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">3r · PEDROSA</text>
+              </svg>
+              <p class="news-caption">Imatge de crònica: Jorge Lorenzo rep les felicitacions del seu equip després de pujar al podi a Qatar.</p>
+            </div>
+            <p class="news-body">Jorge Lorenzo, que a la foto rep les felicitacions del seu equip, va debutar ahir a MotoGP, la màxima categoria del motociclisme mundial, amb 20 anys. I ho va fer en gran, pujant al podi al GP de Qatar, el primer nocturn de la història. Lorenzo va aconseguir la segona plaça, només per darrere de l'intractable Casey Stoner, el vigent campió. Darrere del mallorquí es va classificar Dani Pedrosa en una jornada inoblidable. Des del 2004 mai dos espanyols havien coincidit al podi de la màxima categoria. Llavors ho van fer Sete Gibernau, que va guanyar, i Rubén Xaus (tercer), també a Qatar.</p>
+            <p class="news-body">Lorenzo va aconseguir igualar la marca de Pedrosa, que també va ser segon en el seu debut amb els més grans, fa dos anys a Jerez. Valentino Rossi es va haver de conformar amb la cinquena plaça. Però la festa espanyola no es va limitar a MotoGP. Sergio Gadea va vèncer als 125 cc, per davant de Joan Olivé, i Héctor Barberá va ser segon als 250 cc, en què va manar l'italià Matia Pasini.</p>
+          </article>
+
+          <!-- Article C -->
+          <article class="news-article" id="article-C">
+            <span class="news-letter">Notícia C</span>
+            <h3 class="news-headline">Marc Gasol, primer espanyol a...</h3>
+            <p class="news-body">Els 43 punts de valoració aconseguits per Marc Gasol a la jornada 24 de l'ACB permeten al pivot de l'Akasvayu convertir-se en el primer espanyol que és set vegades el jugador més valorat (MVP) de la jornada en una mateixa temporada. Els seus 18 punts, 13 rebots, 3 assistències i 3 taps en la victòria de l'Akasvayu (71-62) davant l'Iurbentia Bilbao van ser per a Gasol la seva segona millor valoració a l'ACB, només per darrere dels 44 de la jornada 19. El pivot ja suma vuit MVP a l'ACB.</p>
+            <p class="news-body">El rècord de Marc, als seus 24 anys, espanta; ja només Arvydas Sabonis se li resisteix (el lituà va ser 10 jornades el més valorat el curs 1994-95). La resta dels seus números aclareixen el nivell assolit per Marc Gasol. És màxim rebotejador amb 7,88 rebots per partit —els 13 de dissabte van ser el topall d'aquesta Lliga—; tercer màxim anotador amb 16,2 punts de mitjana; i líder de valoració amb 26,8 punts per matx.</p>
+            <div class="news-stat-line">
+              <span>Akasvayu 71 — Iurbentia Bilbao 62</span>
+              <span>43 val. · 18 pts · 13 reb · 3 ass · 3 taps</span>
+            </div>
+          </article>
+
+          <!-- Article D -->
+          <article class="news-article" id="article-D">
+            <span class="news-letter">Notícia D</span>
+            <h3 class="news-headline">Montaner lluitarà per les medalles</h3>
+            <div class="news-figure">
+              <svg width="100%" height="58" viewBox="0 0 320 58" aria-hidden="true">
+                <line x1="20" y1="42" x2="300" y2="42" stroke="var(--outline)" stroke-width="1"/>
+                <line x1="210" y1="12" x2="210" y2="46" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3,2"/>
+                <text x="210" y="10" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700" fill="var(--secondary)">TALL 6,60</text>
+                <circle cx="95" cy="42" r="4" fill="var(--on-surface-variant)"/>
+                <text x="95" y="55" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="10" fill="var(--on-surface-variant)">6,31</text>
+                <circle cx="150" cy="42" r="4" fill="var(--on-surface-variant)"/>
+                <text x="150" y="55" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="10" fill="var(--on-surface-variant)">6,45</text>
+                <circle cx="228" cy="42" r="5" fill="var(--primary)"/>
+                <text x="228" y="55" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700" fill="var(--primary)">6,64</text>
+                <circle cx="272" cy="42" r="4" fill="var(--tertiary)"/>
+                <text x="272" y="55" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="10" fill="var(--tertiary)">6,72 Gomes</text>
+              </svg>
+              <p class="news-caption">Registres classificatoris al pavelló de València (1r, 2n i 3r intent de Montaner enfront de la marca favorita).</p>
+            </div>
+            <p class="news-body">Els mundials de pista coberta que se celebren a València serveixen als atletes per preparar-se per als Jocs de Pequín.</p>
+            <p class="news-body">La valenciana Montaner, que va arrencar els aplaudiments de tot el pavelló, va fer un concurs de menys a més (6,31, 6,45 i 6,64) per superar el tall de 6,60 en el seu tercer intent i passar a una final en què seran les vuit millors i on la portuguesa Naide Gomes arriba com a favorita (6,72).</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comprehension Questionnaire (14 Questions: 10 [L] + 4 [I]) -->
+  <section class="section-open" aria-label="Qüestionari de comprensió lectora">
+    <div class="questions-header-bar">
+      <div>
+        <p class="section-label">Observo i contesto · 14 qüestions</p>
+        <h2 class="section-title">Preguntes de comprensió lectora</h2>
+      </div>
+      <span class="mode-banner" id="mode-indicator">Mode: correcció immediata</span>
+    </div>
+
+    <div id="questions-container" class="question-list"></div>
+
+    <div class="exam-footer">
+      <p class="exam-message" id="exam-footer-msg">Respon totes les preguntes per comprovar la puntuació global de la fitxa.</p>
+      <div class="teacher-actions">
+        <button type="button" class="btn btn-primary" id="btn-check-all" onclick="checkAllQuestions()">Comprova totes les respostes</button>
+        <button type="button" class="btn" id="btn-student-reset" onclick="resetAllAnswers(this)">Torna a començar</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    <span>Fitxa de lectura núm. 28 · Adaptació interactiva en català sobre notícies de premsa esportiva (A, B, C, D).</span>
+    <button type="button" class="btn btn-subtle" onclick="toggleTeacherPanel()">Accés docent</button>
+  </footer>
+
+</div>
+
+<!-- Expanded Fullscreen Document Overlay -->
+<div id="doc-modal" class="doc-modal" role="dialog" aria-modal="true" aria-labelledby="doc-modal-heading" hidden>
+  <div class="doc-modal-inner">
+    <div class="doc-modal-bar">
+      <h2 class="doc-modal-title" id="doc-modal-heading">Document ampliat — Plana de notícies esportives</h2>
+      <div class="doc-toolbar">
+        <button type="button" class="btn btn-sm" onclick="changeDocZoom(-0.15)" aria-label="Redueix la mida del document ampliat">−</button>
+        <span class="zoom-readout" id="modal-zoom-readout">100%</span>
+        <button type="button" class="btn btn-sm" onclick="changeDocZoom(0.15)" aria-label="Augmenta la mida del document ampliat">+</button>
+        <button type="button" class="btn" onclick="resetDocZoom()">Mida original</button>
+        <button type="button" class="btn btn-primary" id="btn-close-modal" onclick="closeDocModal()">Tanca l'ampliació</button>
+      </div>
+    </div>
+    <div class="press-frame" id="modal-doc-frame">
+      <div class="press-sheet" id="modal-press-sheet"></div>
+    </div>
+  </div>
+</div>
+
+<api-shim></api-shim>
+<script>
+const SPORTS_OPTIONS = [
+  { value: ``, label: `Tria un esport…` },
+  { value: `1`, label: `1 · Atletisme` },
+  { value: `2`, label: `2 · Bàsquet` },
+  { value: `3`, label: `3 · Motociclisme` },
+  { value: `4`, label: `4 · Futbol` }
+];
+
+const QUESTIONS = [
+  {
+    id: `q1`,
+    num: 1,
+    cog: `I`,
+    source: `Notícies A, B, C i D`,
+    type: `matching`,
+    prompt: `Relaciona cadascuna de les quatre notícies (A, B, C, D) amb la modalitat esportiva que li correspon a partir de les pistes de cada crònica.`,
+    pairs: [
+      { key: `A`, title: `Notícia A — Triomf sense brillantor`, correct: `4` },
+      { key: `B`, title: `Notícia B — Lorenzo enlluerna a Qatar...`, correct: `3` },
+      { key: `C`, title: `Notícia C — Marc Gasol, primer espanyol...`, correct: `2` },
+      { key: `D`, title: `Notícia D — Montaner lluitarà per les medalles`, correct: `1` }
+    ],
+    explanation: `La notícia A parla de futbol (el Sevilla, els tres punts, l'àrbitre, Lliga de Campions). La B tracta de motociclisme (MotoGP, 125 cc, 250 cc). La C no esmenta explícitament «bàsquet», però s'infereix per termes com pivot, rebots, taps i Lliga ACB. La D no diu «atletisme», però s'hi dedueix per la pista coberta, els Jocs i el concurs de salts (6,64).`
+  },
+  {
+    id: `q2`,
+    num: 2,
+    cog: `L`,
+    source: `Notícia A`,
+    type: `choice`,
+    prompt: `Quin equip va aconseguir assegurar els tres punts a la notícia A, malgrat patir moltíssim fins al xiulet final?`,
+    options: [
+      `El Sevilla`,
+      `L'Iurbentia Bilbao`,
+      `L'Akasvayu`,
+      `El València`
+    ],
+    correctIndex: 0,
+    explanation: `Text A: «El Sevilla va patir ahir moltíssim fins a sentir el xiulet de l'àrbitre que donava per finalitzat el matx i assegurava els tres punts.»`
+  },
+  {
+    id: `q3`,
+    num: 3,
+    cog: `L`,
+    source: `Notícia A`,
+    type: `choice`,
+    prompt: `De quina competició havia estat eliminat el Sevilla el dimarts anterior al partit?`,
+    options: [
+      `De la Lliga de Campions`,
+      `De la Copa del Rei`,
+      `De la Lliga ACB`,
+      `Del Mundial de pista coberta`
+    ],
+    correctIndex: 0,
+    explanation: `Text A: «Va ser l'amfitrió un conjunt cansat i frustrat després de la llarga i dolorosa eliminació a la Lliga de Campions de dimarts passat...»`
+  },
+  {
+    id: `q4`,
+    num: 4,
+    cog: `L`,
+    source: `Notícia B`,
+    type: `choice`,
+    prompt: `En quina posició es va classificar Jorge Lorenzo al Gran Premi de Qatar de MotoGP i quina edat tenia en el moment del debut?`,
+    options: [
+      `Segona posició, amb 20 anys`,
+      `Primera posició, amb 20 anys`,
+      `Segona posició, amb 24 anys`,
+      `Cinquena posició, amb 20 anys`
+    ],
+    correctIndex: 0,
+    explanation: `Text B: «Jorge Lorenzo [...] va debutar ahir a MotoGP [...] amb 20 anys. [...] Lorenzo va aconseguir la segona plaça, només per darrere de l'intractable Casey Stoner.»`
+  },
+  {
+    id: `q5`,
+    num: 5,
+    cog: `L`,
+    source: `Notícia B`,
+    type: `choice`,
+    prompt: `Quina característica històrica va tenir el Gran Premi de Qatar explicada a la crònica B?`,
+    options: [
+      `Va ser el primer Gran Premi nocturn de la història`,
+      `Va ser la primera vegada que Valentino Rossi va córrer a Qatar`,
+      `Va ser el primer Gran Premi disputat amb pluja al desert`,
+      `Va ser la cursa amb més abandonaments de la temporada`
+    ],
+    correctIndex: 0,
+    explanation: `Text B: «...pujant al podi al GP de Qatar, el primer nocturn de la història.»`
+  },
+  {
+    id: `q6`,
+    num: 6,
+    cog: `L`,
+    source: `Notícia B`,
+    type: `choice`,
+    prompt: `Quins pilots van aconseguir la victòria a les categories de 125 cc i 250 cc, respectivament?`,
+    options: [
+      `Sergio Gadea va vèncer a 125 cc i Matia Pasini va manar a 250 cc`,
+      `Joan Olivé va vèncer a 125 cc i Héctor Barberá a 250 cc`,
+      `Sete Gibernau va vèncer a 125 cc i Rubén Xaus a 250 cc`,
+      `Dani Pedrosa va vèncer a 125 cc i Casey Stoner a 250 cc`
+    ],
+    correctIndex: 0,
+    explanation: `Text B: «Sergio Gadea va vèncer als 125 cc, per davant de Joan Olivé, i Héctor Barberá va ser segon als 250 cc, en què va manar l'italià Matia Pasini.»`
+  },
+  {
+    id: `q7`,
+    num: 7,
+    cog: `I`,
+    source: `Notícia B`,
+    type: `choice`,
+    prompt: `En quina posició va acabar Dani Pedrosa la cursa de MotoGP de Qatar i com es pot deduir del text?`,
+    options: [
+      `En tercera posició, perquè va acabar darrere de Stoner (1r) i Lorenzo (2n), i dos espanyols van coincidir al podi`,
+      `En quarta posició, just per davant de Valentino Rossi (5è)`,
+      `En segona posició, empatat amb Jorge Lorenzo`,
+      `En primera posició, perquè va superar Casey Stoner al podi`
+    ],
+    correctIndex: 0,
+    explanation: `El text no escriu explícitament la paraula «tercer» per a Pedrosa, però indica que Stoner va ser 1r, Lorenzo 2n, que Pedrosa es va classificar «darrere del mallorquí» i que «des del 2004 mai dos espanyols havien coincidit al podi». Això permet deduir que Pedrosa va ser 3r.`
+  },
+  {
+    id: `q8`,
+    num: 8,
+    cog: `L`,
+    source: `Notícia C`,
+    type: `choice`,
+    prompt: `Quants punts de valoració va aconseguir Marc Gasol a la jornada 24 de l'ACB i contra quin rival va guanyar l'Akasvayu?`,
+    options: [
+      `43 punts de valoració davant l'Iurbentia Bilbao`,
+      `44 punts de valoració davant l'Iurbentia Bilbao`,
+      `26,8 punts de valoració davant el Sevilla`,
+      `18 punts de valoració davant l'Iurbentia Bilbao`
+    ],
+    correctIndex: 0,
+    explanation: `Text C: «Els 43 punts de valoració aconseguits per Marc Gasol a la jornada 24 de l'ACB [...] en la victòria de l'Akasvayu (71-62) davant l'Iurbentia Bilbao...»`
+  },
+  {
+    id: `q9`,
+    num: 9,
+    cog: `L`,
+    source: `Notícia C`,
+    type: `choice`,
+    prompt: `Quants guardons de MVP suma ja Marc Gasol en total a l'ACB, i quantes jornades va ser el més valorat Arvydas Sabonis el curs 1994-95?`,
+    options: [
+      `Marc Gasol suma 8 MVP en total, i Sabonis va ser el més valorat 10 jornades`,
+      `Marc Gasol suma 7 MVP en total, i Sabonis en va sumar 8`,
+      `Marc Gasol suma 10 MVP en total, i Sabonis en va sumar 13`,
+      `Marc Gasol suma 19 MVP en total, i Sabonis en va sumar 24`
+    ],
+    correctIndex: 0,
+    explanation: `Text C: «El pivot ja suma vuit MVP a l'ACB. [...] ja només Arvydas Sabonis se li resisteix (el lituà va ser 10 jornades el més valorat el curs 1994-95).»`
+  },
+  {
+    id: `q10`,
+    num: 10,
+    cog: `I`,
+    source: `Notícia C`,
+    type: `choice`,
+    prompt: `Per quina diferència de punts va guanyar l'Akasvayu el partit de dissabte, i quants MVP havia guanyat Marc Gasol a l'ACB abans d'aquesta temporada?`,
+    options: [
+      `Va guanyar per 9 punts (71-62), i abans d'aquesta temporada n'havia aconseguit 1`,
+      `Va guanyar per 9 punts (71-62), i abans d'aquesta temporada n'havia aconseguit 10`,
+      `Va guanyar per 11 punts (71-62), i tots 8 MVP són d'aquesta mateixa temporada`,
+      `Va guanyar per 7 punts (71-62), i abans d'aquesta temporada n'havia aconseguit 2`
+    ],
+    correctIndex: 0,
+    explanation: `A partir del marcador (71 - 62 = 9 punts de diferència) i de les dades d'MVP (7 en aquesta mateixa temporada i 8 en total a l'ACB), es dedueix que n'havia aconseguit 8 - 7 = 1 en temporades anteriors.`
+  },
+  {
+    id: `q11`,
+    num: 11,
+    cog: `L`,
+    source: `Notícia D`,
+    type: `choice`,
+    prompt: `A quina ciutat se celebren els mundials de pista coberta i per a quins Jocs serveixen de preparació als atletes?`,
+    options: [
+      `A València, per preparar-se per als Jocs de Pequín`,
+      `A Pequín, per preparar-se per als Jocs de València`,
+      `A Sevilla, per preparar-se per als Jocs de Pequín`,
+      `A València, per preparar-se per als Jocs de Jerez`
+    ],
+    correctIndex: 0,
+    explanation: `Text D: «Els mundials de pista coberta que se celebren a València serveixen als atletes per preparar-se per als Jocs de Pequín.»`
+  },
+  {
+    id: `q12`,
+    num: 12,
+    cog: `L`,
+    source: `Notícia D`,
+    type: `choice`,
+    prompt: `Quina marca de tall havia de superar Montaner per classificar-se i en quin intent ho va aconseguir?`,
+    options: [
+      `El tall era de 6,60 i el va superar en el tercer intent (6,64)`,
+      `El tall era de 6,45 i el va superar en el segon intent`,
+      `El tall era de 6,72 i el va superar en el primer intent`,
+      `El tall era de 6,31 i el va superar en el tercer intent`
+    ],
+    correctIndex: 0,
+    explanation: `Text D: «...va fer un concurs de menys a més (6,31, 6,45 i 6,64) per superar el tall de 6,60 en el seu tercer intent...»`
+  },
+  {
+    id: `q13`,
+    num: 13,
+    cog: `L`,
+    source: `Notícia D`,
+    type: `choice`,
+    prompt: `Quantes atletes participaran a la final de la prova i quina esportista hi arriba com a favorita?`,
+    options: [
+      `Les vuit millors, amb la portuguesa Naide Gomes (6,72) com a favorita`,
+      `Les vuit millors, amb la valenciana Montaner (6,64) com a favorita`,
+      `Les sis millors, amb Naide Gomes (6,60) com a favorita`,
+      `Les deu millors, amb Montaner (6,72) com a favorita`
+    ],
+    correctIndex: 0,
+    explanation: `Text D: «...passar a una final en què seran les vuit millors i on la portuguesa Naide Gomes arriba com a favorita (6,72).»`
+  },
+  {
+    id: `q14`,
+    num: 14,
+    cog: `I`,
+    source: `Notícia A i conjunt del dossier`,
+    type: `choice`,
+    prompt: `Per què el titular de la notícia A qualifica la victòria del Sevilla de «Triomf sense brillantor», a diferència del to entusiasta de les cròniques B, C i D?`,
+    options: [
+      `Perquè, tot i sumar els 3 punts, l'equip va ser escridassat pel públic, va patir molt fins al final i arrossega frustració i dubtes defensius`,
+      `Perquè el Sevilla va perdre el partit a l'últim minut contra el seu rival directe`,
+      `Perquè el partit es va disputar sense públic i amb poca il·luminació al camp`,
+      `Perquè l'equip va renunciar als tres punts després de l'eliminació europea`
+    ],
+    correctIndex: 0,
+    explanation: `Tot i aconseguir el resultat favorable (els 3 punts), la crònica destaca el malestar ambiental i esportiu (escridassades, patiment, cansament, frustració per l'eliminació i dubtes defensius), fet que explica el titular «Triomf sense brillantor».`
+  }
+];
+
+let appState = {
+  answers: {},
+  checked: {},
+  docScale: 1,
+  teacherOpen: false,
+  showTags: false,
+  showSolutions: false,
+  examMode: false,
+  filterMode: `all`
+};
+
+let lastFocusedBeforeModal = null;
+
+function isQuestionAnswered(q) {
+  const ans = appState.answers[q.id];
+  if (q.type === `matching`) {
+    if (!ans || typeof ans !== `object`) return false;
+    return q.pairs.every((p) => ans[p.key] && ans[p.key] !== ``);
+  }
+  return typeof ans === `number`;
+}
+
+function isQuestionCorrect(q) {
+  const ans = appState.answers[q.id];
+  if (!isQuestionAnswered(q)) return false;
+  if (q.type === `matching`) {
+    return q.pairs.every((p) => ans[p.key] === p.correct);
+  }
+  return ans === q.correctIndex;
+}
+
+async function saveState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (err) {
+    // Keep UI responsive even if host storage rejects transiently
+  }
+}
+
+function renderQuestions() {
+  const container = document.getElementById(`questions-container`);
+  if (!container) return;
+
+  const letters = [`A`, `B`, `C`, `D`];
+  container.innerHTML = QUESTIONS.map((q) => {
+    const isHidden = appState.filterMode !== `all` && appState.filterMode !== q.cog;
+    const isChecked = !!appState.checked[q.id];
+    const correct = isChecked && isQuestionCorrect(q);
+    const cogLabel = q.cog === `L` ? `[L] Localització directa` : `[I] Inferència indirecta`;
+
+    let bodyHtml = ``;
+    if (q.type === `matching`) {
+      const currentAns = (appState.answers[q.id] && typeof appState.answers[q.id] === `object`) ? appState.answers[q.id] : {};
+      bodyHtml = `<div class="match-grid">` + q.pairs.map((p) => {
+        const val = currentAns[p.key] || ``;
+        let cls = `match-select`;
+        if (isChecked) {
+          cls += (val === p.correct) ? ` is-correct` : ` is-wrong`;
+        }
+        const optsHtml = SPORTS_OPTIONS.map((opt) => {
+          const selectedAttr = (val === opt.value) ? ` selected` : ``;
+          return `<option value="${opt.value}"${selectedAttr}>${opt.label}</option>`;
+        }).join(``);
+        return `
+          <div class="match-item">
+            <label class="match-label" for="match-${q.id}-${p.key}">${p.title}</label>
+            <select id="match-${q.id}-${p.key}" class="${cls}" onchange="selectMatch('${q.id}', '${p.key}', this.value)">
+              ${optsHtml}
+            </select>
+          </div>
+        `;
+      }).join(``) + `</div>`;
+    } else {
+      const currentChoice = appState.answers[q.id];
+      bodyHtml = `<div class="options-grid" role="group" aria-label="Opcions de la pregunta ${q.num}">` + q.options.map((optText, idx) => {
+        const selected = currentChoice === idx;
+        let cls = `option-btn`;
+        if (isChecked) {
+          if (idx === q.correctIndex) {
+            cls += ` is-correct`;
+          } else if (selected && idx !== q.correctIndex) {
+            cls += ` is-wrong`;
+          }
+        }
+        return `
+          <button type="button" class="${cls}" aria-pressed="${selected ? `true` : `false`}" onclick="selectOption('${q.id}', ${idx})">
+            <span class="option-key">${letters[idx]}.</span>
+            <span>${optText}</span>
+          </button>
+        `;
+      }).join(``) + `</div>`;
+    }
+
+    let feedbackHtml = ``;
+    const showFeedback = isChecked || appState.showSolutions;
+    let feedbackClass = `q-feedback`;
+    let feedbackTitle = ``;
+    let feedbackBody = ``;
+
+    if (isChecked) {
+      if (correct) {
+        feedbackClass += ` is-correct`;
+        feedbackTitle = `<strong>Correcte.</strong> `;
+      } else {
+        feedbackClass += ` is-wrong`;
+        feedbackTitle = `<strong>Revisa la resposta.</strong> `;
+      }
+      feedbackBody = q.explanation;
+    } else if (appState.showSolutions) {
+      feedbackClass += ` is-solution`;
+      if (q.type === `matching`) {
+        feedbackTitle = `<strong>Solucionari:</strong> A → 4 (Futbol) · B → 3 (Motociclisme) · C → 2 (Bàsquet) · D → 1 (Atletisme). `;
+      } else {
+        feedbackTitle = `<strong>Resposta correcta (${letters[q.correctIndex]}):</strong> ${q.options[q.correctIndex]}. `;
+      }
+      feedbackBody = q.explanation;
+    }
+
+    const statusBadge = isChecked
+      ? `<span class="q-status-badge ${correct ? `is-correct` : `is-wrong`}">${correct ? `Encert` : `Incorrecte`}</span>`
+      : ``;
+
+    const checkBtnHtml = (q.type === `matching` && !appState.examMode)
+      ? `<button type="button" class="btn" onclick="checkSingleQuestion('${q.id}')">Comprova l'aparellament</button>`
+      : (appState.examMode ? `` : `<button type="button" class="btn" onclick="checkSingleQuestion('${q.id}')">Comprova</button>`);
+
+    return `
+      <article class="q-card" id="card-${q.id}"${isHidden ? ` hidden` : ``}>
+        <div class="q-top">
+          <div class="q-meta">
+            <span class="q-num">Pregunta ${q.num}</span>
+            <span class="q-source-hint">${q.source}</span>
+            <span class="q-cog-tag" data-type="${q.cog}"${appState.showTags ? `` : ` hidden`}>${cogLabel}</span>
+          </div>
+          ${statusBadge}
+        </div>
+        <h3 class="q-prompt">${q.prompt}</h3>
+        ${bodyHtml}
+        <div class="q-controls">
+          ${checkBtnHtml}
+        </div>
+        <div class="${feedbackClass}" id="fb-${q.id}"${showFeedback ? `` : ` hidden`}>
+          ${feedbackTitle}${feedbackBody}
+        </div>
+      </article>
+    `;
+  }).join(``);
+
+  updateSummaries();
+}
+
+function updateSummaries() {
+  let answeredCount = 0;
+  let checkedCount = 0;
+  let correctCount = 0;
+  let correctL = 0;
+  let correctI = 0;
+
+  QUESTIONS.forEach((q) => {
+    if (isQuestionAnswered(q)) answeredCount++;
+    if (appState.checked[q.id]) {
+      checkedCount++;
+      if (isQuestionCorrect(q)) {
+        correctCount++;
+        if (q.cog === `L`) correctL++;
+        if (q.cog === `I`) correctI++;
+      }
+    }
+  });
+
+  const pending = QUESTIONS.length - answeredCount;
+  const pct = checkedCount > 0 ? Math.round((correctCount / checkedCount) * 100) : 0;
+
+  const mastheadProg = document.getElementById(`masthead-progress`);
+  if (mastheadProg) mastheadProg.textContent = `Progrés: ${answeredCount} / ${QUESTIONS.length}`;
+
+  const statAns = document.getElementById(`stat-answered`);
+  if (statAns) statAns.textContent = `${answeredCount} / ${QUESTIONS.length}`;
+
+  const statPending = document.getElementById(`stat-pending-note`);
+  if (statPending) statPending.textContent = pending === 0 ? `Totes marcades` : `${pending} pendents`;
+
+  const statCorrect = document.getElementById(`stat-correct`);
+  if (statCorrect) statCorrect.textContent = `${correctCount} / ${QUESTIONS.length}`;
+
+  const statAcc = document.getElementById(`stat-accuracy`);
+  if (statAcc) statAcc.textContent = checkedCount === 0 ? `Sense comprovar` : `${pct}% d'encert (${checkedCount} revisades)`;
+
+  const statL = document.getElementById(`stat-L-score`);
+  if (statL) statL.textContent = `${correctL} / 10`;
+
+  const statI = document.getElementById(`stat-I-score`);
+  if (statI) statI.textContent = `${correctI} / 4`;
+
+  const modeInd = document.getElementById(`mode-indicator`);
+  if (modeInd) {
+    modeInd.textContent = appState.examMode
+      ? `Mode: examen (correcció conjunta al final)`
+      : `Mode: correcció immediata`;
+  }
+
+  const footerMsg = document.getElementById(`exam-footer-msg`);
+  if (footerMsg) {
+    if (checkedCount === QUESTIONS.length) {
+      footerMsg.textContent = `Fitxa completada: ${correctCount} encerts de ${QUESTIONS.length} preguntes (${pct}%).`;
+    } else if (answeredCount === QUESTIONS.length) {
+      footerMsg.textContent = `Has respost les 14 preguntes. Prem «Comprova totes les respostes» per obtenir la nota final.`;
+    } else {
+      footerMsg.textContent = `Portes ${answeredCount} de 14 preguntes respostes. Pots comprovar-les una a una o totes alhora.`;
+    }
+  }
+}
+
+function selectOption(qId, idx) {
+  appState.answers[qId] = idx;
+  if (!appState.examMode) {
+    appState.checked[qId] = true;
+  } else {
+    delete appState.checked[qId];
+  }
+  renderQuestions();
+  saveState();
+}
+
+function selectMatch(qId, pairKey, val) {
+  if (!appState.answers[qId] || typeof appState.answers[qId] !== `object`) {
+    appState.answers[qId] = {};
+  }
+  appState.answers[qId][pairKey] = val;
+  const q = QUESTIONS.find((item) => item.id === qId);
+  if (q && !appState.examMode && isQuestionAnswered(q)) {
+    appState.checked[qId] = true;
+  } else {
+    delete appState.checked[qId];
+  }
+  renderQuestions();
+  saveState();
+}
+
+function checkSingleQuestion(qId) {
+  const q = QUESTIONS.find((item) => item.id === qId);
+  if (!q) return;
+  if (!isQuestionAnswered(q)) {
+    const fb = document.getElementById(`fb-${qId}`);
+    if (fb) {
+      fb.hidden = false;
+      fb.className = `q-feedback is-wrong`;
+      fb.textContent = q.type === `matching`
+        ? `Selecciona un esport per a cadascuna de les quatre notícies (A, B, C i D) abans de comprovar.`
+        : `Tria una opció abans de comprovar la pregunta.`;
+    }
+    return;
+  }
+  appState.checked[qId] = true;
+  renderQuestions();
+  saveState();
+}
+
+function checkAllQuestions() {
+  let missing = 0;
+  QUESTIONS.forEach((q) => {
+    if (isQuestionAnswered(q)) {
+      appState.checked[q.id] = true;
+    } else {
+      missing++;
+    }
+  });
+  renderQuestions();
+  saveState();
+  const msg = document.getElementById(`exam-footer-msg`);
+  if (msg && missing > 0) {
+    msg.textContent = `S'han comprovat les preguntes respostes. Encara en queden ${missing} sense contestar.`;
+  }
+}
+
+function resetAllAnswers(btn) {
+  if (btn && btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.dataset.prevLabel = btn.textContent;
+    btn.textContent = `Prem un altre cop per confirmar`;
+    return;
+  }
+  if (btn) {
+    btn.dataset.armed = `false`;
+    btn.textContent = btn.dataset.prevLabel || `Reinicia respostes`;
+  }
+  appState.answers = {};
+  appState.checked = {};
+  renderQuestions();
+  saveState();
+}
+
+/* Teacher Panel Controls */
+function toggleTeacherPanel() {
+  appState.teacherOpen = !appState.teacherOpen;
+  syncTeacherUI();
+  saveState();
+}
+
+function syncTeacherUI() {
+  const panel = document.getElementById(`teacher-panel`);
+  const btn = document.getElementById(`btn-teacher-toggle`);
+  if (panel) panel.hidden = !appState.teacherOpen;
+  if (btn) btn.setAttribute(`aria-expanded`, appState.teacherOpen ? `true` : `false`);
+
+  const chkTags = document.getElementById(`chk-show-tags`);
+  if (chkTags) chkTags.checked = !!appState.showTags;
+
+  const chkSol = document.getElementById(`chk-show-solutions`);
+  if (chkSol) chkSol.checked = !!appState.showSolutions;
+
+  const chkExam = document.getElementById(`chk-exam-mode`);
+  if (chkExam) chkExam.checked = !!appState.examMode;
+
+  [`all`, `L`, `I`].forEach((mode) => {
+    const chip = document.getElementById(`filter-${mode}`);
+    if (chip) chip.setAttribute(`aria-pressed`, appState.filterMode === mode ? `true` : `false`);
+  });
+}
+
+function setTeacherOption(key, val) {
+  appState[key] = !!val;
+  renderQuestions();
+  syncTeacherUI();
+  saveState();
+}
+
+function setQuestionFilter(mode) {
+  appState.filterMode = mode;
+  renderQuestions();
+  syncTeacherUI();
+  saveState();
+}
+
+function exportResultsReport() {
+  let correctL = 0;
+  let correctI = 0;
+  let answered = 0;
+  const lines = [
+    `FITXA DE LECTURA NÚM. 28 — INFORME DE COMPRENSIÓ LECTORA`,
+    `==========================================================`,
+    ``
+  ];
+
+  QUESTIONS.forEach((q) => {
+    const isAns = isQuestionAnswered(q);
+    const isOk = isQuestionCorrect(q);
+    if (isAns) answered++;
+    if (isOk) {
+      if (q.cog === `L`) correctL++;
+      if (q.cog === `I`) correctI++;
+    }
+    const status = !isAns ? `Sense respondre` : (isOk ? `Encert` : `Error`);
+    lines.push(`P${q.num} [${q.cog}] (${q.source}): ${status}`);
+  });
+
+  lines.push(``);
+  lines.push(`Resum:`);
+  lines.push(`- Preguntes respostes: ${answered} / ${QUESTIONS.length}`);
+  lines.push(`- [L] Localització directa: ${correctL} / 10`);
+  lines.push(`- [I] Inferència indirecta: ${correctI} / 4`);
+  lines.push(`- Total encerts: ${correctL + correctI} / ${QUESTIONS.length}`);
+
+  const content = lines.join(`\n`);
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `fitxa-28-informe.txt`
+    });
+  }
+}
+
+/* Expandable Document & Zoom Controls */
+function applyDocZoom() {
+  const pct = Math.round(appState.docScale * 100) + `%`;
+  const inlineSheet = document.getElementById(`inline-press-sheet`);
+  if (inlineSheet) inlineSheet.style.setProperty(`--doc-scale`, String(appState.docScale));
+
+  const modalSheet = document.getElementById(`modal-press-sheet`);
+  if (modalSheet) modalSheet.style.setProperty(`--doc-scale`, String(appState.docScale));
+
+  const r1 = document.getElementById(`zoom-readout`);
+  if (r1) r1.textContent = pct;
+
+  const r2 = document.getElementById(`modal-zoom-readout`);
+  if (r2) r2.textContent = pct;
+
+  const statZoom = document.getElementById(`stat-zoom`);
+  if (statZoom) statZoom.textContent = pct;
+}
+
+function changeDocZoom(delta) {
+  const next = Math.min(1.6, Math.max(0.85, Number((appState.docScale + delta).toFixed(2))));
+  appState.docScale = next;
+  applyDocZoom();
+  saveState();
+}
+
+function resetDocZoom() {
+  appState.docScale = 1;
+  applyDocZoom();
+  saveState();
+}
+
+function openDocModal() {
+  const modal = document.getElementById(`doc-modal`);
+  const inlineSheet = document.getElementById(`inline-press-sheet`);
+  const modalSheet = document.getElementById(`modal-press-sheet`);
+  if (!modal || !inlineSheet || !modalSheet) return;
+
+  lastFocusedBeforeModal = document.activeElement;
+  modalSheet.innerHTML = inlineSheet.innerHTML;
+  if (appState.docScale < 1.15) {
+    appState.docScale = 1.15;
+  }
+  applyDocZoom();
+  modal.hidden = false;
+  document.body.style.overflow = `hidden`;
+
+  const closeBtn = document.getElementById(`btn-close-modal`);
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeDocModal() {
+  const modal = document.getElementById(`doc-modal`);
+  if (!modal) return;
+  modal.hidden = true;
+  document.body.style.overflow = ``;
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === `function`) {
+    lastFocusedBeforeModal.focus();
+  }
+}
+
+document.addEventListener(`keydown`, function(evt) {
+  if (evt.key === `Escape`) {
+    const modal = document.getElementById(`doc-modal`);
+    if (modal && !modal.hidden) {
+      closeDocModal();
+    }
+  }
+});
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign({}, appState, saved);
+        if (!appState.answers || typeof appState.answers !== `object`) appState.answers = {};
+        if (!appState.checked || typeof appState.checked !== `object`) appState.checked = {};
+        if (typeof appState.docScale !== `number`) appState.docScale = 1;
+      }
+    }
+  } catch (err) {
+    // Fall back to clean initial state
+  }
+
+  applyDocZoom();
+  syncTeacherUI();
+  renderQuestions();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

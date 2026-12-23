@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Fitxa de lectura núm. 1 — Llauna de tonyina Calvo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-hover: #0b636f;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared foundation tokens */
+      --positive: #2e7d4f;
+      --positive-bg: #e7f4ec;
+      --warning: #b86e00;
+      --warning-bg: #fdf3e1;
+      --error-bg: #fbeaea;
+      --focus: #0f7c8a;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+
+      /* Unfolded Calvo packaging palette tokens */
+      --pack-paper: #fbfcfd;
+      --pack-flap: #eef3f7;
+      --pack-crease: #8ca3b5;
+      --pack-blue-deep: #0b4f8c;
+      --pack-blue-mid: #166bb5;
+      --pack-blue-light: #d9ecfa;
+      --pack-gold: #f5c400;
+      --pack-gold-soft: #fff4b8;
+      --pack-red: #d41c24;
+      --pack-red-dark: #a61117;
+      --pack-ink: #12212e;
+      --pack-muted: #455666;
+      --pack-white: #ffffff;
+      --pack-can-rim: #c4ccd4;
+      --pack-can-inner: #e9eef2;
+      --pack-tuna: #eab08e;
+      --pack-tuna-shade: #d18c67;
+      --pack-oil: #f2cc4d;
+      --pack-lettuce: #549c48;
+      --pack-tomato: #d93829;
+      --pack-plate: #f7f8fa;
+      --pack-highlight: #ffdd00;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container-narrow {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .container-wide {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .worksheet-header {
+      padding: var(--space-xl) 0 var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--background);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-bg);
+      color: var(--secondary);
+      letter-spacing: 0.02em;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warning"] {
+      background: var(--warning-bg);
+      color: var(--on-surface);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0;
+    }
+
+    /* Student identification strip (optional, universal for any school) */
+    .student-strip {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .text-input,
+    .select-input,
+    .textarea-input {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.625rem 0.875rem;
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .select-input {
+      padding-right: 2.25rem;
+    }
+
+    .textarea-input {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .text-input:focus,
+    .select-input:focus,
+    .textarea-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+      outline: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      min-height: 44px;
+      padding: 0.625rem 1.125rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.5rem 0.875rem;
+      font-size: 0.875rem;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Full-width Packaging Showcase Section */
+    .packaging-band {
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-lg) 0 var(--space-xl);
+    }
+
+    .packaging-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .packaging-heading-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      min-width: 72px;
+      text-align: center;
+    }
+
+    /* Zone jump strip */
+    .zone-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .zone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .zone-pill:hover {
+      background: var(--surface-container);
+    }
+    .zone-pill[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Full-width SVG Viewport */
+    .packaging-stage {
+      width: 100%;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .packaging-viewport {
+      width: 100%;
+      position: relative;
+      background: var(--background);
+      cursor: zoom-in;
+      touch-action: pan-y;
+    }
+    .packaging-viewport.is-zoomed {
+      cursor: grab;
+      touch-action: none;
+    }
+    .packaging-viewport.is-dragging {
+      cursor: grabbing;
+    }
+
+    .packaging-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 76vh;
+      user-select: none;
+    }
+
+    .packaging-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .pan-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .stage-status-text {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* SVG Packaging Styling (100% token-based) */
+    .svg-paper { fill: var(--pack-paper); }
+    .svg-flap { fill: var(--pack-flap); stroke: var(--pack-crease); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .svg-panel-border { fill: var(--pack-white); stroke: var(--pack-crease); stroke-width: 1.5; }
+    .svg-blue-deep { fill: var(--pack-blue-deep); }
+    .svg-blue-mid { fill: var(--pack-blue-mid); }
+    .svg-blue-light { fill: var(--pack-blue-light); }
+    .svg-gold { fill: var(--pack-gold); }
+    .svg-gold-soft { fill: var(--pack-gold-soft); }
+    .svg-red { fill: var(--pack-red); }
+    .svg-red-dark { fill: var(--pack-red-dark); }
+    .svg-white { fill: var(--pack-white); }
+    .svg-ink { fill: var(--pack-ink); }
+    .svg-muted { fill: var(--pack-muted); }
+    .svg-can-rim { fill: var(--pack-can-rim); stroke: var(--pack-ink); stroke-width: 1.2; }
+    .svg-can-inner { fill: var(--pack-can-inner); }
+    .svg-tuna { fill: var(--pack-tuna); }
+    .svg-tuna-shade { fill: var(--pack-tuna-shade); }
+    .svg-oil { fill: var(--pack-oil); }
+    .svg-lettuce { fill: var(--pack-lettuce); }
+    .svg-tomato { fill: var(--pack-tomato); }
+    .svg-plate { fill: var(--pack-plate); stroke: var(--pack-crease); stroke-width: 1.2; }
+    .svg-rule { stroke: var(--pack-ink); stroke-width: 1; fill: none; }
+    .svg-rule-soft { stroke: var(--pack-crease); stroke-width: 1; fill: none; }
+    .svg-seal { fill: none; stroke: var(--pack-ink); stroke-width: 1.8; }
+
+    .svg-hotspot {
+      fill: transparent;
+      stroke: transparent;
+      stroke-width: 3;
+      cursor: pointer;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .svg-hotspot:hover,
+    .svg-hotspot:focus-visible {
+      stroke: var(--primary);
+      fill: color-mix(in srgb, var(--primary) 10%, transparent);
+    }
+    .svg-hotspot.is-active {
+      stroke: var(--pack-highlight);
+      stroke-width: 4;
+      fill: color-mix(in srgb, var(--pack-highlight) 12%, transparent);
+    }
+
+    /* Activity Section: OBSERVO I CONTESTO */
+    .activity-section {
+      padding: var(--space-xl) 0 var(--space-2xl);
+    }
+
+    .activity-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Progress Summary Card (Vitals Status Card) */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .stat-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+    .stat-caption.is-ok { color: var(--secondary); font-weight: 700; }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-bottom: var(--space-xl);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Part Headings */
+    .part-block {
+      margin-bottom: var(--space-2xl);
+    }
+
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-lg);
+    }
+
+    .part-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+
+    .question-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      container-type: inline-size;
+    }
+    .question-card[data-state="correct"] {
+      border-left-color: var(--tertiary);
+    }
+    .question-card[data-state="review"] {
+      border-left-color: var(--error);
+    }
+
+    .question-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .question-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      flex: 1 1 320px;
+    }
+
+    .q-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .q-prompt {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0.15rem 0 0;
+    }
+
+    .q-answer-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .q-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .q-feedback.is-visible {
+      display: block;
+    }
+    .q-feedback[data-kind="ok"] {
+      background: var(--positive-bg);
+      color: var(--secondary);
+    }
+    .q-feedback[data-kind="warn"] {
+      background: var(--warning-bg);
+      color: var(--on-surface);
+    }
+    .q-feedback[data-kind="error"] {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .q-feedback[data-kind="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .q-hint-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .q-hint-box.is-visible { display: block; }
+
+    .self-assess-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    /* Action Bar at bottom */
+    .worksheet-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    .actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .inline-notice {
+      font-size: 0.9375rem;
+      color: var(--on-primary-container);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Footer */
+    .worksheet-footer {
+      margin-top: auto;
+      padding: var(--space-lg) 0;
+      border-top: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive container & page rules */
+    @container (max-width: 560px) {
+      .q-answer-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .student-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container-narrow { padding: 0 var(--space-md); }
+      .container-wide { padding: 0 var(--space-sm); }
+      .question-card { padding: var(--space-md); }
+      .worksheet-header { padding: var(--space-lg) 0 var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Clean, school-neutral header -->
+    <header class="worksheet-header">
+      <div class="container-narrow">
+        <div class="header-top-row">
+          <div>
+            <div class="kicker-row">
+              <span class="chip" data-status="info">Comprensió lectora</span>
+              <span class="chip">De 2n de Primària a ESO</span>
+            </div>
+            <h1 class="title">Fitxa de lectura núm. 1</h1>
+            <p class="lede">
+              Observa amb atenció l'envàs desplegat de la llauna de tonyina clara Calvo (amb el text original de l'etiqueta) i respon a les 14 preguntes. Pots ampliar qualsevol part de l'etiqueta per llegir la lletra petita amb claredat.
+            </p>
+          </div>
+        </div>
+
+        <div class="student-strip" aria-label="Dades de l'estudiant">
+          <div class="field-group">
+            <label class="field-label" for="student-name">Nom i cognoms de l'alumne/a (opcional)</label>
+            <input type="text" id="student-name" class="text-input" oninput="handleStudentInfoChange()" autocomplete="name">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="student-grade">Curs o nivell</label>
+            <select id="student-grade" class="select-input" onchange="handleStudentInfoChange()">
+              <option value="">Selecciona un curs…</option>
+              <option value="2n Primària">2n de Primària</option>
+              <option value="3r Primària">3r de Primària</option>
+              <option value="4t Primària">4t de Primària</option>
+              <option value="5è Primària">5è de Primària</option>
+              <option value="6è Primària">6è de Primària</option>
+              <option value="1r ESO">1r d'ESO</option>
+              <option value="2n ESO">2n d'ESO</option>
+              <option value="3r ESO">3r d'ESO</option>
+              <option value="4t ESO">4t d'ESO</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <span class="field-label">Estat guardat</span>
+            <span id="save-status-chip" class="chip" data-status="info">A punt</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Full-width Unfolded Packaging Explorer -->
+      <section class="packaging-band" aria-labelledby="packaging-heading">
+        <div class="container-wide">
+          <div class="packaging-toolbar">
+            <div class="packaging-heading-group">
+              <h2 id="packaging-heading" class="section-title">Envàs desplegat del producte</h2>
+              <p class="section-subtitle">Fes clic sobre qualsevol part de l'etiqueta o prem el botó per ampliar-ne els detalls.</p>
+            </div>
+            <div class="zoom-controls" role="group" aria-label="Controls d'ampliació de l'etiqueta">
+              <button type="button" id="btn-toggle-zoom" class="btn btn-primary" onclick="toggleLabelZoom()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+                <span id="btn-toggle-zoom-text">Amplia l'etiqueta</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="adjustZoom(-0.25)" aria-label="Allunya l'etiqueta">−</button>
+              <span id="zoom-readout" class="zoom-readout" aria-live="polite">100%</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="adjustZoom(0.25)" aria-label="Apropa l'etiqueta">+</button>
+              <button type="button" id="btn-reset-view" class="btn btn-ghost btn-sm" onclick="selectZone('complet')">Vista completa</button>
+            </div>
+          </div>
+
+          <div class="zone-strip" role="group" aria-label="Zones de l'envàs per ampliar">
+            <button type="button" class="zone-pill" data-zone="complet" aria-pressed="true" onclick="selectZone('complet')">Envàs complet</button>
+            <button type="button" class="zone-pill" data-zone="portada" aria-pressed="false" onclick="selectZone('portada')">Portada, preu i obertura</button>
+            <button type="button" class="zone-pill" data-zone="ingredients" aria-pressed="false" onclick="selectZone('ingredients')">Ingredients i pesos</button>
+            <button type="button" class="zone-pill" data-zone="nutricio" aria-pressed="false" onclick="selectZone('nutricio')">Informació nutricional</button>
+            <button type="button" class="zone-pill" data-zone="base" aria-pressed="false" onclick="selectZone('base')">Base: caducitat i lot</button>
+            <button type="button" class="zone-pill" data-zone="fabricant" aria-pressed="false" onclick="selectZone('fabricant')">Fabricant i codi de barres</button>
+          </div>
+
+          <div class="packaging-stage">
+            <div id="packaging-viewport" class="packaging-viewport" aria-label="Imatge interactiva de l'envàs desplegat de tonyina Calvo">
+              <svg id="calvo-svg" class="packaging-svg" viewBox="0 0 1200 560" role="img" aria-labelledby="svg-title svg-desc" xmlns="http://www.w3.org/2000/svg">
+                <title id="svg-title">Envàs desplegat de tonyina clara en oli vegetal Calvo</title>
+                <desc id="svg-desc">Desplegament pla de la caixa de cartró amb totes les seves cares obertes i el text original en castellà: portada amb marca Calvo, Atún Claro en aceite vegetal, PVP 1.34 €, taula nutricional, ingredients, pesos, data límit L-P185 30/07/2010, fabricant a Carballo i codi de barres.</desc>
+
+                <!-- Background sheet -->
+                <rect x="0" y="0" width="1200" height="560" class="svg-paper" />
+
+                <!-- Structural glue tabs (dieline authenticity) -->
+                <polygon points="350,18 332,34 332,96 350,110" class="svg-flap" />
+                <polygon points="850,18 868,34 868,96 850,110" class="svg-flap" />
+                <polygon points="20,130 6,145 6,410 20,425" class="svg-flap" />
+                <polygon points="1180,130 1194,145 1194,410 1180,425" class="svg-flap" />
+                <polygon points="350,440 368,530 832,530 850,440" class="svg-flap" />
+
+                <!-- TOP FLAP LEFT: BASE / EXPIRY DATE -->
+                <g id="panel-base">
+                  <rect x="350" y="16" width="275" height="94" class="svg-panel-border" />
+                  <rect x="358" y="22" width="259" height="82" rx="4" class="svg-white" />
+                  <!-- Mini Calvo badge -->
+                  <ellipse cx="388" cy="39" rx="22" ry="11" class="svg-red" />
+                  <text x="388" y="43" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-style="italic" font-size="11" class="svg-white">Calvo</text>
+                  <text x="418" y="42" font-family="Figtree, sans-serif" font-weight="700" font-size="12" class="svg-blue-deep">Atún Claro en aceite vegetal</text>
+                  <text x="366" y="61" font-family="Figtree, sans-serif" font-weight="600" font-size="10.5" class="svg-ink">Consumir preferentemente antes de finales de:</text>
+                  <rect x="366" y="68" width="242" height="29" rx="3" class="svg-blue-light" />
+                  <text x="487" y="88" text-anchor="middle" font-family="Courier New, monospace" font-weight="700" font-size="16" letter-spacing="1" class="svg-ink">L-P185   30/07/2010</text>
+                </g>
+
+                <!-- TOP FLAP RIGHT: EASY OPEN CALLOUT -->
+                <g id="panel-easy-open">
+                  <rect x="625" y="16" width="225" height="94" class="svg-panel-border" />
+                  <rect x="625" y="16" width="225" height="94" class="svg-blue-deep" />
+                  <rect x="635" y="24" width="205" height="78" rx="8" class="svg-gold" />
+                  <rect x="641" y="30" width="90" height="66" rx="6" class="svg-red" />
+                  <text x="686" y="57" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="800" font-size="16" class="svg-white">Abre</text>
+                  <text x="686" y="79" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="800" font-size="17" class="svg-gold">¡fácil!</text>
+                  <text x="786" y="55" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="800" font-size="14" class="svg-red-dark">Nueva</text>
+                  <text x="786" y="71" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="800" font-size="13" class="svg-ink">apertura</text>
+                  <text x="786" y="88" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="800" font-size="13" class="svg-red-dark">¡más fácil!</text>
+                </g>
+
+                <!-- LEFT WING PANEL: INGREDIENTS, NUTRITION, WEIGHTS -->
+                <g id="panel-left">
+                  <rect x="20" y="110" width="330" height="330" class="svg-panel-border" />
+                  <rect x="20" y="110" width="330" height="44" class="svg-blue-deep" />
+                  <ellipse cx="58" cy="132" rx="26" ry="13" class="svg-red" />
+                  <text x="58" y="136" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-style="italic" font-size="13" class="svg-white">Calvo</text>
+                  <text x="94" y="130" font-family="Figtree, sans-serif" font-weight="800" font-size="15" class="svg-white">Atún Claro</text>
+                  <text x="94" y="145" font-family="Figtree, sans-serif" font-weight="600" font-size="11.5" class="svg-gold">en aceite vegetal</text>
+
+                  <!-- Ingredients -->
+                  <text x="34" y="173" font-family="Figtree, sans-serif" font-weight="800" font-size="12" class="svg-blue-deep">Ingredientes:</text>
+                  <text x="34" y="189" font-family="Figtree, sans-serif" font-weight="600" font-size="12" class="svg-ink">Atún Claro, aceite vegetal y sal.</text>
+
+                  <!-- Nutrition table box -->
+                  <rect x="32" y="202" width="306" height="122" rx="4" class="svg-blue-light" />
+                  <rect x="32" y="202" width="306" height="28" rx="4" class="svg-blue-mid" />
+                  <text x="185" y="220" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="700" font-size="11.5" class="svg-white">Valor Nutricional medio por 100g. de producto:</text>
+
+                  <text x="44" y="248" font-family="Figtree, sans-serif" font-weight="700" font-size="12.5" class="svg-ink">Energía</text>
+                  <text x="326" y="248" text-anchor="end" font-family="Figtree, sans-serif" font-weight="800" font-size="12.5" class="svg-blue-deep">204 Kcal</text>
+                  <line x1="42" y1="255" x2="328" y2="255" class="svg-rule-soft" />
+
+                  <text x="44" y="272" font-family="Figtree, sans-serif" font-weight="700" font-size="12.5" class="svg-ink">Proteínas</text>
+                  <text x="326" y="272" text-anchor="end" font-family="Figtree, sans-serif" font-weight="800" font-size="12.5" class="svg-blue-deep">24,0 g</text>
+                  <line x1="42" y1="279" x2="328" y2="279" class="svg-rule-soft" />
+
+                  <text x="44" y="296" font-family="Figtree, sans-serif" font-weight="700" font-size="12.5" class="svg-ink">Hidratos de carbono</text>
+                  <text x="326" y="296" text-anchor="end" font-family="Figtree, sans-serif" font-weight="800" font-size="12.5" class="svg-blue-deep">0,0 g</text>
+                  <line x1="42" y1="303" x2="328" y2="303" class="svg-rule-soft" />
+
+                  <text x="44" y="319" font-family="Figtree, sans-serif" font-weight="700" font-size="12.5" class="svg-ink">Grasas</text>
+                  <text x="326" y="319" text-anchor="end" font-family="Figtree, sans-serif" font-weight="800" font-size="12.5" class="svg-blue-deep">12,0 g</text>
+
+                  <!-- Net weight, drained weight, capacity -->
+                  <text x="34" y="348" font-family="Figtree, sans-serif" font-weight="700" font-size="12.5" class="svg-ink">Peso Neto: 160 g <tspan font-style="italic" font-weight="600">e</tspan></text>
+                  <text x="34" y="367" font-family="Figtree, sans-serif" font-weight="700" font-size="12.5" class="svg-ink">Peso Escurrido: 104 g</text>
+                  <text x="34" y="386" font-family="Figtree, sans-serif" font-weight="700" font-size="12.5" class="svg-ink">Capacidad: 170 ml</text>
+
+                  <line x1="34" y1="398" x2="336" y2="398" class="svg-rule-soft" />
+                  <text x="34" y="416" font-family="Figtree, sans-serif" font-weight="600" font-size="11" class="svg-muted">Consumir preferentemente antes de finales de:</text>
+                  <text x="34" y="431" font-family="Figtree, sans-serif" font-weight="800" font-size="12" class="svg-blue-deep">ver base</text>
+                </g>
+
+                <!-- CENTER FRONT PANEL: BRAND, TUNA CAN ILLUSTRATION, PVP 1.34 € -->
+                <g id="panel-front">
+                  <rect x="350" y="110" width="500" height="330" class="svg-blue-deep" />
+                  <!-- Inner gold framing stripe -->
+                  <rect x="362" y="122" width="476" height="306" rx="10" fill="none" stroke="var(--pack-gold)" stroke-width="3" />
+                  <!-- Lighter ocean sweep -->
+                  <path d="M364,250 Q550,210 836,265 L836,426 L364,426 Z" class="svg-blue-mid" />
+
+                  <!-- V2 corner mark -->
+                  <rect x="372" y="130" width="28" height="20" rx="3" class="svg-white" />
+                  <text x="386" y="144" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="800" font-size="11" class="svg-blue-deep">V2</text>
+
+                  <!-- Calvo Red Oval Logo -->
+                  <ellipse cx="470" cy="186" rx="68" ry="34" class="svg-white" />
+                  <ellipse cx="470" cy="186" rx="63" ry="30" class="svg-red" />
+                  <text x="470" y="196" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-style="italic" font-size="34" class="svg-white">Calvo</text>
+
+                  <!-- Main Product Title -->
+                  <text x="404" y="250" font-family="Figtree, sans-serif" font-weight="800" font-size="34" class="svg-white">Atún Claro</text>
+                  <text x="406" y="278" font-family="Figtree, sans-serif" font-weight="700" font-size="20" class="svg-gold">en aceite vegetal</text>
+
+                  <!-- Price Sticker (PVP 1.34 €) -->
+                  <g transform="translate(715, 136)">
+                    <rect x="0" y="0" width="108" height="58" rx="6" class="svg-gold" />
+                    <rect x="4" y="4" width="100" height="50" rx="4" class="svg-white" />
+                    <text x="14" y="21" font-family="Figtree, sans-serif" font-weight="800" font-size="11" class="svg-red-dark">PVP</text>
+                    <text x="54" y="45" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="800" font-size="24" class="svg-ink">1.34 €</text>
+                  </g>
+
+                  <!-- Tuna can + salad serving suggestion illustration -->
+                  <g transform="translate(655, 295)" aria-hidden="true">
+                    <!-- White serving plate -->
+                    <ellipse cx="32" cy="56" rx="112" ry="44" class="svg-plate" />
+                    <ellipse cx="32" cy="54" rx="90" ry="33" fill="none" stroke="var(--pack-crease)" stroke-width="1" />
+                    <!-- Lettuce leaves -->
+                    <path d="M-56,52 C-74,34 -52,18 -34,30 C-22,16 -2,24 -10,46 Z" class="svg-lettuce" />
+                    <path d="M68,48 C88,30 112,42 98,64 C84,78 58,70 54,54 Z" class="svg-lettuce" />
+                    <!-- Tomato wedges -->
+                    <path d="M-42,68 C-56,64 -52,46 -34,48 C-26,56 -28,68 -42,68 Z" class="svg-tomato" />
+                    <path d="M84,30 C98,26 104,42 88,48 C78,44 76,34 84,30 Z" class="svg-tomato" />
+                    <!-- Open Tuna Can -->
+                    <ellipse cx="22" cy="40" rx="64" ry="28" class="svg-can-rim" />
+                    <ellipse cx="22" cy="36" rx="57" ry="23" class="svg-can-inner" />
+                    <!-- Golden oil pool -->
+                    <ellipse cx="22" cy="36" rx="51" ry="19" class="svg-oil" />
+                    <!-- Flaky tuna chunks -->
+                    <ellipse cx="10" cy="34" rx="22" ry="10" class="svg-tuna" />
+                    <ellipse cx="35" cy="38" rx="20" ry="9" class="svg-tuna" />
+                    <ellipse cx="24" cy="29" rx="18" ry="8" class="svg-tuna-shade" />
+                    <ellipse cx="42" cy="31" rx="10" ry="5" class="svg-tuna" />
+                    <!-- Pulled easy-open ring tab -->
+                    <path d="M-42,34 L-66,22 C-72,19 -76,26 -69,30 L-44,40 Z" class="svg-can-rim" />
+                  </g>
+
+                  <!-- Serving suggestion caption -->
+                  <text x="600" y="418" text-anchor="middle" font-family="Figtree, sans-serif" font-style="italic" font-size="10.5" class="svg-white">
+                    La fotografía se muestra a modo de sugerencia de presentación.
+                  </text>
+                </g>
+
+                <!-- RIGHT WING PANEL: MANUFACTURER, SANITARY OVAL, WEBSITE, BARCODE -->
+                <g id="panel-right">
+                  <rect x="850" y="110" width="330" height="330" class="svg-panel-border" />
+                  <rect x="850" y="110" width="330" height="44" class="svg-blue-deep" />
+                  <ellipse cx="902" cy="132" rx="30" ry="14" class="svg-red" />
+                  <text x="902" y="137" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-style="italic" font-size="14" class="svg-white">Calvo</text>
+                  <text x="944" y="137" font-family="Figtree, sans-serif" font-weight="700" font-size="12" class="svg-white">Información del fabricante</text>
+
+                  <!-- Address block -->
+                  <text x="870" y="182" font-family="Figtree, sans-serif" font-weight="800" font-size="12.5" class="svg-ink">CALVO DISTRIBUCIÓN ALIMENTARIA SLU.</text>
+                  <text x="870" y="202" font-family="Figtree, sans-serif" font-weight="600" font-size="12" class="svg-ink">CTRA. DE FINISTERRE KM. 34.5</text>
+                  <text x="870" y="222" font-family="Figtree, sans-serif" font-weight="700" font-size="12" class="svg-blue-deep">CARBALLO - A CORUÑA ESPAÑA</text>
+
+                  <!-- Sanitary oval mark + Website -->
+                  <g transform="translate(870, 245)">
+                    <ellipse cx="46" cy="28" rx="44" ry="26" class="svg-seal" />
+                    <text x="46" y="19" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="800" font-size="11" class="svg-ink">ES</text>
+                    <text x="46" y="33" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="800" font-size="11" class="svg-ink">12.00390/C</text>
+                    <text x="46" y="47" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="800" font-size="11" class="svg-ink">CE</text>
+
+                    <text x="114" y="33" font-family="Figtree, sans-serif" font-weight="700" font-size="15" class="svg-blue-deep">www.calvo.es</text>
+                  </g>
+
+                  <!-- EAN-13 Barcode: 8410090 051004 -->
+                  <g transform="translate(892, 326)">
+                    <rect x="-8" y="-8" width="244" height="96" rx="4" class="svg-white" stroke="var(--pack-crease)" stroke-width="1" />
+                    <!-- Left guard -->
+                    <rect x="12" y="2" width="3" height="66" class="svg-ink" />
+                    <rect x="18" y="2" width="3" height="66" class="svg-ink" />
+                    <!-- Data bars -->
+                    <rect x="26" y="2" width="5" height="58" class="svg-ink" />
+                    <rect x="35" y="2" width="2" height="58" class="svg-ink" />
+                    <rect x="41" y="2" width="6" height="58" class="svg-ink" />
+                    <rect x="52" y="2" width="3" height="58" class="svg-ink" />
+                    <rect x="58" y="2" width="2" height="58" class="svg-ink" />
+                    <rect x="65" y="2" width="7" height="58" class="svg-ink" />
+                    <rect x="76" y="2" width="3" height="58" class="svg-ink" />
+                    <rect x="84" y="2" width="4" height="58" class="svg-ink" />
+                    <rect x="92" y="2" width="2" height="58" class="svg-ink" />
+                    <rect x="99" y="2" width="6" height="58" class="svg-ink" />
+                    <rect x="109" y="2" width="3" height="58" class="svg-ink" />
+                    <!-- Center guard -->
+                    <rect x="118" y="2" width="3" height="66" class="svg-ink" />
+                    <rect x="124" y="2" width="3" height="66" class="svg-ink" />
+                    <!-- Right data bars -->
+                    <rect x="132" y="2" width="5" height="58" class="svg-ink" />
+                    <rect x="141" y="2" width="2" height="58" class="svg-ink" />
+                    <rect x="148" y="2" width="6" height="58" class="svg-ink" />
+                    <rect x="159" y="2" width="4" height="58" class="svg-ink" />
+                    <rect x="167" y="2" width="2" height="58" class="svg-ink" />
+                    <rect x="174" y="2" width="7" height="58" class="svg-ink" />
+                    <rect x="185" y="2" width="3" height="58" class="svg-ink" />
+                    <rect x="193" y="2" width="5" height="58" class="svg-ink" />
+                    <rect x="202" y="2" width="2" height="58" class="svg-ink" />
+                    <rect x="208" y="2" width="4" height="58" class="svg-ink" />
+                    <!-- Right guard -->
+                    <rect x="217" y="2" width="3" height="66" class="svg-ink" />
+                    <rect x="223" y="2" width="3" height="66" class="svg-ink" />
+
+                    <text x="4" y="79" font-family="Courier New, monospace" font-weight="700" font-size="14" class="svg-ink">8</text>
+                    <text x="68" y="79" text-anchor="middle" font-family="Courier New, monospace" font-weight="700" font-size="14" letter-spacing="2" class="svg-ink">410090</text>
+                    <text x="172" y="79" text-anchor="middle" font-family="Courier New, monospace" font-weight="700" font-size="14" letter-spacing="2" class="svg-ink">051004</text>
+                  </g>
+                </g>
+
+                <!-- BOTTOM FLAP / SIDE STRIP -->
+                <g id="panel-bottom">
+                  <rect x="350" y="440" width="500" height="56" class="svg-panel-border" />
+                  <rect x="350" y="440" width="500" height="56" class="svg-blue-light" />
+                  <ellipse cx="408" cy="468" rx="28" ry="13" class="svg-red" />
+                  <text x="408" y="472" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-style="italic" font-size="13" class="svg-white">Calvo</text>
+                  <text x="452" y="473" font-family="Figtree, sans-serif" font-weight="800" font-size="16" class="svg-blue-deep">Atún Claro en aceite vegetal</text>
+                  <text x="830" y="473" text-anchor="end" font-family="Figtree, sans-serif" font-weight="700" font-size="13" class="svg-ink">Peso Neto: 160 g · Escurrido: 104 g</text>
+                </g>
+
+                <!-- Fold crease lines -->
+                <line x1="350" y1="110" x2="850" y2="110" stroke="var(--pack-gold)" stroke-width="1.5" stroke-dasharray="6 4" />
+                <line x1="350" y1="110" x2="350" y2="440" stroke="var(--pack-gold)" stroke-width="1.5" stroke-dasharray="6 4" />
+                <line x1="850" y1="110" x2="850" y2="440" stroke="var(--pack-gold)" stroke-width="1.5" stroke-dasharray="6 4" />
+                <line x1="350" y1="440" x2="850" y2="440" stroke="var(--pack-gold)" stroke-width="1.5" stroke-dasharray="6 4" />
+
+                <!-- Interactive clickable hotspots -->
+                <rect id="hs-base" class="svg-hotspot" x="350" y="16" width="275" height="94" rx="6" tabindex="0" role="button" aria-label="Amplia la base amb la data de consum preferent i el lot" onclick="selectZone('base')" onkeydown="handleHotspotKey(event, 'base')" />
+                <rect id="hs-portada" class="svg-hotspot" x="350" y="110" width="500" height="330" rx="6" tabindex="0" role="button" aria-label="Amplia la portada principal i el preu" onclick="selectZone('portada')" onkeydown="handleHotspotKey(event, 'portada')" />
+                <rect id="hs-ingredients" class="svg-hotspot" x="20" y="110" width="330" height="90" rx="6" tabindex="0" role="button" aria-label="Amplia els ingredients" onclick="selectZone('ingredients')" onkeydown="handleHotspotKey(event, 'ingredients')" />
+                <rect id="hs-nutricio" class="svg-hotspot" x="20" y="200" width="330" height="130" rx="6" tabindex="0" role="button" aria-label="Amplia la taula nutricional" onclick="selectZone('nutricio')" onkeydown="handleHotspotKey(event, 'nutricio')" />
+                <rect id="hs-pesos" class="svg-hotspot" x="20" y="330" width="330" height="110" rx="6" tabindex="0" role="button" aria-label="Amplia els pesos i la capacitat" onclick="selectZone('ingredients')" onkeydown="handleHotspotKey(event, 'ingredients')" />
+                <rect id="hs-fabricant" class="svg-hotspot" x="850" y="110" width="330" height="330" rx="6" tabindex="0" role="button" aria-label="Amplia les dades del fabricant i el codi de barres" onclick="selectZone('fabricant')" onkeydown="handleHotspotKey(event, 'fabricant')" />
+              </svg>
+            </div>
+
+            <div class="packaging-footer-bar">
+              <p id="stage-status-text" class="stage-status-text">
+                Vista actual: Envàs complet desplegat. Clica a qualsevol zona o usa «Amplia l'etiqueta» per llegir-la de prop.
+              </p>
+              <div class="pan-controls" role="group" aria-label="Desplaça la vista ampliada">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="panView(-70, 0)" aria-label="Mou cap a l'esquerra">←</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="panView(0, -45)" aria-label="Mou cap amunt">↑</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="panView(0, 45)" aria-label="Mou cap avall">↓</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="panView(70, 0)" aria-label="Mou cap a la dreta">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Activity: OBSERVO I CONTESTO -->
+      <section class="activity-section" aria-labelledby="activity-heading">
+        <div class="container-narrow">
+          <div class="activity-header">
+            <div>
+              <h2 id="activity-heading" class="section-title">OBSERVO I CONTESTO:</h2>
+              <p class="section-subtitle">
+                Respon a les 14 preguntes següents observant l'envàs desplegat. Les 10 primeres són de lectura directa i les 4 darreres requereixen deduir la resposta.
+              </p>
+            </div>
+          </div>
+
+          <!-- Progress & Stats -->
+          <div class="summary-grid">
+            <div class="status-card" id="card-answered">
+              <p class="stat-label">Progrés total</p>
+              <p class="stat-value" id="stat-answered">0 / 14</p>
+              <p class="stat-caption" id="stat-answered-cap">Encara no has respost cap pregunta</p>
+            </div>
+            <div class="status-card" id="card-direct" data-status="ok">
+              <p class="stat-label">Lectura directa (1–10)</p>
+              <p class="stat-value" id="stat-direct">0 / 10</p>
+              <p class="stat-caption" id="stat-direct-cap">Respostes verificades directament</p>
+            </div>
+            <div class="status-card" id="card-infer">
+              <p class="stat-label">Inferència indirecta (11–14)</p>
+              <p class="stat-value" id="stat-infer">0 / 4</p>
+              <p class="stat-caption" id="stat-infer-cap">Raonaments completats</p>
+            </div>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-label="Progrés de la fitxa" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" id="main-progressbar">
+            <div class="progress-fill" id="main-progress-fill"></div>
+          </div>
+
+          <!-- Part 1: 10 Direct Lookup Questions -->
+          <div class="part-block">
+            <div class="part-header">
+              <h3 class="part-title">Bloc A · Localització directa de la informació (preguntes 1 a 10)</h3>
+              <span class="chip" data-status="info">Mira directament l'etiqueta</span>
+            </div>
+            <div class="questions-list" id="direct-questions-container"></div>
+          </div>
+
+          <!-- Part 2: 4 Indirect Inference Questions -->
+          <div class="part-block">
+            <div class="part-header">
+              <h3 class="part-title">Bloc B · Deducció i comprensió del producte (preguntes 11 a 14)</h3>
+              <span class="chip" data-status="warning">Raonament i inferència</span>
+            </div>
+            <div class="questions-list" id="inference-questions-container"></div>
+          </div>
+
+          <!-- Bottom Worksheet Actions -->
+          <div class="worksheet-actions">
+            <div class="actions-group">
+              <button type="button" class="btn btn-primary" onclick="checkAllQuestions()">Comprova totes les respostes</button>
+              <button type="button" class="btn btn-secondary" onclick="exportWorksheet()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Descarrega les respostes (.txt)
+              </button>
+            </div>
+            <div class="actions-group">
+              <p id="global-action-msg" class="inline-notice" aria-live="polite"></p>
+              <button type="button" id="btn-reset-worksheet" class="btn btn-ghost" onclick="handleResetClick(this)">Reinicia la fitxa</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="worksheet-footer">
+      <div class="container-narrow">
+        Fitxa interactiva adaptada al català. L'envàs manté el text original en castellà per treballar la lectura funcional d'etiquetes alimentàries.
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const ZONES = {
+      complet: {
+        label: `Envàs complet desplegat`,
+        vb: [0, 0, 1200, 560],
+        hotspotId: null
+      },
+      portada: {
+        label: `Portada principal, preu (PVP 1.34 €) i obertura fàcil`,
+        vb: [330, 10, 540, 445],
+        hotspotId: `hs-portada`
+      },
+      ingredients: {
+        label: `Ingredients, pesos i capacitat (panell esquerre)`,
+        vb: [8, 100, 355, 350],
+        hotspotId: `hs-ingredients`
+      },
+      nutricio: {
+        label: `Taula de valor nutricional per 100 g`,
+        vb: [14, 188, 342, 165],
+        hotspotId: `hs-nutricio`
+      },
+      base: {
+        label: `Base de l'envàs: data límit de consum i codi de lot`,
+        vb: [336, 6, 304, 122],
+        hotspotId: `hs-base`
+      },
+      fabricant: {
+        label: `Dades del fabricant, segell sanitari i codi de barres`,
+        vb: [838, 100, 354, 350],
+        hotspotId: `hs-fabricant`
+      }
+    };
+
+    const DIRECT_QUESTIONS = [
+      {
+        id: `q1`,
+        num: 1,
+        zone: `portada`,
+        prompt: `Quin és el preu de la llauna de tonyina clara en oli vegetal?`,
+        hint: `Mira l'etiqueta blanca i groga amb les sigles PVP a la part davantera de l'envàs.`,
+        model: `1,34 € (PVP)`,
+        check: function(raw) {
+          const norm = normalizeText(raw);
+          return norm.includes(`1,34`) || norm.includes(`1.34`);
+        }
+      },
+      {
+        id: `q2`,
+        num: 2,
+        zone: `base`,
+        prompt: `Quina és la data límit de consum (consumir preferentment abans de finals de)?`,
+        hint: `Observa la pestanya superior marcada amb «Consumir preferentemente antes de finales de:».`,
+        model: `30/07/2010 (30 de juliol de 2010)`,
+        check: function(raw) {
+          const norm = normalizeText(raw);
+          return norm.includes(`30/07/2010`) || norm.includes(`30-07-2010`) || (norm.includes(`30`) && (norm.includes(`juliol`) || norm.includes(`julio`)) && norm.includes(`2010`));
+        }
+      },
+      {
+        id: `q3`,
+        num: 3,
+        zone: `ingredients`,
+        prompt: `Quins ingredients té el contingut de la llauna?`,
+        hint: `Llegeix la línia «Ingredientes:» a la part superior del panell esquerre.`,
+        model: `Tonyina clara, oli vegetal i sal (en castellà: Atún Claro, aceite vegetal y sal).`,
+        check: function(raw) {
+          const norm = normalizeText(raw);
+          const hasTuna = norm.includes(`tonyina`) || norm.includes(`atun`);
+          const hasOil = norm.includes(`oli`) || norm.includes(`aceite`);
+          const hasSalt = norm.includes(`sal`);
+          return hasTuna && hasOil && hasSalt;
+        }
+      },
+      {
+        id: `q4`,
+        num: 4,
+        zone: `ingredients`,
+        prompt: `Quina és la capacitat de la llauna?`,
+        hint: `Busca la paraula «Capacidad:» sota la taula nutricional del panell esquerre.`,
+        model: `170 ml`,
+        check: function(raw) {
+          const norm = normalizeText(raw);
+          return norm.includes(`170`);
+        }
+      },
+      {
+        id: `q5`,
+        num: 5,
+        zone: `nutricio`,
+        prompt: `Quantes proteïnes té per cada 100 g de producte?`,
+        hint: `Consulta la segona fila de la taula «Valor Nutricional medio por 100g. de producto:».`,
+        model: `24,0 g`,
+        check: function(raw) {
+          const norm = normalizeText(raw);
+          return norm.includes(`24,0`) || norm.includes(`24.0`) || /\b24\b/.test(norm);
+        }
+      },
+      {
+        id: `q6`,
+        num: 6,
+        zone: `fabricant`,
+        prompt: `Quina empresa és la propietària o distribuïdora de la fàbrica?`,
+        hint: `Llegeix el nom d'empresa en majúscules al panell dret.`,
+        model: `Calvo Distribución Alimentaria SLU.`,
+        check: function(raw) {
+          const norm = normalizeText(raw);
+          return norm.includes(`calvo`);
+        }
+      },
+      {
+        id: `q7`,
+        num: 7,
+        zone: `ingredients`,
+        prompt: `Quin és el pes net i el pes escorregut que s'indica a l'etiqueta?`,
+        hint: `Busca «Peso Neto:» i «Peso Escurrido:» a sota de la taula nutricional.`,
+        model: `Pes net: 160 g · Pes escorregut: 104 g`,
+        check: function(raw) {
+          const norm = normalizeText(raw);
+          return norm.includes(`160`) && norm.includes(`104`);
+        }
+      },
+      {
+        id: `q8`,
+        num: 8,
+        zone: `nutricio`,
+        prompt: `Quanta energia (Kcal) i quants hidrats de carboni aporta per cada 100 g?`,
+        hint: `Mira la primera fila (Energía) i la tercera fila (Hidratos de carbono) de la taula nutricional.`,
+        model: `Energia: 204 Kcal · Hidrats de carboni: 0,0 g`,
+        check: function(raw) {
+          const norm = normalizeText(raw);
+          const hasEnergy = norm.includes(`204`);
+          const hasCarbs = norm.includes(`0,0`) || norm.includes(`0.0`) || /\b0\b/.test(norm) || norm.includes(`cap`) || norm.includes(`zero`);
+          return hasEnergy && hasCarbs;
+        }
+      },
+      {
+        id: `q9`,
+        num: 9,
+        zone: `fabricant`,
+        prompt: `En quina població i província es troba l'adreça de la fàbrica?`,
+        hint: `Llegeix l'última línia de l'adreça postal al panell dret, sota la carretera.`,
+        model: `Carballo (A Coruña), Espanya`,
+        check: function(raw) {
+          const norm = normalizeText(raw);
+          return norm.includes(`carballo`) && (norm.includes(`coruna`) || norm.includes(`corunya`));
+        }
+      },
+      {
+        id: `q10`,
+        num: 10,
+        zone: `fabricant`,
+        prompt: `Quin és el número del codi de barres i quin codi de lot apareix a la base?`,
+        hint: `El codi de lot és a la pestanya superior al costat de la data, i el codi de barres és a la part inferior del panell dret.`,
+        model: `Lot: L-P185 · Codi de barres: 8 410090 051004`,
+        check: function(raw) {
+          const norm = normalizeText(raw).replace(/\s+/g, ``);
+          return norm.includes(`p185`) && norm.includes(`8410090051004`);
+        }
+      }
+    ];
+
+    const INFERENCE_QUESTIONS = [
+      {
+        id: `q11`,
+        num: 11,
+        zone: `ingredients`,
+        prompt: `Per què creus que hi ha una diferència de 56 grams entre el pes net (160 g) i el pes escorregut (104 g)? A què corresponen aquests 56 grams?`,
+        hint: `Pensa què hi ha dins d'una llauna de tonyina en oli abans d'escórrer-la.`,
+        keywords: [`oli`, `aceite`, `liquid`, `cobertura`, `escorr`],
+        model: `El pes net (160 g) inclou tot el contingut de la llauna (tonyina i oli). Quan s'escorre el líquid, queden 104 g de tonyina; per tant, els 56 g restants corresponen a l'oli vegetal.`
+      },
+      {
+        id: `q12`,
+        num: 12,
+        zone: `nutricio`,
+        prompt: `La taula nutricional indica 12,0 g de greixos i 0,0 g d'hidrats de carboni per cada 100 g. D'on provenen principalment aquests greixos i per què no aporta hidrats de carboni?`,
+        hint: `Compara les xifres nutricionals amb els tres ingredients que hi ha a l'etiqueta.`,
+        keywords: [`oli`, `aceite`, `peix`, `tonyina`, `sucre`, `farina`, `ingredient`, `greix`, `grass`],
+        model: `Els greixos provenen principalment de l'oli vegetal i dels greixos naturals del peix. No té hidrats de carboni perquè els únics ingredients són tonyina, oli i sal (no conté sucres, cereals ni farines).`
+      },
+      {
+        id: `q13`,
+        num: 13,
+        zone: `portada`,
+        prompt: `A la portada hi diu «La fotografía se muestra a modo de sugerencia de presentación». Si obrim la llauna, hi trobarem l'enciam i els tomàquets de la imatge? Raona la resposta.`,
+        hint: `Comprova la fotografia amb la llista oficial d'ingredients del panell esquerre.`,
+        keywords: [`no`, `ingredient`, `nomes`, `tonyina`, `oli`, `sal`, `amanida`, `plat`, `servir`],
+        model: `No. Als ingredients només s'hi indica tonyina clara, oli vegetal i sal. L'amanida de la imatge és només un exemple visual per mostrar com es pot servir el producte.`
+      },
+      {
+        id: `q14`,
+        num: 14,
+        zone: `base`,
+        prompt: `Tenint en compte la data de consum preferent (30/07/2010) i el rètol «Nueva apertura ¡más fácil!», aquest envàs és actual o antic? Quin avantatge pràctic suposa aquesta nova obertura?`,
+        hint: `Fixa't en l'any de caducitat i pensa com s'obrien les llaunes abans de l'obertura fàcil.`,
+        keywords: [`antic`, `2010`, `passat`, `obrir`, `obridor`, `facil`, `tapa`, `anella`, `ma`],
+        model: `És un envàs antic (anterior al juliol del 2010). L'obertura fàcil («Abre ¡fácil!») permet obrir la llauna directament amb la mà estirant la tapa o anella, sense necessitat d'obridor.`
+      }
+    ];
+
+    /* Runtime state */
+    let appState = {
+      studentName: ``,
+      studentGrade: ``,
+      answers: {},
+      checked: {},
+      selfAssess: {}
+    };
+
+    let currentZone = `complet`;
+    let currentViewBox = [0, 0, 1200, 560];
+    let animFrameId = null;
+    let isDragging = false;
+    let dragStart = { x: 0, y: 0, vbX: 0, vbY: 0 };
+
+    function normalizeText(str) {
+      if (!str) return ``;
+      return String(str)
+        .toLowerCase()
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``)
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    /* Render question cards */
+    function renderQuestions() {
+      const directEl = document.getElementById(`direct-questions-container`);
+      const inferEl = document.getElementById(`inference-questions-container`);
+      if (!directEl || !inferEl) return;
+
+      directEl.innerHTML = DIRECT_QUESTIONS.map(function(q) {
+        const val = appState.answers[q.id] || ``;
+        return `
+          <article class="question-card" id="card-${q.id}" data-state="idle">
+            <div class="question-top">
+              <div class="question-title-wrap">
+                <span class="q-number" aria-hidden="true">${q.num}</span>
+                <p class="q-prompt" id="prompt-${q.id}">${escapeHtml(q.prompt)}</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="focusQuestionZone('${q.zone}', '${q.id}')">
+                Localitza a l'envàs
+              </button>
+            </div>
+            <div class="q-answer-row">
+              <div class="field-group">
+                <label class="field-label" for="input-${q.id}">La teva resposta (pregunta ${q.num})</label>
+                <input type="text" id="input-${q.id}" class="text-input" value="${escapeHtml(val)}" oninput="handleAnswerInput('${q.id}', this.value)" aria-labelledby="prompt-${q.id}">
+              </div>
+              <div class="q-actions">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="checkSingleDirect('${q.id}')">Comprova</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="toggleHint('${q.id}')">Pista</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="showModelAnswer('${q.id}')">Solució</button>
+              </div>
+            </div>
+            <div id="hint-${q.id}" class="q-hint-box" role="note">${escapeHtml(q.hint)}</div>
+            <div id="fb-${q.id}" class="q-feedback" aria-live="polite"></div>
+          </article>
+        `;
+      }).join(``);
+
+      inferEl.innerHTML = INFERENCE_QUESTIONS.map(function(q) {
+        const val = appState.answers[q.id] || ``;
+        return `
+          <article class="question-card" id="card-${q.id}" data-state="idle">
+            <div class="question-top">
+              <div class="question-title-wrap">
+                <span class="q-number" aria-hidden="true">${q.num}</span>
+                <p class="q-prompt" id="prompt-${q.id}">${escapeHtml(q.prompt)}</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="focusQuestionZone('${q.zone}', '${q.id}')">
+                Localitza a l'envàs
+              </button>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-${q.id}">La teva explicació (pregunta ${q.num})</label>
+              <textarea id="input-${q.id}" class="textarea-input" oninput="handleAnswerInput('${q.id}', this.value)" aria-labelledby="prompt-${q.id}">${escapeHtml(val)}</textarea>
+            </div>
+            <div class="q-actions" style="margin-top: var(--space-sm);">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="checkSingleInference('${q.id}')">Revisa idees clau</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="toggleHint('${q.id}')">Pista</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="showModelAnswer('${q.id}')">Mostra guia de resposta</button>
+            </div>
+            <div id="hint-${q.id}" class="q-hint-box" role="note">${escapeHtml(q.hint)}</div>
+            <div id="fb-${q.id}" class="q-feedback" aria-live="polite"></div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    /* SVG Zoom & Pan Logic */
+    function setSvgViewBox(vb, immediate) {
+      const svg = document.getElementById(`calvo-svg`);
+      if (!svg) return;
+
+      const prefersReduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+
+      if (immediate || prefersReduced) {
+        currentViewBox = vb.slice();
+        svg.setAttribute(`viewBox`, currentViewBox.join(` `));
+        updateZoomUI();
+        return;
+      }
+
+      const startVb = currentViewBox.slice();
+      const startTime = performance.now();
+      const duration = 300;
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        const next = [
+          startVb[0] + (vb[0] - startVb[0]) * ease,
+          startVb[1] + (vb[1] - startVb[1]) * ease,
+          startVb[2] + (vb[2] - startVb[2]) * ease,
+          startVb[3] + (vb[3] - startVb[3]) * ease
+        ];
+        currentViewBox = next;
+        svg.setAttribute(`viewBox`, next.map(function(n) { return n.toFixed(1); }).join(` `));
+        updateZoomUI();
+        if (t < 1) {
+          animFrameId = requestAnimationFrame(step);
+        } else {
+          animFrameId = null;
+        }
+      }
+      animFrameId = requestAnimationFrame(step);
+    }
+
+    function updateZoomUI() {
+      const zoomFactor = 1200 / currentViewBox[2];
+      const pct = Math.round(zoomFactor * 100);
+      const readout = document.getElementById(`zoom-readout`);
+      if (readout) readout.textContent = pct + `%`;
+
+      const viewport = document.getElementById(`packaging-viewport`);
+      const zoomBtnText = document.getElementById(`btn-toggle-zoom-text`);
+      const isZoomed = zoomFactor > 1.08;
+      if (viewport) {
+        viewport.classList.toggle(`is-zoomed`, isZoomed);
+      }
+      if (zoomBtnText) {
+        zoomBtnText.textContent = isZoomed ? `Torna a l'envàs complet` : `Amplia l'etiqueta`;
+      }
+    }
+
+    function selectZone(zoneKey) {
+      const zone = ZONES[zoneKey] || ZONES.complet;
+      currentZone = zoneKey;
+
+      const pills = document.querySelectorAll(`.zone-pill`);
+      pills.forEach(function(pill) {
+        const active = pill.getAttribute(`data-zone`) === zoneKey;
+        pill.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+
+      const hotspots = document.querySelectorAll(`.svg-hotspot`);
+      hotspots.forEach(function(hs) {
+        hs.classList.remove(`is-active`);
+      });
+      if (zone.hotspotId) {
+        const targetHs = document.getElementById(zone.hotspotId);
+        if (targetHs) targetHs.classList.add(`is-active`);
+      }
+
+      const statusText = document.getElementById(`stage-status-text`);
+      if (statusText) {
+        statusText.textContent = `Vista actual: ${zone.label}.`;
+      }
+
+      setSvgViewBox(zone.vb, false);
+    }
+
+    function toggleLabelZoom() {
+      const zoomFactor = 1200 / currentViewBox[2];
+      if (zoomFactor > 1.08) {
+        selectZone(`complet`);
+      } else {
+        selectZone(`portada`);
+      }
+    }
+
+    function adjustZoom(delta) {
+      const currentZoom = 1200 / currentViewBox[2];
+      const nextZoom = Math.min(3.5, Math.max(1.0, currentZoom + delta));
+      const newW = 1200 / nextZoom;
+      const newH = 560 / nextZoom;
+      const cx = currentViewBox[0] + currentViewBox[2] / 2;
+      const cy = currentViewBox[1] + currentViewBox[3] / 2;
+
+      let nx = cx - newW / 2;
+      let ny = cy - newH / 2;
+      nx = Math.max(0, Math.min(1200 - newW, nx));
+      ny = Math.max(0, Math.min(560 - newH, ny));
+
+      setSvgViewBox([nx, ny, newW, newH], true);
+    }
+
+    function panView(dx, dy) {
+      const newW = currentViewBox[2];
+      const newH = currentViewBox[3];
+      const nx = Math.max(0, Math.min(1200 - newW, currentViewBox[0] + dx));
+      const ny = Math.max(0, Math.min(560 - newH, currentViewBox[1] + dy));
+      setSvgViewBox([nx, ny, newW, newH], true);
+    }
+
+    function handleHotspotKey(e, zoneKey) {
+      if (e.key === `Enter` || e.key === ` `) {
+        e.preventDefault();
+        selectZone(zoneKey);
+      }
+    }
+
+    function focusQuestionZone(zoneKey, qId) {
+      selectZone(zoneKey);
+      const band = document.getElementById(`packaging-heading`);
+      if (band) {
+        band.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      const statusText = document.getElementById(`stage-status-text`);
+      if (statusText) {
+        const qNum = qId.replace(`q`, ``);
+        statusText.textContent = `Zona ampliada per a la pregunta ${qNum}: ${ZONES[zoneKey].label}.`;
+      }
+    }
+
+    /* Drag-to-pan when zoomed */
+    function initViewportDrag() {
+      const viewport = document.getElementById(`packaging-viewport`);
+      const svg = document.getElementById(`calvo-svg`);
+      if (!viewport || !svg) return;
+
+      viewport.addEventListener(`pointerdown`, function(e) {
+        const zoomFactor = 1200 / currentViewBox[2];
+        if (zoomFactor <= 1.08) return;
+        if (e.target && e.target.classList && e.target.classList.contains(`svg-hotspot`)) {
+          // Allow click on hotspot to still trigger if minimal drag
+        }
+        isDragging = true;
+        dragStart = {
+          x: e.clientX,
+          y: e.clientY,
+          vbX: currentViewBox[0],
+          vbY: currentViewBox[1]
+        };
+        viewport.classList.add(`is-dragging`);
+      });
+
+      window.addEventListener(`pointermove`, function(e) {
+        if (!isDragging) return;
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const scaleX = currentViewBox[2] / rect.width;
+        const scaleY = currentViewBox[3] / rect.height;
+        const dx = (dragStart.x - e.clientX) * scaleX;
+        const dy = (dragStart.y - e.clientY) * scaleY;
+        const nx = Math.max(0, Math.min(1200 - currentViewBox[2], dragStart.vbX + dx));
+        const ny = Math.max(0, Math.min(560 - currentViewBox[3], dragStart.vbY + dy));
+        currentViewBox = [nx, ny, currentViewBox[2], currentViewBox[3]];
+        svg.setAttribute(`viewBox`, currentViewBox.map(function(n) { return n.toFixed(1); }).join(` `));
+      });
+
+      window.addEventListener(`pointerup`, function() {
+        if (!isDragging) return;
+        isDragging = false;
+        viewport.classList.remove(`is-dragging`);
+      });
+    }
+
+    /* Answer Input & Checking */
+    function handleAnswerInput(qId, val) {
+      appState.answers[qId] = val;
+      updateSummaryStats();
+      persistState();
+    }
+
+    function handleStudentInfoChange() {
+      const nameEl = document.getElementById(`student-name`);
+      const gradeEl = document.getElementById(`student-grade`);
+      appState.studentName = nameEl ? nameEl.value : ``;
+      appState.studentGrade = gradeEl ? gradeEl.value : ``;
+      persistState();
+    }
+
+    function toggleHint(qId) {
+      const hintEl = document.getElementById(`hint-${qId}`);
+      if (!hintEl) return;
+      hintEl.classList.toggle(`is-visible`);
+    }
+
+    function setFeedback(qId, kind, htmlText, cardState) {
+      const fb = document.getElementById(`fb-${qId}`);
+      const card = document.getElementById(`card-${qId}`);
+      if (fb) {
+        fb.setAttribute(`data-kind`, kind);
+        fb.innerHTML = htmlText;
+        fb.classList.add(`is-visible`);
+      }
+      if (card && cardState) {
+        card.setAttribute(`data-state`, cardState);
+      }
+    }
+
+    function checkSingleDirect(qId) {
+      const q = DIRECT_QUESTIONS.find(function(item) { return item.id === qId; });
+      if (!q) return;
+      const val = (appState.answers[qId] || ``).trim();
+      if (!val) {
+        setFeedback(qId, `warn`, `Escriu primer una resposta al quadre. Pots fer servir «Localitza a l'envàs» si necessites ajuda.`, `idle`);
+        appState.checked[qId] = `empty`;
+      } else if (q.check(val)) {
+        setFeedback(qId, `ok`, `<strong>Correcte!</strong> Has localitzat bé la informació a l'envàs.`, `correct`);
+        appState.checked[qId] = `correct`;
+      } else {
+        setFeedback(qId, `error`, `<strong>Revisa l'etiqueta:</strong> la resposta no coincideix del tot amb la dada exacta. Amplia la zona amb «Localitza a l'envàs» o consulta «Pista».`, `review`);
+        appState.checked[qId] = `review`;
+      }
+      updateSummaryStats();
+      persistState();
+    }
+
+    function checkSingleInference(qId) {
+      const q = INFERENCE_QUESTIONS.find(function(item) { return item.id === qId; });
+      if (!q) return;
+      const val = (appState.answers[qId] || ``).trim();
+      if (!val) {
+        setFeedback(qId, `warn`, `Escriu la teva explicació abans de revisar-la.`, `idle`);
+        appState.checked[qId] = `empty`;
+        updateSummaryStats();
+        persistState();
+        return;
+      }
+
+      const norm = normalizeText(val);
+      const matches = q.keywords.filter(function(kw) {
+        return norm.includes(kw);
+      });
+
+      if (matches.length >= 2) {
+        setFeedback(qId, `ok`, `<strong>Bona deducció!</strong> La teva explicació recull idees clau del producte. Pots contrastar-la amb la guia de resposta.<br><em>Guia:</em> ${escapeHtml(q.model)}`, `correct`);
+        appState.checked[qId] = `correct`;
+      } else {
+        setFeedback(qId, `info`, `<strong>Explicació registrada.</strong> Prova d'afegir més detalls observant l'envàs o compara-la amb la guia orientativa.<br><em>Guia:</em> ${escapeHtml(q.model)}`, `idle`);
+        appState.checked[qId] = `draft`;
+      }
+      updateSummaryStats();
+      persistState();
+    }
+
+    function showModelAnswer(qId) {
+      const q = DIRECT_QUESTIONS.concat(INFERENCE_QUESTIONS).find(function(item) { return item.id === qId; });
+      if (!q) return;
+      setFeedback(qId, `info`, `<strong>Resposta orientativa:</strong> ${escapeHtml(q.model)}`, null);
+    }
+
+    function checkAllQuestions() {
+      DIRECT_QUESTIONS.forEach(function(q) {
+        checkSingleDirect(q.id);
+      });
+      INFERENCE_QUESTIONS.forEach(function(q) {
+        checkSingleInference(q.id);
+      });
+      const msg = document.getElementById(`global-action-msg`);
+      if (msg) {
+        msg.textContent = `S'han revisat totes les preguntes.`;
+      }
+    }
+
+    function updateSummaryStats() {
+      let totalAnswered = 0;
+      let directCorrect = 0;
+      let inferCompleted = 0;
+
+      DIRECT_QUESTIONS.forEach(function(q) {
+        const val = (appState.answers[q.id] || ``).trim();
+        if (val.length > 0) totalAnswered++;
+        if (appState.checked[q.id] === `correct`) directCorrect++;
+      });
+
+      INFERENCE_QUESTIONS.forEach(function(q) {
+        const val = (appState.answers[q.id] || ``).trim();
+        if (val.length > 0) {
+          totalAnswered++;
+          inferCompleted++;
+        }
+      });
+
+      const statAns = document.getElementById(`stat-answered`);
+      const statAnsCap = document.getElementById(`stat-answered-cap`);
+      const statDir = document.getElementById(`stat-direct`);
+      const statInf = document.getElementById(`stat-infer`);
+      const bar = document.getElementById(`main-progressbar`);
+      const fill = document.getElementById(`main-progress-fill`);
+
+      if (statAns) statAns.textContent = `${totalAnswered} / 14`;
+      if (statAnsCap) {
+        if (totalAnswered === 0) statAnsCap.textContent = `Encara no has respost cap pregunta`;
+        else if (totalAnswered === 14) {
+          statAnsCap.textContent = `Totes les preguntes respostes!`;
+          statAnsCap.classList.add(`is-ok`);
+        } else {
+          statAnsCap.textContent = `Et falten ${14 - totalAnswered} preguntes per respondre`;
+          statAnsCap.classList.remove(`is-ok`);
+        }
+      }
+      if (statDir) statDir.textContent = `${directCorrect} / 10`;
+      if (statInf) statInf.textContent = `${inferCompleted} / 4`;
+
+      if (bar) bar.setAttribute(`aria-valuenow`, String(totalAnswered));
+      if (fill) fill.style.width = `${Math.round((totalAnswered / 14) * 100)}%`;
+    }
+
+    /* Reset with inline two-step confirmation (no confirm()) */
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica un altre cop per esborrar-ho tot`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reinicia la fitxa`;
+          }
+        }, 4500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reinicia la fitxa`;
+      appState = {
+        studentName: ``,
+        studentGrade: ``,
+        answers: {},
+        checked: {},
+        selfAssess: {}
+      };
+      const nameEl = document.getElementById(`student-name`);
+      const gradeEl = document.getElementById(`student-grade`);
+      if (nameEl) nameEl.value = ``;
+      if (gradeEl) gradeEl.value = ``;
+
+      renderQuestions();
+      updateSummaryStats();
+      selectZone(`complet`);
+      persistState();
+
+      const msg = document.getElementById(`global-action-msg`);
+      if (msg) msg.textContent = `La fitxa s'ha reiniciat.`;
+    }
+
+    /* Export answers as plain text */
+    function exportWorksheet() {
+      const lines = [
+        `FITXA DE LECTURA NÚM. 1 — LLAUNA DE TONYINA CALVO`,
+        `Alumne/a: ${appState.studentName || `(Sense nom)`}`,
+        `Curs: ${appState.studentGrade || `(No especificat)`}`,
+        `--------------------------------------------------`,
+        ``
+      ];
+
+      DIRECT_QUESTIONS.concat(INFERENCE_QUESTIONS).forEach(function(q) {
+        const ans = (appState.answers[q.id] || ``).trim() || `(Sense resposta)`;
+        lines.push(`${q.num}. ${q.prompt}`);
+        lines.push(`   Resposta: ${ans}`);
+        lines.push(``);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fitxa_lectura_1_tonyina_calvo.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `fitxa_lectura_1_tonyina_calvo.txt`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      const msg = document.getElementById(`global-action-msg`);
+      if (msg) msg.textContent = `Fitxer de respostes generat.`;
+    }
+
+    /* State persistence via notebookAppApi */
+    async function persistState() {
+      const chip = document.getElementById(`save-status-chip`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (chip) {
+            chip.textContent = `Progrés desat`;
+            chip.setAttribute(`data-status`, `ok`);
+          }
+        } catch (err) {
+          if (chip) {
+            chip.textContent = `No s'ha pogut desar`;
+            chip.setAttribute(`data-status`, `alert`);
+          }
+        }
+      }
+    }
+
+    function restoreSavedUI() {
+      const nameEl = document.getElementById(`student-name`);
+      const gradeEl = document.getElementById(`student-grade`);
+      if (nameEl) nameEl.value = appState.studentName || ``;
+      if (gradeEl) gradeEl.value = appState.studentGrade || ``;
+
+      DIRECT_QUESTIONS.forEach(function(q) {
+        if (appState.checked[q.id] === `correct`) {
+          setFeedback(q.id, `ok`, `<strong>Correcte!</strong> Has localitzat bé la informació a l'envàs.`, `correct`);
+        } else if (appState.checked[q.id] === `review`) {
+          setFeedback(q.id, `error`, `<strong>Revisa l'etiqueta:</strong> la resposta no coincideix del tot amb la dada exacta.`, `review`);
+        }
+      });
+
+      INFERENCE_QUESTIONS.forEach(function(q) {
+        if (appState.checked[q.id] === `correct`) {
+          setFeedback(q.id, `ok`, `<strong>Bona deducció!</strong> La teva explicació recull idees clau del producte.<br><em>Guia:</em> ${escapeHtml(q.model)}`, `correct`);
+        }
+      });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              studentName: saved.studentName || ``,
+              studentGrade: saved.studentGrade || ``,
+              answers: saved.answers || {},
+              checked: saved.checked || {},
+              selfAssess: saved.selfAssess || {}
+            };
+          }
+        } catch (err) {
+          /* Start fresh if state read fails */
+        }
+      }
+
+      renderQuestions();
+      restoreSavedUI();
+      updateSummaryStats();
+      initViewportDrag();
+      updateZoomUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

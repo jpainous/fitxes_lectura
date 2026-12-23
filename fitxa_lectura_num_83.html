@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="broadsheet">
+  <title>Fitxa de lectura núm. 83 — La crescuda del riu Segura</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Shared semantic & focus tokens */
+      --positive: #1f6b47;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Article zoom scale */
+      --article-font-size: 1.0625rem;
+      --article-line-height: 1.62;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      font-optical-sizing: auto;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.14;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.22;
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+      font-weight: 600;
+    }
+    .btn-ghost:hover {
+      color: var(--on-surface);
+      border-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+    .btn-danger {
+      background-color: transparent;
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger:hover {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+    .btn-active {
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+    .btn-active:hover {
+      background-color: var(--outline);
+      color: var(--background);
+    }
+
+    /* Masthead */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .masthead-meta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .masthead-sheet-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+    .masthead-center-badge {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .btn-discreet {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-discreet:hover {
+      color: var(--on-surface);
+      border-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .masthead-lede {
+      font-size: 1.125rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Student identification strip */
+    .student-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .input-box {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-sm);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .input-box:focus {
+      border-color: var(--primary);
+    }
+    select.input-box {
+      padding-right: var(--space-lg);
+      cursor: pointer;
+    }
+    textarea.input-box {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Teacher configuration panel (hidden by default) */
+    .teacher-panel {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .teacher-panel[hidden] {
+      display: none;
+    }
+    .teacher-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-md);
+    }
+    .teacher-subgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .teacher-block {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+    }
+    .mode-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .mode-card {
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mode-card.is-selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .mode-card-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .mode-card-desc {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .question-manager-list {
+      display: grid;
+      gap: var(--space-sm);
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      padding: var(--space-sm);
+    }
+    .q-manager-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-bottom: var(--rule-column);
+    }
+    .q-manager-item:last-child {
+      border-bottom: 0;
+    }
+    .q-manager-check {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      flex: 1;
+      min-height: 44px;
+    }
+    .q-manager-check input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+    .q-manager-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .q-manager-type {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+    .q-manager-text {
+      font-size: 0.9375rem;
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+
+    .inline-status {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--positive);
+      min-height: 1.25rem;
+    }
+    .inline-status.is-error {
+      color: var(--error);
+    }
+
+    .teacher-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-ink);
+    }
+
+    /* Clean preview banner */
+    .preview-banner {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .preview-banner[hidden] {
+      display: none;
+    }
+
+    /* Module 1: Newspaper Article */
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .reading-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .zoom-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .newspaper-sheet {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .newspaper-dateline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-sm);
+    }
+    .newspaper-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      max-width: 34ch;
+    }
+    .newspaper-byline {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    /* 4-part structured newspaper columns */
+    .newspaper-parts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+    }
+    .news-part {
+      padding: var(--space-md) var(--space-lg) var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .news-part:nth-child(even) {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      padding-right: 0;
+    }
+    .news-part:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
+    .news-part-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .news-part-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+    .news-part-body {
+      font-family: var(--font-body);
+      font-size: var(--article-font-size);
+      line-height: var(--article-line-height);
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+    .news-part-body p {
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .news-part-body p:last-child {
+      margin-bottom: 0;
+    }
+    .news-part-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Enlarged / Focused Single-Part Mode */
+    .newspaper-parts.is-focused {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .newspaper-parts.is-focused .news-part {
+      display: none;
+      border-left: 0;
+      border-bottom: 0;
+      padding: var(--space-lg) 0;
+    }
+    .newspaper-parts.is-focused .news-part.is-active-focus {
+      display: flex;
+    }
+    .newspaper-parts.is-focused .news-part.is-active-focus .news-part-title {
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
+    }
+    .newspaper-parts.is-focused .news-part.is-active-focus .news-part-body {
+      font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem);
+      line-height: 1.72;
+      max-width: 62ch;
+    }
+    .focus-nav-bar {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+    }
+    .focus-nav-bar.is-visible {
+      display: flex;
+    }
+
+    /* Font scale modifiers on article */
+    .article-scale-large {
+      --article-font-size: 1.22rem;
+      --article-line-height: 1.68;
+    }
+    .article-scale-xlarge {
+      --article-font-size: 1.4rem;
+      --article-line-height: 1.74;
+    }
+
+    /* Module 2: Comprehension Questions */
+    .questions-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+    }
+    .progress-figures {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: baseline;
+    }
+    .figure-inline {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .figure-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--primary);
+    }
+
+    .question-block {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .question-block-header {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .question-block-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      max-width: 65ch;
+    }
+
+    .question-list {
+      display: grid;
+      gap: 0;
+    }
+    .question-item {
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .question-item:last-child {
+      border-bottom: 0;
+    }
+    .question-prompt-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .question-num {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.15rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--primary);
+      min-width: 2rem;
+      line-height: 1.35;
+    }
+    .question-label {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: block;
+    }
+    .question-controls {
+      padding-left: calc(2rem + var(--space-md));
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .answer-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      resize: vertical;
+    }
+    .answer-textarea:focus {
+      border-color: var(--primary);
+    }
+    .question-hint-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .hint-callout {
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-xs) var(--space-md);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      max-width: 65ch;
+    }
+    .hint-callout[hidden] {
+      display: none;
+    }
+    .hint-callout strong {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .empty-state {
+      border: 1px dashed var(--outline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 60ch;
+    }
+
+    .bottom-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .bottom-actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .source-footer {
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Print ruling lines (hidden on screen, shown on print when answer empty) */
+    .print-answer-lines {
+      display: none;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .newspaper-parts {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .news-part {
+        padding: var(--space-md) 0;
+        border-left: 0;
+        border-bottom: var(--rule-column);
+      }
+      .news-part:nth-child(even) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .news-part:last-child {
+        border-bottom: 0;
+      }
+      .question-controls {
+        padding-left: 0;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Clean Student Print Layout */
+    @media print {
+      body {
+        background-color: var(--background);
+        font-size: 10.5pt;
+        line-height: 1.45;
+      }
+      .page-grid {
+        max-width: 100%;
+        padding: 0;
+        gap: 0.8rem;
+      }
+      #teacher-toggle-btn,
+      #teacher-panel,
+      #preview-banner,
+      .reading-controls,
+      .news-part-actions,
+      .focus-nav-bar,
+      .question-hint-row,
+      .hint-callout,
+      .bottom-actions,
+      #progress-summary-container {
+        display: none !important;
+      }
+      .newspaper-parts.is-focused {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      .newspaper-parts.is-focused .news-part {
+        display: flex !important;
+        border-bottom: var(--rule-column) !important;
+      }
+      .newspaper-parts.is-focused .news-part:nth-child(even) {
+        border-left: var(--rule-column) !important;
+        padding-left: var(--space-md) !important;
+      }
+      .news-part {
+        padding: 0.5rem 0.8rem 0.5rem 0 !important;
+        break-inside: avoid;
+      }
+      .news-part-body {
+        font-size: 9.75pt !important;
+        line-height: 1.42 !important;
+      }
+      .input-box {
+        border: 0;
+        border-bottom: 1px solid var(--outline);
+        padding: 2px 0;
+        min-height: 22px;
+      }
+      .answer-textarea.is-empty-for-print {
+        display: none;
+      }
+      .print-answer-lines.is-empty-for-print {
+        display: block;
+      }
+      .print-line {
+        height: 1.55rem;
+        border-bottom: 1px solid var(--outline-variant);
+      }
+      .question-item {
+        break-inside: avoid;
+        padding: 0.55rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid" id="app-root">
+    <!-- Top Masthead Bar -->
+    <header>
+      <div class="masthead-line">
+        <div class="masthead-meta-group">
+          <span class="masthead-sheet-num">Fitxa de lectura núm. 83</span>
+          <span class="masthead-center-badge" id="header-center-display">Comprensió lectora · Notícia de premsa</span>
+        </div>
+        <div class="masthead-actions">
+          <button type="button" class="btn-discreet" id="teacher-toggle-btn" aria-expanded="false" aria-controls="teacher-panel">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Configuració docent</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Clean Student Preview Banner -->
+      <div class="preview-banner" id="preview-banner" hidden>
+        <span class="label-voice">Vista prèvia neta per als alumnes</span>
+        <div class="bottom-actions-group">
+          <button type="button" class="btn btn-secondary" id="preview-print-btn">Imprimir / PDF net</button>
+          <button type="button" class="btn btn-primary" id="exit-preview-btn">Tornar al mode normal</button>
+        </div>
+      </div>
+
+      <!-- Hidden Teacher Configuration Drawer -->
+      <section class="teacher-panel" id="teacher-panel" hidden aria-label="Configuració docent">
+        <div class="teacher-panel-head">
+          <div>
+            <div class="section-label">Apartat privat per al professorat</div>
+            <h2>Configuració docent de la fitxa</h2>
+          </div>
+          <button type="button" class="btn btn-ghost" id="close-teacher-btn">Tancar configuració</button>
+        </div>
+
+        <div class="teacher-subgrid">
+          <!-- 1. School & Student Meta -->
+          <div class="teacher-block">
+            <h3>1. Centre educatiu i opcions</h3>
+            <div class="field-group">
+              <label class="field-label" for="cfg-center-name">Nom del centre</label>
+              <input type="text" id="cfg-center-name" class="input-box" placeholder="Ex.: Escola Pau Casals / Institut..." autocomplete="off">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cfg-course-name">Curs o nivell</label>
+              <input type="text" id="cfg-course-name" class="input-box" placeholder="Ex.: 4t de Primària / 1r d'ESO" autocomplete="off">
+            </div>
+            <label class="checkbox-row" for="cfg-show-meta">
+              <input type="checkbox" id="cfg-show-meta">
+              <span>Mostrar camps de nom d'alumne/a i data a la capçalera</span>
+            </label>
+            <label class="checkbox-row" for="cfg-allow-hints">
+              <input type="checkbox" id="cfg-allow-hints">
+              <span>Permetre el botó «Veure resposta orientativa» per als alumnes</span>
+            </label>
+          </div>
+
+          <!-- 2. Display Modes -->
+          <div class="teacher-block">
+            <h3>2. Mode de visualització de les preguntes</h3>
+            <div class="mode-selector" role="radiogroup" aria-label="Mode de visualització de les preguntes">
+              <div class="mode-card" id="mode-card-default" tabindex="0" role="radio" aria-checked="true" data-mode="default">
+                <div class="mode-card-title">Per defecte</div>
+                <div class="mode-card-desc">Mostra les 14 preguntes base (10 localització + 4 inferència).</div>
+              </div>
+              <div class="mode-card" id="mode-card-manual" tabindex="0" role="radio" aria-checked="false" data-mode="manual">
+                <div class="mode-card-title">Manual</div>
+                <div class="mode-card-desc">Mostra només les preguntes creades manualment.</div>
+              </div>
+              <div class="mode-card" id="mode-card-mix" tabindex="0" role="radio" aria-checked="false" data-mode="mix">
+                <div class="mode-card-title">Barreja</div>
+                <div class="mode-card-desc">Combina base i manuals amb selecció individual activa.</div>
+              </div>
+            </div>
+
+            <!-- Add Manual Question Form -->
+            <div class="teacher-block">
+              <h3>3. Afegir pregunta nova manualment</h3>
+              <div class="field-group">
+                <label class="field-label" for="new-q-type">Tipus de pregunta</label>
+                <select id="new-q-type" class="input-box">
+                  <option value="loc">Localització directa</option>
+                  <option value="inf">Inferència indirecta</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="new-q-text">Enunciat de la pregunta (en català)</label>
+                <textarea id="new-q-text" class="input-box" placeholder="Escriu la pregunta per als alumnes..."></textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="new-q-hint">Resposta orientativa (opcional)</label>
+                <input type="text" id="new-q-hint" class="input-box" placeholder="Guia breu per a l'autocorrecció o docent">
+              </div>
+              <div class="bottom-actions-group">
+                <button type="button" class="btn btn-secondary" id="add-question-btn">Afegir pregunta</button>
+                <span class="inline-status" id="add-q-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Activation / Management Checklist -->
+        <div class="teacher-block" id="question-manager-block">
+          <div class="section-header-row">
+            <div>
+              <h3>4. Gestió de preguntes actives</h3>
+              <p class="question-block-desc" id="manager-mode-helper">Marca o desmarca les preguntes que vols mostrar en el mode Barreja o elimina preguntes manuals.</p>
+            </div>
+            <div class="bottom-actions-group">
+              <button type="button" class="btn btn-ghost" id="mgr-enable-all">Activar totes</button>
+              <button type="button" class="btn btn-ghost" id="mgr-only-loc">Només localització</button>
+              <button type="button" class="btn btn-ghost" id="mgr-only-inf">Només inferència</button>
+              <button type="button" class="btn btn-ghost" id="mgr-disable-all">Desactivar totes</button>
+            </div>
+          </div>
+          <div class="question-manager-list" id="question-manager-list"></div>
+        </div>
+
+        <!-- Save / Print / Export Toolbar -->
+        <div class="teacher-toolbar">
+          <button type="button" class="btn btn-primary" id="save-config-btn">Desar configuració</button>
+          <button type="button" class="btn btn-secondary" id="enter-preview-btn">Vista prèvia versió neta</button>
+          <button type="button" class="btn btn-secondary" id="teacher-print-btn">Imprimir / PDF net</button>
+          <button type="button" class="btn btn-secondary" id="export-txt-btn">Descarregar fitxa (.txt)</button>
+          <button type="button" class="btn btn-danger" id="reset-config-btn">Restablir valors per defecte</button>
+          <span class="inline-status" id="teacher-save-status" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <!-- Main Worksheet Title & Student Meta -->
+      <div class="masthead">
+        <div>
+          <span class="tag" id="worksheet-level-tag">Premsa · Lectura comprensiva</span>
+          <h1>La crescuda del riu Segura (1986)</h1>
+        </div>
+        <p class="masthead-lede">Llegeix amb atenció la notícia original publicada al diari EL PAÍS el 29 de juliol de 1986 i respon en català a les preguntes de localització directa i d'inferència.</p>
+
+        <div class="student-strip" id="student-meta-strip">
+          <div class="field-group">
+            <label class="field-label" for="student-name-input">Nom i cognoms de l'alumne/a</label>
+            <input type="text" id="student-name-input" class="input-box" placeholder="Escriu el teu nom" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="student-date-input">Data</label>
+            <input type="text" id="student-date-input" class="input-box" placeholder="Ex.: 22/12/2026" autocomplete="off">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MODULE 1: Original Newspaper Document in Spanish (Full Width + Zoom / Part Enlargement) -->
+    <main>
+      <section class="section-open" aria-labelledby="doc-section-title">
+        <div class="section-header-row">
+          <div>
+            <div class="section-label">Document 1 · Text original en castellà</div>
+            <h2 id="doc-section-title">Notícia de premsa: EL PAÍS (29 de juliol de 1986)</h2>
+          </div>
+          <div class="reading-controls" aria-label="Controls de lectura del document">
+            <div class="zoom-group" role="group" aria-label="Mida de la lletra del text">
+              <button type="button" class="btn btn-ghost btn-active" id="scale-normal-btn">Lletra normal</button>
+              <button type="button" class="btn btn-ghost" id="scale-large-btn">Lletra gran</button>
+              <button type="button" class="btn btn-ghost" id="scale-xlarge-btn">Molt gran</button>
+            </div>
+            <button type="button" class="btn btn-secondary" id="reset-focus-btn" hidden>Veure tota la notícia</button>
+          </div>
+        </div>
+
+        <article class="newspaper-sheet" id="newspaper-sheet">
+          <div class="newspaper-dateline">
+            <span class="label-voice">EL PAÍS, martes, 29 de julio de 1986</span>
+            <span class="tag" id="focus-indicator">Vista completa (4 parts)</span>
+          </div>
+
+          <div>
+            <h2 class="newspaper-title">La crecida del Segura provoca la prohibición del baño y cortes de agua en pueblos de Alicante</h2>
+            <p class="newspaper-byline">JOAQUIN GENIS. Alicante</p>
+          </div>
+
+          <div class="newspaper-parts" id="newspaper-parts">
+            <!-- Part 1 -->
+            <section class="news-part" data-part="1" aria-labelledby="part-1-title">
+              <div>
+                <div class="news-part-head">
+                  <span class="section-label">Part 1 de 4 · Resum inicial</span>
+                </div>
+                <h3 class="news-part-title" id="part-1-title">Prohibició del bany i primeres valoracions</h3>
+                <div class="news-part-body">
+                  <p>El aumento del caudal del río Segura ha obligado al Ayuntamiento de Guardamar del Segura a prohibir el baño en unos 12 kilómetros de sus playas, en previsión de los posibles riesgos por contaminación.</p>
+                  <p>En Murcia, el presidente de la comunidad autónoma, Carlos Collado, ha asegurado que la cifra de 3.000 millones de pesetas en pérdidas de la agricultura es muy baja, y la Consejería de Agricultura de la Generalitat valenciana valoró ayer en 2.500 millones de pesetas los daños registrados en Alicante y Valencia. Guardamar y otras poblaciones de la Vega Baja sufrían ayer cortes en el suministro de agua potable.</p>
+                </div>
+              </div>
+              <div class="news-part-actions">
+                <button type="button" class="btn btn-ghost focus-part-btn" data-focus-part="1">Ampliar aquesta part</button>
+              </div>
+            </section>
+
+            <!-- Part 2 -->
+            <section class="news-part" data-part="2" aria-labelledby="part-2-title">
+              <div>
+                <div class="news-part-head">
+                  <span class="section-label">Part 2 de 4 · Litoral i declaracions</span>
+                </div>
+                <h3 class="news-part-title" id="part-2-title">La «marea negra» i l'alerta a Guardamar i Torrevella</h3>
+                <div class="news-part-body">
+                  <p>El río arrastra barro, troncos de árboles, cañas y materias orgánicas. Para el alcalde de Guardamar, el socialista Manuel Aldeguer, "es inaplazable una mayor vigilancia en el cauce del río, que evite el vertido de residuos sólidos y orgánicos". Aldeguer señaló la necesidad de que se ponga en marcha el plan de descontaminación y recuperación integral del Segura elaborado por la Consejería de Obras Públicas. "A la vez", dijo, "se ha de evitar a toda costa el vertido incontrolado en el cauce del río y la puesta en marcha de talas periódicas de cañas y matorrales en todo su cauce."</p>
+                  <p>Actualmente, unas 500.000 personas veranean en Guardamar y las urbanizaciones de sus playas. Tendrán que renunciar por unos días al baño precisamente en una zona donde todavía se puede hablar de playas casi vírgenes. "Si la marea negra [el término lo utilizaba el alcalde guardamarino por el aspecto de las aguas que el río aporta al mar] continúa desplazándose hacia el sur, Torrevieja puede sufrir sus efectos cuando está en puertas el mes de agosto, el más fuerte de ocupación turística. Actualmente, unas 100.000 personas residen en Torrevieja pasando sus vacaciones."</p>
+                </div>
+              </div>
+              <div class="news-part-actions">
+                <button type="button" class="btn btn-ghost focus-part-btn" data-focus-part="2">Ampliar aquesta part</button>
+              </div>
+            </section>
+
+            <!-- Part 3 -->
+            <section class="news-part" data-part="3" aria-labelledby="part-3-title">
+              <div>
+                <div class="news-part-head">
+                  <span class="section-label">Part 3 de 4 · Múrcia i institucions</span>
+                </div>
+                <h3 class="news-part-title" id="part-3-title">Daños en la agricultura</h3>
+                <div class="news-part-body">
+                  <p>Las pérdidas ocasionadas por la riada en Murcia son difíciles de evaluar, según el presidente de la comunidad autónoma, Carlos Collado, informa Paloma Reverte. Collado añadió que "la cifra de 3.000 millones de pesetas es mínima, ya que sólo en Murcia, según un informe de los técnicos municipales, alcanza los 1.000 millones". La cifra de 3.000 millones apuntada por el delegado del Gobierno, Eduardo Ferrera, se refería sólo a los daños en la agricultura.</p>
+                  <p>El presidente del ejecutivo murciano pedirá a los ministros de Agricultura y Obras Públicas que visiten las zonas afectadas. El Consejo de Gobierno se reunió ayer con los alcaldes de las 15 localidades que han sufrido mayores pérdidas tanto en la agricultura como en infraestructura. En algunos pueblos los agricultores habían comenzado a pagar ahora los créditos concedidos tras las inundaciones de 1982.</p>
+                </div>
+              </div>
+              <div class="news-part-actions">
+                <button type="button" class="btn btn-ghost focus-part-btn" data-focus-part="3">Ampliar aquesta part</button>
+              </div>
+            </section>
+
+            <!-- Part 4 -->
+            <section class="news-part" data-part="4" aria-labelledby="part-4-title">
+              <div>
+                <div class="news-part-head">
+                  <span class="section-label">Part 4 de 4 · Municipis i collites</span>
+                </div>
+                <h3 class="news-part-title" id="part-4-title">Localitats i cultius més perjudicats</h3>
+                <div class="news-part-body">
+                  <p>Jumilla, Yecla, Lorquí, Alguazas, Molina de Segura, Moratalla, Calasparra, Murcia, Archena, Abarán, Cieza, Ojos, Ceutí, Beniel y Ulea son los municipios que se han visto afectados en mayor medida por el desbordamiento del río y las tormentas de lluvia y granizo.</p>
+                  <p>En Jumilla, una persona perdió una cosecha de 160.000 kg de melocotones. En la misma localidad no sólo se ha perdido la fruta, sino que gran parte del arbolado cayó al suelo arrastrado por el agua. En Yecla, según las zonas, se ha perdido entre el 60% y el 100% de los cultivos de uva y manzana.</p>
+                </div>
+              </div>
+              <div class="news-part-actions">
+                <button type="button" class="btn btn-ghost focus-part-btn" data-focus-part="4">Ampliar aquesta part</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- Navigation when a single part is focused/enlarged -->
+          <div class="focus-nav-bar" id="focus-nav-bar">
+            <div class="bottom-actions-group">
+              <button type="button" class="btn btn-secondary" id="prev-part-btn">Part anterior</button>
+              <button type="button" class="btn btn-secondary" id="next-part-btn">Part següent</button>
+            </div>
+            <button type="button" class="btn btn-primary" id="exit-focus-btn">Tornar a veure les 4 parts</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- MODULE 2: Comprehension Questions in Catalan -->
+      <section class="section-open" aria-labelledby="questions-section-title">
+        <div class="section-header-row">
+          <div>
+            <div class="section-label">Activitats · Comprensió lectora en català</div>
+            <h2 id="questions-section-title">Observo i contesto</h2>
+          </div>
+          <span class="tag" id="active-mode-badge">Mode: Per defecte</span>
+        </div>
+
+        <div class="questions-summary-bar" id="progress-summary-container">
+          <div class="progress-figures">
+            <div class="figure-inline">
+              <span class="figure-num" id="answered-count-num">0 / 14</span>
+              <span class="label-voice">Respostes completades</span>
+            </div>
+            <div class="figure-inline">
+              <span class="figure-num" id="loc-count-num">10</span>
+              <span class="label-voice">Localització</span>
+            </div>
+            <div class="figure-inline">
+              <span class="figure-num" id="inf-count-num">4</span>
+              <span class="label-voice">Inferència</span>
+            </div>
+          </div>
+          <span class="inline-status" id="student-save-status" role="status" aria-live="polite"></span>
+        </div>
+
+        <!-- Dynamic Questions Container -->
+        <div id="questions-render-area"></div>
+
+        <!-- Student / Print Bottom Actions -->
+        <div class="bottom-actions">
+          <div class="bottom-actions-group">
+            <button type="button" class="btn btn-primary" id="student-print-btn">Imprimir la meva fitxa</button>
+            <button type="button" class="btn btn-ghost" id="clear-answers-btn">Esborrar respostes</button>
+          </div>
+          <span class="inline-status" id="bottom-action-status" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="source-footer">
+      <span>Font original del text: EL PAÍS, dimarts 29 de juliol de 1986 (Joaquín Genís i Paloma Reverte) · Fitxa núm. 83.</span>
+      <span id="footer-custom-info">Material didàctic de comprensió lectora</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const BASE_QUESTIONS = [
+      {
+        id: `b1`,
+        type: `loc`,
+        text: `Quin diari publica aquesta notícia i en quina data es va publicar?`,
+        hint: `El diari EL PAÍS, el dimarts 29 de juliol de 1986.`
+      },
+      {
+        id: `b2`,
+        type: `loc`,
+        text: `Qui escriu l'article principal i des de quina ciutat s'envia la crònica? Quina altra periodista aporta dades?`,
+        hint: `L'escriu Joaquín Genís des d'Alacant, i Paloma Reverte informa des de Múrcia.`
+      },
+      {
+        id: `b3`,
+        type: `loc`,
+        text: `Quin riu és el protagonista de la notícia?`,
+        hint: `El riu Segura.`
+      },
+      {
+        id: `b4`,
+        type: `loc`,
+        text: `Quina prohibició va establir l'Ajuntament de Guardamar del Segura i quants quilòmetres de platges va afectar?`,
+        hint: `Va prohibir el bany en uns 12 quilòmetres de les seves platges.`
+      },
+      {
+        id: `b5`,
+        type: `loc`,
+        text: `Quins possibles riscos existien per prohibir el bany i quins materials arrossegava el riu?`,
+        hint: `Possibles riscos per contaminació; el riu arrossegava fang, troncs d'arbres, canyes i matèries orgàniques.`
+      },
+      {
+        id: `b6`,
+        type: `loc`,
+        text: `Com es deia l'alcalde de Guardamar i quines solucions urgents reclamava per a la llera del riu?`,
+        hint: `Manuel Aldeguer. Demanava més vigilància per evitar abocaments de residus, posar en marxa el pla de descontaminació i recuperació integral, evitar l'abocament incontrolat i fer tales periòdiques de canyes i matolls.`
+      },
+      {
+        id: `b7`,
+        type: `loc`,
+        text: `A quines xifres econòmiques ascendien els danys en l'agricultura a Múrcia i al País Valencià (Alacant i València)?`,
+        hint: `A Múrcia es va apuntar la xifra de 3.000 milions de pessetes (tot i que Carlos Collado la considerava molt baixa i només a Múrcia ciutat arribava als 1.000 milions); la Generalitat Valenciana va valorar els danys d'Alacant i València en 2.500 milions de pessetes.`
+      },
+      {
+        id: `b8`,
+        type: `loc`,
+        text: `Quantes persones estiuejaven en aquell moment a Guardamar i quantes residien de vacances a Torrevella?`,
+        hint: `Unes 500.000 persones a Guardamar (i les urbanitzacions de les platges) i unes 100.000 persones a Torrevella.`
+      },
+      {
+        id: `b9`,
+        type: `loc`,
+        text: `Quants alcaldes de localitats afectades es van reunir amb el Consell de Govern, i quines pèrdues concretes es van produir a Jumilla i a Yecla?`,
+        hint: `Els alcaldes de 15 localitats. A Jumilla una persona va perdre 160.000 kg de préssecs i gran part de l'arbrat va caure; a Yecla es va perdre entre el 60% i el 100% dels cultius de raïm i poma.`
+      },
+      {
+        id: `b10`,
+        type: `loc`,
+        text: `A més de la prohibició del bany, quin altre problema greu van patir Guardamar i altres poblacions de la Vega Baixa?`,
+        hint: `Talls en el subministrament d'aigua potable.`
+      },
+      {
+        id: `b11`,
+        type: `inf`,
+        text: `Per què l'alcalde de Guardamar utilitza l'expressió «marea negra» si no hi ha hagut cap vessament de petroli?`,
+        hint: `Ho fa per comparar el color fosc i l'aspecte brut i contaminat de l'aigua que el riu porta al mar (plena de fang, canyes i matèries orgàniques) amb una taca fosca.`
+      },
+      {
+        id: `b12`,
+        type: `inf`,
+        text: `Per què preocupava especialment que aquella «marea negra» arribés a Torrevella «quan és a les portes el mes d'agost»?`,
+        hint: `Perquè l'agost és el mes amb més ocupació turística de l'estiu, i haver de prohibir el bany afectaria greument les vacances dels visitants i l'economia local.`
+      },
+      {
+        id: `b13`,
+        type: `inf`,
+        text: `Quina relació dedueixes entre la crescuda del riu Segura i els talls d'aigua potable als pobles de la Vega Baixa?`,
+        hint: `L'aigua baixava tan bruta, carregada de fang i contaminants, que devia dificultar la potabilització o fer malbé les conduccions i pous de subministrament.`
+      },
+      {
+        id: `b14`,
+        type: `inf`,
+        text: `Què indica la notícia quan explica que alguns pagesos acabaven de començar a pagar ara els crèdits de les inundacions del 1982?`,
+        hint: `Indica que els agricultors encara arrossegaven els deutes d'una riuada anterior de quatre anys enrere i aquesta nova catàstrofe els deixava en una situació econòmica molt difícil.`
+      }
+    ];
+
+    function getDefaultState() {
+      return {
+        centerName: ``,
+        courseName: ``,
+        showStudentMeta: true,
+        allowHints: true,
+        displayMode: `default`,
+        activeBaseIds: BASE_QUESTIONS.map(function (q) { return q.id; }),
+        manualQuestions: [],
+        studentAnswers: {},
+        studentName: ``,
+        studentDate: ``,
+        fontScale: `normal`
+      };
+    }
+
+    let appState = getDefaultState();
+    let focusedPart = null;
+    let isTeacherOpen = false;
+    let isCleanPreview = false;
+    let saveTimer = null;
+
+    function escapeHtml(str) {
+      if (typeof str !== `string`) return ``;
+      return str
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function persistState(feedbackEl, messageText) {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+        if (feedbackEl && messageText) {
+          feedbackEl.textContent = messageText;
+          feedbackEl.classList.remove(`is-error`);
+        }
+      } catch (err) {
+        if (feedbackEl) {
+          feedbackEl.textContent = `No s'ha pogut desar l'estat en aquesta sessió.`;
+          feedbackEl.classList.add(`is-error`);
+        }
+      }
+    }
+
+    function schedulePersist(feedbackEl, messageText) {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        persistState(feedbackEl, messageText);
+      }, 300);
+    }
+
+    function getVisibleQuestions() {
+      const mode = appState.displayMode || `default`;
+      if (mode === `default`) {
+        return BASE_QUESTIONS.slice();
+      }
+      if (mode === `manual`) {
+        return appState.manualQuestions.filter(function (q) {
+          return q.active !== false;
+        });
+      }
+      // mix mode
+      const activeSet = new Set(Array.isArray(appState.activeBaseIds) ? appState.activeBaseIds : []);
+      const activeBase = BASE_QUESTIONS.filter(function (q) {
+        return activeSet.has(q.id);
+      });
+      const activeManual = appState.manualQuestions.filter(function (q) {
+        return q.active !== false;
+      });
+      return activeBase.concat(activeManual);
+    }
+
+    function updateMastheadAndMeta() {
+      const centerDisplay = document.getElementById(`header-center-display`);
+      const levelTag = document.getElementById(`worksheet-level-tag`);
+      const footerCustom = document.getElementById(`footer-custom-info`);
+      const studentStrip = document.getElementById(`student-meta-strip`);
+      const modeBadge = document.getElementById(`active-mode-badge`);
+
+      const center = (appState.centerName || ``).trim();
+      const course = (appState.courseName || ``).trim();
+
+      if (centerDisplay) {
+        const parts = [];
+        if (center) parts.push(center);
+        if (course) parts.push(course);
+        centerDisplay.textContent = parts.length > 0 ? parts.join(` · `) : `Comprensió lectora · Notícia de premsa`;
+      }
+
+      if (levelTag) {
+        levelTag.textContent = course ? `Premsa · ${course}` : `Premsa · Lectura comprensiva`;
+      }
+
+      if (footerCustom) {
+        const fParts = [];
+        if (center) fParts.push(center);
+        if (course) fParts.push(course);
+        footerCustom.textContent = fParts.length > 0 ? fParts.join(` · `) : `Material didàctic de comprensió lectora`;
+      }
+
+      if (studentStrip) {
+        studentStrip.style.display = appState.showStudentMeta ? `grid` : `none`;
+      }
+
+      if (modeBadge) {
+        const labels = {
+          default: `Mode: Per defecte`,
+          manual: `Mode: Manual`,
+          mix: `Mode: Barreja`
+        };
+        modeBadge.textContent = labels[appState.displayMode] || labels.default;
+      }
+    }
+
+    function updateFontScale(scale) {
+      appState.fontScale = scale;
+      const sheet = document.getElementById(`newspaper-sheet`);
+      if (sheet) {
+        sheet.classList.remove(`article-scale-large`, `article-scale-xlarge`);
+        if (scale === `large`) sheet.classList.add(`article-scale-large`);
+        if (scale === `xlarge`) sheet.classList.add(`article-scale-xlarge`);
+      }
+
+      const btnNormal = document.getElementById(`scale-normal-btn`);
+      const btnLarge = document.getElementById(`scale-large-btn`);
+      const btnXlarge = document.getElementById(`scale-xlarge-btn`);
+      if (btnNormal) btnNormal.classList.toggle(`btn-active`, scale === `normal`);
+      if (btnLarge) btnLarge.classList.toggle(`btn-active`, scale === `large`);
+      if (btnXlarge) btnXlarge.classList.toggle(`btn-active`, scale === `xlarge`);
+    }
+
+    function setFocusedPart(partNum) {
+      focusedPart = partNum;
+      const container = document.getElementById(`newspaper-parts`);
+      const navBar = document.getElementById(`focus-nav-bar`);
+      const resetBtn = document.getElementById(`reset-focus-btn`);
+      const indicator = document.getElementById(`focus-indicator`);
+      const prevBtn = document.getElementById(`prev-part-btn`);
+      const nextBtn = document.getElementById(`next-part-btn`);
+
+      if (!container) return;
+
+      const partSections = container.querySelectorAll(`.news-part`);
+      const focusButtons = container.querySelectorAll(`.focus-part-btn`);
+
+      if (focusedPart === null) {
+        container.classList.remove(`is-focused`);
+        partSections.forEach(function (sec) {
+          sec.classList.remove(`is-active-focus`);
+        });
+        focusButtons.forEach(function (btn) {
+          btn.textContent = `Ampliar aquesta part`;
+        });
+        if (navBar) navBar.classList.remove(`is-visible`);
+        if (resetBtn) resetBtn.hidden = true;
+        if (indicator) indicator.textContent = `Vista completa (4 parts)`;
+      } else {
+        container.classList.add(`is-focused`);
+        partSections.forEach(function (sec) {
+          const isMatch = Number(sec.dataset.part) === focusedPart;
+          sec.classList.toggle(`is-active-focus`, isMatch);
+        });
+        focusButtons.forEach(function (btn) {
+          const isMatch = Number(btn.dataset.focusPart) === focusedPart;
+          btn.textContent = isMatch ? `Tornar a tota la notícia` : `Ampliar aquesta part`;
+        });
+        if (navBar) navBar.classList.add(`is-visible`);
+        if (resetBtn) resetBtn.hidden = false;
+        if (indicator) indicator.textContent = `Ampliació: Part ${focusedPart} de 4`;
+        if (prevBtn) prevBtn.disabled = focusedPart <= 1;
+        if (nextBtn) nextBtn.disabled = focusedPart >= 4;
+      }
+    }
+
+    function updateProgressCounters() {
+      const visible = getVisibleQuestions();
+      const locList = visible.filter(function (q) { return q.type === `loc`; });
+      const infList = visible.filter(function (q) { return q.type === `inf`; });
+
+      let answered = 0;
+      visible.forEach(function (q) {
+        const val = (appState.studentAnswers[q.id] || ``).trim();
+        if (val.length > 0) answered += 1;
+      });
+
+      const answeredEl = document.getElementById(`answered-count-num`);
+      const locEl = document.getElementById(`loc-count-num`);
+      const infEl = document.getElementById(`inf-count-num`);
+
+      if (answeredEl) answeredEl.textContent = `${answered} / ${visible.length}`;
+      if (locEl) locEl.textContent = `${locList.length}`;
+      if (infEl) infEl.textContent = `${infList.length}`;
+    }
+
+    function renderQuestions() {
+      const area = document.getElementById(`questions-render-area`);
+      if (!area) return;
+
+      const visible = getVisibleQuestions();
+      const locQuestions = visible.filter(function (q) { return q.type === `loc`; });
+      const infQuestions = visible.filter(function (q) { return q.type === `inf`; });
+
+      if (visible.length === 0) {
+        const emptyReason = appState.displayMode === `manual`
+          ? `Encara no hi ha cap pregunta manual activa en aquest mode.`
+          : `No hi ha cap pregunta activada al mode Barreja.`;
+        area.innerHTML = `
+          <div class="empty-state">
+            <h3>Cap pregunta visible en aquest moment</h3>
+            <p>${escapeHtml(emptyReason)} Obre la configuració docent per afegir preguntes noves o activar-ne alguna.</p>
+            <div>
+              <button type="button" class="btn btn-secondary" id="empty-open-teacher-btn">Obrir configuració docent</button>
+            </div>
+          </div>
+        `;
+        const openBtn = document.getElementById(`empty-open-teacher-btn`);
+        if (openBtn) {
+          openBtn.addEventListener(`click`, function () {
+            toggleTeacherPanel(true);
+          });
+        }
+        updateProgressCounters();
+        return;
+      }
+
+      let html = ``;
+      let runningNumber = 1;
+
+      function buildBlockHtml(title, badgeText, desc, list) {
+        if (list.length === 0) return ``;
+        let block = `
+          <div class="question-block">
+            <div class="question-block-header">
+              <span class="tag">${escapeHtml(badgeText)}</span>
+              <h3>${escapeHtml(title)}</h3>
+              <p class="question-block-desc">${escapeHtml(desc)}</p>
+            </div>
+            <div class="question-list">
+        `;
+
+        list.forEach(function (q) {
+          const numStr = runningNumber < 10 ? `0${runningNumber}` : `${runningNumber}`;
+          runningNumber += 1;
+          const savedVal = appState.studentAnswers[q.id] || ``;
+          const isEmpty = savedVal.trim().length === 0;
+          const inputId = `answer-${q.id}`;
+          const hintId = `hint-${q.id}`;
+          const showHintControls = appState.allowHints && !isCleanPreview && q.hint && q.hint.trim().length > 0;
+
+          block += `
+            <div class="question-item">
+              <div class="question-prompt-row">
+                <span class="question-num">${numStr}</span>
+                <label class="question-label" for="${escapeHtml(inputId)}">${escapeHtml(q.text)}</label>
+              </div>
+              <div class="question-controls">
+                <textarea
+                  id="${escapeHtml(inputId)}"
+                  class="answer-textarea ${isEmpty ? `is-empty-for-print` : ``}"
+                  data-qid="${escapeHtml(q.id)}"
+                  placeholder="Escriu aquí la teva resposta..."
+                >${escapeHtml(savedVal)}</textarea>
+                <div class="print-answer-lines ${isEmpty ? `is-empty-for-print` : ``}" aria-hidden="true">
+                  <div class="print-line"></div>
+                  <div class="print-line"></div>
+                  <div class="print-line"></div>
+                </div>
+                ${showHintControls ? `
+                  <div class="question-hint-row">
+                    <button type="button" class="btn btn-ghost toggle-hint-btn" data-target="${escapeHtml(hintId)}" aria-expanded="false" aria-controls="${escapeHtml(hintId)}">
+                      Veure resposta orientativa
+                    </button>
+                  </div>
+                  <div class="hint-callout" id="${escapeHtml(hintId)}" hidden>
+                    <strong>Resposta orientativa</strong>
+                    <span>${escapeHtml(q.hint)}</span>
+                  </div>
+                ` : ``}
+              </div>
+            </div>
+          `;
+        });
+
+        block += `</div></div>`;
+        return block;
+      }
+
+      html += buildBlockHtml(
+        `Bloc A · Preguntes de localització directa`,
+        `${locQuestions.length} preguntes de localització`,
+        `Busca la informació directament al text de la notícia i respon amb les teves paraules.`,
+        locQuestions
+      );
+
+      html += buildBlockHtml(
+        `Bloc B · Preguntes d'inferència indirecta`,
+        `${infQuestions.length} preguntes d'inferència`,
+        `Relaciona les pistes del text per explicar per què passen els fets o quines conseqüències tenen.`,
+        infQuestions
+      );
+
+      area.innerHTML = html;
+
+      const textareas = area.querySelectorAll(`.answer-textarea`);
+      const studentStatus = document.getElementById(`student-save-status`);
+      textareas.forEach(function (ta) {
+        ta.addEventListener(`input`, function () {
+          const qid = ta.dataset.qid;
+          appState.studentAnswers[qid] = ta.value;
+          const empty = ta.value.trim().length === 0;
+          ta.classList.toggle(`is-empty-for-print`, empty);
+          const parentControls = ta.closest(`.question-controls`);
+          if (parentControls) {
+            const printLines = parentControls.querySelector(`.print-answer-lines`);
+            if (printLines) printLines.classList.toggle(`is-empty-for-print`, empty);
+          }
+          updateProgressCounters();
+          schedulePersist(studentStatus, `Respostes desades automàticament`);
+        });
+      });
+
+      const hintBtns = area.querySelectorAll(`.toggle-hint-btn`);
+      hintBtns.forEach(function (btn) {
+        btn.addEventListener(`click`, function () {
+          const targetId = btn.dataset.target;
+          const targetEl = document.getElementById(targetId);
+          if (!targetEl) return;
+          const willShow = targetEl.hidden;
+          targetEl.hidden = !willShow;
+          btn.setAttribute(`aria-expanded`, willShow ? `true` : `false`);
+          btn.textContent = willShow ? `Amagar resposta orientativa` : `Veure resposta orientativa`;
+        });
+      });
+
+      updateProgressCounters();
+    }
+
+    function renderTeacherManager() {
+      const listEl = document.getElementById(`question-manager-list`);
+      const helperEl = document.getElementById(`manager-mode-helper`);
+      if (!listEl) return;
+
+      const mode = appState.displayMode || `default`;
+      const activeSet = new Set(Array.isArray(appState.activeBaseIds) ? appState.activeBaseIds : []);
+
+      if (helperEl) {
+        if (mode === `default`) {
+          helperEl.textContent = `Estàs en mode Per defecte (les 14 preguntes base es mostren fixes). Canvia a Barreja o Manual per seleccionar preguntes individualment.`;
+        } else if (mode === `manual`) {
+          helperEl.textContent = `Mode Manual: aquí pots activar, desactivar o eliminar les preguntes creades manualment.`;
+        } else {
+          helperEl.textContent = `Mode Barreja: marca o desmarca qualsevol pregunta (base o manual) per incloure-la a la fitxa.`;
+        }
+      }
+
+      const itemsToShow = mode === `manual`
+        ? appState.manualQuestions
+        : BASE_QUESTIONS.concat(appState.manualQuestions);
+
+      if (itemsToShow.length === 0) {
+        listEl.innerHTML = `<p class="question-block-desc">Encara no has creat cap pregunta manual. Utilitza el formulari superior per afegir-ne una.</p>`;
+        return;
+      }
+
+      let html = ``;
+      itemsToShow.forEach(function (q, index) {
+        const isManual = q.id.startsWith(`m`);
+        const isChecked = mode === `default`
+          ? !isManual
+          : (isManual ? q.active !== false : activeSet.has(q.id));
+        const isDisabled = mode === `default`;
+        const typeLabel = q.type === `loc` ? `Localització` : `Inferència`;
+        const originLabel = isManual ? `Manual` : `Base`;
+
+        html += `
+          <div class="q-manager-item">
+            <label class="q-manager-check">
+              <input
+                type="checkbox"
+                class="mgr-q-checkbox"
+                data-qid="${escapeHtml(q.id)}"
+                data-manual="${isManual ? `1` : `0`}"
+                ${isChecked ? `checked` : ``}
+                ${isDisabled ? `disabled` : ``}
+              >
+              <span class="q-manager-meta">
+                <span class="q-manager-type">${index + 1}. ${escapeHtml(typeLabel)} · ${escapeHtml(originLabel)}</span>
+                <span class="q-manager-text">${escapeHtml(q.text)}</span>
+              </span>
+            </label>
+            ${isManual ? `
+              <button type="button" class="btn btn-danger mgr-delete-btn" data-qid="${escapeHtml(q.id)}">Eliminar</button>
+            ` : ``}
+          </div>
+        `;
+      });
+
+      listEl.innerHTML = html;
+
+      const checkboxes = listEl.querySelectorAll(`.mgr-q-checkbox`);
+      checkboxes.forEach(function (cb) {
+        cb.addEventListener(`change`, function () {
+          const qid = cb.dataset.qid;
+          const isManual = cb.dataset.manual === `1`;
+          if (isManual) {
+            const found = appState.manualQuestions.find(function (m) { return m.id === qid; });
+            if (found) found.active = cb.checked;
+          } else {
+            const set = new Set(appState.activeBaseIds);
+            if (cb.checked) set.add(qid);
+            else set.delete(qid);
+            appState.activeBaseIds = Array.from(set);
+          }
+          renderQuestions();
+          persistState(document.getElementById(`teacher-save-status`), `Selecció actualitzada`);
+        });
+      });
+
+      const deleteBtns = listEl.querySelectorAll(`.mgr-delete-btn`);
+      deleteBtns.forEach(function (btn) {
+        btn.addEventListener(`click`, function () {
+          if (btn.dataset.armed !== `true`) {
+            btn.dataset.armed = `true`;
+            btn.textContent = `Confirmar?`;
+            return;
+          }
+          const qid = btn.dataset.qid;
+          appState.manualQuestions = appState.manualQuestions.filter(function (m) { return m.id !== qid; });
+          renderTeacherManager();
+          renderQuestions();
+          persistState(document.getElementById(`teacher-save-status`), `Pregunta eliminada`);
+        });
+      });
+    }
+
+    function updateModeCardsUI() {
+      const cards = document.querySelectorAll(`.mode-card`);
+      cards.forEach(function (card) {
+        const isSelected = card.dataset.mode === appState.displayMode;
+        card.classList.toggle(`is-selected`, isSelected);
+        card.setAttribute(`aria-checked`, isSelected ? `true` : `false`);
+      });
+    }
+
+    function syncTeacherInputsFromState() {
+      const centerInput = document.getElementById(`cfg-center-name`);
+      const courseInput = document.getElementById(`cfg-course-name`);
+      const showMetaCb = document.getElementById(`cfg-show-meta`);
+      const allowHintsCb = document.getElementById(`cfg-allow-hints`);
+      const sNameInput = document.getElementById(`student-name-input`);
+      const sDateInput = document.getElementById(`student-date-input`);
+
+      if (centerInput) centerInput.value = appState.centerName || ``;
+      if (courseInput) courseInput.value = appState.courseName || ``;
+      if (showMetaCb) showMetaCb.checked = appState.showStudentMeta !== false;
+      if (allowHintsCb) allowHintsCb.checked = appState.allowHints !== false;
+      if (sNameInput) sNameInput.value = appState.studentName || ``;
+      if (sDateInput) sDateInput.value = appState.studentDate || ``;
+
+      updateModeCardsUI();
+      renderTeacherManager();
+    }
+
+    function toggleTeacherPanel(forceOpen) {
+      const panel = document.getElementById(`teacher-panel`);
+      const toggleBtn = document.getElementById(`teacher-toggle-btn`);
+      if (!panel || !toggleBtn) return;
+
+      isTeacherOpen = typeof forceOpen === `boolean` ? forceOpen : !isTeacherOpen;
+      panel.hidden = !isTeacherOpen;
+      toggleBtn.setAttribute(`aria-expanded`, isTeacherOpen ? `true` : `false`);
+      if (isTeacherOpen) {
+        syncTeacherInputsFromState();
+      }
+    }
+
+    function setCleanPreview(enabled) {
+      isCleanPreview = enabled;
+      const previewBanner = document.getElementById(`preview-banner`);
+      const toggleBtn = document.getElementById(`teacher-toggle-btn`);
+      const panel = document.getElementById(`teacher-panel`);
+
+      if (enabled) {
+        isTeacherOpen = false;
+        if (panel) panel.hidden = true;
+        if (toggleBtn) {
+          toggleBtn.setAttribute(`aria-expanded`, `false`);
+          toggleBtn.style.display = `none`;
+        }
+        if (previewBanner) previewBanner.hidden = false;
+      } else {
+        if (toggleBtn) toggleBtn.style.display = `inline-flex`;
+        if (previewBanner) previewBanner.hidden = true;
+      }
+      renderQuestions();
+    }
+
+    function exportWorksheetTxt() {
+      const visible = getVisibleQuestions();
+      const loc = visible.filter(function (q) { return q.type === `loc`; });
+      const inf = visible.filter(function (q) { return q.type === `inf`; });
+
+      const lines = [];
+      lines.push(`FITXA DE LECTURA NÚM. 83`);
+      if (appState.centerName) lines.push(`Centre: ${appState.centerName}`);
+      if (appState.courseName) lines.push(`Curs: ${appState.courseName}`);
+      if (appState.showStudentMeta) {
+        lines.push(`Alumne/a: ________________________________________   Data: ______________`);
+      }
+      lines.push(`====================================================================`);
+      lines.push(`DOCUMENT ORIGINAL: EL PAÍS, martes, 29 de julio de 1986`);
+      lines.push(`La crecida del Segura provoca la prohibición del baño y cortes de agua en pueblos de Alicante`);
+      lines.push(`JOAQUIN GENIS. Alicante`);
+      lines.push(``);
+      lines.push(`El aumento del caudal del río Segura ha obligado al Ayuntamiento de Guardamar del Segura a prohibir el baño en unos 12 kilómetros de sus playas, en previsión de los posibles riesgos por contaminación. En Murcia, el presidente de la comunidad autónoma, Carlos Collado, ha asegurado que la cifra de 3.000 millones de pesetas en pérdidas de la agricultura es muy baja, y la Consejería de Agricultura de la Generalitat valenciana valoró ayer en 2.500 millones de pesetas los daños registrados en Alicante y Valencia. Guardamar y otras poblaciones de la Vega Baja sufrían ayer cortes en el suministro de agua potable.`);
+      lines.push(``);
+      lines.push(`El río arrastra barro, troncos de árboles, cañas y materias orgánicas. Para el alcalde de Guardamar, el socialista Manuel Aldeguer, "es inaplazable una mayor vigilancia en el cauce del río, que evite el vertido de residuos sólidos y orgánicos". Aldeguer señaló la necesidad de que se ponga en marcha el plan de descontaminación y recuperación integral del Segura elaborado por la Consejería de Obras Públicas. "A la vez", dijo, "se ha de evitar a toda costa el vertido incontrolado en el cauce del río y la puesta en marcha de talas periódicas de cañas y matorrales en todo su cauce."`);
+      lines.push(``);
+      lines.push(`Actualmente, unas 500.000 personas veranean en Guardamar y las urbanizaciones de sus playas. Tendrán que renunciar por unos días al baño precisamente en una zona donde todavía se puede hablar de playas casi vírgenes. "Si la marea negra [el término lo utilizaba el alcalde guardamarino por el aspecto de las aguas que el río aporta al mar] continúa desplazándose hacia el sur, Torrevieja puede sufrir sus efectos cuando está en puertas el mes de agosto, el más fuerte de ocupación turística. Actualmente, unas 100.000 personas residen en Torrevieja pasando sus vacaciones."`);
+      lines.push(``);
+      lines.push(`Daños en la agricultura`);
+      lines.push(`Las pérdidas ocasionadas por la riada en Murcia son difíciles de evaluar, según el presidente de la comunidad autónoma, Carlos Collado, informa Paloma Reverte. Collado añadió que "la cifra de 3.000 millones de pesetas es mínima, ya que sólo en Murcia, según un informe de los técnicos municipales, alcanza los 1.000 millones". La cifra de 3.000 millones apuntada por el delegado del Gobierno, Eduardo Ferrera, se refería sólo a los daños en la agricultura. El presidente del ejecutivo murciano pedirá a los ministros de Agricultura y Obras Públicas que visiten las zonas afectadas. El Consejo de Gobierno se reunió ayer con los alcaldes de las 15 localidades que han sufrido mayores pérdidas tanto en la agricultura como en infraestructura. En algunos pueblos los agricultores habían comenzado a pagar ahora los créditos concedidos tras las inundaciones de 1982.`);
+      lines.push(``);
+      lines.push(`Jumilla, Yecla, Lorquí, Alguazas, Molina de Segura, Moratalla, Calasparra, Murcia, Archena, Abarán, Cieza, Ojos, Ceutí, Beniel y Ulea son los municipios que se han visto afectados en mayor medida por el desbordamiento del río y las tormentas de lluvia y granizo. En Jumilla, una persona perdió una cosecha de 160.000 kg de melocotones. En la misma localidad no sólo se ha perdido la fruta, sino que gran parte del arbolado cayó al suelo arrastrado por el agua. En Yecla, según las zonas, se ha perdido entre el 60% y el 100% de los cultivos de uva y manzana.`);
+      lines.push(`====================================================================`);
+      lines.push(`PREGUNTES DE COMPRENSIÓ LECTORA`);
+      lines.push(``);
+
+      let n = 1;
+      if (loc.length > 0) {
+        lines.push(`BLOC A: LOCALITZACIÓ DIRECTA`);
+        loc.forEach(function (q) {
+          lines.push(`${n}. ${q.text}`);
+          lines.push(`   Resposta: ________________________________________________________`);
+          lines.push(``);
+          n += 1;
+        });
+      }
+      if (inf.length > 0) {
+        lines.push(`BLOC B: INFERÈNCIA INDIRECTA`);
+        inf.forEach(function (q) {
+          lines.push(`${n}. ${q.text}`);
+          lines.push(`   Resposta: ________________________________________________________`);
+          lines.push(``);
+          n += 1;
+        });
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fitxa-83-riu-segura.txt`
+        });
+        const status = document.getElementById(`teacher-save-status`);
+        if (status) {
+          status.textContent = `Fitxa descarregada en format text net (.txt).`;
+          status.classList.remove(`is-error`);
+        }
+      } else {
+        const status = document.getElementById(`teacher-save-status`);
+        if (status) {
+          status.textContent = `Utilitza «Imprimir / PDF net» per desar el document en PDF.`;
+          status.classList.remove(`is-error`);
+        }
+      }
+    }
+
+    function bindStaticListeners() {
+      const teacherToggleBtn = document.getElementById(`teacher-toggle-btn`);
+      if (teacherToggleBtn) {
+        teacherToggleBtn.addEventListener(`click`, function () {
+          toggleTeacherPanel();
+        });
+      }
+
+      const closeTeacherBtn = document.getElementById(`close-teacher-btn`);
+      if (closeTeacherBtn) {
+        closeTeacherBtn.addEventListener(`click`, function () {
+          toggleTeacherPanel(false);
+        });
+      }
+
+      const scaleNormalBtn = document.getElementById(`scale-normal-btn`);
+      const scaleLargeBtn = document.getElementById(`scale-large-btn`);
+      const scaleXlargeBtn = document.getElementById(`scale-xlarge-btn`);
+      if (scaleNormalBtn) {
+        scaleNormalBtn.addEventListener(`click`, function () {
+          updateFontScale(`normal`);
+          persistState();
+        });
+      }
+      if (scaleLargeBtn) {
+        scaleLargeBtn.addEventListener(`click`, function () {
+          updateFontScale(`large`);
+          persistState();
+        });
+      }
+      if (scaleXlargeBtn) {
+        scaleXlargeBtn.addEventListener(`click`, function () {
+          updateFontScale(`xlarge`);
+          persistState();
+        });
+      }
+
+      const focusPartBtns = document.querySelectorAll(`.focus-part-btn`);
+      focusPartBtns.forEach(function (btn) {
+        btn.addEventListener(`click`, function () {
+          const num = Number(btn.dataset.focusPart);
+          if (focusedPart === num) setFocusedPart(null);
+          else setFocusedPart(num);
+        });
+      });
+
+      const resetFocusBtn = document.getElementById(`reset-focus-btn`);
+      const exitFocusBtn = document.getElementById(`exit-focus-btn`);
+      const prevPartBtn = document.getElementById(`prev-part-btn`);
+      const nextPartBtn = document.getElementById(`next-part-btn`);
+      if (resetFocusBtn) resetFocusBtn.addEventListener(`click`, function () { setFocusedPart(null); });
+      if (exitFocusBtn) exitFocusBtn.addEventListener(`click`, function () { setFocusedPart(null); });
+      if (prevPartBtn) {
+        prevPartBtn.addEventListener(`click`, function () {
+          if (focusedPart && focusedPart > 1) setFocusedPart(focusedPart - 1);
+        });
+      }
+      if (nextPartBtn) {
+        nextPartBtn.addEventListener(`click`, function () {
+          if (focusedPart && focusedPart < 4) setFocusedPart(focusedPart + 1);
+        });
+      }
+
+      // Student meta inputs
+      const sNameInput = document.getElementById(`student-name-input`);
+      const sDateInput = document.getElementById(`student-date-input`);
+      if (sNameInput) {
+        sNameInput.addEventListener(`input`, function () {
+          appState.studentName = sNameInput.value;
+          schedulePersist(document.getElementById(`student-save-status`), `Dades desades`);
+        });
+      }
+      if (sDateInput) {
+        sDateInput.addEventListener(`input`, function () {
+          appState.studentDate = sDateInput.value;
+          schedulePersist(document.getElementById(`student-save-status`), `Dades desades`);
+        });
+      }
+
+      // Teacher config live inputs
+      const centerInput = document.getElementById(`cfg-center-name`);
+      const courseInput = document.getElementById(`cfg-course-name`);
+      const showMetaCb = document.getElementById(`cfg-show-meta`);
+      const allowHintsCb = document.getElementById(`cfg-allow-hints`);
+
+      if (centerInput) {
+        centerInput.addEventListener(`input`, function () {
+          appState.centerName = centerInput.value;
+          updateMastheadAndMeta();
+          schedulePersist(document.getElementById(`teacher-save-status`), `Centre actualitzat`);
+        });
+      }
+      if (courseInput) {
+        courseInput.addEventListener(`input`, function () {
+          appState.courseName = courseInput.value;
+          updateMastheadAndMeta();
+          schedulePersist(document.getElementById(`teacher-save-status`), `Curs actualitzat`);
+        });
+      }
+      if (showMetaCb) {
+        showMetaCb.addEventListener(`change`, function () {
+          appState.showStudentMeta = showMetaCb.checked;
+          updateMastheadAndMeta();
+          persistState(document.getElementById(`teacher-save-status`), `Opció desada`);
+        });
+      }
+      if (allowHintsCb) {
+        allowHintsCb.addEventListener(`change`, function () {
+          appState.allowHints = allowHintsCb.checked;
+          renderQuestions();
+          persistState(document.getElementById(`teacher-save-status`), `Opció d'autocorrecció desada`);
+        });
+      }
+
+      // Mode cards
+      const modeCards = document.querySelectorAll(`.mode-card`);
+      modeCards.forEach(function (card) {
+        function selectMode() {
+          appState.displayMode = card.dataset.mode;
+          updateModeCardsUI();
+          updateMastheadAndMeta();
+          renderTeacherManager();
+          renderQuestions();
+          persistState(document.getElementById(`teacher-save-status`), `Mode de visualització canviat`);
+        }
+        card.addEventListener(`click`, selectMode);
+        card.addEventListener(`keydown`, function (e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            selectMode();
+          }
+        });
+      });
+
+      // Add manual question
+      const addQBtn = document.getElementById(`add-question-btn`);
+      if (addQBtn) {
+        addQBtn.addEventListener(`click`, function () {
+          const typeEl = document.getElementById(`new-q-type`);
+          const textEl = document.getElementById(`new-q-text`);
+          const hintEl = document.getElementById(`new-q-hint`);
+          const statusEl = document.getElementById(`add-q-status`);
+          if (!typeEl || !textEl || !hintEl || !statusEl) return;
+
+          const qText = textEl.value.trim();
+          if (qText.length < 5) {
+            statusEl.textContent = `Escriu l'enunciat de la pregunta (almenys 5 caràcters) abans d'afegir-la.`;
+            statusEl.classList.add(`is-error`);
+            textEl.focus();
+            return;
+          }
+
+          const newQ = {
+            id: `m${Date.now()}`,
+            type: typeEl.value === `inf` ? `inf` : `loc`,
+            text: qText,
+            hint: hintEl.value.trim(),
+            active: true
+          };
+          appState.manualQuestions.push(newQ);
+          if (appState.displayMode === `default`) {
+            appState.displayMode = `mix`;
+            updateModeCardsUI();
+            updateMastheadAndMeta();
+          }
+
+          textEl.value = ``;
+          hintEl.value = ``;
+          statusEl.textContent = `Pregunta afegida i activada correctament.`;
+          statusEl.classList.remove(`is-error`);
+
+          renderTeacherManager();
+          renderQuestions();
+          persistState(document.getElementById(`teacher-save-status`), `Nova pregunta desada`);
+        });
+      }
+
+      // Quick manager filters
+      const enableAllBtn = document.getElementById(`mgr-enable-all`);
+      const onlyLocBtn = document.getElementById(`mgr-only-loc`);
+      const onlyInfBtn = document.getElementById(`mgr-only-inf`);
+      const disableAllBtn = document.getElementById(`mgr-disable-all`);
+
+      function applyQuickSelection(filterFn) {
+        if (appState.displayMode === `default`) {
+          appState.displayMode = `mix`;
+          updateModeCardsUI();
+          updateMastheadAndMeta();
+        }
+        appState.activeBaseIds = BASE_QUESTIONS.filter(filterFn).map(function (q) { return q.id; });
+        appState.manualQuestions.forEach(function (m) {
+          m.active = filterFn(m);
+        });
+        renderTeacherManager();
+        renderQuestions();
+        persistState(document.getElementById(`teacher-save-status`), `Selecció ràpida aplicada`);
+      }
+
+      if (enableAllBtn) enableAllBtn.addEventListener(`click`, function () { applyQuickSelection(function () { return true; }); });
+      if (onlyLocBtn) onlyLocBtn.addEventListener(`click`, function () { applyQuickSelection(function (q) { return q.type === `loc`; }); });
+      if (onlyInfBtn) onlyInfBtn.addEventListener(`click`, function () { applyQuickSelection(function (q) { return q.type === `inf`; }); });
+      if (disableAllBtn) disableAllBtn.addEventListener(`click`, function () { applyQuickSelection(function () { return false; }); });
+
+      // Save, preview, print, export, reset
+      const saveConfigBtn = document.getElementById(`save-config-btn`);
+      if (saveConfigBtn) {
+        saveConfigBtn.addEventListener(`click`, function () {
+          persistState(document.getElementById(`teacher-save-status`), `Configuració docent desada.`);
+        });
+      }
+
+      const enterPreviewBtn = document.getElementById(`enter-preview-btn`);
+      const exitPreviewBtn = document.getElementById(`exit-preview-btn`);
+      if (enterPreviewBtn) enterPreviewBtn.addEventListener(`click`, function () { setCleanPreview(true); });
+      if (exitPreviewBtn) exitPreviewBtn.addEventListener(`click`, function () { setCleanPreview(false); });
+
+      const teacherPrintBtn = document.getElementById(`teacher-print-btn`);
+      const previewPrintBtn = document.getElementById(`preview-print-btn`);
+      const studentPrintBtn = document.getElementById(`student-print-btn`);
+      if (teacherPrintBtn) teacherPrintBtn.addEventListener(`click`, function () { window.print(); });
+      if (previewPrintBtn) previewPrintBtn.addEventListener(`click`, function () { window.print(); });
+      if (studentPrintBtn) studentPrintBtn.addEventListener(`click`, function () { window.print(); });
+
+      const exportTxtBtn = document.getElementById(`export-txt-btn`);
+      if (exportTxtBtn) exportTxtBtn.addEventListener(`click`, exportWorksheetTxt);
+
+      const resetConfigBtn = document.getElementById(`reset-config-btn`);
+      if (resetConfigBtn) {
+        resetConfigBtn.addEventListener(`click`, function () {
+          if (resetConfigBtn.dataset.armed !== `true`) {
+            resetConfigBtn.dataset.armed = `true`;
+            resetConfigBtn.textContent = `Clica de nou per confirmar`;
+            return;
+          }
+          resetConfigBtn.dataset.armed = `false`;
+          resetConfigBtn.textContent = `Restablir valors per defecte`;
+          const preservedAnswers = appState.studentAnswers;
+          appState = getDefaultState();
+          appState.studentAnswers = preservedAnswers;
+          syncTeacherInputsFromState();
+          updateMastheadAndMeta();
+          updateFontScale(appState.fontScale);
+          renderQuestions();
+          persistState(document.getElementById(`teacher-save-status`), `S'han restablert els valors per defecte.`);
+        });
+      }
+
+      const clearAnswersBtn = document.getElementById(`clear-answers-btn`);
+      if (clearAnswersBtn) {
+        clearAnswersBtn.addEventListener(`click`, function () {
+          if (clearAnswersBtn.dataset.armed !== `true`) {
+            clearAnswersBtn.dataset.armed = `true`;
+            clearAnswersBtn.textContent = `Clica de nou per esborrar`;
+            return;
+          }
+          clearAnswersBtn.dataset.armed = `false`;
+          clearAnswersBtn.textContent = `Esborrar respostes`;
+          appState.studentAnswers = {};
+          renderQuestions();
+          persistState(document.getElementById(`bottom-action-status`), `Totes les respostes s'han esborrat.`);
+        });
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            const def = getDefaultState();
+            appState = {
+              centerName: typeof saved.centerName === `string` ? saved.centerName : def.centerName,
+              courseName: typeof saved.courseName === `string` ? saved.courseName : def.courseName,
+              showStudentMeta: typeof saved.showStudentMeta === `boolean` ? saved.showStudentMeta : def.showStudentMeta,
+              allowHints: typeof saved.allowHints === `boolean` ? saved.allowHints : def.allowHints,
+              displayMode: [`default`, `manual`, `mix`].indexOf(saved.displayMode) !== -1 ? saved.displayMode : def.displayMode,
+              activeBaseIds: Array.isArray(saved.activeBaseIds) ? saved.activeBaseIds : def.activeBaseIds,
+              manualQuestions: Array.isArray(saved.manualQuestions) ? saved.manualQuestions : def.manualQuestions,
+              studentAnswers: saved.studentAnswers && typeof saved.studentAnswers === `object` ? saved.studentAnswers : def.studentAnswers,
+              studentName: typeof saved.studentName === `string` ? saved.studentName : def.studentName,
+              studentDate: typeof saved.studentDate === `string` ? saved.studentDate : def.studentDate,
+              fontScale: [`normal`, `large`, `xlarge`].indexOf(saved.fontScale) !== -1 ? saved.fontScale : def.fontScale
+            };
+          }
+        }
+      } catch (err) {
+        appState = getDefaultState();
+      }
+
+      bindStaticListeners();
+      syncTeacherInputsFromState();
+      updateMastheadAndMeta();
+      updateFontScale(appState.fontScale);
+      renderQuestions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

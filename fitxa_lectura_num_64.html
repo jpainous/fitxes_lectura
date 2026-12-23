@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Fitxa de lectura núm. 64 — El creixement de l'Alícia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b6571;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Source-faithful chart tokens (rose girls average band) */
+      --series-avg-fill: #f9dbe7;
+      --series-avg-band-mid: #f3c1d5;
+      --series-avg-line: #b83b6e;
+      --series-avg-grid: #e3a8c0;
+      --series-avg-text: #8e2450;
+
+      /* Semantic surface tints */
+      --ok-bg: #e7f3eb;
+      --error-bg: #fbeaea;
+      --info-bg: #e3f1f3;
+      --warn-bg: #fdf3e1;
+      --warn-text: #7a4800;
+      --overlay-scrim: #112027;
+      --focus-shadow: 0 0 0 3px #9ed7df;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared tokens */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-shadow);
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header block */
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .header-copy {
+      max-width: 65ch;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-primary-container);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--body-size);
+      line-height: 1.2;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+
+    .btn-ghost {
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-danger-outline {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-bg);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--ok-bg);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    /* Status cards */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="avg"] { border-left-color: var(--series-avg-line); }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: 1.625rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .metric-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .metric-caption.ok { color: var(--secondary); font-weight: 700; }
+    .metric-caption.avg { color: var(--series-avg-text); font-weight: 700; }
+
+    /* Cards & panels */
+    .panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.18;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-sub {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Legend strip */
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .legend-swatch-avg {
+      width: 24px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--series-avg-fill);
+      border: 2px solid var(--series-avg-line);
+      display: inline-block;
+    }
+
+    .legend-swatch-alicia {
+      width: 24px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--tertiary);
+      display: inline-block;
+      position: relative;
+    }
+    .legend-swatch-alicia::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--tertiary);
+      top: -2px;
+      left: 8px;
+    }
+
+    /* Chart wrapper */
+    .chart-container {
+      width: 100%;
+      min-height: 380px;
+      position: relative;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .chart-grid-h {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+    }
+    .chart-grid-v {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: 2 3;
+    }
+    .chart-axis-line {
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+    .chart-tick-text {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-axis-title {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 700;
+      fill: var(--on-surface);
+    }
+    .chart-percentile-label {
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      font-weight: 700;
+      fill: var(--series-avg-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .band-outer { fill: var(--series-avg-fill); fill-opacity: 0.72; }
+    .band-inner { fill: var(--series-avg-band-mid); fill-opacity: 0.52; }
+    .curve-percentile {
+      fill: none;
+      stroke: var(--series-avg-grid);
+      stroke-width: 1.25;
+      stroke-linecap: round;
+    }
+    .curve-median {
+      fill: none;
+      stroke: var(--series-avg-line);
+      stroke-width: 2.25;
+      stroke-dasharray: 5 3;
+      stroke-linecap: round;
+    }
+    .curve-alicia {
+      fill: none;
+      stroke: var(--tertiary);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .dot-alicia {
+      fill: var(--background);
+      stroke: var(--tertiary);
+      stroke-width: 2.5;
+      transition: r var(--dur-micro) var(--ease-out);
+    }
+    .dot-alicia.active {
+      fill: var(--tertiary);
+      stroke: var(--background);
+      stroke-width: 2.5;
+    }
+    .dot-median-active {
+      fill: var(--series-avg-line);
+      stroke: var(--background);
+      stroke-width: 2;
+    }
+    .hover-guide {
+      stroke: var(--primary);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 3;
+    }
+    .col-hit {
+      fill: transparent;
+      cursor: pointer;
+    }
+    .col-hit:focus {
+      outline: none;
+    }
+    .col-hit:focus-visible + .col-focus-ring {
+      opacity: 1;
+    }
+    .col-focus-ring {
+      fill: var(--primary);
+      fill-opacity: 0.09;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .source-caption {
+      margin: var(--space-md) 0;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+
+    /* Data table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+
+    .growth-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      min-width: 660px;
+    }
+
+    .growth-table th,
+    .growth-table td {
+      padding: var(--space-sm) var(--space-xs);
+      text-align: center;
+      border-bottom: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+    }
+    .growth-table th:last-child,
+    .growth-table td:last-child {
+      border-right: none;
+    }
+    .growth-table tr:last-child td,
+    .growth-table tr:last-child th {
+      border-bottom: none;
+    }
+
+    .growth-table .row-head {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      position: sticky;
+      left: 0;
+      z-index: 1;
+    }
+
+    .growth-table .age-btn {
+      width: 100%;
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--on-surface);
+      padding: var(--space-xs);
+      border-radius: 4px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .growth-table .age-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .growth-table td.selected-col,
+    .growth-table th.selected-col {
+      background: var(--surface-container);
+    }
+    .growth-table td.selected-col {
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .table-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    /* Quiz section */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .filter-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .filter-tab:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .filter-tab[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--primary);
+    }
+
+    .progress-wrap {
+      margin-bottom: var(--space-lg);
+    }
+    .progress-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.complete {
+      background: var(--tertiary);
+    }
+
+    .questions-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .q-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .q-card[data-state="correct"] {
+      border-left-color: var(--tertiary);
+    }
+    .q-card[data-state="wrong"] {
+      border-left-color: var(--error);
+    }
+
+    .q-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .q-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .q-prompt {
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .opt-btn.selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+      font-weight: 700;
+    }
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      color: var(--secondary);
+      box-shadow: inset 0 0 0 2px var(--tertiary);
+      font-weight: 700;
+    }
+    .opt-btn.wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      box-shadow: inset 0 0 0 2px var(--error);
+      font-weight: 700;
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+    .opt-btn.selected .opt-letter { background: var(--primary); color: var(--on-primary); }
+    .opt-btn.correct .opt-letter { background: var(--tertiary); color: var(--on-primary); }
+    .opt-btn.wrong .opt-letter { background: var(--error); color: var(--on-error); }
+
+    .q-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .q-feedback.ok {
+      background: var(--ok-bg);
+      color: var(--secondary);
+    }
+    .q-feedback.wrong {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .q-feedback svg {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .quiz-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Hidden Teacher Config Panel */
+    .teacher-panel {
+      background: var(--background);
+      border: 1px solid var(--primary);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .teacher-panel[hidden] {
+      display: none;
+    }
+
+    .teacher-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .field-help {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .syntax-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .syntax-box code {
+      display: block;
+      margin-top: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: 4px;
+      font-size: 0.8125rem;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .teacher-textarea {
+      width: 100%;
+      min-height: 280px;
+      padding: var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .check-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .teacher-status {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .teacher-status.ok { background: var(--ok-bg); color: var(--secondary); }
+    .teacher-status.err { background: var(--error-bg); color: var(--error); }
+    .teacher-status.info { background: var(--info-bg); color: var(--on-primary-container); }
+
+    /* Expandable document lightbox */
+    .doc-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--overlay-scrim) 72%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .doc-lightbox[hidden] {
+      display: none;
+    }
+
+    .lightbox-dialog {
+      width: min(1160px, 100%);
+      max-height: 94vh;
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      border-top: var(--top-bar);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .lightbox-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .lightbox-scroll {
+      overflow: auto;
+      padding: var(--space-lg);
+      background: var(--background);
+    }
+
+    .lightbox-canvas {
+      transform-origin: top left;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: center;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: 1px dashed var(--outline);
+    }
+
+    /* Container query example on inspector wrapper */
+    .doc-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .panel { padding: var(--space-md); }
+      .q-card { padding: var(--space-md); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+      .lightbox-dialog {
+        max-height: 98vh;
+      }
+      .lightbox-toolbar {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .lightbox-scroll {
+        padding: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+      <header class="page-header">
+        <div class="header-copy">
+          <p class="kicker">Fitxa de lectura núm. 64 · Comprensió de gràfics i taules</p>
+          <h1 class="title">El creixement de l'Alícia comparat amb la mitjana (0–19 anys)</h1>
+          <p class="lede">
+            Explora el gràfic de talla i la taula de dades per comparar l'evolució de l'Alícia amb la mitjana de les nenes i respon les preguntes de localització i d'inferència.
+          </p>
+        </div>
+        <div class="header-actions">
+          <span class="chip" id="header-progress-chip" data-status="info">0 / 14 respostes</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-teacher" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+            <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+            <span>Configuració docent</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Hidden Teacher Configuration Panel -->
+      <section class="teacher-panel" id="teacher-panel" hidden aria-label="Panell de configuració docent">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-title">Panell de configuració docent</h2>
+            <p class="section-sub">Edita o personalitza el qüestionari fent servir la sintaxi <code>[L]</code> (localització directa) i <code>[I]</code> (inferència indirecta).</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="toggleTeacherPanel()">
+            <i data-lucide="x" aria-hidden="true"></i>
+            <span>Tanca el panell</span>
+          </button>
+        </div>
+
+        <div class="teacher-grid">
+          <div class="checkbox-row">
+            <label class="check-label">
+              <input type="checkbox" id="cfg-show-tags" checked onchange="onTeacherOptionChange()">
+              <span>Mostra les etiquetes [L] i [I] a l'alumnat</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="cfg-instant-feedback" checked onchange="onTeacherOptionChange()">
+              <span>Correcció immediata en seleccionar opció</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="cfg-show-explanations" checked onchange="onTeacherOptionChange()">
+              <span>Mostra l'explicació pedagògica</span>
+            </label>
+          </div>
+
+          <div class="syntax-box">
+            <strong>Sintaxi de cada línia (una pregunta per línia):</strong>
+            <code>[L] Pregunta | Opció A | *Opció correcta | Opció C | Opció D :: Explicació breu</code>
+            <code>[I] Pregunta d'inferència | Opció A | Opció B | *Opció correcta | Opció D :: Explicació breu</code>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="teacher-questions-input">Banc de preguntes ([L] / [I])</label>
+            <textarea id="teacher-questions-input" class="teacher-textarea" oninput="updateTeacherCounts()"></textarea>
+            <p class="field-help" id="teacher-live-counts">Detectades: 10 [L] · 4 [I] (Total: 14 preguntes)</p>
+          </div>
+
+          <div id="teacher-status-msg" class="teacher-status info" hidden></div>
+
+          <div class="header-actions">
+            <button type="button" class="btn btn-primary" onclick="applyTeacherQuestions()">
+              <i data-lucide="check" aria-hidden="true"></i>
+              <span>Aplica els canvis</span>
+            </button>
+            <button type="button" class="btn btn-danger-outline" id="btn-restore-defaults" onclick="restoreDefaultQuestions(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Restaura les 14 preguntes originals</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="exportResultsCsv()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>Exporta resultats (CSV)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Age Inspector Cards -->
+      <section class="metrics-grid" aria-label="Inspector de valors per edat">
+        <div class="status-card" data-status="info">
+          <p class="metric-label">Edat seleccionada</p>
+          <p class="metric-value" id="insp-age">6 anys</p>
+          <p class="metric-caption">Fes clic al gràfic o a la taula per comparar</p>
+        </div>
+        <div class="status-card" data-status="ok" id="insp-alicia-card">
+          <p class="metric-label">Alçada de l'Alícia</p>
+          <p class="metric-value" id="insp-alicia">123 cm</p>
+          <p class="metric-caption ok" id="insp-alicia-note">Dada registrada a la taula</p>
+        </div>
+        <div class="status-card" data-status="avg">
+          <p class="metric-label">Mitjana de les nenes (P50)</p>
+          <p class="metric-value" id="insp-avg">115,4 cm</p>
+          <p class="metric-caption avg" id="insp-avg-band">Franja P3–P97: 105,8 – 125,2 cm</p>
+        </div>
+      </section>
+
+      <!-- Expandable Primary Document -->
+      <section class="panel doc-wrapper" id="document-panel" aria-labelledby="doc-heading">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-title" id="doc-heading">Talla nenes · Naixement – 19 anys</h2>
+            <p class="section-sub">Gràfic de percentils i taula anual de creixement de l'Alícia</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-primary" onclick="openDocumentLightbox()">
+              <i data-lucide="maximize-2" aria-hidden="true"></i>
+              <span>Amplia el document</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="chart-legend" aria-label="Llegenda del gràfic">
+          <span class="legend-item">
+            <span class="legend-swatch-avg" aria-hidden="true"></span>
+            <span>Mitjana de les nenes (0–19 anys, percentils 3–97)</span>
+          </span>
+          <span class="legend-item">
+            <span class="legend-swatch-alicia" aria-hidden="true"></span>
+            <span>Creixement de l'Alícia (0–15 anys)</span>
+          </span>
+        </div>
+
+        <div class="chart-container" id="main-chart-container"></div>
+
+        <p class="source-caption">
+          Aquest gràfic indica, en rosa, el creixement mitjà de les nenes dels 0 als 19 anys. En verd mostra el creixement de l'Alícia dels 0 als 15 anys.
+        </p>
+
+        <h3 class="section-title" style="font-size: var(--subhead-size); margin-bottom: var(--space-sm);">Taula de dades: Creixement de l'Alícia</h3>
+        <div class="table-wrap" id="main-table-wrap"></div>
+        <p class="table-hint">Consell: prem qualsevol edat (0–19) al gràfic o a la taula per destacar-ne els valors comparats.</p>
+      </section>
+
+      <!-- Reading Comprehension Activity -->
+      <section class="panel" id="quiz-panel" aria-labelledby="quiz-heading">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-title" id="quiz-heading">Activitat de comprensió lectora</h2>
+            <p class="section-sub">10 preguntes de localització directa [L] i 4 preguntes d'inferència indirecta [I]</p>
+          </div>
+          <div class="header-actions">
+            <span class="chip" id="score-chip" data-status="info">Encerts: 0 / 14</span>
+          </div>
+        </div>
+
+        <div class="quiz-controls">
+          <div class="filter-group" role="group" aria-label="Filtra preguntes per tipus">
+            <button type="button" class="filter-tab" id="filter-all" aria-pressed="true" onclick="setQuestionFilter('all')">Totes (14)</button>
+            <button type="button" class="filter-tab" id="filter-L" aria-pressed="false" onclick="setQuestionFilter('L')">Localització [L] (10)</button>
+            <button type="button" class="filter-tab" id="filter-I" aria-pressed="false" onclick="setQuestionFilter('I')">Inferència [I] (4)</button>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-check-all" hidden onclick="checkAllAnswers()">
+              <i data-lucide="check-circle-2" aria-hidden="true"></i>
+              <span>Comprova les respostes</span>
+            </button>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset-quiz" onclick="resetQuizAnswers(this)">
+              <i data-lucide="refresh-cw" aria-hidden="true"></i>
+              <span>Reinicia respostes</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progress-label">Progrés: 0 de 14 preguntes contestades</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="questions-list" id="questions-list"></div>
+
+        <div class="quiz-footer-bar">
+          <span class="section-sub" id="quiz-summary-line">Respon totes les preguntes per completar la fitxa de lectura.</span>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="scrollToDocument()">
+            <i data-lucide="arrow-up" aria-hidden="true"></i>
+            <span>Torna al gràfic</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Enlarged Document Lightbox -->
+  <div class="doc-lightbox" id="doc-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-dialog">
+      <div class="lightbox-toolbar">
+        <div>
+          <h2 class="section-title" id="lightbox-title" style="font-size: var(--subhead-size);">Document ampliat · Talla nenes (0–19 anys)</h2>
+        </div>
+        <div class="header-actions">
+          <div class="zoom-controls" role="group" aria-label="Nivell de zoom del document">
+            <button type="button" class="btn btn-ghost btn-sm" id="zoom-100" onclick="setLightboxZoom(100)">100%</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="zoom-125" onclick="setLightboxZoom(125)">125%</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="zoom-150" onclick="setLightboxZoom(150)">150%</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-close-lightbox" onclick="closeDocumentLightbox()">
+            <i data-lucide="minimize-2" aria-hidden="true"></i>
+            <span>Tanca (Esc)</span>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-scroll">
+        <div class="lightbox-canvas" id="lightbox-canvas">
+          <div class="chart-legend">
+            <span class="legend-item">
+              <span class="legend-swatch-avg" aria-hidden="true"></span>
+              <span>Mitjana de les nenes (0–19 anys, percentils 3–97)</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch-alicia" aria-hidden="true"></span>
+              <span>Creixement de l'Alícia (0–15 anys)</span>
+            </span>
+          </div>
+          <div class="chart-container" id="lightbox-chart-container" style="min-height: 440px;"></div>
+          <p class="source-caption">
+            Aquest gràfic indica, en rosa, el creixement mitjà de les nenes dels 0 als 19 anys. En verd mostra el creixement de l'Alícia dels 0 als 15 anys.
+          </p>
+          <div class="table-wrap" id="lightbox-table-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // Source dataset: Fitxa de lectura núm. 64
+    const ALICIA_HEIGHTS = [
+      { age: 0, cm: 50 },
+      { age: 1, cm: 76 },
+      { age: 2, cm: 92 },
+      { age: 3, cm: 100 },
+      { age: 4, cm: 108 },
+      { age: 5, cm: 116 },
+      { age: 6, cm: 123 },
+      { age: 7, cm: 133 },
+      { age: 8, cm: 142 },
+      { age: 9, cm: 150 },
+      { age: 10, cm: 155 },
+      { age: 11, cm: 160 },
+      { age: 12, cm: 164 },
+      { age: 13, cm: 167 },
+      { age: 14, cm: 170 },
+      { age: 15, cm: 170 }
+    ];
+
+    // Girls reference percentiles (0-19 years, P3, P10, P25, P50, P75, P90, P97)
+    const GIRLS_REF = [
+      { age: 0,  p3: 45.5,  p10: 47.0,  p25: 48.3,  p50: 49.8,  p75: 51.2,  p90: 52.5,  p97: 53.8 },
+      { age: 1,  p3: 69.5,  p10: 71.3,  p25: 73.0,  p50: 74.8,  p75: 76.8,  p90: 78.6,  p97: 80.4 },
+      { age: 2,  p3: 80.2,  p10: 82.4,  p25: 84.5,  p50: 86.8,  p75: 89.1,  p90: 91.3,  p97: 93.5 },
+      { age: 3,  p3: 87.6,  p10: 90.1,  p25: 92.5,  p50: 95.1,  p75: 97.8,  p90: 100.3, p97: 102.8 },
+      { age: 4,  p3: 94.0,  p10: 96.7,  p25: 99.4,  p50: 102.3, p75: 105.3, p90: 108.0, p97: 110.8 },
+      { age: 5,  p3: 100.0, p10: 102.9, p25: 105.8, p50: 109.0, p75: 112.2, p90: 115.2, p97: 118.2 },
+      { age: 6,  p3: 105.8, p10: 108.9, p25: 112.0, p50: 115.4, p75: 118.8, p90: 122.0, p97: 125.2 },
+      { age: 7,  p3: 111.2, p10: 114.5, p25: 117.8, p50: 121.4, p75: 125.0, p90: 128.4, p97: 131.8 },
+      { age: 8,  p3: 116.4, p10: 119.9, p25: 123.4, p50: 127.2, p75: 131.0, p90: 134.6, p97: 138.2 },
+      { age: 9,  p3: 121.5, p10: 125.2, p25: 128.9, p50: 132.9, p75: 137.0, p90: 140.8, p97: 144.6 },
+      { age: 10, p3: 126.8, p10: 130.7, p25: 134.6, p50: 138.8, p75: 143.1, p90: 147.2, p97: 151.3 },
+      { age: 11, p3: 132.5, p10: 136.6, p25: 140.7, p50: 145.1, p75: 149.6, p90: 153.8, p97: 158.0 },
+      { age: 12, p3: 138.6, p10: 142.8, p25: 147.0, p50: 151.5, p75: 156.0, p90: 160.2, p97: 164.4 },
+      { age: 13, p3: 144.0, p10: 148.0, p25: 152.0, p50: 156.4, p75: 160.8, p90: 164.8, p97: 168.8 },
+      { age: 14, p3: 147.6, p10: 151.4, p25: 155.2, p50: 159.4, p75: 163.6, p90: 167.5, p97: 171.4 },
+      { age: 15, p3: 149.5, p10: 153.2, p25: 156.9, p50: 161.0, p75: 165.1, p90: 168.9, p97: 172.7 },
+      { age: 16, p3: 150.4, p10: 154.0, p25: 157.7, p50: 161.8, p75: 165.9, p90: 169.6, p97: 173.3 },
+      { age: 17, p3: 150.8, p10: 154.4, p25: 158.1, p50: 162.2, p75: 166.3, p90: 170.0, p97: 173.7 },
+      { age: 18, p3: 151.0, p10: 154.6, p25: 158.3, p50: 162.4, p75: 166.5, p90: 170.2, p97: 173.9 },
+      { age: 19, p3: 151.1, p10: 154.7, p25: 158.4, p50: 162.5, p75: 166.6, p90: 170.3, p97: 174.0 }
+    ];
+
+    // Default question bank: 10 [L] + 4 [I]
+    const DEFAULT_QUESTIONS_TEXT = [
+      `[L] Quina alçada tenia l'Alícia en néixer (als 0 anys)? | 45 cm | *50 cm | 55 cm | 76 cm :: A la primera columna de la taula (0 anys) hi figura una alçada de 50 cm.`,
+      `[L] Quina alçada tenia l'Alícia als 6 anys? | 116 cm | *123 cm | 133 cm | 120 cm :: Consultant la columna dels 6 anys a la taula, l'alçada registrada és de 123 cm.`,
+      `[L] Quina alçada tenia l'Alícia als 9 anys? | 142 cm | *150 cm | 155 cm | 160 cm :: A la columna corresponent als 9 anys, la taula indica 150 cm.`,
+      `[L] Quina alçada tenia l'Alícia als 11 anys? | 155 cm | *160 cm | 164 cm | 167 cm :: Sota l'edat d'11 anys a la taula, hi apareix una alçada de 160 cm.`,
+      `[L] A quina edat mesurava exactament 133 cm l'Alícia? | Als 6 anys | *Als 7 anys | Als 8 anys | Als 9 anys :: Si busquem 133 cm a la fila d'alçades de la taula, correspon a l'edat de 7 anys.`,
+      `[L] Fins a quina edat es mostren les dades de creixement de l'Alícia? | Fins als 14 anys | *Fins als 15 anys | Fins als 18 anys | Fins als 19 anys :: Tant la nota explicativa com la taula arriben fins als 15 anys en el cas de l'Alícia.`,
+      `[L] Quin interval d'edat cobreix la corba de la mitjana de les nenes? | Dels 0 als 15 anys | Dels 1 als 18 anys | *Dels 0 als 19 anys | Dels 0 als 20 anys :: El títol i el text del gràfic especifiquen que la mitjana de les nenes va dels 0 als 19 anys.`,
+      `[L] Quin color identifica la línia de creixement de l'Alícia al gràfic? | Rosa | *Verd | Blau | Taronja :: El text sota el gràfic explica que en verd s'hi mostra el creixement de l'Alícia.`,
+      `[L] Quina alçada tenia l'Alícia als 14 i als 15 anys, respectivament? | 167 cm i 170 cm | *170 cm i 170 cm | 164 cm i 170 cm | 170 cm i 173 cm :: Les dues darreres columnes de la taula (14 i 15 anys) marquen 170 cm en tots dos casos.`,
+      `[L] Quina alçada tenia l'Alícia als 2 anys? | 76 cm | *92 cm | 100 cm | 108 cm :: A la columna dels 2 anys de la taula hi consta una alçada de 92 cm.`,
+      `[I] A quina edat va doblar l'Alícia l'alçada que tenia en néixer? | Als 2 anys | *Als 3 anys | Als 4 anys | Als 5 anys :: En néixer mesurava 50 cm; el doble són 100 cm (50 × 2 = 100), alçada que va assolir als 3 anys.`,
+      `[I] En quin tram d'edat d'un any va créixer més centímetres l'Alícia? | *De 0 a 1 any | D'1 a 2 anys | De 6 a 7 anys | De 7 a 8 anys :: Entre els 0 i 1 any va passar de 50 cm a 76 cm (+26 cm), el creixement anual més gran de tota la taula.`,
+      `[I] En quin tram d'edat d'un any va créixer menys l'Alícia? | De 9 a 10 anys | De 12 a 13 anys | De 13 a 14 anys | *De 14 a 15 anys :: Entre els 14 i els 15 anys es va mantenir en 170 cm; per tant, va créixer 0 cm.`,
+      `[I] Com és el creixement de l'Alícia respecte a la mitjana de les nenes? | Inferior a la mitjana a partir dels 6 anys | Igual que la mitjana durant tota la infància | *Superior a la mitjana des de ben petita fins als 15 anys | Només superior a la mitjana entre els 14 i els 15 anys :: A partir del primer any, la línia verda de l'Alícia se situa clarament per sobre de la mitjana de les nenes en tot el recorregut.`
+    ].join('\n');
+
+    let appState = {
+      selectedAge: 6,
+      filter: 'all',
+      answers: {},
+      checkedBatch: false,
+      lightboxZoom: 100,
+      questionsText: DEFAULT_QUESTIONS_TEXT,
+      teacherConfig: {
+        showTags: true,
+        instantFeedback: true,
+        showExplanations: true
+      }
+    };
+
+    let parsedQuestions = [];
+
+    function parseQuestionsFromText(rawText) {
+      const lines = rawText.split('\n').map(function(l) { return l.trim(); }).filter(function(l) { return l.length > 0; });
+      const result = [];
+      const errors = [];
+
+      lines.forEach(function(line, idx) {
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) {
+          errors.push(`Línia ${idx + 1}: ha de començar amb [L] o [I].`);
+          return;
+        }
+        const type = match[1].toUpperCase();
+        let body = match[2];
+        let explanation = ``;
+        const explIdx = body.indexOf('::');
+        if (explIdx !== -1) {
+          explanation = body.slice(explIdx + 2).trim();
+          body = body.slice(0, explIdx).trim();
+        }
+        const parts = body.split('|').map(function(p) { return p.trim(); }).filter(function(p) { return p.length > 0; });
+        if (parts.length < 3) {
+          errors.push(`Línia ${idx + 1}: cal incloure l'enunciat i com a mínim 2 opcions separades per "|".`);
+          return;
+        }
+        const prompt = parts[0];
+        const options = [];
+        let correctIndex = -1;
+        for (let i = 1; i < parts.length; i++) {
+          let optText = parts[i];
+          if (optText.startsWith('*')) {
+            correctIndex = options.length;
+            optText = optText.slice(1).trim();
+          }
+          options.push(optText);
+        }
+        if (correctIndex === -1) {
+          errors.push(`Línia ${idx + 1}: marca l'opció correcta amb un asterisc (*) al davant.`);
+          return;
+        }
+        result.push({
+          id: `q_${idx}`,
+          type: type,
+          prompt: prompt,
+          options: options,
+          correctIndex: correctIndex,
+          explanation: explanation
+        });
+      });
+
+      return { questions: result, errors: errors };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            selectedAge: appState.selectedAge,
+            filter: appState.filter,
+            answers: appState.answers,
+            checkedBatch: appState.checkedBatch,
+            lightboxZoom: appState.lightboxZoom,
+            questionsText: appState.questionsText,
+            teacherConfig: appState.teacherConfig
+          });
+        } catch (err) {
+          // Non-blocking persistence error
+        }
+      }
+    }
+
+    function renderGrowthChart(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const W = 760;
+      const H = 430;
+      const padL = 54;
+      const padR = 46;
+      const padT = 22;
+      const padB = 46;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const minY = 30;
+      const maxY = 180;
+      const maxAge = 19;
+
+      function xPos(age) {
+        return padL + (age / maxAge) * plotW;
+      }
+      function yPos(cm) {
+        return padT + ((maxY - cm) / (maxY - minY)) * plotH;
+      }
+
+      // Build area polygons for P3-P97 and P25-P75
+      const outerTop = GIRLS_REF.map(function(d) { return `${xPos(d.age).toFixed(1)},${yPos(d.p97).toFixed(1)}`; }).join(' ');
+      const outerBot = GIRLS_REF.slice().reverse().map(function(d) { return `${xPos(d.age).toFixed(1)},${yPos(d.p3).toFixed(1)}`; }).join(' ');
+
+      const innerTop = GIRLS_REF.map(function(d) { return `${xPos(d.age).toFixed(1)},${yPos(d.p75).toFixed(1)}`; }).join(' ');
+      const innerBot = GIRLS_REF.slice().reverse().map(function(d) { return `${xPos(d.age).toFixed(1)},${yPos(d.p25).toFixed(1)}`; }).join(' ');
+
+      function buildPolylinePoints(key) {
+        return GIRLS_REF.map(function(d) { return `${xPos(d.age).toFixed(1)},${yPos(d[key]).toFixed(1)}`; }).join(' ');
+      }
+
+      const aliciaPoints = ALICIA_HEIGHTS.map(function(d) {
+        return `${xPos(d.age).toFixed(1)},${yPos(d.cm).toFixed(1)}`;
+      }).join(' ');
+
+      let gridSvg = '';
+      for (let cm = minY; cm <= maxY; cm += 10) {
+        const y = yPos(cm).toFixed(1);
+        gridSvg += `<line class="chart-grid-h" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"></line>`;
+        gridSvg += `<text class="chart-tick-text" x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end">${cm}</text>`;
+      }
+
+      for (let age = 0; age <= maxAge; age++) {
+        const x = xPos(age).toFixed(1);
+        gridSvg += `<line class="chart-grid-v" x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}"></line>`;
+        gridSvg += `<text class="chart-tick-text" x="${x}" y="${H - padB + 18}" text-anchor="middle">${age}</text>`;
+      }
+
+      const pEnd = GIRLS_REF[GIRLS_REF.length - 1];
+      const pLabels = [
+        { key: 'p97', label: '97' },
+        { key: 'p90', label: '90' },
+        { key: 'p75', label: '75' },
+        { key: 'p50', label: '50' },
+        { key: 'p25', label: '25' },
+        { key: 'p10', label: '10' },
+        { key: 'p3',  label: '3' }
+      ];
+      let pLabelSvg = '';
+      pLabels.forEach(function(item) {
+        const y = yPos(pEnd[item.key]);
+        pLabelSvg += `<text class="chart-percentile-label" x="${W - padR + 6}" y="${(y + 3.5).toFixed(1)}">${item.label}</text>`;
+      });
+
+      const aliciaDotsSvg = ALICIA_HEIGHTS.map(function(d) {
+        const isSelected = d.age === appState.selectedAge;
+        const r = isSelected ? 5.5 : 3.7;
+        return `<circle class="dot-alicia ${isSelected ? 'active' : ''}" cx="${xPos(d.age).toFixed(1)}" cy="${yPos(d.cm).toFixed(1)}" r="${r}"></circle>`;
+      }).join('');
+
+      const selX = xPos(appState.selectedAge).toFixed(1);
+      const selRef = GIRLS_REF[appState.selectedAge];
+      const selRefDot = selRef
+        ? `<circle class="dot-median-active" cx="${selX}" cy="${yPos(selRef.p50).toFixed(1)}" r="4.5"></circle>`
+        : '';
+
+      const colW = plotW / maxAge;
+      let hitColsSvg = '';
+      for (let age = 0; age <= maxAge; age++) {
+        const cx = xPos(age) - colW / 2;
+        const clampedX = Math.max(padL, cx);
+        const rightEdge = Math.min(W - padR, cx + colW);
+        const w = Math.max(10, rightEdge - clampedX);
+        const aObj = ALICIA_HEIGHTS.find(function(item) { return item.age === age; });
+        const aLabel = aObj ? `, Alícia ${aObj.cm} cm` : `, sense dada d'Alícia`;
+        const ariaText = `${age} anys${aLabel}, mitjana ${GIRLS_REF[age].p50} cm`;
+        hitColsSvg += `
+          <rect class="col-hit" x="${clampedX.toFixed(1)}" y="${padT}" width="${w.toFixed(1)}" height="${plotH}"
+                tabindex="0" role="button" aria-label="${escapeHtml(ariaText)}"
+                onclick="selectAge(${age})"
+                onkeydown="handleChartColKey(event, ${age})"></rect>
+          <rect class="col-focus-ring" x="${clampedX.toFixed(1)}" y="${padT}" width="${w.toFixed(1)}" height="${plotH}" rx="4"></rect>
+        `;
+      }
+
+      container.innerHTML = `
+        <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gràfic de creixement: talla en centímetres de 0 a 19 anys">
+          <text class="chart-axis-title" x="${padL - 8}" y="${padT - 7}" text-anchor="end">cm</text>
+          <text class="chart-axis-title" x="${padL + plotW / 2}" y="${H - 6}" text-anchor="middle">Edat (anys)</text>
+          <text class="chart-percentile-label" x="${W - padR + 6}" y="${padT + 8}">P.</text>
+
+          ${gridSvg}
+
+          <polygon class="band-outer" points="${outerTop} ${outerBot}"></polygon>
+          <polygon class="band-inner" points="${innerTop} ${innerBot}"></polygon>
+
+          <polyline class="curve-percentile" points="${buildPolylinePoints('p3')}"></polyline>
+          <polyline class="curve-percentile" points="${buildPolylinePoints('p10')}"></polyline>
+          <polyline class="curve-percentile" points="${buildPolylinePoints('p25')}"></polyline>
+          <polyline class="curve-median" points="${buildPolylinePoints('p50')}"></polyline>
+          <polyline class="curve-percentile" points="${buildPolylinePoints('p75')}"></polyline>
+          <polyline class="curve-percentile" points="${buildPolylinePoints('p90')}"></polyline>
+          <polyline class="curve-percentile" points="${buildPolylinePoints('p97')}"></polyline>
+
+          ${pLabelSvg}
+
+          <line class="chart-axis-line" x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}"></line>
+          <line class="chart-axis-line" x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}"></line>
+
+          <line class="hover-guide" x1="${selX}" y1="${padT}" x2="${selX}" y2="${H - padB}"></line>
+
+          <polyline class="curve-alicia" points="${aliciaPoints}"></polyline>
+          ${selRefDot}
+          ${aliciaDotsSvg}
+
+          ${hitColsSvg}
+        </svg>
+      `;
+    }
+
+    function renderDataTable(wrapId) {
+      const wrap = document.getElementById(wrapId);
+      if (!wrap) return;
+
+      const agesRow = ALICIA_HEIGHTS.map(function(d) {
+        const cls = d.age === appState.selectedAge ? 'selected-col' : '';
+        return `<th scope="col" class="${cls}">
+          <button type="button" class="age-btn" onclick="selectAge(${d.age})" aria-pressed="${d.age === appState.selectedAge ? 'true' : 'false'}">${d.age}</button>
+        </th>`;
+      }).join('');
+
+      const cmRow = ALICIA_HEIGHTS.map(function(d) {
+        const cls = d.age === appState.selectedAge ? 'selected-col' : '';
+        return `<td class="${cls}">${d.cm}</td>`;
+      }).join('');
+
+      wrap.innerHTML = `
+        <table class="growth-table" aria-label="Taula de creixement de l'Alícia dels 0 als 15 anys">
+          <thead>
+            <tr>
+              <th scope="row" class="row-head">Anys</th>
+              ${agesRow}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="row-head">Alçada en cm</th>
+              ${cmRow}
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    function updateInspector() {
+      const age = appState.selectedAge;
+      const ageEl = document.getElementById('insp-age');
+      const aliciaEl = document.getElementById('insp-alicia');
+      const aliciaNoteEl = document.getElementById('insp-alicia-note');
+      const aliciaCardEl = document.getElementById('insp-alicia-card');
+      const avgEl = document.getElementById('insp-avg');
+      const bandEl = document.getElementById('insp-avg-band');
+
+      if (ageEl) ageEl.textContent = age === 1 ? `1 any` : `${age} anys`;
+
+      const aliciaItem = ALICIA_HEIGHTS.find(function(d) { return d.age === age; });
+      if (aliciaEl && aliciaNoteEl && aliciaCardEl) {
+        if (aliciaItem) {
+          aliciaEl.textContent = `${aliciaItem.cm} cm`;
+          aliciaCardEl.setAttribute('data-status', 'ok');
+          aliciaNoteEl.className = 'metric-caption ok';
+          aliciaNoteEl.textContent = age === 0 ? `Alçada en néixer` : `Dada registrada a la taula`;
+        } else {
+          aliciaEl.textContent = `Sense dada`;
+          aliciaCardEl.setAttribute('data-status', 'info');
+          aliciaNoteEl.className = 'metric-caption';
+          aliciaNoteEl.textContent = `La taula de l'Alícia arriba fins als 15 anys`;
+        }
+      }
+
+      const ref = GIRLS_REF[age];
+      if (ref && avgEl && bandEl) {
+        avgEl.textContent = `${ref.p50.toFixed(1).replace('.', ',')} cm`;
+        bandEl.textContent = `Franja P3–P97: ${ref.p3.toFixed(1).replace('.', ',')} – ${ref.p97.toFixed(1).replace('.', ',')} cm`;
+      }
+    }
+
+    function selectAge(age) {
+      appState.selectedAge = age;
+      updateInspector();
+      renderGrowthChart('main-chart-container');
+      renderDataTable('main-table-wrap');
+      const lb = document.getElementById('doc-lightbox');
+      if (lb && !lb.hidden) {
+        renderGrowthChart('lightbox-chart-container');
+        renderDataTable('lightbox-table-wrap');
+      }
+      saveAppState();
+    }
+
+    function handleChartColKey(ev, age) {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        selectAge(age);
+      } else if (ev.key === 'ArrowRight' && age < 19) {
+        ev.preventDefault();
+        selectAge(age + 1);
+      } else if (ev.key === 'ArrowLeft' && age > 0) {
+        ev.preventDefault();
+        selectAge(age - 1);
+      }
+    }
+
+    function renderQuiz() {
+      const listEl = document.getElementById('questions-list');
+      if (!listEl) return;
+
+      const total = parsedQuestions.length;
+      const countL = parsedQuestions.filter(function(q) { return q.type === 'L'; }).length;
+      const countI = parsedQuestions.filter(function(q) { return q.type === 'I'; }).length;
+
+      const fAll = document.getElementById('filter-all');
+      const fL = document.getElementById('filter-L');
+      const fI = document.getElementById('filter-I');
+      if (fAll) {
+        fAll.textContent = `Totes (${total})`;
+        fAll.setAttribute('aria-pressed', appState.filter === 'all' ? 'true' : 'false');
+      }
+      if (fL) {
+        fL.textContent = `Localització [L] (${countL})`;
+        fL.setAttribute('aria-pressed', appState.filter === 'L' ? 'true' : 'false');
+      }
+      if (fI) {
+        fI.textContent = `Inferència [I] (${countI})`;
+        fI.setAttribute('aria-pressed', appState.filter === 'I' ? 'true' : 'false');
+      }
+
+      const btnCheckAll = document.getElementById('btn-check-all');
+      if (btnCheckAll) {
+        btnCheckAll.hidden = appState.teacherConfig.instantFeedback;
+      }
+
+      const visible = parsedQuestions.filter(function(q) {
+        if (appState.filter === 'all') return true;
+        return q.type === appState.filter;
+      });
+
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+      const shouldReveal = appState.teacherConfig.instantFeedback || appState.checkedBatch;
+
+      if (visible.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <p style="margin: 0 0 var(--space-sm) 0; font-weight: 700;">No hi ha preguntes en aquesta categoria.</p>
+            <p style="margin: 0 0 var(--space-md) 0; color: var(--on-surface-variant);">Canvia el filtre o afegeix preguntes des de la configuració docent.</p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="setQuestionFilter('all')">Mostra totes les preguntes</button>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = visible.map(function(q) {
+          const globalNum = parsedQuestions.indexOf(q) + 1;
+          const userAns = appState.answers[q.id];
+          const hasAnswered = typeof userAns === 'number';
+          const isCorrect = hasAnswered && userAns === q.correctIndex;
+          const revealThis = hasAnswered && shouldReveal;
+
+          let cardState = 'default';
+          if (revealThis) cardState = isCorrect ? 'correct' : 'wrong';
+
+          const tagHtml = appState.teacherConfig.showTags
+            ? `<span class="chip" data-status="${q.type === 'L' ? 'info' : 'warn'}">${q.type === 'L' ? '[L] Localització directa' : '[I] Inferència indirecta'}</span>`
+            : '';
+
+          const optionsHtml = q.options.map(function(opt, optIdx) {
+            let optClass = '';
+            if (revealThis) {
+              if (optIdx === q.correctIndex) optClass = 'correct';
+              else if (optIdx === userAns) optClass = 'wrong';
+            } else if (hasAnswered && optIdx === userAns) {
+              optClass = 'selected';
+            }
+            return `
+              <button type="button" class="opt-btn ${optClass}" onclick="selectOption('${q.id}', ${optIdx})" aria-pressed="${hasAnswered && optIdx === userAns ? 'true' : 'false'}">
+                <span class="opt-letter">${letters[optIdx] || (optIdx + 1)}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `;
+          }).join('');
+
+          let feedbackHtml = '';
+          if (revealThis) {
+            const fbClass = isCorrect ? 'ok' : 'wrong';
+            const fbIcon = isCorrect ? 'check-circle-2' : 'alert-circle';
+            const fbTitle = isCorrect
+              ? `Resposta correcta!`
+              : `No és aquesta. La resposta correcta és: ${escapeHtml(q.options[q.correctIndex])}.`;
+            const fbExpl = (appState.teacherConfig.showExplanations && q.explanation)
+              ? `<div style="margin-top: var(--space-xs); color: var(--on-surface);">${escapeHtml(q.explanation)}</div>`
+              : '';
+            feedbackHtml = `
+              <div class="q-feedback ${fbClass}">
+                <i data-lucide="${fbIcon}" aria-hidden="true"></i>
+                <div>
+                  <strong>${fbTitle}</strong>
+                  ${fbExpl}
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <article class="q-card" data-state="${cardState}">
+              <div class="q-top">
+                <span class="q-num">Pregunta ${globalNum} de ${total}</span>
+                ${tagHtml}
+              </div>
+              <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+              <div class="options-grid">
+                ${optionsHtml}
+              </div>
+              ${feedbackHtml}
+            </article>
+          `;
+        }).join('');
+      }
+
+      updateProgressSummary();
+      refreshIcons();
+    }
+
+    function updateProgressSummary() {
+      const total = parsedQuestions.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      parsedQuestions.forEach(function(q) {
+        const ans = appState.answers[q.id];
+        if (typeof ans === 'number') {
+          answeredCount++;
+          if (ans === q.correctIndex) correctCount++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      const shouldReveal = appState.teacherConfig.instantFeedback || appState.checkedBatch;
+
+      const headerChip = document.getElementById('header-progress-chip');
+      if (headerChip) {
+        headerChip.textContent = `${answeredCount} / ${total} respostes`;
+        headerChip.setAttribute('data-status', answeredCount === total && total > 0 ? 'ok' : 'info');
+      }
+
+      const scoreChip = document.getElementById('score-chip');
+      if (scoreChip) {
+        if (shouldReveal) {
+          scoreChip.textContent = `Encerts: ${correctCount} / ${total}`;
+          scoreChip.setAttribute('data-status', answeredCount === total && correctCount === total && total > 0 ? 'ok' : 'info');
+        } else {
+          scoreChip.textContent = `Contestades: ${answeredCount} / ${total}`;
+          scoreChip.setAttribute('data-status', 'info');
+        }
+      }
+
+      const pLabel = document.getElementById('progress-label');
+      const pPct = document.getElementById('progress-percent');
+      const pFill = document.getElementById('progress-fill');
+      if (pLabel) pLabel.textContent = `Progrés: ${answeredCount} de ${total} preguntes contestades`;
+      if (pPct) pPct.textContent = `${pct}%`;
+      if (pFill) {
+        pFill.style.width = `${pct}%`;
+        pFill.className = answeredCount === total && total > 0 ? 'progress-fill complete' : 'progress-fill';
+      }
+
+      const summaryLine = document.getElementById('quiz-summary-line');
+      if (summaryLine) {
+        if (answeredCount === 0) {
+          summaryLine.textContent = `Respon totes les preguntes per completar la fitxa de lectura.`;
+        } else if (answeredCount < total) {
+          summaryLine.textContent = `Et falten ${total - answeredCount} preguntes per completar la fitxa.`;
+        } else if (shouldReveal) {
+          summaryLine.textContent = `Fitxa completada! Has encertat ${correctCount} de ${total} preguntes.`;
+        } else {
+          summaryLine.textContent = `Has contestat totes les preguntes. Prem «Comprova les respostes» per veure la correcció.`;
+        }
+      }
+    }
+
+    function selectOption(qId, optIdx) {
+      appState.answers[qId] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function setQuestionFilter(filterKey) {
+      appState.filter = filterKey;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function checkAllAnswers() {
+      appState.checkedBatch = true;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function resetQuizAnswers(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>Torna a prémer per reiniciar</span>`;
+        refreshIcons();
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="refresh-cw" aria-hidden="true"></i><span>Reinicia respostes</span>`;
+            refreshIcons();
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.innerHTML = `<i data-lucide="refresh-cw" aria-hidden="true"></i><span>Reinicia respostes</span>`;
+      }
+      appState.answers = {};
+      appState.checkedBatch = false;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function toggleTeacherPanel() {
+      const panel = document.getElementById('teacher-panel');
+      const btn = document.getElementById('btn-toggle-teacher');
+      if (!panel || !btn) return;
+      const isHidden = panel.hidden;
+      panel.hidden = !isHidden;
+      btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      if (isHidden) {
+        const textarea = document.getElementById('teacher-questions-input');
+        if (textarea) textarea.value = appState.questionsText;
+        updateTeacherCounts();
+      }
+    }
+
+    function onTeacherOptionChange() {
+      const showTags = document.getElementById('cfg-show-tags');
+      const instantFb = document.getElementById('cfg-instant-feedback');
+      const showExpl = document.getElementById('cfg-show-explanations');
+      appState.teacherConfig = {
+        showTags: showTags ? showTags.checked : true,
+        instantFeedback: instantFb ? instantFb.checked : true,
+        showExplanations: showExpl ? showExpl.checked : true
+      };
+      renderQuiz();
+      saveAppState();
+    }
+
+    function updateTeacherCounts() {
+      const textarea = document.getElementById('teacher-questions-input');
+      const countEl = document.getElementById('teacher-live-counts');
+      if (!textarea || !countEl) return;
+      const parsed = parseQuestionsFromText(textarea.value);
+      const cL = parsed.questions.filter(function(q) { return q.type === 'L'; }).length;
+      const cI = parsed.questions.filter(function(q) { return q.type === 'I'; }).length;
+      countEl.textContent = `Detectades: ${cL} [L] · ${cI} [I] (Total: ${parsed.questions.length} preguntes)` +
+        (parsed.errors.length > 0 ? ` · ${parsed.errors.length} avisos de sintaxi` : '');
+    }
+
+    function showTeacherStatus(msg, kind) {
+      const el = document.getElementById('teacher-status-msg');
+      if (!el) return;
+      el.hidden = false;
+      el.className = `teacher-status ${kind}`;
+      el.textContent = msg;
+    }
+
+    function applyTeacherQuestions() {
+      const textarea = document.getElementById('teacher-questions-input');
+      if (!textarea) return;
+      const parsed = parseQuestionsFromText(textarea.value);
+      if (parsed.errors.length > 0) {
+        showTeacherStatus(parsed.errors[0], 'err');
+        return;
+      }
+      if (parsed.questions.length === 0) {
+        showTeacherStatus(`Cal incloure com a mínim una pregunta amb el format [L] o [I].`, 'err');
+        return;
+      }
+      appState.questionsText = textarea.value;
+      appState.answers = {};
+      appState.checkedBatch = false;
+      parsedQuestions = parsed.questions;
+      renderQuiz();
+      saveAppState();
+      const cL = parsedQuestions.filter(function(q) { return q.type === 'L'; }).length;
+      const cI = parsedQuestions.filter(function(q) { return q.type === 'I'; }).length;
+      showTeacherStatus(`Canvis aplicats correctament: ${cL} [L] i ${cI} [I] (${parsedQuestions.length} preguntes).`, 'ok');
+    }
+
+    function restoreDefaultQuestions(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>Confirma la restauració</span>`;
+        refreshIcons();
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Restaura les 14 preguntes originals</span>`;
+            refreshIcons();
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Restaura les 14 preguntes originals</span>`;
+      }
+      appState.questionsText = DEFAULT_QUESTIONS_TEXT;
+      appState.answers = {};
+      appState.checkedBatch = false;
+      const textarea = document.getElementById('teacher-questions-input');
+      if (textarea) textarea.value = DEFAULT_QUESTIONS_TEXT;
+      parsedQuestions = parseQuestionsFromText(DEFAULT_QUESTIONS_TEXT).questions;
+      updateTeacherCounts();
+      renderQuiz();
+      saveAppState();
+      showTeacherStatus(`S'han restaurat les 14 preguntes originals (10 [L] + 4 [I]).`, 'ok');
+    }
+
+    function exportResultsCsv() {
+      const rows = [['Num', 'Tipus', 'Pregunta', 'Resposta_alumnat', 'Resposta_correcta', 'Estat']];
+      parsedQuestions.forEach(function(q, idx) {
+        const ansIdx = appState.answers[q.id];
+        const hasAns = typeof ansIdx === 'number';
+        const userText = hasAns ? q.options[ansIdx] : 'Sense resposta';
+        const correctText = q.options[q.correctIndex];
+        const stateText = !hasAns ? 'Pendent' : (ansIdx === q.correctIndex ? 'Correcta' : 'Incorrecta');
+        rows.push([
+          String(idx + 1),
+          q.type,
+          q.prompt,
+          userText,
+          correctText,
+          stateText
+        ]);
+      });
+
+      const csv = rows.map(function(row) {
+        return row.map(function(cell) {
+          return `"${String(cell).replace(/"/g, '""')}"`;
+        }).join(',');
+      }).join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'fitxa-64-resultats-alicia.csv'
+        });
+        showTeacherStatus(`S'ha generat l'exportació CSV amb els resultats actuals.`, 'ok');
+      } else {
+        showTeacherStatus(`Exportació preparada (${parsedQuestions.length} preguntes).`, 'info');
+      }
+    }
+
+    function openDocumentLightbox() {
+      const lb = document.getElementById('doc-lightbox');
+      if (!lb) return;
+      lb.hidden = false;
+      renderGrowthChart('lightbox-chart-container');
+      renderDataTable('lightbox-table-wrap');
+      setLightboxZoom(appState.lightboxZoom);
+      const closeBtn = document.getElementById('btn-close-lightbox');
+      if (closeBtn) closeBtn.focus();
+      refreshIcons();
+    }
+
+    function closeDocumentLightbox() {
+      const lb = document.getElementById('doc-lightbox');
+      if (!lb) return;
+      lb.hidden = true;
+    }
+
+    function setLightboxZoom(pct) {
+      appState.lightboxZoom = pct;
+      const canvas = document.getElementById('lightbox-canvas');
+      if (canvas) {
+        canvas.style.width = `${pct}%`;
+      }
+      [100, 125, 150].forEach(function(z) {
+        const b = document.getElementById(`zoom-${z}`);
+        if (b) {
+          b.className = z === pct ? 'btn btn-secondary btn-sm' : 'btn btn-ghost btn-sm';
+        }
+      });
+      saveAppState();
+    }
+
+    function scrollToDocument() {
+      const doc = document.getElementById('document-panel');
+      if (doc) doc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    document.addEventListener('keydown', function(ev) {
+      if (ev.key === 'Escape') {
+        const lb = document.getElementById('doc-lightbox');
+        if (lb && !lb.hidden) {
+          closeDocumentLightbox();
+        }
+      }
+    });
+
+    async function initApp() {
+      let saved = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          saved = await window.notebookAppApi.getAppState();
+        } catch (err) {
+          saved = null;
+        }
+      }
+
+      if (saved && typeof saved === 'object') {
+        if (typeof saved.selectedAge === 'number' && saved.selectedAge >= 0 && saved.selectedAge <= 19) {
+          appState.selectedAge = saved.selectedAge;
+        }
+        if (saved.filter === 'all' || saved.filter === 'L' || saved.filter === 'I') {
+          appState.filter = saved.filter;
+        }
+        if (saved.answers && typeof saved.answers === 'object') {
+          appState.answers = saved.answers;
+        }
+        if (typeof saved.checkedBatch === 'boolean') {
+          appState.checkedBatch = saved.checkedBatch;
+        }
+        if (saved.lightboxZoom === 100 || saved.lightboxZoom === 125 || saved.lightboxZoom === 150) {
+          appState.lightboxZoom = saved.lightboxZoom;
+        }
+        if (typeof saved.questionsText === 'string' && saved.questionsText.trim().length > 0) {
+          const check = parseQuestionsFromText(saved.questionsText);
+          if (check.questions.length > 0 && check.errors.length === 0) {
+            appState.questionsText = saved.questionsText;
+          }
+        }
+        if (saved.teacherConfig && typeof saved.teacherConfig === 'object') {
+          appState.teacherConfig.showTags = Boolean(saved.teacherConfig.showTags);
+          appState.teacherConfig.instantFeedback = Boolean(saved.teacherConfig.instantFeedback);
+          appState.teacherConfig.showExplanations = Boolean(saved.teacherConfig.showExplanations);
+        }
+      }
+
+      const showTagsEl = document.getElementById('cfg-show-tags');
+      const instantEl = document.getElementById('cfg-instant-feedback');
+      const explEl = document.getElementById('cfg-show-explanations');
+      const textareaEl = document.getElementById('teacher-questions-input');
+      if (showTagsEl) showTagsEl.checked = appState.teacherConfig.showTags;
+      if (instantEl) instantEl.checked = appState.teacherConfig.instantFeedback;
+      if (explEl) explEl.checked = appState.teacherConfig.showExplanations;
+      if (textareaEl) textareaEl.value = appState.questionsText;
+
+      parsedQuestions = parseQuestionsFromText(appState.questionsText).questions;
+
+      updateInspector();
+      renderGrowthChart('main-chart-container');
+      renderDataTable('main-table-wrap');
+      renderQuiz();
+      updateTeacherCounts();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

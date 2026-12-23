@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Fitxa de lectura núm. 99 · La factura de l'aigua</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Semantic & focus */
+      --positive: #2e7d4f;
+      --positive-bg: #eaf5ee;
+      --warning: #b86e00;
+      --warning-bg: #fdf4e3;
+      --error-bg: #fceeed;
+      --focus: #0f7c8a;
+
+      /* Authentic Spanish utility bill tokens */
+      --bill-paper: #ffffff;
+      --bill-header: #123c5c;
+      --bill-header-ink: #ffffff;
+      --bill-accent: #0f6b8a;
+      --bill-tint: #eef5f9;
+      --bill-border: #8da6b8;
+      --bill-border-light: #cddae3;
+      --bill-ink: #16242e;
+      --bill-muted: #4b5e6b;
+      --bill-highlight-bg: #fff9e6;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.96875rem, 0.92rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Sheet Header */
+    .sheet-header {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .sheet-header-main {
+      flex: 1 1 520px;
+    }
+
+    .sheet-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      line-height: 1.2;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-bg);
+      color: var(--secondary);
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warning"] {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .school-badge {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .btn-discrete {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+      font-size: 0.875rem;
+      padding: var(--space-xs) var(--space-md);
+    }
+    .btn-discrete:hover:not(:disabled) {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-discrete[aria-expanded="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .btn-danger-outline {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-bg);
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Hidden Teacher Config Panel */
+    .teacher-panel {
+      background: var(--background);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .teacher-panel[hidden] { display: none; }
+
+    .teacher-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .teacher-block {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .field-group:last-child { margin-bottom: 0; }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+    .textarea-control {
+      min-height: 84px;
+      resize: vertical;
+    }
+    .input-control:focus-visible, .select-control:focus-visible, .textarea-control:focus-visible {
+      border-color: var(--primary);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) 0;
+      cursor: pointer;
+    }
+    .checkbox-row input[type="checkbox"],
+    .checkbox-row input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .version-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .version-option {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .version-option[data-selected="true"] {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .version-option-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .version-option-desc {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .version-option[data-selected="true"] .version-option-desc {
+      color: var(--on-primary-container);
+    }
+
+    .base-select-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-xs) var(--space-md);
+      max-height: 260px;
+      overflow-y: auto;
+      padding: var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      margin-top: var(--space-sm);
+    }
+
+    .manual-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .manual-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .inline-status {
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      margin-top: var(--space-sm);
+    }
+    .inline-status[data-tone="ok"] { background: var(--positive-bg); color: var(--secondary); }
+    .inline-status[data-tone="error"] { background: var(--error-bg); color: var(--error); }
+
+    /* Section Card Wrapper */
+    .workspace-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Invoice Toolbar */
+    .invoice-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .toolbar-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    .pill-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-btn:hover {
+      background: var(--surface-container);
+    }
+    .pill-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Full-width Spanish Invoice Viewport */
+    .invoice-viewport {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--bill-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    .invoice-zoom-canvas {
+      width: 100%;
+      transform-origin: top left;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .invoice-zoom-canvas[data-zoom="100"] { width: 100%; font-size: 1rem; }
+    .invoice-zoom-canvas[data-zoom="135"] { width: 135%; font-size: 1.25rem; }
+    .invoice-zoom-canvas[data-zoom="170"] { width: 170%; font-size: 1.5rem; }
+
+    /* Authentic Spanish Water Bill Styles */
+    .invoice-sheet {
+      background: var(--bill-paper);
+      color: var(--bill-ink);
+      border: 2px solid var(--bill-border);
+      border-radius: var(--space-xs);
+      padding: var(--space-lg);
+      font-family: var(--font-body);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .bill-section {
+      position: relative;
+      border: 1px solid var(--bill-border-light);
+      border-radius: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--bill-paper);
+      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .bill-section[hidden] { display: none; }
+    .bill-section.is-highlighted {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+      background: var(--bill-highlight-bg);
+    }
+
+    .bill-section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px dashed var(--bill-border-light);
+    }
+
+    .bill-section-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--bill-accent);
+    }
+
+    .bill-zoom-trigger {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--bill-border);
+      background: var(--bill-tint);
+      color: var(--bill-header);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .bill-zoom-trigger:hover {
+      background: var(--primary-container);
+    }
+
+    /* Part 1: Aqualia + Pozoblanco Header & Meter */
+    .bill-top-grid {
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) minmax(300px, 1.8fr);
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+
+    .bill-brand-card {
+      background: var(--bill-tint);
+      border: 1px solid var(--bill-border);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .aqualia-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.75em;
+      letter-spacing: -0.03em;
+      color: var(--bill-header);
+    }
+
+    .bill-address-box {
+      border-top: 2px solid var(--bill-accent);
+      padding-top: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      line-height: 1.45;
+    }
+
+    .bill-supply-card {
+      border: 1px solid var(--bill-border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bill-supply-banner {
+      background: var(--bill-header);
+      color: var(--bill-header-ink);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .bill-supply-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95em;
+      line-height: 1.3;
+    }
+
+    .bill-period-pill {
+      background: var(--bill-paper);
+      color: var(--bill-header);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.85em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--space-xs);
+    }
+
+    .meter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 1px;
+      background: var(--bill-border-light);
+      flex: 1;
+    }
+
+    .meter-cell {
+      background: var(--bill-paper);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meter-k {
+      font-family: var(--font-label);
+      font-size: 0.72em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--bill-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .meter-v {
+      font-family: var(--font-mono);
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--bill-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Part 2: Historial de Consumos */
+    .history-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .chart-box {
+      width: 100%;
+      min-height: 230px;
+      background: var(--bill-tint);
+      border: 1px solid var(--bill-border-light);
+      padding: var(--space-sm);
+    }
+
+    .history-legend-box {
+      background: var(--bill-tint);
+      border: 1px solid var(--bill-border-light);
+      padding: var(--space-md);
+      font-size: 0.88em;
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      font-variant-numeric: tabular-nums;
+    }
+    .history-table th, .history-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--bill-border-light);
+      text-align: left;
+    }
+    .history-table th:last-child, .history-table td:last-child {
+      text-align: right;
+    }
+    .history-table tr.is-current-period td {
+      font-weight: 700;
+      color: var(--bill-header);
+      background: var(--primary-container);
+    }
+
+    /* Part 3: Desglose por bloques */
+    .blocks-title {
+      background: var(--bill-header);
+      color: var(--bill-header-ink);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.92em;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+
+    .blocks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .bill-subtable-card {
+      border: 1px solid var(--bill-border);
+      overflow-x: auto;
+    }
+
+    .bill-subtable-head {
+      background: var(--bill-tint);
+      color: var(--bill-header);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.84em;
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--bill-border);
+    }
+
+    .bill-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84em;
+      font-variant-numeric: tabular-nums;
+    }
+    .bill-table th {
+      background: var(--surface-container-low);
+      color: var(--bill-muted);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.82em;
+      text-align: right;
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--bill-border);
+    }
+    .bill-table th:first-child, .bill-table td:first-child {
+      text-align: left;
+    }
+    .bill-table td {
+      font-family: var(--font-mono);
+      padding: var(--space-xs) var(--space-sm);
+      text-align: right;
+      border-bottom: 1px solid var(--bill-border-light);
+    }
+
+    /* Part 4: Two Invoices + Grand Total */
+    .subinvoices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .subinvoice-box {
+      border: 1px solid var(--bill-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .subinvoice-emitter {
+      background: var(--bill-tint);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--bill-border);
+      font-size: 0.85em;
+      line-height: 1.45;
+    }
+    .subinvoice-emitter strong {
+      color: var(--bill-header);
+      font-size: 1.05em;
+    }
+
+    .subinvoice-totals {
+      background: var(--bill-tint);
+      border-top: 2px solid var(--bill-border);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+    }
+    .subinvoice-totals div span {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.78em;
+      color: var(--bill-muted);
+      font-weight: 700;
+    }
+    .subinvoice-totals div strong {
+      color: var(--bill-ink);
+      font-size: 1.08em;
+    }
+
+    .grand-total-bar {
+      background: var(--bill-header);
+      color: var(--bill-header-ink);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-radius: var(--space-xs);
+    }
+
+    .grand-total-label {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05em;
+      letter-spacing: 0.04em;
+    }
+
+    .grand-total-amount {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1.65em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Activity Section (Catalan) */
+    .activity-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="info"] { border-left-color: var(--primary); }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    .stat-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .question-group {
+      margin-top: var(--space-xl);
+    }
+    .question-group:first-of-type {
+      margin-top: var(--space-md);
+    }
+
+    .group-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .question-card[data-kind="inferencia"] {
+      border-left-color: var(--data-4);
+    }
+    .question-card[data-state="correct"] {
+      border-left-color: var(--tertiary);
+      background: var(--positive-bg);
+    }
+    .question-card[data-state="incorrect"] {
+      border-left-color: var(--error);
+    }
+
+    .question-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .question-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .q-num {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      color: var(--on-primary);
+      background: var(--primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-variant-numeric: tabular-nums;
+    }
+    .question-card[data-kind="inferencia"] .q-num {
+      background: var(--data-4);
+    }
+
+    .q-prompt {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 72ch;
+    }
+
+    .hint-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+      font-size: 0.9375rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .hint-box[hidden] { display: none; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .option-btn[data-selected="true"] {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .option-btn[data-result="correct"] {
+      border-color: var(--tertiary);
+      background: var(--positive-bg);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .option-btn[data-result="incorrect"] {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      flex-shrink: 0;
+    }
+    .option-btn[data-result="correct"] .option-letter {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+    .option-btn[data-result="incorrect"] .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .feedback-box[data-tone="ok"] {
+      background: var(--background);
+      border: 1px solid var(--tertiary);
+      color: var(--secondary);
+    }
+    .feedback-box[data-tone="error"] {
+      background: var(--error-bg);
+      border: 1px solid var(--error);
+      color: var(--error);
+    }
+    .feedback-box[data-tone="info"] {
+      background: var(--primary-container);
+      border: 1px solid var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .open-answer-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .activity-footer {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: left;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .bill-top-grid, .history-wrap {
+        grid-template-columns: 1fr;
+      }
+      .subinvoice-totals {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .sheet-header, .workspace-card, .teacher-panel, .question-card {
+        padding: var(--space-md);
+      }
+      .invoice-viewport {
+        padding: var(--space-xs);
+      }
+      .invoice-sheet {
+        padding: var(--space-sm);
+      }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: var(--background); }
+      .page-shell { border-top: none; }
+      .workspace-card, .sheet-header { box-shadow: none; border-color: var(--outline); }
+      .invoice-zoom-canvas { width: 100% !important; font-size: 0.9rem !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- Adaptable Sheet Header (CEIP Ntra. Sra. de Loreto header omitted) -->
+      <header class="sheet-header">
+        <div class="sheet-header-main">
+          <div class="sheet-meta-row">
+            <span class="chip" data-status="info">Fitxa de lectura núm. 99</span>
+            <span class="school-badge" id="header-school-display">Comprensió lectora · Text funcional</span>
+          </div>
+          <h1 class="title">La factura de l'aigua</h1>
+          <p class="lede">Observa la factura original completa del servei d'aigües i respon les preguntes de localització directa i d'inferència indirecta.</p>
+        </div>
+        <div class="header-actions no-print">
+          <button type="button" class="btn btn-discrete" id="btn-toggle-teacher" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+            Configuració docent
+          </button>
+        </div>
+      </header>
+
+      <!-- Hidden Teacher Configuration Panel -->
+      <section id="teacher-panel" class="teacher-panel no-print" aria-label="Configuració docent" hidden>
+        <div class="teacher-panel-header">
+          <div>
+            <h2 class="section-heading">Configuració docent</h2>
+            <p class="field-hint" style="margin: 4px 0 0 0;">Adapta la capçalera al teu centre, tria la versió de la fitxa i afegeix preguntes pròpies.</p>
+          </div>
+          <button type="button" class="btn btn-ghost" onclick="toggleTeacherPanel()">Tanca el tauler</button>
+        </div>
+
+        <div class="teacher-grid">
+          <!-- 1. Center and Group -->
+          <div class="teacher-block">
+            <h3 class="sub-heading">1. Personalització del centre</h3>
+            <div class="field-group">
+              <label class="field-label" for="cfg-school">Nom del centre educatiu</label>
+              <input type="text" id="cfg-school" class="input-control" placeholder="Ex.: Escola Puig-agut / Institut La Serra" oninput="updateTeacherMeta()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cfg-course">Curs o nivell</label>
+              <input type="text" id="cfg-course" class="input-control" placeholder="Ex.: 4t de Primària · 2n d'ESO" oninput="updateTeacherMeta()">
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="cfg-show-hints" checked onchange="toggleShowHints(this.checked)">
+              <span>Mostra el botó de pista («On ho miro?») a l'alumnat</span>
+            </label>
+          </div>
+
+          <!-- 2. Activity Version -->
+          <div class="teacher-block">
+            <h3 class="sub-heading">2. Versió de l'activitat</h3>
+            <p class="field-hint" style="margin: 0 0 var(--space-sm) 0;">Tria quines preguntes apareixen a l'apartat d'activitat.</p>
+            <div class="version-cards" role="radiogroup" aria-label="Versió de preguntes">
+              <label class="version-option" id="ver-opt-default" data-selected="true">
+                <span class="version-option-title">
+                  <input type="radio" name="activity-version" value="default" checked onchange="setActivityVersion('default')">
+                  Per defecte
+                </span>
+                <span class="version-option-desc">Només les preguntes base seleccionades (fins a 10+4).</span>
+              </label>
+              <label class="version-option" id="ver-opt-manual" data-selected="false">
+                <span class="version-option-title">
+                  <input type="radio" name="activity-version" value="manual" onchange="setActivityVersion('manual')">
+                  Manual
+                </span>
+                <span class="version-option-desc">Només les preguntes creades manualment pel docent.</span>
+              </label>
+              <label class="version-option" id="ver-opt-mix" data-selected="false">
+                <span class="version-option-title">
+                  <input type="radio" name="activity-version" value="mix" onchange="setActivityVersion('mix')">
+                  Barreja
+                </span>
+                <span class="version-option-desc">Combina les preguntes base actives amb les manuals.</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Select Base Questions -->
+        <div class="teacher-block" id="cfg-base-selector-block" style="margin-bottom: var(--space-lg);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <div>
+              <h3 class="sub-heading" style="margin-bottom: 2px;">3. Selecció de preguntes base (per defecte i barreja)</h3>
+              <p class="field-hint" style="margin: 0;">Marca o desmarca quines de les 14 preguntes base vols mostrar a l'alumnat.</p>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="pill-btn" onclick="selectBasePreset('all')">Totes (14)</button>
+              <button type="button" class="pill-btn" onclick="selectBasePreset('loc')">Només localització (10)</button>
+              <button type="button" class="pill-btn" onclick="selectBasePreset('inf')">Només inferència (4)</button>
+              <button type="button" class="pill-btn" onclick="selectBasePreset('none')">Cap</button>
+            </div>
+          </div>
+          <div id="cfg-base-checklist" class="base-select-list"></div>
+        </div>
+
+        <!-- 4. Add Manual Question -->
+        <div class="teacher-block">
+          <h3 class="sub-heading">4. Afegeix una pregunta manual</h3>
+          <div class="form-row">
+            <div class="field-group" style="margin-bottom: 0;">
+              <label class="field-label" for="manual-kind">Classificació</label>
+              <select id="manual-kind" class="select-control">
+                <option value="localitzacio">Localització directa</option>
+                <option value="inferencia">Inferència indirecta</option>
+              </select>
+            </div>
+            <div class="field-group" style="margin-bottom: 0;">
+              <label class="field-label" for="manual-format">Format de resposta</label>
+              <select id="manual-format" class="select-control" onchange="toggleManualFormatFields()">
+                <option value="open">Resposta escrita (oberta)</option>
+                <option value="mc">Opció múltiple (4 opcions)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="manual-prompt">Enunciat de la pregunta</label>
+            <textarea id="manual-prompt" class="textarea-control" placeholder="Escriu aquí la pregunta sobre la factura..."></textarea>
+          </div>
+
+          <div id="manual-open-fields">
+            <div class="field-group">
+              <label class="field-label" for="manual-model-answer">Resposta orientativa (opcional)</label>
+              <input type="text" id="manual-model-answer" class="input-control" placeholder="Ex.: 4,79 € per la quota de servei">
+              <span class="field-hint">Si l'omples, l'alumnat podrà comprovar la resposta orientativa després d'escriure.</span>
+            </div>
+          </div>
+
+          <div id="manual-mc-fields" hidden>
+            <div class="form-row">
+              <div class="field-group" style="margin-bottom: 0;">
+                <label class="field-label" for="manual-opt-0">Opció A</label>
+                <input type="text" id="manual-opt-0" class="input-control">
+              </div>
+              <div class="field-group" style="margin-bottom: 0;">
+                <label class="field-label" for="manual-opt-1">Opció B</label>
+                <input type="text" id="manual-opt-1" class="input-control">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field-group" style="margin-bottom: 0;">
+                <label class="field-label" for="manual-opt-2">Opció C</label>
+                <input type="text" id="manual-opt-2" class="input-control">
+              </div>
+              <div class="field-group" style="margin-bottom: 0;">
+                <label class="field-label" for="manual-opt-3">Opció D</label>
+                <input type="text" id="manual-opt-3" class="input-control">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field-group" style="margin-bottom: 0;">
+                <label class="field-label" for="manual-correct-idx">Opció correcta</label>
+                <select id="manual-correct-idx" class="select-control">
+                  <option value="0">Opció A</option>
+                  <option value="1">Opció B</option>
+                  <option value="2">Opció C</option>
+                  <option value="3">Opció D</option>
+                </select>
+              </div>
+              <div class="field-group" style="margin-bottom: 0;">
+                <label class="field-label" for="manual-explanation">Explicació / pista (opcional)</label>
+                <input type="text" id="manual-explanation" class="input-control" placeholder="Ex.: Mira la taula del desglossament.">
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="addManualQuestion()">Afegeix la pregunta</button>
+            <button type="button" class="btn btn-secondary" onclick="printSheet()">Imprimeix la fitxa</button>
+            <button type="button" class="btn btn-ghost" onclick="exportResponsesCsv()">Exporta respostes (CSV)</button>
+            <button type="button" class="btn btn-danger-outline" id="btn-reset-config" onclick="resetTeacherConfig(this)">Restableix configuració</button>
+          </div>
+          <div id="manual-form-status" class="inline-status" hidden></div>
+
+          <div id="manual-questions-admin" class="manual-list" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Section 1: Full-width Original Spanish Water Bill -->
+      <section class="workspace-card" id="invoice-workspace" aria-labelledby="invoice-section-title">
+        <div class="section-top">
+          <div>
+            <h2 id="invoice-section-title" class="section-heading">Document original · Factura de l'aigua</h2>
+            <p class="field-hint" style="margin: 4px 0 0 0;">Rebut complet en castellà. Fes servir els botons d'ampliació o clica qualsevol part per veure-la amb detall.</p>
+          </div>
+        </div>
+
+        <div class="invoice-toolbar no-print">
+          <div class="toolbar-group" role="group" aria-label="Parts de la factura">
+            <span class="toolbar-label">Amplia secció:</span>
+            <button type="button" class="pill-btn" data-focus="all" aria-pressed="true" onclick="setFocusSection('all')">Tota la factura</button>
+            <button type="button" class="pill-btn" data-focus="header" aria-pressed="false" onclick="setFocusSection('header')">1. Comptador i lectures</button>
+            <button type="button" class="pill-btn" data-focus="history" aria-pressed="false" onclick="setFocusSection('history')">2. Historial de consums</button>
+            <button type="button" class="pill-btn" data-focus="blocks" aria-pressed="false" onclick="setFocusSection('blocks')">3. Desglossament per blocs</button>
+            <button type="button" class="pill-btn" data-focus="totals" aria-pressed="false" onclick="setFocusSection('totals')">4. Factures i total</button>
+          </div>
+
+          <div class="toolbar-group" role="group" aria-label="Escala d'ampliació">
+            <span class="toolbar-label">Zoom:</span>
+            <button type="button" class="pill-btn" data-zoom-btn="100" aria-pressed="true" onclick="setZoomLevel('100')">100%</button>
+            <button type="button" class="pill-btn" data-zoom-btn="135" aria-pressed="false" onclick="setZoomLevel('135')">135%</button>
+            <button type="button" class="pill-btn" data-zoom-btn="170" aria-pressed="false" onclick="setZoomLevel('170')">170%</button>
+          </div>
+        </div>
+
+        <div id="focused-banner" class="hint-box no-print" hidden>
+          <span id="focused-banner-text">Visualitzant una part ampliada de la factura.</span>
+          <button type="button" class="btn btn-secondary" style="min-height: 36px; padding: var(--space-xs) var(--space-sm);" onclick="setFocusSection('all')">Torna a la factura completa</button>
+        </div>
+
+        <div class="invoice-viewport" id="invoice-viewport">
+          <div class="invoice-zoom-canvas" id="invoice-zoom-canvas" data-zoom="100">
+            <!-- Original Invoice Content in Spanish -->
+            <article class="invoice-sheet" lang="es" aria-label="Factura original del servicio municipal de aguas">
+
+              <!-- Part 1: Company, Municipality, Meter & Readings -->
+              <div class="bill-section" id="bill-sec-header">
+                <div class="bill-section-bar no-print">
+                  <span class="bill-section-tag">Secció 1 · Titular, servei municipal i lectures del comptador</span>
+                  <button type="button" class="bill-zoom-trigger" onclick="toggleSectionFocus('header')">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    <span class="trigger-label" data-sec="header">Amplia secció</span>
+                  </button>
+                </div>
+
+                <div class="bill-top-grid">
+                  <div class="bill-brand-card">
+                    <div>
+                      <div class="aqualia-logo">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                          <path d="M12 2.5C12 2.5 5 10.2 5 14.8C5 18.8 8.1 21.5 12 21.5C15.9 21.5 19 18.8 19 14.8C19 10.2 12 2.5 12 2.5Z"></path>
+                          <path d="M9 15.5C9.3 17.2 10.5 18.2 12 18.4"></path>
+                        </svg>
+                        <span>aqualia</span>
+                      </div>
+                      <div style="font-size: 0.8em; color: var(--bill-muted); margin-top: 4px;">
+                        gestión integral del agua, S.A.
+                      </div>
+                    </div>
+
+                    <div class="bill-address-box">
+                      <div><strong>JACINTO BENAVENTE 3</strong></div>
+                      <div>Pozoblanco</div>
+                      <div>14400 Córdoba</div>
+                    </div>
+                  </div>
+
+                  <div class="bill-supply-card">
+                    <div class="bill-supply-banner">
+                      <div class="bill-supply-title">
+                        EXCELENTÍSIMO AYUNTAMIENTO DE POZOBLANCO<br>
+                        SERVICIO MUNICIPAL DE AGUAS
+                      </div>
+                      <div class="bill-period-pill">FACTURACIÓN: Oct - Dic/2007</div>
+                    </div>
+
+                    <div class="meter-grid">
+                      <div class="meter-cell">
+                        <span class="meter-k">Número contador</span>
+                        <span class="meter-v">97124133</span>
+                      </div>
+                      <div class="meter-cell">
+                        <span class="meter-k">Calibre</span>
+                        <span class="meter-v">13</span>
+                      </div>
+                      <div class="meter-cell">
+                        <span class="meter-k">Tipo de contador</span>
+                        <span class="meter-v">Individual normal</span>
+                      </div>
+                      <div class="meter-cell">
+                        <span class="meter-k">Lectura anterior</span>
+                        <span class="meter-v">1878</span>
+                      </div>
+                      <div class="meter-cell">
+                        <span class="meter-k">Fecha lectura ant.</span>
+                        <span class="meter-v">28/08/2007</span>
+                      </div>
+                      <div class="meter-cell">
+                        <span class="meter-k">Lectura actual</span>
+                        <span class="meter-v">1914</span>
+                      </div>
+                      <div class="meter-cell">
+                        <span class="meter-k">Fecha lectura act.</span>
+                        <span class="meter-v">27/11/2007</span>
+                      </div>
+                      <div class="meter-cell">
+                        <span class="meter-k">Consumo (m³)</span>
+                        <span class="meter-v">36</span>
+                      </div>
+                      <div class="meter-cell">
+                        <span class="meter-k">Tipo / Días cons.</span>
+                        <span class="meter-v">REAL · 91 días</span>
+                      </div>
+                      <div class="meter-cell">
+                        <span class="meter-k">Tarifa / Cat.</span>
+                        <span class="meter-v">DOMEST. COMERCIAL · Única</span>
+                      </div>
+                      <div class="meter-cell">
+                        <span class="meter-k">Actividad ppal.</span>
+                        <span class="meter-v">Doméstica</span>
+                      </div>
+                      <div class="meter-cell">
+                        <span class="meter-k">Usuarios</span>
+                        <span class="meter-v">1</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Part 2: Historial de consumos -->
+              <div class="bill-section" id="bill-sec-history">
+                <div class="bill-section-bar no-print">
+                  <span class="bill-section-tag">Secció 2 · Historial de consums (gràfic de barres)</span>
+                  <button type="button" class="bill-zoom-trigger" onclick="toggleSectionFocus('history')">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    <span class="trigger-label" data-sec="history">Amplia secció</span>
+                  </button>
+                </div>
+
+                <div class="blocks-title" style="margin-bottom: var(--space-sm);">HISTORIAL DE CONSUMOS (m³)</div>
+                <div class="history-wrap">
+                  <div class="chart-box" id="consumption-chart-box">
+                    <svg viewBox="0 0 560 220" width="100%" height="220" role="img" aria-label="Gráfico de historial de consumos en metros cúbicos desde julio-septiembre 2006 hasta octubre-diciembre 2007">
+                      <!-- Horizontal Gridlines (0 to 80) -->
+                      <line x1="48" y1="180" x2="540" y2="180" stroke="var(--bill-ink)" stroke-width="1.5"></line>
+                      <line x1="48" y1="160" x2="540" y2="160" stroke="var(--bill-border-light)" stroke-width="1"></line>
+                      <line x1="48" y1="140" x2="540" y2="140" stroke="var(--bill-border-light)" stroke-width="1"></line>
+                      <line x1="48" y1="120" x2="540" y2="120" stroke="var(--bill-border-light)" stroke-width="1"></line>
+                      <line x1="48" y1="100" x2="540" y2="100" stroke="var(--bill-border-light)" stroke-width="1"></line>
+                      <line x1="48" y1="80" x2="540" y2="80" stroke="var(--bill-border-light)" stroke-width="1"></line>
+                      <line x1="48" y1="60" x2="540" y2="60" stroke="var(--bill-border-light)" stroke-width="1"></line>
+                      <line x1="48" y1="40" x2="540" y2="40" stroke="var(--bill-border-light)" stroke-width="1"></line>
+                      <line x1="48" y1="20" x2="540" y2="20" stroke="var(--bill-border-light)" stroke-width="1"></line>
+
+                      <!-- Y-axis ticks -->
+                      <text x="40" y="184" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--bill-muted)">0</text>
+                      <text x="40" y="164" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--bill-muted)">10</text>
+                      <text x="40" y="144" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--bill-muted)">20</text>
+                      <text x="40" y="124" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--bill-muted)">30</text>
+                      <text x="40" y="104" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--bill-muted)">40</text>
+                      <text x="40" y="84" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--bill-muted)">50</text>
+                      <text x="40" y="64" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--bill-muted)">60</text>
+                      <text x="40" y="44" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--bill-muted)">70</text>
+                      <text x="40" y="24" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--bill-muted)">80</text>
+
+                      <!-- Bars (2px per m3, base y=180) -->
+                      <!-- Jul-Sep/2006: 48 m3 -> h=96, y=84 -->
+                      <rect x="70" y="84" width="44" height="96" fill="var(--data-context)"></rect>
+                      <text x="92" y="78" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--bill-muted)">48</text>
+                      <text x="92" y="198" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--bill-ink)">Jul-Sep/2006</text>
+
+                      <!-- Oct-Dic/2006: 40 m3 -> h=80, y=100 -->
+                      <rect x="150" y="100" width="44" height="80" fill="var(--data-context)"></rect>
+                      <text x="172" y="94" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--bill-muted)">40</text>
+                      <text x="172" y="198" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--bill-ink)">Oct-Dic/2006</text>
+
+                      <!-- Ene-Mar/2007: 32 m3 -> h=64, y=116 -->
+                      <rect x="230" y="116" width="44" height="64" fill="var(--data-context)"></rect>
+                      <text x="252" y="110" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--bill-muted)">32</text>
+                      <text x="252" y="198" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--bill-ink)">Ene-Mar/2007</text>
+
+                      <!-- Abr-Jun/2007: 44 m3 -> h=88, y=92 -->
+                      <rect x="310" y="92" width="44" height="88" fill="var(--data-context)"></rect>
+                      <text x="332" y="86" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--bill-muted)">44</text>
+                      <text x="332" y="198" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--bill-ink)">Abr-Jun/2007</text>
+
+                      <!-- Jul-Sep/2007: 72 m3 -> h=144, y=36 (Peak) -->
+                      <rect x="390" y="36" width="44" height="144" fill="var(--data-3)"></rect>
+                      <text x="412" y="30" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--bill-ink)">72</text>
+                      <text x="412" y="198" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--bill-ink)">Jul-Sep/2007</text>
+
+                      <!-- Oct-Dic/2007: 36 m3 -> h=72, y=108 (Current billed) -->
+                      <rect x="470" y="108" width="44" height="72" fill="var(--bill-accent)"></rect>
+                      <text x="492" y="102" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--bill-header)">36</text>
+                      <text x="492" y="198" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--bill-header)">Oct-Dic/2007</text>
+                    </svg>
+                  </div>
+
+                  <div class="history-legend-box">
+                    <table class="history-table">
+                      <thead>
+                        <tr>
+                          <th>Período</th>
+                          <th>Consumo</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>Jul-Sep/2006</td><td>48 m³</td></tr>
+                        <tr><td>Oct-Dic/2006</td><td>40 m³</td></tr>
+                        <tr><td>Ene-Mar/2007</td><td>32 m³</td></tr>
+                        <tr><td>Abr-Jun/2007</td><td>44 m³</td></tr>
+                        <tr><td>Jul-Sep/2007 (máx.)</td><td>72 m³</td></tr>
+                        <tr class="is-current-period"><td>Oct-Dic/2007 (actual)</td><td>36 m³</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Part 3: Desglose por bloques -->
+              <div class="bill-section" id="bill-sec-blocks">
+                <div class="bill-section-bar no-print">
+                  <span class="bill-section-tag">Secció 3 · Desglossament per blocs (consum, clavegueram i depuració)</span>
+                  <button type="button" class="bill-zoom-trigger" onclick="toggleSectionFocus('blocks')">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    <span class="trigger-label" data-sec="blocks">Amplia secció</span>
+                  </button>
+                </div>
+
+                <div class="blocks-title">DESGLOSE POR BLOQUES</div>
+                <div class="blocks-grid">
+                  <!-- Consumo de agua -->
+                  <div class="bill-subtable-card">
+                    <div class="bill-subtable-head">CONSUMO DE AGUA</div>
+                    <table class="bill-table">
+                      <thead>
+                        <tr>
+                          <th>Blq.</th>
+                          <th>Límite</th>
+                          <th>m³</th>
+                          <th>Euro/m³</th>
+                          <th>Importe</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>1</td><td>15</td><td>15</td><td>0,3651</td><td>5,48</td></tr>
+                        <tr><td>2</td><td>36</td><td>21</td><td>0,6143</td><td>12,90</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- Alcantarillado variable -->
+                  <div class="bill-subtable-card">
+                    <div class="bill-subtable-head">ALCANTARILLADO VARIABLE</div>
+                    <table class="bill-table">
+                      <thead>
+                        <tr>
+                          <th>Blq.</th>
+                          <th>Límite</th>
+                          <th>m³</th>
+                          <th>Euro/m³</th>
+                          <th>Importe</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>1</td><td>15</td><td>15</td><td>0,0580</td><td>0,87</td></tr>
+                        <tr><td>2</td><td>36</td><td>21</td><td>0,0790</td><td>1,66</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- Depuracion variable -->
+                  <div class="bill-subtable-card">
+                    <div class="bill-subtable-head">DEPURACIÓN VARIABLE</div>
+                    <table class="bill-table">
+                      <thead>
+                        <tr>
+                          <th>Blq.</th>
+                          <th>Límite</th>
+                          <th>m³</th>
+                          <th>Euro/m³</th>
+                          <th>Importe</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>1</td><td>15</td><td>15</td><td>0,1472</td><td>2,21</td></tr>
+                        <tr><td>2</td><td>36</td><td>21</td><td>0,1992</td><td>4,18</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Part 4: Two Sub-Invoices & Total en Euros -->
+              <div class="bill-section" id="bill-sec-totals">
+                <div class="bill-section-bar no-print">
+                  <span class="bill-section-tag">Secció 4 · Conceptes facturats, IVA i total en euros</span>
+                  <button type="button" class="bill-zoom-trigger" onclick="toggleSectionFocus('totals')">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    <span class="trigger-label" data-sec="totals">Amplia secció</span>
+                  </button>
+                </div>
+
+                <div class="subinvoices-grid">
+                  <!-- Aqualia Invoice -->
+                  <div class="subinvoice-box">
+                    <div>
+                      <div class="subinvoice-emitter">
+                        <div><strong>aqualia gestión integral del agua, S.A.</strong> · A26019992</div>
+                        <div>Factura nº: <code>14362007P0032902</code></div>
+                        <div>C/ Jacinto Benavente nº 3 Bajo · 14400 Pozoblanco (Córdoba)</div>
+                      </div>
+                      <table class="bill-table">
+                        <thead>
+                          <tr>
+                            <th>CONCEPTOS FACTURADOS</th>
+                            <th>M³ Fac</th>
+                            <th>Importe</th>
+                            <th>% I.V.A.</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>CONSUMO DE AGUA</td>
+                            <td>36</td>
+                            <td>18,38</td>
+                            <td>7,00</td>
+                          </tr>
+                          <tr>
+                            <td>CUOTA SERVICIO</td>
+                            <td>—</td>
+                            <td>4,79</td>
+                            <td>7,00</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="subinvoice-totals">
+                      <div><span>Base Imponible</span><strong>23,17</strong></div>
+                      <div><span>Tipo I.V.A.</span><strong>7,00%</strong></div>
+                      <div><span>Importe I.V.A.</span><strong>1,62</strong></div>
+                      <div><span>TOTAL FACTURA</span><strong>24,79</strong></div>
+                    </div>
+                  </div>
+
+                  <!-- Ayuntamiento Invoice -->
+                  <div class="subinvoice-box">
+                    <div>
+                      <div class="subinvoice-emitter">
+                        <div><strong>Excmo. Ayuntamiento de Pozoblanco</strong> · P1405400A</div>
+                        <div>Factura nº: <code>14362007P0031728</code></div>
+                        <div>Cronista Sepúlveda, 2 · 14400 Pozoblanco (Córdoba)</div>
+                      </div>
+                      <table class="bill-table">
+                        <thead>
+                          <tr>
+                            <th>CONCEPTOS FACTURADOS</th>
+                            <th>M³ Fac</th>
+                            <th>Importe</th>
+                            <th>Tipo I.V.A.</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>ALCANTARILLADO FIJO</td>
+                            <td>—</td>
+                            <td>1,52</td>
+                            <td>No sujeta</td>
+                          </tr>
+                          <tr>
+                            <td>ALCANTARILLADO VARIABLE</td>
+                            <td>36</td>
+                            <td>2,53</td>
+                            <td>No sujeta</td>
+                          </tr>
+                          <tr>
+                            <td>DEPURACIÓN FIJA</td>
+                            <td>—</td>
+                            <td>4,48</td>
+                            <td>No sujeta</td>
+                          </tr>
+                          <tr>
+                            <td>DEPURACIÓN VARIABLE</td>
+                            <td>36</td>
+                            <td>6,39</td>
+                            <td>No sujeta</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="subinvoice-totals">
+                      <div><span>Base Imponible</span><strong>14,92</strong></div>
+                      <div><span>Tipo I.V.A.</span><strong>No sujeta</strong></div>
+                      <div><span>Importe I.V.A.</span><strong>0,00</strong></div>
+                      <div><span>TOTAL FACTURA</span><strong>14,92</strong></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grand-total-bar">
+                  <span class="grand-total-label">TOTAL EN EUROS</span>
+                  <span class="grand-total-amount">39,71 €</span>
+                </div>
+              </div>
+
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Catalan Activity (10 Direct Localization + 4 Indirect Inference + Custom Questions) -->
+      <section class="workspace-card" id="activity-section" aria-labelledby="activity-title">
+        <div class="section-top">
+          <div>
+            <h2 id="activity-title" class="section-heading">Activitat de comprensió lectora</h2>
+            <p class="lede" style="font-size: 1rem; margin-top: 4px;">Llegeix cada pregunta, consulta la factura de dalt i comprova les teves respostes.</p>
+          </div>
+          <span class="chip" data-status="info" id="active-version-badge">Versió per defecte</span>
+        </div>
+
+        <div class="activity-summary-strip">
+          <div class="status-card" data-status="info">
+            <div class="stat-label">Preguntes actives</div>
+            <div class="stat-value" id="stat-total-questions">14</div>
+            <div class="stat-caption" id="stat-breakdown-caption">10 localització · 4 inferència</div>
+          </div>
+          <div class="status-card" data-status="info">
+            <div class="stat-label">Progrés</div>
+            <div class="stat-value" id="stat-answered-count">0 / 14</div>
+            <div class="stat-caption">Preguntes respostes</div>
+          </div>
+          <div class="status-card" data-status="ok">
+            <div class="stat-label">Encerts (opció múltiple)</div>
+            <div class="stat-value" id="stat-correct-count">0</div>
+            <div class="stat-caption" id="stat-score-caption">Comprovació immediata</div>
+          </div>
+        </div>
+
+        <div id="questions-container"></div>
+
+        <div class="activity-footer no-print">
+          <div class="field-hint" id="footer-progress-note">Les teves respostes es desen automàticament en aquesta sessió.</div>
+          <button type="button" class="btn btn-secondary" id="btn-reset-answers" onclick="resetStudentAnswers(this)">Reinicia les respostes</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const BASE_QUESTIONS = [
+      {
+        id: `L1`,
+        kind: `localitzacio`,
+        format: `mc`,
+        sectionRef: `header`,
+        prompt: `Quina empresa gestiona el subministrament d'aigua d'aquest rebut?`,
+        hint: `Mira el logotip superior esquerre de la factura i l'encapçalament de la primera factura.`,
+        options: [
+          `aqualia gestión integral del agua, S.A.`,
+          `Endesa Distribución Eléctrica, S.L.`,
+          `Aigües de Còrdova Metropolitana`,
+          `Empresa Municipal d'Obres de Pozoblanco`
+        ],
+        correctIndex: 0,
+        explanation: `A la part superior esquerra i a la primera factura hi apareix «aqualia gestión integral del agua, S.A.».`
+      },
+      {
+        id: `L2`,
+        kind: `localitzacio`,
+        format: `mc`,
+        sectionRef: `header`,
+        prompt: `A quin municipi i província correspon aquesta factura de l'aigua?`,
+        hint: `Observa l'adreça del domicili de subministrament i el nom de l'Ajuntament.`,
+        options: [
+          `Còrdova capital (Andalusia)`,
+          `Pozoblanco (Córdoba)`,
+          `Dos Torres (Córdoba)`,
+          `Puente Genil (Sevilla)`
+        ],
+        correctIndex: 1,
+        explanation: `El servei pertany a l'Ajuntament de Pozoblanco i l'adreça indica «14400 Pozoblanco (Córdoba)».`
+      },
+      {
+        id: `L3`,
+        kind: `localitzacio`,
+        format: `mc`,
+        sectionRef: `header`,
+        prompt: `Quin període de facturació cobreix aquest rebut?`,
+        hint: `Busca la franja fosca superior dreta on posa «FACTURACIÓN».`,
+        options: [
+          `Jul - Sep/2007`,
+          `Ene - Mar/2007`,
+          `Oct - Dic/2007`,
+          `Abr - Jun/2007`
+        ],
+        correctIndex: 2,
+        explanation: `A la capçalera blava del servei municipal s'indica clarament «FACTURACIÓN: Oct - Dic/2007».`
+      },
+      {
+        id: `L4`,
+        kind: `localitzacio`,
+        format: `mc`,
+        sectionRef: `header`,
+        prompt: `Quin és el número de comptador de l'habitatge?`,
+        hint: `Consulta la primera casella de la graella de dades del comptador.`,
+        options: [
+          `14362007`,
+          `97124133`,
+          `14400`,
+          `13`
+        ],
+        correctIndex: 1,
+        explanation: `A la casella «Número contador» hi consta el codi 97124133 (el 13 és el calibre).`
+      },
+      {
+        id: `L5`,
+        kind: `localitzacio`,
+        format: `mc`,
+        sectionRef: `header`,
+        prompt: `Quina va ser la lectura actual del comptador i en quina data es va fer?`,
+        hint: `Compara les caselles «Lectura actual» i «Fecha lectura act.».`,
+        options: [
+          `1878, el 28/08/2007`,
+          `1914, el 28/08/2007`,
+          `1914, el 27/11/2007`,
+          `36, el 27/11/2007`
+        ],
+        correctIndex: 2,
+        explanation: `La lectura actual és 1914 i es va registrar el 27/11/2007.`
+      },
+      {
+        id: `L6`,
+        kind: `localitzacio`,
+        format: `mc`,
+        sectionRef: `header`,
+        prompt: `Quants metres cúbics (m³) d'aigua s'han consumit en aquest període?`,
+        hint: `Mira l'apartat «Consumo (m³)» o la columna «M³ Fac» de les taules.`,
+        options: [
+          `15 m³`,
+          `21 m³`,
+          `36 m³`,
+          `91 m³`
+        ],
+        correctIndex: 2,
+        explanation: `El consum total del període és de 36 m³ (amb lectura de tipus REAL).`
+      },
+      {
+        id: `L7`,
+        kind: `localitzacio`,
+        format: `mc`,
+        sectionRef: `header`,
+        prompt: `Quina tarifa i quina activitat principal té contractades aquest usuari?`,
+        hint: `Revisa les últimes caselles de la part dreta de la capçalera.`,
+        options: [
+          `Tarifa Industrial · Activitat Agrícola`,
+          `Tarifa DOMEST. COMERCIAL · Activitat Doméstica`,
+          `Tarifa Pública · Activitat Municipal`,
+          `Tarifa Especial · Activitat Comercial`
+        ],
+        correctIndex: 1,
+        explanation: `La tarifa és «DOMEST. COMERCIAL» (categoria Única) i l'activitat principal és «Doméstica».`
+      },
+      {
+        id: `L8`,
+        kind: `localitzacio`,
+        format: `mc`,
+        sectionRef: `totals`,
+        prompt: `Quin és l'import total que s'ha de pagar per aquest rebut («TOTAL EN EUROS»)?`,
+        hint: `Baixa fins al requadre fosc del final de la factura.`,
+        options: [
+          `24,79 €`,
+          `14,92 €`,
+          `23,17 €`,
+          `39,71 €`
+        ],
+        correctIndex: 3,
+        explanation: `El «TOTAL EN EUROS» situat a la part inferior dreta és de 39,71 €.`
+      },
+      {
+        id: `L9`,
+        kind: `localitzacio`,
+        format: `mc`,
+        sectionRef: `totals`,
+        prompt: `Quin tipus o percentatge d'IVA s'aplica a la factura d'Aqualia?`,
+        hint: `Mira la fila de resum inferior de la factura d'Aqualia (esquerra).`,
+        options: [
+          `7,00 %`,
+          `16,00 %`,
+          `21,00 %`,
+          `No sujeta (0,00 %)`
+        ],
+        correctIndex: 0,
+        explanation: `La factura d'Aqualia aplica un «Tipo I.V.A.» del 7,00 % sobre la base imposable de 23,17 € (1,62 € d'IVA).`
+      },
+      {
+        id: `L10`,
+        kind: `localitzacio`,
+        format: `mc`,
+        sectionRef: `history`,
+        prompt: `Segons l'Historial de consums, quin trimestre va registrar un consum d'aigua més alt?`,
+        hint: `Observa la barra més alta del gràfic de la Secció 2.`,
+        options: [
+          `Jul-Sep/2006`,
+          `Ene-Mar/2007`,
+          `Jul-Sep/2007`,
+          `Oct-Dic/2007`
+        ],
+        correctIndex: 2,
+        explanation: `La barra més alta del gràfic correspon al període Jul-Sep/2007 (72 m³).`
+      },
+      {
+        id: `I1`,
+        kind: `inferencia`,
+        format: `mc`,
+        sectionRef: `header`,
+        prompt: `Com podem comprovar matemàticament a partir de les dades del comptador que el consum ha estat de 36 m³?`,
+        hint: `Compara els números de la «Lectura anterior» i la «Lectura actual».`,
+        options: [
+          `Restant la lectura anterior a la lectura actual: 1914 − 1878 = 36`,
+          `Dividint els 91 dies de consum entre els 2,53 € de clavegueram`,
+          `Sumant el calibre del comptador (13) i el preu de la quota de servei`,
+          `Multipliant els 15 m³ del primer bloc pels 21 m³ del segon bloc`
+        ],
+        correctIndex: 0,
+        explanation: `El comptador acumula el consum total: si a la lectura actual (1914) hi restem l'anterior (1878), obtenim exactament 36 m³.`
+      },
+      {
+        id: `I2`,
+        kind: `inferencia`,
+        format: `mc`,
+        sectionRef: `blocks`,
+        prompt: `Per què al «Desglose por bloques» els 36 m³ es reparteixen en 15 m³ (Bloc 1) i 21 m³ (Bloc 2), i quin efecte té en el preu?`,
+        hint: `Compara la columna «Euro/m³» del Bloc 1 i del Bloc 2 a la taula de CONSUMO DE AGUA.`,
+        options: [
+          `Els primers 15 m³ tenen un preu reduït (0,3651 €/m³) i els 21 m³ següents són més cars (0,6143 €/m³) per premiar l'estalvi.`,
+          `El Bloc 2 cobra l'aigua més barata que el Bloc 1 perquè com més es gasta, menys es paga.`,
+          `Els primers 15 m³ són gratuïts i només es facturen els 21 m³ del segon bloc.`,
+          `El comptador mesura 15 m³ d'aigua freda i 21 m³ d'aigua calenta per separat.`
+        ],
+        correctIndex: 0,
+        explanation: `Les tarifes per blocs encareixen el metre cúbic quan es supera un llindar (de 0,3651 € a 0,6143 €/m³) per fomentar un consum responsable.`
+      },
+      {
+        id: `I3`,
+        kind: `inferencia`,
+        format: `mc`,
+        sectionRef: `totals`,
+        prompt: `Per què el rebut es divideix en dues factures (24,79 € i 14,92 €) i quina diferència fiscal tenen?`,
+        hint: `Fixa't en l'emissor i en la columna «I.V.A.» de cadascuna de les dues subfactures.`,
+        options: [
+          `Aqualia factura l'aigua i el servei amb un 7 % d'IVA (24,79 €), mentre que l'Ajuntament factura clavegueram i depuració sense IVA («No sujeta», 14,92 €).`,
+          `Totes dues factures porten el mateix 7 % d'IVA, però es cobren en dies diferents.`,
+          `La factura de l'Ajuntament és un descompte que es resta dels 24,79 € d'Aqualia.`,
+          `Aqualia només cobra els conceptes fixos i l'Ajuntament només cobra els variables.`
+        ],
+        correctIndex: 0,
+        explanation: `La suma d'ambdues factures dona el total (24,79 + 14,92 = 39,71 €): Aqualia hi aplica el 7 % d'IVA, però les taxes municipals de l'Ajuntament estan exemptes («No sujeta»).`
+      },
+      {
+        id: `I4`,
+        kind: `inferencia`,
+        format: `mc`,
+        sectionRef: `history`,
+        prompt: `Si s'han consumit 36 m³ en 91 dies, quin ha estat el consum mitjà diari aproximat i per què sol pujar tant a «Jul-Sep/2007»?`,
+        hint: `Divideix els 36 m³ entre els 91 dies del període i pensa en l'època de l'any de juliol a setembre.`,
+        options: [
+          `Uns 0,40 m³ al dia (uns 396 litres/dia), i de juliol a setembre puja perquè és estiu i s'usa més aigua per a dutxes, reg o neteja.`,
+          `Uns 2,53 m³ al dia, i a l'estiu puja perquè els dies tenen menys hores de llum.`,
+          `Exactament 36 m³ cada dia, i a l'estiu puja perquè el comptador gira més ràpid per la calor.`,
+          `Uns 0,10 m³ al dia, i de juliol a setembre va baixar respecte a la primavera.`
+        ],
+        correctIndex: 0,
+        explanation: `36 m³ ÷ 91 dies ≈ 0,396 m³/dia (~396 litres diaris). El pic de Jul-Sep/2007 (72 m³) coincideix amb els mesos d'estiu.`
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      schoolName: ``,
+      courseName: ``,
+      showHints: true,
+      version: `default`,
+      enabledBaseIds: BASE_QUESTIONS.map(function (q) { return q.id; }),
+      manualQuestions: [],
+      answers: {},
+      zoom: `100`,
+      focusSection: `all`
+    };
+
+    let appState = cloneDefaultState();
+    let teacherPanelOpen = false;
+    let openHints = {};
+    let highlightedSectionTimer = null;
+
+    function cloneDefaultState() {
+      return {
+        schoolName: DEFAULT_STATE.schoolName,
+        courseName: DEFAULT_STATE.courseName,
+        showHints: DEFAULT_STATE.showHints,
+        version: DEFAULT_STATE.version,
+        enabledBaseIds: DEFAULT_STATE.enabledBaseIds.slice(),
+        manualQuestions: [],
+        answers: {},
+        zoom: DEFAULT_STATE.zoom,
+        focusSection: DEFAULT_STATE.focusSection
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    function sanitizeLoadedState(loaded) {
+      if (!loaded || typeof loaded !== `object`) return cloneDefaultState();
+      const validIds = BASE_QUESTIONS.map(function (q) { return q.id; });
+      let enabledIds = Array.isArray(loaded.enabledBaseIds)
+        ? loaded.enabledBaseIds.filter(function (id) { return validIds.indexOf(id) !== -1; })
+        : validIds.slice();
+      const manual = Array.isArray(loaded.manualQuestions) ? loaded.manualQuestions : [];
+      const version = [`default`, `manual`, `mix`].indexOf(loaded.version) !== -1 ? loaded.version : `default`;
+      const zoom = [`100`, `135`, `170`].indexOf(loaded.zoom) !== -1 ? loaded.zoom : `100`;
+      const focusSection = [`all`, `header`, `history`, `blocks`, `totals`].indexOf(loaded.focusSection) !== -1 ? loaded.focusSection : `all`;
+      return {
+        schoolName: typeof loaded.schoolName === `string` ? loaded.schoolName : ``,
+        courseName: typeof loaded.courseName === `string` ? loaded.courseName : ``,
+        showHints: typeof loaded.showHints === `boolean` ? loaded.showHints : true,
+        version: version,
+        enabledBaseIds: enabledIds,
+        manualQuestions: manual,
+        answers: loaded.answers && typeof loaded.answers === `object` ? loaded.answers : {},
+        zoom: zoom,
+        focusSection: focusSection
+      };
+    }
+
+    function getActiveQuestions() {
+      const baseActive = BASE_QUESTIONS.filter(function (q) {
+        return appState.enabledBaseIds.indexOf(q.id) !== -1;
+      });
+      if (appState.version === `default`) {
+        return baseActive;
+      }
+      if (appState.version === `manual`) {
+        return appState.manualQuestions;
+      }
+      return baseActive.concat(appState.manualQuestions);
+    }
+
+    function renderHeaderMeta() {
+      const displayEl = document.getElementById(`header-school-display`);
+      if (!displayEl) return;
+      const school = appState.schoolName.trim();
+      const course = appState.courseName.trim();
+      if (school && course) {
+        displayEl.textContent = `${school} · ${course}`;
+      } else if (school) {
+        displayEl.textContent = school;
+      } else if (course) {
+        displayEl.textContent = `Comprensió lectora · ${course}`;
+      } else {
+        displayEl.textContent = `Comprensió lectora · Text funcional`;
+      }
+    }
+
+    function renderInvoiceViewState() {
+      const canvas = document.getElementById(`invoice-zoom-canvas`);
+      if (canvas) {
+        canvas.setAttribute(`data-zoom`, appState.zoom);
+      }
+
+      const zoomBtns = document.querySelectorAll(`[data-zoom-btn]`);
+      zoomBtns.forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.zoomBtn === appState.zoom ? `true` : `false`);
+      });
+
+      const focusBtns = document.querySelectorAll(`[data-focus]`);
+      focusBtns.forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.focus === appState.focusSection ? `true` : `false`);
+      });
+
+      const sections = [`header`, `history`, `blocks`, `totals`];
+      const names = {
+        header: `1. Titular, comptador i lectures`,
+        history: `2. Historial de consums`,
+        blocks: `3. Desglossament per blocs`,
+        totals: `4. Factures i import total`
+      };
+
+      sections.forEach(function (secKey) {
+        const el = document.getElementById(`bill-sec-${secKey}`);
+        if (!el) return;
+        if (appState.focusSection === `all` || appState.focusSection === secKey) {
+          el.hidden = false;
+        } else {
+          el.hidden = true;
+        }
+      });
+
+      const labels = document.querySelectorAll(`.trigger-label`);
+      labels.forEach(function (lbl) {
+        const sec = lbl.dataset.sec;
+        lbl.textContent = appState.focusSection === sec ? `Mostra tota la factura` : `Amplia secció`;
+      });
+
+      const banner = document.getElementById(`focused-banner`);
+      const bannerText = document.getElementById(`focused-banner-text`);
+      if (banner && bannerText) {
+        if (appState.focusSection === `all`) {
+          banner.hidden = true;
+        } else {
+          banner.hidden = false;
+          bannerText.textContent = `Secció ampliada: ${names[appState.focusSection] || ``}`;
+        }
+      }
+    }
+
+    function setZoomLevel(zoomVal) {
+      appState.zoom = zoomVal;
+      renderInvoiceViewState();
+      persistState();
+    }
+
+    function setFocusSection(secKey) {
+      appState.focusSection = secKey;
+      renderInvoiceViewState();
+      persistState();
+    }
+
+    function toggleSectionFocus(secKey) {
+      if (appState.focusSection === secKey) {
+        setFocusSection(`all`);
+      } else {
+        setFocusSection(secKey);
+      }
+    }
+
+    function jumpToInvoiceSection(secKey) {
+      setFocusSection(`all`);
+      const workspace = document.getElementById(`invoice-workspace`);
+      const target = document.getElementById(`bill-sec-${secKey}`);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `center` });
+        document.querySelectorAll(`.bill-section`).forEach(function (s) {
+          s.classList.remove(`is-highlighted`);
+        });
+        target.classList.add(`is-highlighted`);
+        if (highlightedSectionTimer) clearTimeout(highlightedSectionTimer);
+        highlightedSectionTimer = setTimeout(function () {
+          target.classList.remove(`is-highlighted`);
+        }, 2800);
+      } else if (workspace) {
+        workspace.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function renderActivity() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      const questions = getActiveQuestions();
+      const locQuestions = questions.filter(function (q) { return q.kind === `localitzacio`; });
+      const infQuestions = questions.filter(function (q) { return q.kind === `inferencia`; });
+
+      const verBadge = document.getElementById(`active-version-badge`);
+      if (verBadge) {
+        if (appState.version === `default`) verBadge.textContent = `Versió per defecte`;
+        else if (appState.version === `manual`) verBadge.textContent = `Versió manual`;
+        else verBadge.textContent = `Versió barreja`;
+      }
+
+      updateStats(questions);
+
+      if (questions.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3 class="sub-heading">No hi ha preguntes actives en aquesta versió</h3>
+            <p class="field-hint" style="margin: 0 0 var(--space-md) 0;">
+              Has seleccionat la versió <strong>${appState.version === `manual` ? `Manual` : `actual`}</strong>, però encara no hi ha preguntes disponibles.
+            </p>
+            <button type="button" class="btn btn-primary" onclick="openTeacherForEmpty()">Obre la configuració docent</button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = ``;
+      let runningNumber = 1;
+
+      if (locQuestions.length > 0) {
+        html += `
+          <div class="question-group">
+            <div class="group-banner">
+              <h3 class="sub-heading" style="margin: 0;">Bloc A · Localització directa a la factura</h3>
+              <span class="chip">${locQuestions.length} ${locQuestions.length === 1 ? `pregunta` : `preguntes`}</span>
+            </div>
+            <div class="questions-list">
+        `;
+        locQuestions.forEach(function (q) {
+          html += renderQuestionCard(q, runningNumber);
+          runningNumber += 1;
+        });
+        html += `</div></div>`;
+      }
+
+      if (infQuestions.length > 0) {
+        html += `
+          <div class="question-group">
+            <div class="group-banner">
+              <h3 class="sub-heading" style="margin: 0;">Bloc B · Inferència indirecta i deducció</h3>
+              <span class="chip" data-status="info">${infQuestions.length} ${infQuestions.length === 1 ? `pregunta` : `preguntes`}</span>
+            </div>
+            <div class="questions-list">
+        `;
+        infQuestions.forEach(function (q) {
+          html += renderQuestionCard(q, runningNumber);
+          runningNumber += 1;
+        });
+        html += `</div></div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderQuestionCard(q, num) {
+      const letters = [`A`, `B`, `C`, `D`];
+      const saved = appState.answers[q.id];
+      const isHintOpen = !!openHints[q.id];
+      let cardState = `default`;
+
+      if (q.format === `mc` && typeof saved === `number`) {
+        cardState = saved === q.correctIndex ? `correct` : `incorrect`;
+      }
+
+      const kindLabel = q.kind === `localitzacio` ? `Localització directa` : `Inferència indirecta`;
+      const kindStatus = q.kind === `localitzacio` ? `ok` : `info`;
+      const manualTag = q.isManual ? `<span class="chip" data-status="warning">Manual</span>` : ``;
+
+      const hintBtnHtml = (appState.showHints && q.hint)
+        ? `<button type="button" class="pill-btn no-print" style="min-height: 36px; font-size: 0.8125rem;" onclick="toggleHint('${escapeHtml(q.id)}')">${isHintOpen ? `Amaga la pista` : `On ho miro?`}</button>`
+        : ``;
+
+      const jumpBtnHtml = q.sectionRef
+        ? `<button type="button" class="btn btn-secondary no-print" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;" onclick="jumpToInvoiceSection('${escapeHtml(q.sectionRef)}')">Ves a la secció</button>`
+        : ``;
+
+      const hintBoxHtml = (appState.showHints && q.hint)
+        ? `<div class="hint-box no-print" ${isHintOpen ? `` : `hidden`}><span>${escapeHtml(q.hint)}</span>${jumpBtnHtml}</div>`
+        : ``;
+
+      let bodyHtml = ``;
+      if (q.format === `mc`) {
+        bodyHtml += `<div class="options-grid">`;
+        q.options.forEach(function (optText, idx) {
+          const isSelected = saved === idx;
+          let resultAttr = ``;
+          if (typeof saved === `number`) {
+            if (idx === q.correctIndex) resultAttr = `correct`;
+            else if (isSelected && idx !== q.correctIndex) resultAttr = `incorrect`;
+          }
+          bodyHtml += `
+            <button type="button"
+              class="option-btn"
+              data-selected="${isSelected ? `true` : `false`}"
+              ${resultAttr ? `data-result="${resultAttr}"` : ``}
+              onclick="selectMcOption('${escapeHtml(q.id)}', ${idx})">
+              <span class="option-letter">${letters[idx]}</span>
+              <span>${escapeHtml(optText)}</span>
+            </button>
+          `;
+        });
+        bodyHtml += `</div>`;
+
+        if (typeof saved === `number`) {
+          const ok = saved === q.correctIndex;
+          const fbText = q.explanation ? q.explanation : (ok ? `Resposta correcta.` : `Revisa aquesta part de la factura i torna-ho a provar.`);
+          bodyHtml += `
+            <div class="feedback-box" data-tone="${ok ? `ok` : `error`}">
+              <strong>${ok ? `Correcte!` : `Torna-ho a revisar:`}</strong> ${escapeHtml(fbText)}
+            </div>
+          `;
+        }
+      } else {
+        const textVal = typeof saved === `string` ? saved : ``;
+        const showModel = !!openHints[`model_${q.id}`];
+        bodyHtml += `
+          <div class="open-answer-wrap">
+            <label class="field-label" for="open-input-${escapeHtml(q.id)}">La teva resposta</label>
+            <textarea id="open-input-${escapeHtml(q.id)}" class="textarea-control" placeholder="Escriu aquí la teva resposta..." oninput="updateOpenAnswer('${escapeHtml(q.id)}', this.value)">${escapeHtml(textVal)}</textarea>
+            ${q.modelAnswer ? `
+              <div class="no-print" style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+                <button type="button" class="btn btn-secondary" style="min-height: 38px;" onclick="toggleModelAnswer('${escapeHtml(q.id)}')">
+                  ${showModel ? `Amaga resposta orientativa` : `Comprova resposta orientativa`}
+                </button>
+              </div>
+              ${showModel ? `<div class="feedback-box" data-tone="info"><strong>Resposta orientativa:</strong> ${escapeHtml(q.modelAnswer)}</div>` : ``}
+            ` : ``}
+          </div>
+        `;
+      }
+
+      return `
+        <article class="question-card" data-kind="${escapeHtml(q.kind)}" data-state="${cardState}">
+          <div class="question-top">
+            <div class="question-badges">
+              <span class="q-num">Pregunta ${num}</span>
+              <span class="chip" data-status="${kindStatus}">${kindLabel}</span>
+              ${manualTag}
+            </div>
+            ${hintBtnHtml}
+          </div>
+          <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+          ${hintBoxHtml}
+          ${bodyHtml}
+        </article>
+      `;
+    }
+
+    function updateStats(questions) {
+      const totalEl = document.getElementById(`stat-total-questions`);
+      const breakdownEl = document.getElementById(`stat-breakdown-caption`);
+      const answeredEl = document.getElementById(`stat-answered-count`);
+      const correctEl = document.getElementById(`stat-correct-count`);
+      const scoreCapEl = document.getElementById(`stat-score-caption`);
+
+      const locCount = questions.filter(function (q) { return q.kind === `localitzacio`; }).length;
+      const infCount = questions.filter(function (q) { return q.kind === `inferencia`; }).length;
+
+      let answered = 0;
+      let mcTotal = 0;
+      let mcCorrect = 0;
+
+      questions.forEach(function (q) {
+        const ans = appState.answers[q.id];
+        if (q.format === `mc`) {
+          mcTotal += 1;
+          if (typeof ans === `number`) {
+            answered += 1;
+            if (ans === q.correctIndex) mcCorrect += 1;
+          }
+        } else {
+          if (typeof ans === `string` && ans.trim().length > 0) {
+            answered += 1;
+          }
+        }
+      });
+
+      if (totalEl) totalEl.textContent = String(questions.length);
+      if (breakdownEl) breakdownEl.textContent = `${locCount} localització · ${infCount} inferència`;
+      if (answeredEl) answeredEl.textContent = `${answered} / ${questions.length}`;
+      if (correctEl) correctEl.textContent = mcTotal > 0 ? `${mcCorrect} / ${mcTotal}` : `—`;
+      if (scoreCapEl) scoreCapEl.textContent = mcTotal > 0 ? `Preguntes d'opció múltiple` : `Només preguntes obertes`;
+    }
+
+    function selectMcOption(qId, optIdx) {
+      appState.answers[qId] = optIdx;
+      renderActivity();
+      persistState();
+    }
+
+    function updateOpenAnswer(qId, val) {
+      appState.answers[qId] = val;
+      updateStats(getActiveQuestions());
+      persistState();
+    }
+
+    function toggleHint(qId) {
+      openHints[qId] = !openHints[qId];
+      renderActivity();
+    }
+
+    function toggleModelAnswer(qId) {
+      openHints[`model_${qId}`] = !openHints[`model_${qId}`];
+      renderActivity();
+    }
+
+    function resetStudentAnswers(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Torna a prémer per reiniciar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reinicia les respostes`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reinicia les respostes`;
+      appState.answers = {};
+      openHints = {};
+      renderActivity();
+      persistState();
+    }
+
+    /* Teacher Panel Functions */
+    function toggleTeacherPanel() {
+      teacherPanelOpen = !teacherPanelOpen;
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (panel) panel.hidden = !teacherPanelOpen;
+      if (btn) btn.setAttribute(`aria-expanded`, teacherPanelOpen ? `true` : `false`);
+      if (teacherPanelOpen) {
+        renderTeacherPanel();
+      }
+    }
+
+    function openTeacherForEmpty() {
+      if (!teacherPanelOpen) toggleTeacherPanel();
+      const panel = document.getElementById(`teacher-panel`);
+      if (panel) panel.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function renderTeacherPanel() {
+      const schoolInput = document.getElementById(`cfg-school`);
+      const courseInput = document.getElementById(`cfg-course`);
+      const hintsCheck = document.getElementById(`cfg-show-hints`);
+      if (schoolInput) schoolInput.value = appState.schoolName;
+      if (courseInput) courseInput.value = appState.courseName;
+      if (hintsCheck) hintsCheck.checked = appState.showHints;
+
+      const verMap = { default: `ver-opt-default`, manual: `ver-opt-manual`, mix: `ver-opt-mix` };
+      Object.keys(verMap).forEach(function (k) {
+        const card = document.getElementById(verMap[k]);
+        if (!card) return;
+        const selected = appState.version === k;
+        card.setAttribute(`data-selected`, selected ? `true` : `false`);
+        const radio = card.querySelector(`input[type="radio"]`);
+        if (radio) radio.checked = selected;
+      });
+
+      const baseBlock = document.getElementById(`cfg-base-selector-block`);
+      if (baseBlock) {
+        baseBlock.hidden = appState.version === `manual`;
+      }
+
+      const checklist = document.getElementById(`cfg-base-checklist`);
+      if (checklist) {
+        checklist.innerHTML = BASE_QUESTIONS.map(function (q) {
+          const checked = appState.enabledBaseIds.indexOf(q.id) !== -1 ? `checked` : ``;
+          const shortPrompt = q.prompt.length > 62 ? `${q.prompt.slice(0, 62)}…` : q.prompt;
+          return `
+            <label class="checkbox-row">
+              <input type="checkbox" ${checked} onchange="toggleBaseQuestion('${escapeHtml(q.id)}', this.checked)">
+              <span><strong>${escapeHtml(q.id)}</strong> · ${escapeHtml(shortPrompt)}</span>
+            </label>
+          `;
+        }).join(``);
+      }
+
+      renderManualQuestionsAdmin();
+    }
+
+    function renderManualQuestionsAdmin() {
+      const list = document.getElementById(`manual-questions-admin`);
+      if (!list) return;
+      if (appState.manualQuestions.length === 0) {
+        list.innerHTML = `<p class="field-hint" style="margin-top: var(--space-sm);">Encara no has afegit cap pregunta manual.</p>`;
+        return;
+      }
+      list.innerHTML = appState.manualQuestions.map(function (q, index) {
+        const kindTxt = q.kind === `localitzacio` ? `Localització` : `Inferència`;
+        const fmtTxt = q.format === `mc` ? `Opció múltiple` : `Resposta oberta`;
+        return `
+          <div class="manual-item">
+            <div>
+              <strong>M${index + 1} · ${escapeHtml(q.prompt)}</strong>
+              <div class="field-hint">${kindTxt} · ${fmtTxt}</div>
+            </div>
+            <button type="button" class="btn btn-danger-outline" style="min-height: 38px;" onclick="deleteManualQuestion('${escapeHtml(q.id)}')">Elimina</button>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function updateTeacherMeta() {
+      const schoolInput = document.getElementById(`cfg-school`);
+      const courseInput = document.getElementById(`cfg-course`);
+      appState.schoolName = schoolInput ? schoolInput.value : ``;
+      appState.courseName = courseInput ? courseInput.value : ``;
+      renderHeaderMeta();
+      persistState();
+    }
+
+    function toggleShowHints(checked) {
+      appState.showHints = !!checked;
+      renderActivity();
+      persistState();
+    }
+
+    function setActivityVersion(ver) {
+      appState.version = ver;
+      renderTeacherPanel();
+      renderActivity();
+      persistState();
+    }
+
+    function toggleBaseQuestion(qId, isEnabled) {
+      const idx = appState.enabledBaseIds.indexOf(qId);
+      if (isEnabled && idx === -1) {
+        appState.enabledBaseIds.push(qId);
+      } else if (!isEnabled && idx !== -1) {
+        appState.enabledBaseIds.splice(idx, 1);
+      }
+      renderActivity();
+      persistState();
+    }
+
+    function selectBasePreset(preset) {
+      if (preset === `all`) {
+        appState.enabledBaseIds = BASE_QUESTIONS.map(function (q) { return q.id; });
+      } else if (preset === `loc`) {
+        appState.enabledBaseIds = BASE_QUESTIONS.filter(function (q) { return q.kind === `localitzacio`; }).map(function (q) { return q.id; });
+      } else if (preset === `inf`) {
+        appState.enabledBaseIds = BASE_QUESTIONS.filter(function (q) { return q.kind === `inferencia`; }).map(function (q) { return q.id; });
+      } else {
+        appState.enabledBaseIds = [];
+      }
+      renderTeacherPanel();
+      renderActivity();
+      persistState();
+    }
+
+    function toggleManualFormatFields() {
+      const fmtEl = document.getElementById(`manual-format`);
+      const openFields = document.getElementById(`manual-open-fields`);
+      const mcFields = document.getElementById(`manual-mc-fields`);
+      if (!fmtEl || !openFields || !mcFields) return;
+      const isMc = fmtEl.value === `mc`;
+      openFields.hidden = isMc;
+      mcFields.hidden = !isMc;
+    }
+
+    function showManualFormStatus(msg, tone) {
+      const el = document.getElementById(`manual-form-status`);
+      if (!el) return;
+      el.textContent = msg;
+      el.setAttribute(`data-tone`, tone);
+      el.hidden = false;
+    }
+
+    function addManualQuestion() {
+      const kindEl = document.getElementById(`manual-kind`);
+      const formatEl = document.getElementById(`manual-format`);
+      const promptEl = document.getElementById(`manual-prompt`);
+      if (!kindEl || !formatEl || !promptEl) return;
+
+      const prompt = promptEl.value.trim();
+      if (prompt.length < 5) {
+        showManualFormStatus(`Escriu un enunciat d'almenys 5 caràcters abans d'afegir la pregunta.`, `error`);
+        return;
+      }
+
+      const kind = kindEl.value;
+      const format = formatEl.value;
+      const newId = `M_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+
+      let newQ = {
+        id: newId,
+        kind: kind,
+        format: format,
+        isManual: true,
+        prompt: prompt
+      };
+
+      if (format === `mc`) {
+        const opts = [0, 1, 2, 3].map(function (i) {
+          const inp = document.getElementById(`manual-opt-${i}`);
+          return inp ? inp.value.trim() : ``;
+        });
+        if (opts.some(function (o) { return o.length === 0; })) {
+          showManualFormStatus(`Omple totes quatre opcions (A, B, C i D) per a una pregunta d'opció múltiple.`, `error`);
+          return;
+        }
+        const correctEl = document.getElementById(`manual-correct-idx`);
+        const expEl = document.getElementById(`manual-explanation`);
+        newQ.options = opts;
+        newQ.correctIndex = correctEl ? parseInt(correctEl.value, 10) : 0;
+        newQ.explanation = expEl ? expEl.value.trim() : ``;
+        [0, 1, 2, 3].forEach(function (i) {
+          const inp = document.getElementById(`manual-opt-${i}`);
+          if (inp) inp.value = ``;
+        });
+        if (expEl) expEl.value = ``;
+      } else {
+        const modelEl = document.getElementById(`manual-model-answer`);
+        newQ.modelAnswer = modelEl ? modelEl.value.trim() : ``;
+        if (modelEl) modelEl.value = ``;
+      }
+
+      promptEl.value = ``;
+      appState.manualQuestions.push(newQ);
+
+      if (appState.version === `default`) {
+        appState.version = `mix`;
+        showManualFormStatus(`Pregunta afegida! S'ha activat la versió «Barreja» perquè sigui visible.`, `ok`);
+      } else {
+        showManualFormStatus(`Pregunta manual afegida correctament.`, `ok`);
+      }
+
+      renderTeacherPanel();
+      renderActivity();
+      persistState();
+    }
+
+    function deleteManualQuestion(qId) {
+      appState.manualQuestions = appState.manualQuestions.filter(function (q) { return q.id !== qId; });
+      delete appState.answers[qId];
+      renderTeacherPanel();
+      renderActivity();
+      persistState();
+    }
+
+    function resetTeacherConfig(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma restabliment`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Restableix configuració`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Restableix configuració`;
+      appState = cloneDefaultState();
+      openHints = {};
+      renderHeaderMeta();
+      renderInvoiceViewState();
+      renderTeacherPanel();
+      renderActivity();
+      showManualFormStatus(`S'ha restablert la configuració inicial.`, `ok`);
+      persistState();
+    }
+
+    function printSheet() {
+      window.print();
+    }
+
+    function exportResponsesCsv() {
+      const questions = getActiveQuestions();
+      const letters = [`A`, `B`, `C`, `D`];
+      const rows = [[`Codi`, `Tipus`, `Enunciat`, `Resposta alumne`, `Estat`]];
+
+      questions.forEach(function (q, idx) {
+        const ans = appState.answers[q.id];
+        let ansText = `Sense resposta`;
+        let statusText = `Pendent`;
+        if (q.format === `mc` && typeof ans === `number`) {
+          ansText = `${letters[ans]}: ${q.options[ans]}`;
+          statusText = ans === q.correctIndex ? `Correcta` : `Incorrecta`;
+        } else if (typeof ans === `string` && ans.trim().length > 0) {
+          ansText = ans.trim();
+          statusText = `Respondida`;
+        }
+        rows.push([
+          `P${idx + 1} (${q.id})`,
+          q.kind === `localitzacio` ? `Localització` : `Inferència`,
+          q.prompt,
+          ansText,
+          statusText
+        ]);
+      });
+
+      const csv = rows.map(function (row) {
+        return row.map(function (cell) {
+          return `"${String(cell).replace(/"/g, `""`)}"`;
+        }).join(`,`);
+      }).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `fitxa_99_factura_aigua_respostes.csv`
+        });
+      } else {
+        showManualFormStatus(`L'exportació CSV només està disponible dins de l'entorn de Gemini Notebook.`, `error`);
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            appState = sanitizeLoadedState(saved);
+          }
+        }
+      } catch (err) {
+        appState = cloneDefaultState();
+      }
+
+      renderHeaderMeta();
+      renderInvoiceViewState();
+      renderActivity();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
