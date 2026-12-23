@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="riso">
+  <title>Catàleg «La Torre y la Flor» — Fitxa de lectura interactiva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Riso) */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+      --surface-backdrop: rgb(29 42 90 / 0.72);
+
+      /* Ink */
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      /* Rules */
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      /* Accents */
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Semantic */
+      --positive: #137345;
+      --positive-container: #e3f5ec;
+      --error-container: #fdebec;
+      --warning: #8f5300;
+      --warning-container: #fff2db;
+      --focus: #006aa8;
+
+      /* Fonts */
+      --font-headline: 'Archivo', sans-serif;
+      --font-body: 'Work Sans', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --ink-hairline: 1px solid var(--outline-variant);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-pink: 3px 3px 0 var(--secondary);
+      --offset-sm-navy: 3px 3px 0 var(--outline);
+      --shadow-focus: 0 0 0 3px rgb(0 106 168 / 0.28);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* Type scale */
+      --display-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.75rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    [hidden] { display: none !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .hero-header {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--ink-border);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .stamp--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+    }
+    .stamp--outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+    }
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.02;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+      margin: 0;
+    }
+    .hero-lede {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+    }
+    .hero-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .stat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .stat-pill strong {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: var(--offset-sm-navy);
+    }
+    .btn-secondary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm-navy);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: none;
+    }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm-navy);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+      transform: translate(1px, 1px);
+      box-shadow: none;
+    }
+    .btn-ghost[aria-expanded="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+    .btn-danger {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Ink blocks */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+    }
+    .ink-block--blue {
+      box-shadow: var(--offset-blue);
+    }
+    .ink-block--yellow {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    /* Teacher config panel (hidden by default) */
+    .teacher-panel {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+      animation: slideIn var(--dur-short) var(--ease-out);
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .teacher-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--ink-border);
+    }
+    .teacher-title-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .teacher-panel .kicker,
+    .quiz-summary-card .kicker {
+      color: var(--primary);
+    }
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .teacher-box {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .teacher-box h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+    .control-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .select-input, .syntax-textarea {
+      width: 100%;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+    }
+    .select-input {
+      min-height: 44px;
+      padding-right: var(--space-xl);
+    }
+    .syntax-textarea {
+      min-height: 210px;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--ink-hairline);
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .syntax-legend {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .syntax-legend code {
+      font-family: var(--font-label);
+      font-weight: 700;
+      background: var(--surface-container-low);
+      padding: var(--space-2xs) var(--space-xs);
+      border-radius: var(--rounded);
+      border: var(--ink-hairline);
+    }
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .status-banner--ok {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .status-banner--err {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Main Workspace Split */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Document Column */
+    .doc-panel {
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--ink-border);
+    }
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .zoom-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .zoom-btn:hover {
+      background: var(--primary-container);
+    }
+    .zoom-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .doc-viewport {
+      max-height: 78vh;
+      overflow: auto;
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Catalog Facsimile Styling */
+    .catalog-sheet {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+      transform-origin: top left;
+      font-size: var(--doc-font-size, 0.95rem);
+      line-height: 1.5;
+    }
+    .catalog-sheet--zoom-125 {
+      --doc-font-size: 1.12rem;
+    }
+    .catalog-sheet--zoom-150 {
+      --doc-font-size: 1.28rem;
+    }
+    .catalog-masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 3px double var(--outline);
+    }
+    .catalog-collection-kicker {
+      font-family: var(--font-label);
+      font-size: 0.78em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+    }
+    .catalog-collection-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.55em;
+      line-height: 1.1;
+      color: var(--primary);
+      margin: 0;
+    }
+    .catalog-publisher-seal {
+      font-family: var(--font-label);
+      font-size: 0.78em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+    }
+    .catalog-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .age-block {
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+    }
+    .age-block--nine {
+      background: var(--surface-container-high);
+    }
+    .age-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.05em;
+      color: var(--on-surface);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--ink-border);
+    }
+    .age-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75em;
+      font-weight: 700;
+      padding: var(--space-2xs) var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-xs);
+      width: fit-content;
+    }
+    .catalog-list {
+      margin: 0;
+      padding-left: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .series-group {
+      margin-top: var(--space-xs);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .series-group--clara {
+      border-left-color: var(--tertiary);
+    }
+    .series-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.96em;
+      color: var(--primary);
+    }
+    .series-group--clara .series-title {
+      color: var(--tertiary);
+    }
+    .catalog-spec-band {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      text-align: center;
+    }
+    .covers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .book-cover {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: var(--space-xs);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-sm-navy);
+      text-align: center;
+      min-height: 185px;
+    }
+    .book-cover:nth-child(2) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-sm);
+    }
+    .book-cover:nth-child(3) {
+      box-shadow: var(--offset-sm-pink);
+    }
+    .book-cover-header {
+      font-family: var(--font-label);
+      font-size: 0.68em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      border-bottom: var(--ink-hairline);
+      padding-bottom: var(--space-2xs);
+    }
+    .book-cover-body {
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: var(--space-xs);
+    }
+    .book-cover-series {
+      font-family: var(--font-label);
+      font-size: 0.68em;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .book-cover-author {
+      font-family: var(--font-label);
+      font-size: 0.72em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+    .book-cover-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.86em;
+      line-height: 1.18;
+      color: var(--on-surface);
+    }
+    .book-cover-svg {
+      width: 34px;
+      height: 34px;
+      color: var(--primary);
+    }
+    .book-cover-footer {
+      font-family: var(--font-label);
+      font-size: 0.68em;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding-top: var(--space-2xs);
+      border-top: var(--ink-hairline);
+      color: var(--on-surface-variant);
+    }
+
+    /* Questionnaire Column */
+    .quiz-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-summary-card {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .filter-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .questions-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm-navy);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-card--inference {
+      box-shadow: var(--offset-sm-pink);
+    }
+    .question-card--correct {
+      box-shadow: var(--offset-sm);
+    }
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .q-number {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .q-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+    }
+    .q-badge--L {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .q-badge--I {
+      background: var(--secondary);
+      color: var(--on-surface);
+    }
+    .q-prompt {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .options-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      line-height: 1.45;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background: var(--surface-container-high);
+      transform: translate(1px, -1px);
+    }
+    .option-btn[aria-checked="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+      box-shadow: none;
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+      box-shadow: none;
+    }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .option-btn[aria-checked="true"] .option-letter {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      font-size: 0.92rem;
+      display: grid;
+      gap: var(--space-2xs);
+    }
+    .feedback-box--ok {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .feedback-box--err {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .feedback-box--key {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .quiz-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+    }
+    .results-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+    }
+    .metric-tile {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-2xs);
+    }
+    .metric-tile-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .metric-tile-val {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.75rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-tile-note {
+      font-size: 0.85rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Enlarged Document Modal */
+    .doc-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: var(--surface-backdrop);
+      display: grid;
+      place-items: center;
+      padding: var(--space-lg);
+    }
+    .doc-modal-dialog {
+      width: min(1040px, 100%);
+      max-height: 92vh;
+      overflow: auto;
+      background: var(--background);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .doc-modal-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--ink-border);
+    }
+
+    .source-note {
+      padding-top: var(--space-md);
+      border-top: var(--ink-hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .doc-viewport {
+        max-height: none;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .ink-block, .question-card, .teacher-panel {
+        padding: var(--space-md);
+      }
+      .doc-modal {
+        padding: var(--space-sm);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="hero-header">
+      <div class="hero-top">
+        <span class="stamp">Fitxa de lectura · Catàleg editorial</span>
+        <span class="stamp stamp--yellow">10 [L] Localització + 4 [I] Inferència</span>
+      </div>
+      <h1 class="misregister">Catàleg «La Torre y la Flor»</h1>
+      <p class="hero-lede">
+        Explora el catàleg d'Editorial Everest amb les lectures recomanades a partir de 6 i 9 anys, les sèries, els autors i les característiques dels volums, i posa a prova la teva comprensió lectora.
+      </p>
+      <div class="hero-bar">
+        <div class="stat-pills">
+          <div class="stat-pill">
+            <span>Respostes</span>
+            <strong id="hdr-progress">0 / 14</strong>
+          </div>
+          <div class="stat-pill">
+            <span>Encerts</span>
+            <strong id="hdr-score">—</strong>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-secondary" id="btn-open-modal" onclick="openDocModal()">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+            </svg>
+            Amplia el document
+          </button>
+          <button type="button" class="btn btn-ghost" id="btn-toggle-teacher" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.43 1.07H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+            </svg>
+            Configuració docent
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hidden Teacher Configuration Panel -->
+    <section id="teacher-panel" class="teacher-panel" aria-label="Panell de configuració docent" hidden>
+      <div class="teacher-header">
+        <div class="teacher-title-group">
+          <p class="kicker">Espai reservat per al professorat</p>
+          <h2 class="section-heading">Configuració docent i sintaxi [L] / [I]</h2>
+        </div>
+        <button type="button" class="btn btn-ghost" onclick="toggleTeacherPanel()">Tanca el panell</button>
+      </div>
+
+      <div class="teacher-grid">
+        <div class="teacher-box">
+          <h3>Opcions de visualització i avaluació</h3>
+
+          <label class="toggle-row">
+            <input type="checkbox" id="cfg-show-tags" onchange="updateTeacherSetting('showTags', this.checked)">
+            <span>Mostra les etiquetes <strong>[L]</strong> i <strong>[I]</strong> a cada pregunta</span>
+          </label>
+
+          <label class="toggle-row">
+            <input type="checkbox" id="cfg-show-key" onchange="updateTeacherSetting('showKey', this.checked)">
+            <span>Activa el solucionari i justificacions docents</span>
+          </label>
+
+          <div class="control-field">
+            <label class="control-label" for="cfg-mode">Modalitat de correcció</label>
+            <select id="cfg-mode" class="select-input" onchange="updateTeacherSetting('mode', this.value)">
+              <option value="immediate">Pràctica guiada (correcció immediata)</option>
+              <option value="exam">Avaluació (correcció en finalitzar)</option>
+            </select>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="cfg-filter">Filtra el banc de preguntes</label>
+            <select id="cfg-filter" class="select-input" onchange="updateTeacherSetting('filter', this.value)">
+              <option value="ALL">Totes les preguntes (10 [L] + 4 [I])</option>
+              <option value="L">Només localització directa [L]</option>
+              <option value="I">Només inferència indirecta [I]</option>
+            </select>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="exportTeacherReport()">Exporta l'informe (.txt)</button>
+          </div>
+        </div>
+
+        <div class="teacher-box">
+          <h3>Editor de preguntes amb sintaxi [L] / [I]</h3>
+          <div class="syntax-legend">
+            <div><strong>Format per línia:</strong> <code>[L]</code> o <code>[I]</code> + pregunta + <code>|</code> opcions separades + <code>*</code> a la correcta + <code>:: justificació</code></div>
+            <div>Exemple: <code>[L] Quina mida tenen? | *11 x 17 cm | 15 x 20 cm | 10 x 15 cm | 21 x 29 cm :: Indicació final del catàleg.</code></div>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="cfg-syntax-editor">Banc editable en sintaxi [L] / [I]</label>
+            <textarea id="cfg-syntax-editor" class="syntax-textarea" spellcheck="false"></textarea>
+          </div>
+
+          <div id="syntax-status" class="status-banner" hidden></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="applySyntaxEditor()">Aplica la sintaxi [L] / [I]</button>
+            <button type="button" class="btn btn-ghost" onclick="restoreDefaultQuestions(this)">Restaura les 14 preguntes originals</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Reading + Quiz Workspace -->
+    <main class="workspace-grid">
+      <!-- Left: Expandable Principal Document (without original school header) -->
+      <section class="ink-block doc-panel" aria-label="Document de lectura">
+        <div class="doc-toolbar">
+          <div>
+            <p class="kicker">Document principal</p>
+            <h2 class="section-heading">Catàleg Editorial Everest</h2>
+          </div>
+          <div class="zoom-controls" role="group" aria-label="Control de zoom del document">
+            <button type="button" class="zoom-btn" id="zoom-100" aria-pressed="true" onclick="setDocZoom(100)">100%</button>
+            <button type="button" class="zoom-btn" id="zoom-125" aria-pressed="false" onclick="setDocZoom(125)">125%</button>
+            <button type="button" class="zoom-btn" id="zoom-150" aria-pressed="false" onclick="setDocZoom(150)">150%</button>
+            <button type="button" class="btn btn-secondary" onclick="openDocModal()">Amplia</button>
+          </div>
+        </div>
+
+        <div class="doc-viewport" id="inline-doc-viewport">
+          <article class="catalog-sheet" id="inline-catalog-sheet" aria-label="Catàleg de la col·lecció La Torre y la Flor">
+            <!-- Populated by renderCatalog() -->
+          </article>
+        </div>
+      </section>
+
+      <!-- Right: Comprehension Questions (10 [L] + 4 [I]) -->
+      <section class="quiz-panel" aria-label="Activitat de comprensió lectora">
+        <div class="quiz-summary-card">
+          <div class="quiz-summary-top">
+            <div>
+              <p class="kicker">Activitat interactiva</p>
+              <h2 class="section-heading">Preguntes de comprensió</h2>
+            </div>
+            <span class="stamp stamp--outline" id="quiz-count-badge">14 preguntes</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="quiz-progress-bar"></div>
+          </div>
+          <div class="filter-row" role="group" aria-label="Filtra preguntes visibles">
+            <button type="button" class="filter-chip" id="chip-ALL" aria-pressed="true" onclick="setFilter('ALL')">Totes (<span id="count-all">14</span>)</button>
+            <button type="button" class="filter-chip" id="chip-L" aria-pressed="false" onclick="setFilter('L')">Localització [L] (<span id="count-l">10</span>)</button>
+            <button type="button" class="filter-chip" id="chip-I" aria-pressed="false" onclick="setFilter('I')">Inferència [I] (<span id="count-i">4</span>)</button>
+          </div>
+        </div>
+
+        <div id="questions-container" class="questions-list"></div>
+
+        <div id="results-breakdown" class="results-breakdown" hidden></div>
+
+        <div class="quiz-footer-actions">
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary" id="btn-submit-exam" onclick="submitExamMode()" hidden>Comprova les respostes</button>
+            <button type="button" class="btn btn-secondary" onclick="openDocModal()">Consulta el catàleg ampliat</button>
+          </div>
+          <button type="button" class="btn btn-danger" id="btn-reset-quiz" onclick="handleResetQuiz(this)">Torna a començar</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="source-note">
+      <span>Font del document: catàleg editorial «La Torre y la Flor» (Editorial Everest) adaptat per a comprensió lectora.</span>
+      <span>Tipologia: 10 preguntes de localització directa [L] · 4 d'inferència indirecta [I].</span>
+    </footer>
+  </div>
+
+  <!-- Enlarged Catalog Modal -->
+  <div id="doc-modal" class="doc-modal" role="dialog" aria-modal="true" aria-labelledby="modal-doc-title" hidden>
+    <div class="doc-modal-dialog">
+      <div class="doc-modal-header">
+        <div>
+          <p class="kicker">Vista ampliada de lectura</p>
+          <h2 class="section-heading" id="modal-doc-title">Catàleg «La Torre y la Flor» — Editorial Everest</h2>
+        </div>
+        <div class="zoom-controls">
+          <button type="button" class="zoom-btn" id="mzoom-100" aria-pressed="false" onclick="setModalZoom(100)">100%</button>
+          <button type="button" class="zoom-btn" id="mzoom-125" aria-pressed="true" onclick="setModalZoom(125)">125%</button>
+          <button type="button" class="zoom-btn" id="mzoom-150" aria-pressed="false" onclick="setModalZoom(150)">150%</button>
+          <button type="button" class="btn btn-primary" id="btn-close-modal" onclick="closeDocModal()">Tanca l'ampliació</button>
+        </div>
+      </div>
+      <article class="catalog-sheet catalog-sheet--zoom-125" id="modal-catalog-sheet"></article>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DEFAULT_QUESTIONS = [
+      // 10 Localització directa [L]
+      {
+        id: 'q1',
+        type: 'L',
+        prompt: `Com es diu la col·lecció de llibres que presenta aquest catàleg?`,
+        options: [
+          `La Torre y la Flor`,
+          `Tu aventura`,
+          `Mi hermana Clara y yo`,
+          `Everest Lectura`
+        ],
+        correct: 0,
+        rationale: `A l'encapçalament principal i a totes quatre cobertes hi figura clarament «COLECCIÓN La Torre y la Flor».`
+      },
+      {
+        id: 'q2',
+        type: 'L',
+        prompt: `Quina editorial publica tots els volums d'aquest catàleg?`,
+        options: [
+          `Editorial Altea`,
+          `Editorial Everest`,
+          `Editorial Anaya`,
+          `Editorial Santillana`
+        ],
+        correct: 1,
+        rationale: `El nom «EVEREST» apareix imprès al peu de totes quatre cobertes mostrades al catàleg.`
+      },
+      {
+        id: 'q3',
+        type: 'L',
+        prompt: `A partir de quina edat es recomana llegir «Mi hermana Clara y el charco»?`,
+        options: [
+          `A partir dels 4 anys`,
+          `A partir dels 6 anys`,
+          `A partir dels 9 anys`,
+          `A partir dels 11 anys`
+        ],
+        correct: 1,
+        rationale: `La sèrie «Mi hermana Clara y yo» es troba dins l'apartat «Estos son tus libros si has cumplido los 6 años».`
+      },
+      {
+        id: 'q4',
+        type: 'L',
+        prompt: `Quines mides tenen els volums d'aquesta col·lecció?`,
+        options: [
+          `11 × 17 cm`,
+          `17 × 24 cm`,
+          `12 × 18 cm`,
+          `15 × 21 cm`
+        ],
+        correct: 0,
+        rationale: `La nota tècnica del catàleg indica textualment: «Volúmenes de 11 x 17 cm profusamente ilustrados a la pluma».`
+      },
+      {
+        id: 'q5',
+        type: 'L',
+        prompt: `Amb quina tècnica estan il·lustrats els llibres de la col·lecció?`,
+        options: [
+          `Amb fotografies en blanc i negre`,
+          `Amb làmines en relleu`,
+          `Profusament il·lustrats a la ploma`,
+          `Sense cap il·lustració interior`
+        ],
+        correct: 2,
+        rationale: `El catàleg especifica explícitament que els volums són «profusamente ilustrados a la pluma».`
+      },
+      {
+        id: 'q6',
+        type: 'L',
+        prompt: `Qui és l'autor de «Bastián y la palabra mágica»?`,
+        options: [
+          `Dimiter Inkiow`,
+          `Barbara B. Hiller`,
+          `Wolfgang Gabel`,
+          `Roald Dahl`
+        ],
+        correct: 2,
+        rationale: `A la quarta coberta del catàleg apareix el nom de l'autor «WOLFGANG GABEL» damunt del títol «Bastián y la palabra mágica».`
+      },
+      {
+        id: 'q7',
+        type: 'L',
+        prompt: `Qui signa el llibre «A bordo de la lanzadera espacial»?`,
+        options: [
+          `Wolfgang Gabel`,
+          `Barbara B. Hiller`,
+          `Dimiter Inkiow`,
+          `James Joyce`
+        ],
+        correct: 1,
+        rationale: `La segona coberta reprodueix el nom «BARBARA B. HILLER» sota el títol «A bordo de la lanzadera espacial».`
+      },
+      {
+        id: 'q8',
+        type: 'L',
+        prompt: `A quina sèrie pertany el títol «Misterio en el hotel de las montañas»?`,
+        options: [
+          `A la sèrie «Tu aventura»`,
+          `A la sèrie «Mi hermana Clara y yo»`,
+          `Al bloc recomanat a partir de 9 anys`,
+          `No pertany a cap sèrie ni bloc`
+        ],
+        correct: 0,
+        rationale: `El títol apareix en tercer lloc dins la llista de la «Serie "Tu aventura"».`
+      },
+      {
+        id: 'q9',
+        type: 'L',
+        prompt: `Quants títols formen la sèrie «Mi hermana Clara y yo» al catàleg?`,
+        options: [
+          `6 títols`,
+          `8 títols`,
+          `10 títols`,
+          `12 títols`
+        ],
+        correct: 2,
+        rationale: `Si comptem la llista de la sèrie «Mi hermana Clara y yo», hi ha exactament 10 títols (des de «el tiburón» fins a «la cocina»).`
+      },
+      {
+        id: 'q10',
+        type: 'L',
+        prompt: `Quin d'aquests títols figura a la llista per a lectors que ja han complert els 9 anys?`,
+        options: [
+          `Cha-Ca-Pun`,
+          `El misterio de las burbujas rosas`,
+          `Ríe y aprende con los gigantes`,
+          `Diolela`
+        ],
+        correct: 2,
+        rationale: `«Ríe y aprende con los gigantes» és el quart títol del bloc «Si has cumplido ya los 9 años puedes leer también:».`
+      },
+
+      // 4 Inferència indirecta [I]
+      {
+        id: 'q11',
+        type: 'I',
+        prompt: `Si una nena té 6 anys acabats de fer, seria adient regalar-li «Un colegio redondo de cristal»?`,
+        options: [
+          `Sí, perquè tots els llibres del catàleg són per a 6 anys`,
+          `No, perquè aquest títol es recomana a partir dels 9 anys`,
+          `Sí, perquè pertany a la sèrie «Tu aventura»`,
+          `No, perquè només existeix per a adults`
+        ],
+        correct: 1,
+        rationale: `Cal relacionar l'edat de la lectora amb l'estructura del catàleg: «Un colegio redondo de cristal» està situat al segon bloc, reservat per a qui ja ha complert els 9 anys.`
+      },
+      {
+        id: 'q12',
+        type: 'I',
+        prompt: `Quin autor o autora de les cobertes publica llibres tant en la franja de 6 anys com en la de 9 anys?`,
+        options: [
+          `Barbara B. Hiller`,
+          `Wolfgang Gabel`,
+          `Dimiter Inkiow`,
+          `Cap autor no apareix en totes dues franges`
+        ],
+        correct: 2,
+        rationale: `Encreuant la llista d'edats amb les cobertes, veiem que Dimiter Inkiow signa «Mi hermana Clara y la gran excursión» (6+ anys) i «La liebre feliz y 26 cuentos más» (9+ anys).`
+      },
+      {
+        id: 'q13',
+        type: 'I',
+        prompt: `Segons l'encapçalament del segon bloc, pot un lector de 9 anys llegir també la sèrie «Tu aventura»?`,
+        options: [
+          `Sí, perquè el catàleg diu «puedes leer también», sumant els nous títols als anteriors`,
+          `No, als 9 anys només es poden llegir els 5 llibres de la segona llista`,
+          `Només si ja ha acabat tots els llibres de «Mi hermana Clara y yo»`,
+          `No, perquè els llibres de 6 anys tenen una altra mida`
+        ],
+        correct: 0,
+        rationale: `L'expressió «puedes leer también» indica acumulació: als 9 anys es mantenen recomanades les lectures anteriors i s'hi afegeixen cinc títols nous.`
+      },
+      {
+        id: 'q14',
+        type: 'I',
+        prompt: `Per què els volums d'aquesta col·lecció resulten pràctics per portar a la motxilla i atractius per a primers lectors?`,
+        options: [
+          `Perquè tenen un format de butxaca petit (11 × 17 cm) i nombroses il·lustracions a la ploma que acompanyen la lectura`,
+          `Perquè són àlbums gegants de tapa metàl·lica`,
+          `Perquè inclouen un reproductor d'àudio dins la caixa`,
+          `Perquè només tenen 6 pàgines de text`
+        ],
+        correct: 0,
+        rationale: `Combinem les dades físiques («11 x 17 cm», mida compacta de butxaca) i visuals («profusamente ilustrados a la pluma», suport visual abundant per a infants de 6 i 9 anys).`
+      }
+    ];
+
+    const appState = {
+      questions: cloneQuestions(DEFAULT_QUESTIONS),
+      answers: {},
+      examSubmitted: false,
+      docZoom: 100,
+      modalZoom: 125,
+      teacherOpen: false,
+      settings: {
+        showTags: true,
+        showKey: false,
+        mode: 'immediate',
+        filter: 'ALL'
+      }
+    };
+
+    function cloneQuestions(list) {
+      return list.map(function (q) {
+        return {
+          id: q.id,
+          type: q.type,
+          prompt: q.prompt,
+          options: q.options.slice(),
+          correct: q.correct,
+          rationale: q.rationale
+        };
+      });
+    }
+
+    function getCatalogHTML() {
+      return `
+        <div class="catalog-masthead">
+          <div>
+            <div class="catalog-collection-kicker">Catàleg d'edició infantil i juvenil</div>
+            <h3 class="catalog-collection-title">COLECCIÓN La Torre y la Flor</h3>
+          </div>
+          <span class="catalog-publisher-seal">Editorial Everest</span>
+        </div>
+
+        <div class="catalog-columns">
+          <div class="age-block">
+            <span class="age-badge">A partir de 6 anys</span>
+            <h4 class="age-heading">Estos son tus libros si has cumplido los 6 años:</h4>
+            <ul class="catalog-list">
+              <li>Sacha, el pequeño elefante</li>
+              <li>Cha-Ca-Pun</li>
+              <li>Diolela</li>
+            </ul>
+
+            <div class="series-group">
+              <h5 class="series-title">Serie «Tu aventura»</h5>
+              <ul class="catalog-list">
+                <li>A bordo de la lanzadera espacial</li>
+                <li>El misterio de las burbujas rosas</li>
+                <li>Misterio en el hotel de las montañas</li>
+              </ul>
+            </div>
+
+            <div class="series-group series-group--clara">
+              <h5 class="series-title">Serie «Mi hermana Clara y yo»</h5>
+              <ul class="catalog-list">
+                <li>Mi hermana Clara y el tiburón</li>
+                <li>Mi hermana Clara y el charco</li>
+                <li>Mi hermana Clara y el Ángel de la Guarda</li>
+                <li>Mi hermana Clara y la cola del león</li>
+                <li>Mi hermana Clara y los fantasmas</li>
+                <li>Mi hermana Clara y su secreto</li>
+                <li>Mi hermana Clara y el muñeco de nieve</li>
+                <li>Mi hermana Clara y el dichoso dinero</li>
+                <li>Mi hermana Clara y la gran excursión</li>
+                <li>Mi hermana Clara y la cocina</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="age-block age-block--nine">
+            <span class="age-badge">A partir de 9 anys</span>
+            <h4 class="age-heading">Si has cumplido ya los 9 años puedes leer también:</h4>
+            <ul class="catalog-list">
+              <li>La Flauta Mágica</li>
+              <li>Bastián y la palabra mágica</li>
+              <li>La Liebre Feliz y veintiséis cuentos más</li>
+              <li>Ríe y aprende con los gigantes</li>
+              <li>Un colegio redondo de cristal</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="catalog-spec-band">
+          Volúmenes de 11 x 17 cm profusamente ilustrados a la pluma.
+        </div>
+
+        <div class="covers-grid" aria-label="Cobertes destacades del catàleg">
+          <div class="book-cover">
+            <div class="book-cover-header">Colección La Torre y la Flor</div>
+            <div class="book-cover-body">
+              <div class="book-cover-title">MI HERMANA CLARA Y LA GRAN EXCURSIÓN</div>
+              <svg class="book-cover-svg" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="11" width="18" height="17" rx="3"/>
+                <path d="M13 11V8a5 5 0 0 1 10 0v3"/>
+                <path d="M9 18h18"/>
+              </svg>
+              <div class="book-cover-author">Dimiter Inkiow</div>
+            </div>
+            <div class="book-cover-footer">EVEREST</div>
+          </div>
+
+          <div class="book-cover">
+            <div class="book-cover-header">Colección La Torre y la Flor</div>
+            <div class="book-cover-body">
+              <div class="book-cover-series">Serie «tu aventura»</div>
+              <div class="book-cover-title">A BORDO DE LA LANZADERA ESPACIAL</div>
+              <svg class="book-cover-svg" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M18 4c4 5 6 10 6 17H12c0-7 2-12 6-17Z"/>
+                <path d="M12 18l-5 6h5M24 18l5 6h-5"/>
+                <circle cx="18" cy="14" r="2"/>
+              </svg>
+              <div class="book-cover-author">Barbara B. Hiller</div>
+            </div>
+            <div class="book-cover-footer">EVEREST</div>
+          </div>
+
+          <div class="book-cover">
+            <div class="book-cover-header">Colección La Torre y la Flor</div>
+            <div class="book-cover-body">
+              <div class="book-cover-author">Dimiter Inkiow</div>
+              <div class="book-cover-title">La liebre feliz y 26 cuentos más</div>
+              <svg class="book-cover-svg" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <ellipse cx="18" cy="23" rx="7" ry="6"/>
+                <path d="M14 17c-1-6 0-11 2-11s2 5 2 10"/>
+                <path d="M22 17c1-6 0-11-2-11s-2 5-2 10"/>
+              </svg>
+              <span style="font-size:0.75em; color:var(--on-surface-variant);">Il·lustrat a la ploma</span>
+            </div>
+            <div class="book-cover-footer">EVEREST</div>
+          </div>
+
+          <div class="book-cover">
+            <div class="book-cover-header">Colección La Torre y la Flor</div>
+            <div class="book-cover-body">
+              <div class="book-cover-author">Wolfgang Gabel</div>
+              <div class="book-cover-title">BASTIÁN Y LA PALABRA MÁGICA</div>
+              <svg class="book-cover-svg" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="13" cy="18" r="5"/>
+                <path d="M18 18h12M25 18v5M29 18v4"/>
+              </svg>
+              <span style="font-size:0.75em; color:var(--on-surface-variant);">Edició de butxaca</span>
+            </div>
+            <div class="book-cover-footer">EVEREST</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCatalogs() {
+      const html = getCatalogHTML();
+      const inlineSheet = document.getElementById('inline-catalog-sheet');
+      const modalSheet = document.getElementById('modal-catalog-sheet');
+      if (inlineSheet) inlineSheet.innerHTML = html;
+      if (modalSheet) modalSheet.innerHTML = html;
+      applyZoomClasses();
+    }
+
+    function applyZoomClasses() {
+      const inlineSheet = document.getElementById('inline-catalog-sheet');
+      if (inlineSheet) {
+        inlineSheet.classList.remove('catalog-sheet--zoom-125', 'catalog-sheet--zoom-150');
+        if (appState.docZoom === 125) inlineSheet.classList.add('catalog-sheet--zoom-125');
+        if (appState.docZoom === 150) inlineSheet.classList.add('catalog-sheet--zoom-150');
+      }
+      const modalSheet = document.getElementById('modal-catalog-sheet');
+      if (modalSheet) {
+        modalSheet.classList.remove('catalog-sheet--zoom-125', 'catalog-sheet--zoom-150');
+        if (appState.modalZoom === 125) modalSheet.classList.add('catalog-sheet--zoom-125');
+        if (appState.modalZoom === 150) modalSheet.classList.add('catalog-sheet--zoom-150');
+      }
+
+      [100, 125, 150].forEach(function (z) {
+        const b1 = document.getElementById('zoom-' + z);
+        if (b1) b1.setAttribute('aria-pressed', appState.docZoom === z ? 'true' : 'false');
+        const b2 = document.getElementById('mzoom-' + z);
+        if (b2) b2.setAttribute('aria-pressed', appState.modalZoom === z ? 'true' : 'false');
+      });
+    }
+
+    function setDocZoom(zoomVal) {
+      appState.docZoom = zoomVal;
+      applyZoomClasses();
+      persistState();
+    }
+
+    function setModalZoom(zoomVal) {
+      appState.modalZoom = zoomVal;
+      applyZoomClasses();
+      persistState();
+    }
+
+    function openDocModal() {
+      const modal = document.getElementById('doc-modal');
+      if (!modal) return;
+      modal.hidden = false;
+      const closeBtn = document.getElementById('btn-close-modal');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeDocModal() {
+      const modal = document.getElementById('doc-modal');
+      if (!modal) return;
+      modal.hidden = true;
+      const trigger = document.getElementById('btn-open-modal');
+      if (trigger) trigger.focus();
+    }
+
+    function toggleTeacherPanel() {
+      appState.teacherOpen = !appState.teacherOpen;
+      const panel = document.getElementById('teacher-panel');
+      const btn = document.getElementById('btn-toggle-teacher');
+      if (panel) panel.hidden = !appState.teacherOpen;
+      if (btn) btn.setAttribute('aria-expanded', appState.teacherOpen ? 'true' : 'false');
+      if (appState.teacherOpen) {
+        syncTeacherControlsFromState();
+      }
+      persistState();
+    }
+
+    function syncTeacherControlsFromState() {
+      const showTagsEl = document.getElementById('cfg-show-tags');
+      if (showTagsEl) showTagsEl.checked = appState.settings.showTags;
+
+      const showKeyEl = document.getElementById('cfg-show-key');
+      if (showKeyEl) showKeyEl.checked = appState.settings.showKey;
+
+      const modeEl = document.getElementById('cfg-mode');
+      if (modeEl) modeEl.value = appState.settings.mode;
+
+      const filterEl = document.getElementById('cfg-filter');
+      if (filterEl) filterEl.value = appState.settings.filter;
+
+      const editorEl = document.getElementById('cfg-syntax-editor');
+      if (editorEl) editorEl.value = serializeQuestionsToSyntax(appState.questions);
+    }
+
+    function serializeQuestionsToSyntax(questions) {
+      return questions.map(function (q) {
+        const opts = q.options.map(function (opt, idx) {
+          return idx === q.correct ? '*' + opt : opt;
+        }).join(' | ');
+        return `[${q.type}] ${q.prompt} | ${opts} :: ${q.rationale}`;
+      }).join('\n');
+    }
+
+    function parseSyntaxToQuestions(rawText) {
+      const lines = rawText.split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l.length > 0; });
+      if (lines.length === 0) {
+        return { error: `L'editor és buit. Escriu com a mínim una pregunta amb el prefix [L] o [I].` };
+      }
+
+      const parsed = [];
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) {
+          return { error: `Línia ${i + 1}: falta el prefix obligatori [L] o [I] al començament.` };
+        }
+        const type = match[1].toUpperCase();
+        const body = match[2];
+        const rationaleParts = body.split('::');
+        const mainPart = rationaleParts[0].trim();
+        const rationale = rationaleParts.length > 1 ? rationaleParts.slice(1).join('::').trim() : `Resposta verificada al catàleg.`;
+
+        const segments = mainPart.split('|').map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 0; });
+        if (segments.length < 3) {
+          return { error: `Línia ${i + 1}: cal incloure l'enunciat i com a mínim dues opcions separades per «|».` };
+        }
+        const prompt = segments[0];
+        let correctIdx = -1;
+        const options = segments.slice(1).map(function (opt, idx) {
+          if (opt.startsWith('*')) {
+            correctIdx = idx;
+            return opt.slice(1).trim();
+          }
+          return opt;
+        });
+
+        if (correctIdx === -1) {
+          return { error: `Línia ${i + 1}: marca l'opció correcta amb un asterisc (*) davant del text.` };
+        }
+
+        parsed.push({
+          id: 'q' + (i + 1),
+          type: type,
+          prompt: prompt,
+          options: options,
+          correct: correctIdx,
+          rationale: rationale
+        });
+      }
+      return { questions: parsed };
+    }
+
+    function applySyntaxEditor() {
+      const editorEl = document.getElementById('cfg-syntax-editor');
+      const statusEl = document.getElementById('syntax-status');
+      if (!editorEl || !statusEl) return;
+
+      const result = parseSyntaxToQuestions(editorEl.value);
+      if (result.error) {
+        statusEl.hidden = false;
+        statusEl.className = 'status-banner status-banner--err';
+        statusEl.textContent = result.error;
+        return;
+      }
+
+      appState.questions = result.questions;
+      appState.answers = {};
+      appState.examSubmitted = false;
+
+      const countL = appState.questions.filter(function (q) { return q.type === 'L'; }).length;
+      const countI = appState.questions.filter(function (q) { return q.type === 'I'; }).length;
+
+      statusEl.hidden = false;
+      statusEl.className = 'status-banner status-banner--ok';
+      statusEl.textContent = `S'han aplicat ${appState.questions.length} preguntes (${countL} [L] i ${countI} [I]).`;
+
+      renderAll();
+      persistState();
+    }
+
+    function restoreDefaultQuestions(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirma la restauració`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Restaura les 14 preguntes originals`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Restaura les 14 preguntes originals`;
+      }
+      appState.questions = cloneQuestions(DEFAULT_QUESTIONS);
+      appState.answers = {};
+      appState.examSubmitted = false;
+      syncTeacherControlsFromState();
+      const statusEl = document.getElementById('syntax-status');
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.className = 'status-banner status-banner--ok';
+        statusEl.textContent = `S'ha restaurat el banc original de 14 preguntes (10 [L] + 4 [I]).`;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function updateTeacherSetting(key, value) {
+      appState.settings[key] = value;
+      if (key === 'mode' && value === 'immediate') {
+        appState.examSubmitted = false;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function setFilter(filterVal) {
+      appState.settings.filter = filterVal;
+      const filterEl = document.getElementById('cfg-filter');
+      if (filterEl) filterEl.value = filterVal;
+      renderAll();
+      persistState();
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      appState.answers[questionId] = optionIndex;
+      renderAll();
+      persistState();
+    }
+
+    function submitExamMode() {
+      appState.examSubmitted = true;
+      renderAll();
+      persistState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Fes clic un altre cop per reiniciar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Torna a començar`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Torna a començar`;
+      }
+      appState.answers = {};
+      appState.examSubmitted = false;
+      renderAll();
+      persistState();
+    }
+
+    function exportTeacherReport() {
+      const total = appState.questions.length;
+      let answered = 0;
+      let correctTotal = 0;
+      let correctL = 0;
+      let totalL = 0;
+      let correctI = 0;
+      let totalI = 0;
+
+      const lines = [
+        `INFORME DE COMPRENSIÓ LECTORA — CATÀLEG «LA TORRE Y LA FLOR» (EVEREST)`,
+        `Modalitat: ${appState.settings.mode === 'immediate' ? 'Pràctica guiada' : 'Avaluació'}`,
+        ``
+      ];
+
+      appState.questions.forEach(function (q, idx) {
+        const chosen = appState.answers[q.id];
+        const hasChosen = typeof chosen === 'number';
+        const isCorrect = hasChosen && chosen === q.correct;
+        if (q.type === 'L') totalL++;
+        if (q.type === 'I') totalI++;
+        if (hasChosen) answered++;
+        if (isCorrect) {
+          correctTotal++;
+          if (q.type === 'L') correctL++;
+          if (q.type === 'I') correctI++;
+        }
+        const chosenText = hasChosen ? q.options[chosen] : `(Sense resposta)`;
+        const mark = isCorrect ? 'ENCERT' : (hasChosen ? 'ERROR' : 'PENDENT');
+        lines.push(`${idx + 1}. [${q.type}] ${q.prompt}`);
+        lines.push(`   Resposta: ${chosenText} -> ${mark}`);
+        lines.push(`   Correcta: ${q.options[q.correct]}`);
+      });
+
+      lines.push(``);
+      lines.push(`RESUM: ${answered}/${total} respostes | Encerts totals: ${correctTotal}/${total}`);
+      lines.push(`Localització [L]: ${correctL}/${totalL} | Inferència [I]: ${correctI}/${totalI}`);
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'informe-la-torre-y-la-flor.txt'
+        });
+      }
+    }
+
+    function renderAll() {
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+      const totalQ = appState.questions.length;
+      const countL = appState.questions.filter(function (q) { return q.type === 'L'; }).length;
+      const countI = appState.questions.filter(function (q) { return q.type === 'I'; }).length;
+
+      let answeredCount = 0;
+      let correctTotal = 0;
+      let correctL = 0;
+      let correctI = 0;
+
+      appState.questions.forEach(function (q) {
+        const chosen = appState.answers[q.id];
+        if (typeof chosen === 'number') {
+          answeredCount++;
+          if (chosen === q.correct) {
+            correctTotal++;
+            if (q.type === 'L') correctL++;
+            if (q.type === 'I') correctI++;
+          }
+        }
+      });
+
+      const showEvaluation = appState.settings.mode === 'immediate' || appState.examSubmitted || appState.settings.showKey;
+
+      // Header pills
+      const hdrProg = document.getElementById('hdr-progress');
+      if (hdrProg) hdrProg.textContent = `${answeredCount} / ${totalQ}`;
+
+      const hdrScore = document.getElementById('hdr-score');
+      if (hdrScore) {
+        if (appState.settings.mode === 'exam' && !appState.examSubmitted && !appState.settings.showKey) {
+          hdrScore.textContent = `Pendent`;
+        } else {
+          hdrScore.textContent = `${correctTotal} / ${totalQ}`;
+        }
+      }
+
+      // Summary & chips
+      const badgeEl = document.getElementById('quiz-count-badge');
+      if (badgeEl) badgeEl.textContent = `${totalQ} preguntes`;
+
+      const barEl = document.getElementById('quiz-progress-bar');
+      if (barEl) {
+        const pct = totalQ > 0 ? Math.round((answeredCount / totalQ) * 100) : 0;
+        barEl.style.width = `${pct}%`;
+      }
+
+      const cAll = document.getElementById('count-all');
+      const cL = document.getElementById('count-l');
+      const cI = document.getElementById('count-i');
+      if (cAll) cAll.textContent = String(totalQ);
+      if (cL) cL.textContent = String(countL);
+      if (cI) cI.textContent = String(countI);
+
+      ['ALL', 'L', 'I'].forEach(function (f) {
+        const chip = document.getElementById('chip-' + f);
+        if (chip) chip.setAttribute('aria-pressed', appState.settings.filter === f ? 'true' : 'false');
+      });
+
+      // Submit button visibility
+      const submitBtn = document.getElementById('btn-submit-exam');
+      if (submitBtn) {
+        submitBtn.hidden = !(appState.settings.mode === 'exam' && !appState.examSubmitted);
+      }
+
+      // Filtered questions
+      const visibleQuestions = appState.questions.filter(function (q) {
+        if (appState.settings.filter === 'ALL') return true;
+        return q.type === appState.settings.filter;
+      });
+
+      const container = document.getElementById('questions-container');
+      if (!container) return;
+
+      if (visibleQuestions.length === 0) {
+        container.innerHTML = `<div class="ink-block"><p style="margin:0;">No hi ha preguntes per a aquest filtre. Canvia el filtre o afegeix preguntes des de la configuració docent.</p></div>`;
+      } else {
+        container.innerHTML = visibleQuestions.map(function (q) {
+          const globalIndex = appState.questions.findIndex(function (item) { return item.id === q.id; });
+          const numLabel = String(globalIndex + 1).padStart(2, '0');
+          const chosen = appState.answers[q.id];
+          const hasChosen = typeof chosen === 'number';
+          const revealForThis = (appState.settings.mode === 'immediate' && hasChosen) || (appState.settings.mode === 'exam' && appState.examSubmitted) || appState.settings.showKey;
+
+          const cardClass = [
+            'question-card',
+            q.type === 'I' ? 'question-card--inference' : '',
+            revealForThis && hasChosen && chosen === q.correct ? 'question-card--correct' : ''
+          ].filter(Boolean).join(' ');
+
+          const tagHTML = appState.settings.showTags
+            ? `<span class="q-badge q-badge--${q.type}">[${q.type}] ${q.type === 'L' ? 'Localització directa' : 'Inferència indirecta'}</span>`
+            : '';
+
+          const optionsHTML = q.options.map(function (optText, optIdx) {
+            const isSelected = chosen === optIdx;
+            let stateClass = '';
+            if (revealForThis) {
+              if (optIdx === q.correct && (hasChosen || appState.settings.showKey)) {
+                stateClass = 'is-correct';
+              } else if (isSelected && optIdx !== q.correct) {
+                stateClass = 'is-wrong';
+              }
+            }
+            const letter = letters[optIdx] || String(optIdx + 1);
+            return `
+              <button type="button"
+                class="option-btn ${stateClass}"
+                role="radio"
+                aria-checked="${isSelected ? 'true' : 'false'}"
+                onclick="selectAnswer('${q.id}', ${optIdx})">
+                <span class="option-letter">${letter}</span>
+                <span>${escapeHtml(optText)}</span>
+              </button>
+            `;
+          }).join('');
+
+          let feedbackHTML = '';
+          if (revealForThis) {
+            if (hasChosen) {
+              const isOk = chosen === q.correct;
+              const fbClass = isOk ? 'feedback-box--ok' : 'feedback-box--err';
+              const fbTitle = isOk ? 'Correcte!' : `Revisa-ho — La resposta correcta és la ${letters[q.correct]} (${escapeHtml(q.options[q.correct])}).`;
+              feedbackHTML = `
+                <div class="feedback-box ${fbClass}">
+                  <strong>${fbTitle}</strong>
+                  <span>${escapeHtml(q.rationale)}</span>
+                </div>
+              `;
+            } else if (appState.settings.showKey || appState.examSubmitted) {
+              feedbackHTML = `
+                <div class="feedback-box feedback-box--key">
+                  <strong>Solucionari: Opció ${letters[q.correct]} — ${escapeHtml(q.options[q.correct])}</strong>
+                  <span>${escapeHtml(q.rationale)}</span>
+                </div>
+              `;
+            }
+          }
+
+          return `
+            <article class="${cardClass}" aria-labelledby="title-${q.id}">
+              <div class="question-meta">
+                <span class="q-number">Pregunta ${numLabel}</span>
+                ${tagHTML}
+              </div>
+              <h3 class="q-prompt" id="title-${q.id}">${escapeHtml(q.prompt)}</h3>
+              <div class="options-group" role="radiogroup" aria-labelledby="title-${q.id}">
+                ${optionsHTML}
+              </div>
+              ${feedbackHTML}
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Breakdown card
+      const breakdownEl = document.getElementById('results-breakdown');
+      if (breakdownEl) {
+        const showSummary = showEvaluation && (answeredCount === totalQ || appState.examSubmitted || appState.settings.showKey);
+        breakdownEl.hidden = !showSummary;
+        if (showSummary) {
+          breakdownEl.innerHTML = `
+            <div class="metric-tile">
+              <span class="metric-tile-label">Puntuació global</span>
+              <span class="metric-tile-val">${correctTotal} / ${totalQ}</span>
+              <span class="metric-tile-note">${totalQ > 0 ? Math.round((correctTotal / totalQ) * 100) : 0}% d'encerts</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-tile-label">Localització [L]</span>
+              <span class="metric-tile-val">${correctL} / ${countL}</span>
+              <span class="metric-tile-note">Dades explícites del catàleg</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-tile-label">Inferència [I]</span>
+              <span class="metric-tile-val">${correctI} / ${countI}</span>
+              <span class="metric-tile-note">Deducció i relació d'idees</span>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          questions: appState.questions,
+          answers: appState.answers,
+          examSubmitted: appState.examSubmitted,
+          docZoom: appState.docZoom,
+          modalZoom: appState.modalZoom,
+          settings: appState.settings
+        });
+      } catch (e) {
+        // Ignore transient save errors in preview
+      }
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (Array.isArray(saved.questions) && saved.questions.length > 0) {
+        appState.questions = saved.questions;
+      }
+      if (saved.answers && typeof saved.answers === 'object') {
+        appState.answers = saved.answers;
+      }
+      if (typeof saved.examSubmitted === 'boolean') {
+        appState.examSubmitted = saved.examSubmitted;
+      }
+      if (saved.docZoom === 100 || saved.docZoom === 125 || saved.docZoom === 150) {
+        appState.docZoom = saved.docZoom;
+      }
+      if (saved.modalZoom === 100 || saved.modalZoom === 125 || saved.modalZoom === 150) {
+        appState.modalZoom = saved.modalZoom;
+      }
+      if (saved.settings && typeof saved.settings === 'object') {
+        if (typeof saved.settings.showTags === 'boolean') appState.settings.showTags = saved.settings.showTags;
+        if (typeof saved.settings.showKey === 'boolean') appState.settings.showKey = saved.settings.showKey;
+        if (saved.settings.mode === 'immediate' || saved.settings.mode === 'exam') appState.settings.mode = saved.settings.mode;
+        if (saved.settings.filter === 'ALL' || saved.settings.filter === 'L' || saved.settings.filter === 'I') appState.settings.filter = saved.settings.filter;
+      }
+    }
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        const modal = document.getElementById('doc-modal');
+        if (modal && !modal.hidden) {
+          closeDocModal();
+        }
+      }
+    });
+
+    async function initApp() {
+      renderCatalogs();
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            restoreFromState(saved);
+          }
+        } catch (e) {
+          // Continue with default state
+        }
+      }
+      applyZoomClasses();
+      syncTeacherControlsFromState();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

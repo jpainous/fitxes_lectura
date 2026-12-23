@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Fitxa de lectura núm. 71 — Índex analític botànic</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy :root block */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* 3. Shared tokens */
+      --positive: #2d6a43;
+      --warning: #8f5822;
+      --error-container: #f9dedc;
+      --on-error-container: #7c1e1d;
+      --surface-paper: #fdfaf3;
+      --focus: #366948;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Header / Masthead */
+    .almanac-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+
+    .header-title-block {
+      max-width: 68ch;
+    }
+
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .page-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .page-subtitle {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: var(--border-soft);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    .btn-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Hidden Teacher Configuration Panel */
+    .teacher-drawer {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-md);
+      animation: fadeSlideIn var(--dur-long) var(--ease-out);
+    }
+
+    .teacher-drawer[hidden] {
+      display: none;
+    }
+
+    .teacher-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--border-soft);
+      padding-bottom: var(--space-sm);
+    }
+
+    .teacher-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    .syntax-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .syntax-input-wrap {
+      flex: 1 1 240px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-paper);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+    }
+
+    .text-input.is-mono {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+    }
+
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .code-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .code-chip.is-active-l {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .code-chip.is-active-i {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .toggle-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    .toggle-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .teacher-stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+    }
+
+    .syntax-status {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      min-height: 1.4em;
+    }
+
+    .syntax-status.is-error {
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    /* Canopy Signature Strip: Question Progress Strip */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .strip-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .season-cell:hover {
+      transform: translateY(-1px);
+    }
+
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    .season-cell.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      font-weight: 700;
+    }
+
+    /* Main Split Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .workspace.is-expanded {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Left Panel: Expandable Botanical Index Document */
+    .doc-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .doc-panel.is-sticky {
+      position: sticky;
+      top: var(--space-md);
+    }
+
+    .workspace.is-expanded .doc-panel.is-sticky {
+      position: static;
+    }
+
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+
+    .doc-title-group {
+      display: grid;
+      gap: 2px;
+    }
+
+    .doc-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .doc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .doc-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .doc-search-wrap {
+      flex: 1 1 200px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .letter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .letter-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .letter-pill.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .doc-scroll-viewport {
+      background-color: var(--surface-paper);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      padding: var(--space-lg);
+      max-height: 68vh;
+      overflow-y: auto;
+      transition: max-height var(--dur-short) var(--ease-in-out);
+    }
+
+    .workspace.is-expanded .doc-scroll-viewport {
+      max-height: none;
+    }
+
+    .doc-sheet {
+      font-family: var(--font-headline);
+      font-size: calc(0.9375rem * var(--doc-zoom, 1));
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .doc-sheet-banner {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .doc-sheet-title {
+      font-family: var(--font-headline);
+      font-size: 1.35em;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .doc-sheet-meta {
+      font-family: var(--font-label);
+      font-size: 0.72em;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+    }
+
+    .index-columns {
+      column-count: 1;
+      column-gap: var(--space-lg);
+    }
+
+    @container (min-width: 540px) {
+      .index-columns {
+        column-count: 2;
+      }
+    }
+
+    @container (min-width: 920px) {
+      .index-columns {
+        column-count: 3;
+      }
+    }
+
+    .letter-section {
+      margin-bottom: var(--space-md);
+    }
+
+    .letter-heading {
+      font-family: var(--font-headline);
+      font-size: 1.25em;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: var(--border-soft);
+      padding-bottom: 2px;
+      margin: 0 0 var(--space-xs) 0;
+      break-after: avoid;
+    }
+
+    .index-entry {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-size: 0.92em;
+      line-height: 1.45;
+      color: var(--on-surface);
+      cursor: pointer;
+      break-inside: avoid;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .index-entry:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .index-entry.is-bookmarked {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .index-entry.is-hinted {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .entry-term {
+      font-weight: 700;
+    }
+
+    .entry-pages {
+      font-family: var(--font-label);
+      font-size: 0.85em;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .doc-footnote {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Right Panel: Interactive Comprehension Questions */
+    .quiz-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Canopy Highlight Card (Summary / Score Card — only 1 per view) */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .summary-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .summary-figures {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+    }
+
+    .figure-block {
+      display: grid;
+      gap: 2px;
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      animation: fadeSlideIn var(--dur-long) var(--ease-out);
+    }
+
+    .question-card.is-focused {
+      box-shadow: 0 0 0 2px var(--primary), var(--shadow-soft-hover);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .q-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    .badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .badge-l {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .badge-i {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .q-prompt {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--surface-paper);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .option-btn.is-selected {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      box-shadow: 0 0 0 2px var(--tertiary);
+    }
+
+    .option-btn.is-correct {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .option-btn.is-incorrect {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: 0 0 0 2px var(--error);
+    }
+
+    .option-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.is-correct .option-letter {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-incorrect .option-letter {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .q-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    .q-feedback.is-ok {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .q-feedback.is-bad {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .q-feedback.is-hint {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .empty-state {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    .source-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      border-top: var(--border-soft);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .doc-panel.is-sticky {
+        position: static;
+      }
+      .teacher-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .doc-panel, .question-card, .teacher-drawer, .card {
+        padding: var(--space-md);
+      }
+      .doc-scroll-viewport {
+        padding: var(--space-md);
+        max-height: 52vh;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Capçalera neta sense referències al centre educatiu original -->
+    <header class="almanac-header">
+      <div class="header-title-block">
+        <p class="kicker">Comprensió lectora · Fitxa núm. 71</p>
+        <h1 class="page-title">L'índex analític botànic: plantes, arbres, fongs, algues i microbis</h1>
+        <p class="page-subtitle">Consulta l'índex analític d'un llibre de botànica per localitzar pàgines, identificar espècies i deduir com s'organitza l'obra.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-toggle-teacher" class="btn btn-secondary" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+          <i data-lucide="sliders-horizontal" class="btn-icon" aria-hidden="true"></i>
+          <span>Configuració docent</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Panell de configuració docent amagat amb sintaxi [L] / [I] -->
+    <section id="teacher-panel" class="teacher-drawer" hidden aria-label="Panell de configuració docent">
+      <div class="teacher-header">
+        <h2 class="teacher-title">
+          <i data-lucide="graduation-cap" class="btn-icon" aria-hidden="true"></i>
+          <span>Panell de configuració docent ([L] / [I])</span>
+        </h2>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="toggleTeacherPanel()">Tancar panell</button>
+      </div>
+
+      <div class="teacher-grid">
+        <div class="field-group">
+          <label for="syntax-input" class="field-label">Sintaxi de selecció de preguntes ([L] localització · [I] inferència)</label>
+          <div class="syntax-row">
+            <div class="syntax-input-wrap">
+              <input type="text" id="syntax-input" class="text-input is-mono" value="[L1-L10], [I1-I4]" oninput="handleSyntaxInputChange(this.value)">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="applySyntaxFromInput()">Aplica sintaxi</button>
+          </div>
+          <div id="syntax-status" class="syntax-status">Sintaxi activa: 10 preguntes de localització directa [L] i 4 d'inferència indirecta [I].</div>
+
+          <div class="preset-pills" aria-label="Plantilles ràpides de configuració">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyPreset('[L1-L10], [I1-I4]')">Completa (10 [L] + 4 [I])</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyPreset('[L1-L4], [I1, I3]')">Fitxa base (4 [L] + 2 [I])</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyPreset('[L1-L10]')">Només localització [L]</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyPreset('[I1-I4]')">Només inferència [I]</button>
+          </div>
+
+          <div class="field-group" style="margin-top: var(--space-sm);">
+            <span class="field-label">Selecció individual per codi</span>
+            <div id="teacher-chips" class="chip-grid"></div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Paràmetres pedagògics i visualització</span>
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <input type="checkbox" id="chk-show-tags" onchange="toggleTeacherOption('showTags', this.checked)">
+              <span>Mostrar etiquetes <strong>[L]</strong> i <strong>[I]</strong> a la vista de l'alumnat</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="chk-allow-hints" onchange="toggleTeacherOption('allowHints', this.checked)">
+              <span>Habilitar botó de pista (ressalta la lletra a l'índex)</span>
+            </label>
+            <div class="field-group" style="padding: var(--space-xs) 0;">
+              <label for="select-eval-mode" class="field-label">Mode de correcció</label>
+              <select id="select-eval-mode" class="select-input" onchange="changeEvalMode(this.value)">
+                <option value="immediate">Correcció immediata pregunta a pregunta</option>
+                <option value="exam">Avaluació global en acabar la fitxa</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-stats-bar">
+        <div id="teacher-breakdown" class="strip-label">Rendiment per dimensió: 0/10 [L] · 0/4 [I]</div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportResultsCsv()">
+            <i data-lucide="download" class="btn-icon" aria-hidden="true"></i>
+            <span>Exportar informe CSV</span>
+          </button>
+          <button type="button" id="btn-reset-teacher" class="btn btn-ghost btn-sm" onclick="resetProgress(this)">Reinicia respostes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de progrés ràpid estil almanac Canopy -->
+    <nav class="season-strip" aria-label="Progrés de les preguntes">
+      <div class="strip-meta">
+        <span class="strip-label" id="progress-summary-label">Progrés de lectura · 0 de 14 respostes</span>
+      </div>
+      <div id="progress-cells" class="season-cells"></div>
+    </nav>
+
+    <!-- Espai de treball principal: document ampliable + qüestionari -->
+    <main id="workspace" class="workspace">
+      <!-- Document principal ampliable -->
+      <section class="doc-panel is-sticky" aria-label="Document principal: Índex analític botànic">
+        <div class="doc-toolbar">
+          <div class="doc-title-group">
+            <h2 class="doc-heading">Document de consulta · Índex analític</h2>
+            <span class="strip-label">Lletra A – E · 93 entrades botàniques</span>
+          </div>
+          <div class="doc-controls">
+            <button type="button" class="btn btn-secondary btn-sm" aria-label="Reduir mida del text del document" onclick="adjustDocZoom(-10)">A−</button>
+            <span id="zoom-readout" class="zoom-readout">100%</span>
+            <button type="button" class="btn btn-secondary btn-sm" aria-label="Augmentar mida del text del document" onclick="adjustDocZoom(10)">A+</button>
+            <button type="button" id="btn-expand-doc" class="btn btn-primary btn-sm" aria-pressed="false" onclick="toggleDocExpand()">
+              <i data-lucide="maximize-2" class="btn-icon" aria-hidden="true"></i>
+              <span id="expand-doc-label">Ampliar document</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="doc-filter-bar">
+          <div class="doc-search-wrap">
+            <label for="doc-search-input" class="field-label">Cercar terme o número de pàgina</label>
+            <input type="search" id="doc-search-input" class="text-input" placeholder="Ex.: eucaliptus, suro, 52, fong…" oninput="filterDocument(this.value)">
+          </div>
+          <div class="letter-pills" role="group" aria-label="Filtrar per lletra inicial">
+            <button type="button" class="letter-pill is-active" data-letter="ALL" onclick="selectLetterFilter('ALL')">Totes</button>
+            <button type="button" class="letter-pill" data-letter="A" onclick="selectLetterFilter('A')">A</button>
+            <button type="button" class="letter-pill" data-letter="B" onclick="selectLetterFilter('B')">B</button>
+            <button type="button" class="letter-pill" data-letter="C" onclick="selectLetterFilter('C')">C</button>
+            <button type="button" class="letter-pill" data-letter="D" onclick="selectLetterFilter('D')">D</button>
+            <button type="button" class="letter-pill" data-letter="E" onclick="selectLetterFilter('E')">E</button>
+          </div>
+        </div>
+
+        <div id="doc-viewport" class="doc-scroll-viewport" tabindex="0">
+          <article id="doc-sheet" class="doc-sheet">
+            <div class="doc-sheet-banner">
+              <h3 class="doc-sheet-title">Índex analític</h3>
+              <span class="doc-sheet-meta">Secció original A–E adaptada al català · Pàgs. 5–90</span>
+            </div>
+            <div id="index-columns" class="index-columns"></div>
+          </article>
+        </div>
+
+        <p class="doc-footnote">
+          <span>Consell: fes clic sobre qualsevol entrada de l'índex per marcar-la en verd mentre cerques informació.</span>
+          <span id="bookmark-count-label">0 entrades marcades</span>
+        </p>
+      </section>
+
+      <!-- Columna dreta: resum i preguntes -->
+      <section class="quiz-panel" aria-label="Activitats de comprensió lectora">
+        <div class="card is-leaf-highlight summary-card">
+          <div class="summary-figures">
+            <div class="figure-block">
+              <span class="figure-label">Encerts totals</span>
+              <span id="stat-total-score" class="figure-value">0 / 14</span>
+            </div>
+            <div class="figure-block">
+              <span class="figure-label">Localització [L]</span>
+              <span id="stat-l-score" class="figure-value">0 / 10</span>
+            </div>
+            <div class="figure-block">
+              <span class="figure-label">Inferència [I]</span>
+              <span id="stat-i-score" class="figure-value">0 / 4</span>
+            </div>
+          </div>
+          <div class="summary-actions">
+            <button type="button" id="btn-evaluate-all" class="btn btn-primary" onclick="evaluateAllQuestions()" hidden>Comprovar tota la fitxa</button>
+            <button type="button" id="btn-reset-student" class="btn btn-secondary" onclick="resetProgress(this)">Tornar a començar</button>
+          </div>
+        </div>
+
+        <div id="questions-container" class="questions-list"></div>
+      </section>
+    </main>
+
+    <footer class="source-note">
+      <span>Fitxa interactiva adaptada en català a partir de l'índex analític botànic (Fitxa 71).</span>
+      <span>Les dades es desen automàticament a la sessió actual.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const INDEX_ENTRIES = [
+      { id: `e01`, letter: `A`, term: `Bedoll`, desc: `arbre de les betulàcies`, pages: `58, 59` },
+      { id: `e02`, letter: `A`, term: `Avet`, desc: `arbre de les coníferes`, pages: `11, 58, 67, 68, 69` },
+      { id: `e03`, letter: `A`, term: `Acàcia`, desc: `arbre de les lleguminoses`, pages: `58` },
+      { id: `e04`, letter: `A`, term: `Acònit`, desc: `planta de les ranunculàcies`, pages: `51, 52` },
+      { id: `e05`, letter: `A`, term: `Xicoira`, desc: `planta de les compostes`, pages: `28, 29, 35` },
+      { id: `e06`, letter: `A`, term: `Atzavara (Agave)`, desc: `planta de les amaril·lidàcies`, pages: `57` },
+      { id: `e07`, letter: `A`, term: `Cítrics (agres)`, desc: `fruits del grup de les rutàcies`, pages: `15, 37` },
+      { id: `e08`, letter: `A`, term: `Alvocat`, desc: `planta exòtica de fruits semblants a peres`, pages: `45` },
+      { id: `e09`, letter: `A`, term: `Albercoc`, desc: `fruita d'un arbre pertanyent a les rosàcies`, pages: `42` },
+      { id: `e10`, letter: `A`, term: `Carxofa`, desc: `planta de les compostes`, pages: `28` },
+      { id: `e11`, letter: `A`, term: `Alzina surera`, desc: `arbre de les cupulíferes`, pages: `31, 59, 63` },
+      { id: `e12`, letter: `A`, term: `Làrix`, desc: `planta de les coníferes`, pages: `70` },
+      { id: `e13`, letter: `A`, term: `Garrofa-er`, desc: `fruit i arbre pertanyents a les lleguminoses`, pages: `45` },
+      { id: `e14`, letter: `A`, term: `Algues`, desc: `grup de plantes criptògames`, pages: `5, 6, 8, 14, 49, 72, 76, 78, 85, 86-88` },
+      { id: `e15`, letter: `A`, term: `Cotó`, desc: `planta de les malvàcies`, pages: `40, 41` },
+      { id: `e16`, letter: `A`, term: `Vern`, desc: `arbre de les betulàcies`, pages: `5, 59` },
+      { id: `e17`, letter: `A`, term: `Alnus rostaniana`, desc: `tipus de vern fòssil`, pages: `5`, italicTerm: true },
+      { id: `e18`, letter: `A`, term: `Àloe`, desc: `planta de les liliàcies`, pages: `56` },
+      { id: `e19`, letter: `A`, term: `Amanita caesarea`, desc: `fong comestible`, pages: `80`, italicTerm: true },
+      { id: `e20`, letter: `A`, term: `Amanita muscaria`, desc: `fong verinós`, pages: `81`, italicTerm: true },
+      { id: `e21`, letter: `A`, term: `Amanita pantherina`, desc: `fong verinós`, pages: `81`, italicTerm: true },
+      { id: `e22`, letter: `A`, term: `Amanita phaloides`, desc: `fong verinós`, pages: `81`, italicTerm: true },
+      { id: `e23`, letter: `A`, term: `Rosella`, desc: `planta de les papaveràcies`, pages: `16, 67` },
+      { id: `e24`, letter: `A`, term: `Angiospermes`, desc: `classe de plantes amb gineceu complet`, pages: `18` },
+      { id: `e25`, letter: `A`, term: `Api`, desc: `planta de les umbel·líferes`, pages: `34, 35` },
+      { id: `e26`, letter: `A`, term: `Arbres nans`, desc: ``, pages: `60` },
+      { id: `e27`, letter: `A`, term: `Àrnica`, desc: `planta de les compostes`, pages: `28` },
+      { id: `e28`, letter: `A`, term: `Arròs`, desc: `planta de les gramínies`, pages: `27` },
+      { id: `e29`, letter: `A`, term: `Civada`, desc: `planta de les gramínies`, pages: `26` },
+      { id: `e30`, letter: `A`, term: `Azolla`, desc: `falguera aquàtica`, pages: `75`, italicTerm: true },
+
+      { id: `e31`, letter: `B`, term: `Bacils`, desc: `bacteris, microbis`, pages: `90` },
+      { id: `e32`, letter: `B`, term: `Bacteris`, desc: `microbis`, pages: `18, 72, 89, 90` },
+      { id: `e33`, letter: `B`, term: `Bambú`, desc: `planta de les gramínies`, pages: `10, 22, 60` },
+      { id: `e34`, letter: `B`, term: `Alfàbrega (basílic)`, desc: `planta de les labiades`, pages: `30` },
+      { id: `e35`, letter: `B`, term: `Jusquiam`, desc: `planta medicinal de les solanàcies`, pages: `51, 52` },
+      { id: `e36`, letter: `B`, term: `Belladona`, desc: `planta de les solanàcies`, pages: `51, 52` },
+      { id: `e37`, letter: `B`, term: `Albergínia`, desc: `planta de les solanàcies`, pages: `34, 35` },
+      { id: `e38`, letter: `B`, term: `Betònica`, desc: `planta de les labiades`, pages: `31` },
+      { id: `e39`, letter: `B`, term: `Blastòfaga`, desc: `vespa`, pages: `44` },
+      { id: `e40`, letter: `B`, term: `Boletus edulis`, desc: `fong`, pages: `80`, italicTerm: true },
+
+      { id: `e41`, letter: `C`, term: `Cabrafiguera`, desc: `figuera silvestre`, pages: `44` },
+      { id: `e42`, letter: `C`, term: `Cacauet`, desc: `planta de les lleguminoses`, pages: `67` },
+      { id: `e43`, letter: `C`, term: `Cacau`, desc: `planta de les esterculiàcies`, pages: `47` },
+      { id: `e44`, letter: `C`, term: `Cactàcies`, desc: `família de plantes fanerògames`, pages: `56` },
+      { id: `e45`, letter: `C`, term: `Cafè`, desc: `planta de les rubiàcies`, pages: `46, 47, 85` },
+      { id: `e46`, letter: `C`, term: `Calamites`, desc: `plantes fòssils`, pages: `6`, italicTerm: true },
+      { id: `e47`, letter: `C`, term: `Callipteris affinis`, desc: `planta fòssil`, pages: `5`, italicTerm: true },
+      { id: `e48`, letter: `C`, term: `Canyella`, desc: `planta de les canelàcies`, pages: `53` },
+      { id: `e49`, letter: `C`, term: `Canya de sucre`, desc: `planta de les gramínies`, pages: `23` },
+      { id: `e50`, letter: `C`, term: `Cànem`, desc: `planta de les moràcies`, pages: `41` },
+      { id: `e51`, letter: `C`, term: `Card`, desc: `planta de les compostes`, pages: `28` },
+      { id: `e52`, letter: `C`, term: `Càssia o senet`, desc: `planta de les lleguminoses`, pages: `52` },
+      { id: `e53`, letter: `C`, term: `Castanyer`, desc: `planta de les cupulíferes`, pages: `44, 59, 75` },
+      { id: `e54`, letter: `C`, term: `Catleya`, desc: `planta de les orquidàcies`, pages: `19` },
+      { id: `e55`, letter: `C`, term: `Caulerpa`, desc: `alga`, pages: `86`, italicTerm: true },
+      { id: `e56`, letter: `C`, term: `Ordi`, desc: `planta de les gramínies`, pages: `26` },
+      { id: `e57`, letter: `C`, term: `Ceba`, desc: `planta de les liliàcies`, pages: `34, 35` },
+      { id: `e58`, letter: `C`, term: `Cedre del Líban`, desc: `arbre de les coníferes`, pages: `63` },
+      { id: `e59`, letter: `C`, term: `Sègol`, desc: `planta de les gramínies`, pages: `26` },
+      { id: `e60`, letter: `C`, term: `Cereals`, desc: `grup de gramínies alimentàries`, pages: `24, 27` },
+      { id: `e61`, letter: `C`, term: `Cereus`, desc: `planta de les cactàcies`, pages: `56`, italicTerm: true },
+      { id: `e62`, letter: `C`, term: `Cirera-er`, desc: `fruita i arbre de les rosàcies`, pages: `15, 43` },
+      { id: `e63`, letter: `C`, term: `Chaetophora`, desc: `alga verda`, pages: `86`, italicTerm: true },
+      { id: `e64`, letter: `C`, term: `Chaulmoogra`, desc: `oli útil per curar la lepra, que s'extreu d'algunes plantes exòtiques`, pages: `52` },
+      { id: `e65`, letter: `C`, term: `Chondrus crispus`, desc: `alga`, pages: `87`, italicTerm: true },
+      { id: `e66`, letter: `C`, term: `Ciclamen`, desc: `planta de les primulàcies`, pages: `16` },
+      { id: `e67`, letter: `C`, term: `Cladonia rangiferina`, desc: `liquen`, pages: `78`, italicTerm: true },
+      { id: `e68`, letter: `C`, term: `Cladoxilon scoparium`, desc: `planta fòssil`, pages: `6`, italicTerm: true },
+      { id: `e69`, letter: `C`, term: `Col`, desc: `hortalissa de la família de les crucíferes`, pages: `34, 35` },
+      { id: `e70`, letter: `C`, term: `Coliflor`, desc: `hortalissa de la família de les crucíferes`, pages: `34, 35` },
+      { id: `e71`, letter: `C`, term: `Compostes`, desc: `família de plantes fanerògames`, pages: `28, 29` },
+      { id: `e72`, letter: `C`, term: `Coníferes`, desc: `família de plantes fanerògames`, pages: `18, 55, 58, 60, 67, 68, 69, 70, 71, 79` },
+      { id: `e73`, letter: `C`, term: `Suro`, desc: `escorça de l'alzina surera`, pages: `54, 55` },
+      { id: `e74`, letter: `C`, term: `Banyó del sègol`, desc: `fong microscòpic`, pages: `84, 85` },
+      { id: `e75`, letter: `C`, term: `Criptògames`, desc: `plantes sense flors, òvuls ni llavors`, pages: `72, 73` },
+      { id: `e76`, letter: `C`, term: `Crisantem`, desc: `planta de les compostes`, pages: `29` },
+      { id: `e77`, letter: `C`, term: `Crotoneurum commutatum`, desc: `molsa`, pages: `76`, italicTerm: true },
+      { id: `e78`, letter: `C`, term: `Cryptostroma corticale`, desc: `fong`, pages: `85`, italicTerm: true },
+      { id: `e79`, letter: `C`, term: `Cypripedium`, desc: `planta de les orquidàcies`, pages: `19`, italicTerm: true },
+
+      { id: `e80`, letter: `D`, term: `Diatomees`, desc: `algues unicel·lulars`, pages: `88` },
+      { id: `e81`, letter: `D`, term: `Dent de lleó`, desc: `planta de les compostes`, pages: `16` },
+      { id: `e82`, letter: `D`, term: `Digital`, desc: `planta medicinal de les escrofulariàcies`, pages: `50, 51` },
+      { id: `e83`, letter: `D`, term: `Diónea`, desc: `planta carnívora`, pages: `48` },
+      { id: `e84`, letter: `D`, term: `Dròsera`, desc: `planta carnívora`, pages: `48` },
+
+      { id: `e85`, letter: `E`, term: `Eben`, desc: `fusta dura i negra que s'extreu d'algunes plantes d'Àfrica i l'Índia`, pages: `63` },
+      { id: `e86`, letter: `E`, term: `Echinocactus`, desc: `planta de les cactàcies`, pages: `56`, italicTerm: true },
+      { id: `e87`, letter: `E`, term: `Endívia`, desc: `planta de les compostes`, pages: `28, 34, 35` },
+      { id: `e88`, letter: `E`, term: `Esfagne`, desc: `molsa`, pages: `77` },
+      { id: `e89`, letter: `E`, term: `Espàrrec`, desc: `planta de les liliàcies`, pages: `35` },
+      { id: `e90`, letter: `E`, term: `Espígol`, desc: `planta de les labiades`, pages: `31, 43, 65` },
+      { id: `e91`, letter: `E`, term: `Eucaliptus`, desc: `arbre de les mirtàcies`, pages: `8, 71` },
+      { id: `e92`, letter: `E`, term: `Euglena`, desc: `alga`, pages: `88`, italicTerm: true },
+      { id: `e93`, letter: `E`, term: `Evernia`, desc: `liquen`, pages: `79`, italicTerm: true }
+    ];
+
+    const QUESTIONS = [
+      {
+        id: `L1`,
+        type: `L`,
+        prompt: `A quines pàgines del llibre ens parlen de l'eucaliptus?`,
+        options: [
+          `A les pàgines 8 i 71`,
+          `Només a la pàgina 71`,
+          `A les pàgines 58 i 59`,
+          `A la pàgina 88`
+        ],
+        correct: 0,
+        hintLetter: `E`,
+        hintEntryIds: [`e91`],
+        hintText: `Cerca «Eucaliptus» a l'apartat de la lletra E.`,
+        explanation: `L'entrada «Eucaliptus, arbre de les mirtàcies» indica exactament les pàgines 8 i 71.`
+      },
+      {
+        id: `L2`,
+        type: `L`,
+        prompt: `Quantes classes d'Amanita apareixen recollides en aquest índex?`,
+        options: [
+          `2 classes`,
+          `3 classes`,
+          `4 classes`,
+          `5 classes`
+        ],
+        correct: 2,
+        hintLetter: `A`,
+        hintEntryIds: [`e19`, `e20`, `e21`, `e22`],
+        hintText: `Revisa les entrades que comencen per «Amanita» a la lletra A.`,
+        explanation: `Hi apareixen 4 espècies: Amanita caesarea, Amanita muscaria, Amanita pantherina i Amanita phaloides.`
+      },
+      {
+        id: `L3`,
+        type: `L`,
+        prompt: `Què és el chaulmoogra segons l'índex analític i a quina pàgina es troba?`,
+        options: [
+          `Un oli útil per curar la lepra extret de plantes exòtiques (pàg. 52)`,
+          `Una alga verda marina (pàg. 86)`,
+          `Un fong comestible del bosc (pàg. 80)`,
+          `Una planta fòssil sense llavors (pàg. 6)`
+        ],
+        correct: 0,
+        hintLetter: `C`,
+        hintEntryIds: [`e64`],
+        hintText: `Mira a la lletra C, just després de «Chaetophora».`,
+        explanation: `L'índex el defineix literalment com «oli útil per curar la lepra, que s'extreu d'algunes plantes exòtiques, 52».`
+      },
+      {
+        id: `L4`,
+        type: `L`,
+        prompt: `Si cerques informació sobre el suro, a quines pàgines la trobaràs?`,
+        options: [
+          `A les pàgines 31 i 59`,
+          `A les pàgines 54 i 55`,
+          `A les pàgines 58 i 63`,
+          `A les pàgines 72 i 73`
+        ],
+        correct: 1,
+        hintLetter: `C`,
+        hintEntryIds: [`e73`],
+        hintText: `Pots buscar «Suro» a la lletra C (on figurava «Corcho» a l'original) o fer servir el cercador.`,
+        explanation: `L'entrada «Suro, escorça de l'alzina surera» remet a les pàgines 54 i 55.`
+      },
+      {
+        id: `L5`,
+        type: `L`,
+        prompt: `Quin tipus de vern fòssil s'esmenta a la pàgina 5?`,
+        options: [
+          `Alnus rostaniana`,
+          `Callipteris affinis`,
+          `Cladoxilon scoparium`,
+          `Calamites`
+        ],
+        correct: 0,
+        hintLetter: `A`,
+        hintEntryIds: [`e17`],
+        hintText: `Consulta la lletra A, just a sota de «Vern».`,
+        explanation: `A la lletra A hi consta «Alnus rostaniana, tipus de vern fòssil, 5».`
+      },
+      {
+        id: `L6`,
+        type: `L`,
+        prompt: `Quines dues plantes carnívores apareixen juntes a la pàgina 48?`,
+        options: [
+          `Diónea i Dròsera`,
+          `Azolla i Caulerpa`,
+          `Jusquiam i Belladona`,
+          `Digital i Acònit`
+        ],
+        correct: 0,
+        hintLetter: `D`,
+        hintEntryIds: [`e83`, `e84`],
+        hintText: `Revisa les dues darreres entrades de la lletra D.`,
+        explanation: `Tant «Diónea, planta carnívora» com «Dròsera, planta carnívora» remeten a la pàgina 48.`
+      },
+      {
+        id: `L7`,
+        type: `L`,
+        prompt: `Què és el banyó del sègol i a quines pàgines del llibre es tracta?`,
+        options: [
+          `Un fong microscòpic (pàgs. 84 i 85)`,
+          `Un cereal alimentari (pàgs. 24 i 27)`,
+          `Una alga unicel·lular (pàg. 88)`,
+          `Una molsa de muntanya (pàg. 76)`
+        ],
+        correct: 0,
+        hintLetter: `C`,
+        hintEntryIds: [`e74`],
+        hintText: `Cerca «Banyó del sègol» o el número «84» al cercador de l'índex.`,
+        explanation: `L'índex assenyala: «Banyó del sègol, fong microscòpic, 84, 85».`
+      },
+      {
+        id: `L8`,
+        type: `L`,
+        prompt: `Com defineix l'índex les plantes criptògames?`,
+        options: [
+          `Plantes sense flors, òvuls ni llavors`,
+          `Plantes amb gineceu complet`,
+          `Família de plantes fanerògames amb pinyes`,
+          `Arbres nans d'alta muntanya`
+        ],
+        correct: 0,
+        hintLetter: `C`,
+        hintEntryIds: [`e75`],
+        hintText: `Busca «Criptògames» a l'apartat de la lletra C.`,
+        explanation: `L'entrada indica: «Criptògames, plantes sense flors, òvuls ni llavors, 72, 73».`
+      },
+      {
+        id: `L9`,
+        type: `L`,
+        prompt: `De quines regions s'extreu la fusta d'eben i a quina pàgina apareix?`,
+        options: [
+          `D'algunes plantes d'Àfrica i l'Índia (pàg. 63)`,
+          `Del Líban i del Mediterrani (pàg. 54)`,
+          `D'Europa central i del nord (pàg. 58)`,
+          `D'illes tropicals d'Amèrica (pàg. 47)`
+        ],
+        correct: 0,
+        hintLetter: `E`,
+        hintEntryIds: [`e85`],
+        hintText: `És la primera entrada de la lletra E.`,
+        explanation: `L'entrada «Eben» explica que és una fusta dura i negra que s'extreu d'algunes plantes d'Àfrica i l'Índia (pàg. 63).`
+      },
+      {
+        id: `L10`,
+        type: `L`,
+        prompt: `Quina vespa apareix en aquest índex botànic i a quina pàgina s'esmenta?`,
+        options: [
+          `Blastòfaga (pàg. 44)`,
+          `Evernia (pàg. 79)`,
+          `Euglena (pàg. 88)`,
+          `Catleya (pàg. 19)`
+        ],
+        correct: 0,
+        hintLetter: `B`,
+        hintEntryIds: [`e39`],
+        hintText: `Mira al final de la lletra B, abans de «Boletus edulis».`,
+        explanation: `L'entrada «Blastòfaga, vespa, 44» és l'únic insecte inclòs en aquest fragment.`
+      },
+      {
+        id: `I1`,
+        type: `I`,
+        prompt: `Si observes les pàgines de les hortalisses (34–35), plantes medicinals (50–52), arbres (58–63) i fongs/algues (76–88), com està organitzat el llibre?`,
+        options: [
+          `Els capítols del llibre estan ordenats alfabèticament de la A a la E`,
+          `El llibre agrupa els continguts per blocs temàtics: cultius i hortalisses, plantes medicinals, arbres i fustes, i finalment criptògames, fongs, algues i microbis`,
+          `Els fongs i les algues s'expliquen només a les primeres deu pàgines`,
+          `Cada pàgina barreja a l'atzar una planta diferent sense ordre temàtic`
+        ],
+        correct: 1,
+        hintLetter: `C`,
+        hintEntryIds: [`e25`, `e35`, `e73`, `e80`],
+        hintText: `Compara els números de pàgina d'hortalisses (api, ceba, col), plantes medicinals (digital, belladona) i algues/fongs.`,
+        explanation: `Encara que l'índex final sigui alfabètic, els números de pàgina demostren que el llibre avança per blocs temàtics coherents.`
+      },
+      {
+        id: `I2`,
+        type: `I`,
+        prompt: `A la pàgina 44 coincideixen tres entrades: la vespa «Blastòfaga», la figuera silvestre «Cabrafiguera» i el «Castanyer». Per què apareix una vespa dins d'un llibre de botànica?`,
+        options: [
+          `Perquè les vespes són un tipus d'alga marina de les criptògames`,
+          `Perquè la vespa blastòfaga manté una relació directa amb la figuera silvestre en la pol·linització i reproducció de la planta`,
+          `Perquè l'autor va confondre la lletra B amb un arbre`,
+          `Perquè a la pàgina 44 només es parla d'insectes perjudicials per als cereals`
+        ],
+        correct: 1,
+        hintLetter: `B`,
+        hintEntryIds: [`e39`, `e41`],
+        hintText: `Fixa't quina planta comparteix exactament la pàgina 44 amb la vespa blastòfaga.`,
+        explanation: `La coincidència a la pàgina 44 de la vespa blastòfaga i la cabrafiguera (figuera silvestre) reflecteix la seva interdependència en la pol·linització.`
+      },
+      {
+        id: `I3`,
+        type: `I`,
+        prompt: `Si compares les entrades de les pàgines 80 i 81 sobre fongs del gènere Amanita i Boletus edulis, quina conclusió pràctica pots deduir?`,
+        options: [
+          `Que totes les espècies d'Amanita són segures per al consum humà`,
+          `Que dins d'un mateix gènere (Amanita) hi conviuen una espècie comestible (caesarea, pàg. 80) i diverses espècies verinoses (muscaria, pantherina i phaloides, pàg. 81)`,
+          `Que només Boletus edulis és un fong i les Amanita són líquens`,
+          `Que tots els fongs verinosos s'agrupen amb els bacteris a la pàgina 90`
+        ],
+        correct: 1,
+        hintLetter: `A`,
+        hintEntryIds: [`e19`, `e20`, `e21`, `e22`, `e40`],
+        hintText: `Compara les 4 entrades d'Amanita i fixa't en la pàgina on apareix cadascuna.`,
+        explanation: `L'índex separa la pàg. 80 (Amanita caesarea comestible i Boletus edulis) de la pàg. 81 (tres Amanita verinoses), mostrant que el mateix gènere inclou espècies oposades.`
+      },
+      {
+        id: `I4`,
+        type: `I`,
+        prompt: `L'alzina surera apareix a les pàgines 31, 59 i 63, mentre que el suro («escorça de l'alzina surera») apareix a les pàgines 54 i 55, just al costat d'una referència a les coníferes (55). Què indica aquesta distribució?`,
+        options: [
+          `Que el suro s'obté d'una planta carnívora sense relació amb l'alzina surera`,
+          `Que les pàgines 54–55 tracten materials o productes obtinguts dels arbres, mentre que les pàgines 58–63 estudien els arbres i boscos com a espècies`,
+          `Que l'alzina surera pertany a la família dels líquens`,
+          `Que l'índex està ordenat de la pàgina més gran a la més petita`
+        ],
+        correct: 1,
+        hintLetter: `C`,
+        hintEntryIds: [`e11`, `e72`, `e73`],
+        hintText: `Relaciona la definició de «Suro» amb les pàgines de «Alzina surera» i «Coníferes».`,
+        explanation: `L'obra dedica les pàgines 54–55 a l'escorça i productes derivats dels arbres i les pàgines següents (58–63) a l'estudi forestal dels arbres.`
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      answers: {},
+      checked: {},
+      bookmarkedEntries: [],
+      zoomLevel: 100,
+      isExpanded: false,
+      activeLetter: `ALL`,
+      searchQuery: ``,
+      focusedQuestionId: `L1`,
+      teacherConfig: {
+        activeIds: QUESTIONS.map(function (q) { return q.id; }),
+        syntaxText: `[L1-L10], [I1-I4]`,
+        showTags: false,
+        allowHints: true,
+        evalMode: `immediate`
+      }
+    };
+
+    let appState = cloneState(DEFAULT_STATE);
+    let hintState = {};
+
+    function cloneState(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Silenciós en entorn sense backend */
+        }
+      }
+    }
+
+    function parseTeacherSyntax(raw) {
+      const cleaned = (raw || ``).toUpperCase().replace(/[\[\]\s]/g, ``);
+      if (!cleaned) {
+        return { ok: false, ids: [], error: `Escriu almenys un codi com [L1-L4] o [I1].` };
+      }
+      const tokens = cleaned.split(`,`).filter(Boolean);
+      const validSet = new Set(QUESTIONS.map(function (q) { return q.id; }));
+      const selected = [];
+      const seen = new Set();
+
+      for (let i = 0; i < tokens.length; i++) {
+        const tok = tokens[i];
+        const rangeMatch = tok.match(/^([LI])(\d+)-([LI])?(\d+)$/);
+        if (rangeMatch) {
+          const prefixA = rangeMatch[1];
+          const startNum = parseInt(rangeMatch[2], 10);
+          const prefixB = rangeMatch[3] || prefixA;
+          const endNum = parseInt(rangeMatch[4], 10);
+          if (prefixA !== prefixB || startNum > endNum) {
+            return { ok: false, ids: [], error: `Interval no vàlid: «${tok}». Usa per exemple L1-L10 o I1-I4.` };
+          }
+          for (let n = startNum; n <= endNum; n++) {
+            const candidate = prefixA + n;
+            if (!validSet.has(candidate)) {
+              return { ok: false, ids: [], error: `El codi «${candidate}» no existeix (L1–L10, I1–I4).` };
+            }
+            if (!seen.has(candidate)) {
+              seen.add(candidate);
+              selected.push(candidate);
+            }
+          }
+        } else if (/^[LI]\d+$/.test(tok)) {
+          if (!validSet.has(tok)) {
+            return { ok: false, ids: [], error: `El codi «${tok}» no existeix (L1–L10, I1–I4).` };
+          }
+          if (!seen.has(tok)) {
+            seen.add(tok);
+            selected.push(tok);
+          }
+        } else {
+          return { ok: false, ids: [], error: `Sintaxi no reconeguda a «${tok}». Exemple: [L1-L10], [I1-I4].` };
+        }
+      }
+
+      if (selected.length === 0) {
+        return { ok: false, ids: [], error: `No s'ha seleccionat cap pregunta.` };
+      }
+      return { ok: true, ids: selected, error: `` };
+    }
+
+    function formatIdsToSyntax(ids) {
+      const lNums = [];
+      const iNums = [];
+      ids.forEach(function (id) {
+        if (id.startsWith(`L`)) lNums.push(parseInt(id.slice(1), 10));
+        if (id.startsWith(`I`)) iNums.push(parseInt(id.slice(1), 10));
+      });
+      lNums.sort(function (a, b) { return a - b; });
+      iNums.sort(function (a, b) { return a - b; });
+
+      function compress(prefix, nums) {
+        if (nums.length === 0) return ``;
+        const parts = [];
+        let start = nums[0];
+        let prev = nums[0];
+        for (let i = 1; i <= nums.length; i++) {
+          if (i < nums.length && nums[i] === prev + 1) {
+            prev = nums[i];
+          } else {
+            parts.push(start === prev ? `${prefix}${start}` : `${prefix}${start}-${prefix}${prev}`);
+            if (i < nums.length) {
+              start = nums[i];
+              prev = nums[i];
+            }
+          }
+        }
+        return `[${parts.join(`, `)}]`;
+      }
+
+      const blocks = [];
+      const lBlock = compress(`L`, lNums);
+      const iBlock = compress(`I`, iNums);
+      if (lBlock) blocks.push(lBlock);
+      if (iBlock) blocks.push(iBlock);
+      return blocks.join(`, `);
+    }
+
+    function getActiveQuestions() {
+      const orderMap = new Map();
+      appState.teacherConfig.activeIds.forEach(function (id, idx) {
+        orderMap.set(id, idx);
+      });
+      return QUESTIONS.filter(function (q) {
+        return orderMap.has(q.id);
+      }).sort(function (a, b) {
+        return orderMap.get(a.id) - orderMap.get(b.id);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function renderDocument() {
+      const colsEl = document.getElementById(`index-columns`);
+      const docSheet = document.getElementById(`doc-sheet`);
+      const zoomEl = document.getElementById(`zoom-readout`);
+      const bookmarkLabel = document.getElementById(`bookmark-count-label`);
+      if (!colsEl || !docSheet) return;
+
+      docSheet.style.setProperty(`--doc-zoom`, String(appState.zoomLevel / 100));
+      if (zoomEl) zoomEl.textContent = `${appState.zoomLevel}%`;
+
+      const query = (appState.searchQuery || ``).trim().toLowerCase();
+      const letterFilter = appState.activeLetter || `ALL`;
+
+      const filtered = INDEX_ENTRIES.filter(function (entry) {
+        if (letterFilter !== `ALL` && entry.letter !== letterFilter) return false;
+        if (!query) return true;
+        const hay = `${entry.term} ${entry.desc} ${entry.pages}`.toLowerCase();
+        return hay.includes(query);
+      });
+
+      const letters = [`A`, `B`, `C`, `D`, `E`];
+      const bookmarkedSet = new Set(appState.bookmarkedEntries || []);
+      const activeHintIds = new Set();
+      Object.keys(hintState).forEach(function (qId) {
+        if (hintState[qId]) {
+          const qObj = QUESTIONS.find(function (item) { return item.id === qId; });
+          if (qObj && qObj.hintEntryIds) {
+            qObj.hintEntryIds.forEach(function (eid) { activeHintIds.add(eid); });
+          }
+        }
+      });
+
+      let html = ``;
+      letters.forEach(function (ltr) {
+        const group = filtered.filter(function (e) { return e.letter === ltr; });
+        if (group.length === 0) return;
+        html += `<section class="letter-section" id="letter-sec-${ltr}">`;
+        html += `<h4 class="letter-heading">${ltr}</h4>`;
+        group.forEach(function (entry) {
+          const isBookmarked = bookmarkedSet.has(entry.id);
+          const isHinted = activeHintIds.has(entry.id);
+          const cls = `index-entry${isBookmarked ? ` is-bookmarked` : ``}${isHinted ? ` is-hinted` : ``}`;
+          const termHtml = entry.italicTerm
+            ? `<em class="entry-term">${escapeHtml(entry.term)}</em>`
+            : `<span class="entry-term">${escapeHtml(entry.term)}</span>`;
+          const descHtml = entry.desc ? `, ${escapeHtml(entry.desc)}` : ``;
+          html += `<button type="button" id="entry-${entry.id}" class="${cls}" aria-pressed="${isBookmarked ? `true` : `false`}" onclick="toggleBookmarkEntry('${entry.id}')">`;
+          html += `${termHtml}${descHtml}, <span class="entry-pages">${escapeHtml(entry.pages)}</span>.`;
+          html += `</button>`;
+        });
+        html += `</section>`;
+      });
+
+      if (!html) {
+        html = `<div class="empty-state"><p>No s'ha trobat cap entrada per a «${escapeHtml(appState.searchQuery)}».</p><button type="button" class="btn btn-secondary btn-sm" onclick="clearDocFilters()">Netejar cerca</button></div>`;
+      }
+
+      colsEl.innerHTML = html;
+
+      if (bookmarkLabel) {
+        const count = bookmarkedSet.size;
+        bookmarkLabel.textContent = count === 1 ? `1 entrada marcada` : `${count} entrades marcades`;
+      }
+
+      const pills = document.querySelectorAll(`.letter-pill`);
+      pills.forEach(function (pill) {
+        const isMatch = pill.dataset.letter === letterFilter;
+        pill.classList.toggle(`is-active`, isMatch);
+      });
+
+      const workspace = document.getElementById(`workspace`);
+      const expandBtn = document.getElementById(`btn-expand-doc`);
+      const expandLabel = document.getElementById(`expand-doc-label`);
+      if (workspace) workspace.classList.toggle(`is-expanded`, !!appState.isExpanded);
+      if (expandBtn) expandBtn.setAttribute(`aria-pressed`, appState.isExpanded ? `true` : `false`);
+      if (expandLabel) expandLabel.textContent = appState.isExpanded ? `Vista dividida` : `Ampliar document`;
+    }
+
+    function renderProgressAndStats() {
+      const activeQuestions = getActiveQuestions();
+      const cellsEl = document.getElementById(`progress-cells`);
+      const summaryLabel = document.getElementById(`progress-summary-label`);
+      const totalScoreEl = document.getElementById(`stat-total-score`);
+      const lScoreEl = document.getElementById(`stat-l-score`);
+      const iScoreEl = document.getElementById(`stat-i-score`);
+      const teacherBreakdownEl = document.getElementById(`teacher-breakdown`);
+      const evalAllBtn = document.getElementById(`btn-evaluate-all`);
+
+      let answeredCount = 0;
+      let totalCorrect = 0;
+      let lTotal = 0;
+      let lCorrect = 0;
+      let iTotal = 0;
+      let iCorrect = 0;
+
+      let cellsHtml = ``;
+      activeQuestions.forEach(function (q, idx) {
+        const selected = appState.answers[q.id];
+        const isAnswered = typeof selected === `number`;
+        const isChecked = !!appState.checked[q.id];
+        const isRight = isChecked && selected === q.correct;
+        const isWrong = isChecked && selected !== q.correct;
+
+        if (isAnswered) answeredCount++;
+        if (q.type === `L`) {
+          lTotal++;
+          if (isRight) lCorrect++;
+        } else {
+          iTotal++;
+          if (isRight) iCorrect++;
+        }
+        if (isRight) totalCorrect++;
+
+        let cellCls = `season-cell`;
+        if (isRight) cellCls += ` is-peak`;
+        else if (isWrong) cellCls += ` is-wrong`;
+        else if (isAnswered) cellCls += ` is-prep`;
+
+        const labelText = appState.teacherConfig.showTags ? q.id : String(idx + 1);
+        cellsHtml += `<button type="button" class="${cellCls}" title="Anar a la pregunta ${idx + 1}" onclick="focusQuestion('${q.id}')">${labelText}</button>`;
+      });
+
+      if (cellsEl) cellsEl.innerHTML = cellsHtml;
+      if (summaryLabel) summaryLabel.textContent = `Progrés de lectura · ${answeredCount} de ${activeQuestions.length} respostes`;
+      if (totalScoreEl) totalScoreEl.textContent = `${totalCorrect} / ${activeQuestions.length}`;
+      if (lScoreEl) lScoreEl.textContent = `${lCorrect} / ${lTotal}`;
+      if (iScoreEl) iScoreEl.textContent = `${iCorrect} / ${iTotal}`;
+      if (teacherBreakdownEl) {
+        teacherBreakdownEl.textContent = `Rendiment per dimensió: ${lCorrect}/${lTotal} [L] · ${iCorrect}/${iTotal} [I]`;
+      }
+      if (evalAllBtn) {
+        const isExam = appState.teacherConfig.evalMode === `exam`;
+        evalAllBtn.hidden = !isExam;
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      const activeQuestions = getActiveQuestions();
+      const showTags = !!appState.teacherConfig.showTags;
+      const allowHints = !!appState.teacherConfig.allowHints;
+      const isImmediate = appState.teacherConfig.evalMode === `immediate`;
+
+      if (activeQuestions.length === 0) {
+        container.innerHTML = `<div class="empty-state"><p>No hi ha cap pregunta activa a la configuració docent.</p><button type="button" class="btn btn-primary" onclick="applyPreset('[L1-L10], [I1-I4]')">Restaurar les 14 preguntes</button></div>`;
+        return;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let html = ``;
+
+      activeQuestions.forEach(function (q, idx) {
+        const selected = appState.answers[q.id];
+        const isChecked = !!appState.checked[q.id];
+        const isFocused = appState.focusedQuestionId === q.id;
+        const isHintOpen = !!hintState[q.id];
+
+        html += `<article id="q-card-${q.id}" class="question-card${isFocused ? ` is-focused` : ``}">`;
+        html += `<div class="q-header">`;
+        html += `<div class="q-badges">`;
+        html += `<span class="q-num">Pregunta ${idx + 1} de ${activeQuestions.length}</span>`;
+        if (showTags) {
+          const badgeCls = q.type === `L` ? `badge badge-l` : `badge badge-i`;
+          const badgeDesc = q.type === `L` ? `[${q.id}] Localització directa` : `[${q.id}] Inferència indirecta`;
+          html += `<span class="${badgeCls}">${badgeDesc}</span>`;
+        }
+        html += `</div>`;
+        if (allowHints) {
+          html += `<button type="button" class="btn btn-ghost btn-sm" onclick="toggleHint('${q.id}')">${isHintOpen ? `Amagar pista` : `Pista a l'índex`}</button>`;
+        }
+        html += `</div>`;
+
+        html += `<h3 class="q-prompt">${escapeHtml(q.prompt)}</h3>`;
+        html += `<div class="options-grid" role="group" aria-label="Opcions per a la pregunta ${idx + 1}">`;
+
+        q.options.forEach(function (optText, optIdx) {
+          const isSelected = selected === optIdx;
+          let optCls = `option-btn`;
+          if (isChecked) {
+            if (optIdx === q.correct) optCls += ` is-correct`;
+            else if (isSelected) optCls += ` is-incorrect`;
+          } else if (isSelected) {
+            optCls += ` is-selected`;
+          }
+
+          html += `<button type="button" class="${optCls}" onclick="selectAnswer('${q.id}', ${optIdx})">`;
+          html += `<span class="option-letter">${letters[optIdx]}</span>`;
+          html += `<span>${escapeHtml(optText)}</span>`;
+          html += `</button>`;
+        });
+
+        html += `</div>`;
+
+        if (isHintOpen) {
+          html += `<div class="q-feedback is-hint"><strong>Pista:</strong> ${escapeHtml(q.hintText)}</div>`;
+        }
+
+        if (isChecked) {
+          const isCorrect = selected === q.correct;
+          const fbCls = isCorrect ? `q-feedback is-ok` : `q-feedback is-bad`;
+          const fbLead = isCorrect ? `Correcte.` : `No ben bé.`;
+          html += `<div class="${fbCls}"><strong>${fbLead}</strong> ${escapeHtml(q.explanation)}</div>`;
+        } else if (isImmediate) {
+          html += `<div class="q-footer">`;
+          html += `<span class="q-num">${typeof selected === `number` ? `Opció ${letters[selected]} seleccionada` : `Tria una opció`}</span>`;
+          html += `<button type="button" class="btn btn-primary btn-sm" ${typeof selected === `number` ? `` : `disabled`} onclick="checkSingleQuestion('${q.id}')">Comprovar</button>`;
+          html += `</div>`;
+        }
+
+        html += `</article>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderTeacherPanel() {
+      const syntaxInput = document.getElementById(`syntax-input`);
+      const showTagsChk = document.getElementById(`chk-show-tags`);
+      const allowHintsChk = document.getElementById(`chk-allow-hints`);
+      const evalModeSel = document.getElementById(`select-eval-mode`);
+      const chipsEl = document.getElementById(`teacher-chips`);
+      const statusEl = document.getElementById(`syntax-status`);
+
+      if (syntaxInput) syntaxInput.value = appState.teacherConfig.syntaxText;
+      if (showTagsChk) showTagsChk.checked = !!appState.teacherConfig.showTags;
+      if (allowHintsChk) allowHintsChk.checked = !!appState.teacherConfig.allowHints;
+      if (evalModeSel) evalModeSel.value = appState.teacherConfig.evalMode;
+
+      const activeSet = new Set(appState.teacherConfig.activeIds);
+      if (chipsEl) {
+        let chipsHtml = ``;
+        QUESTIONS.forEach(function (q) {
+          const active = activeSet.has(q.id);
+          const activeCls = active ? (q.type === `L` ? ` is-active-l` : ` is-active-i`) : ``;
+          chipsHtml += `<button type="button" class="code-chip${activeCls}" aria-pressed="${active ? `true` : `false`}" onclick="toggleQuestionCode('${q.id}')">[${q.id}]</button>`;
+        });
+        chipsEl.innerHTML = chipsHtml;
+      }
+
+      if (statusEl && !statusEl.classList.contains(`is-error`)) {
+        const lCount = appState.teacherConfig.activeIds.filter(function (id) { return id.startsWith(`L`); }).length;
+        const iCount = appState.teacherConfig.activeIds.filter(function (id) { return id.startsWith(`I`); }).length;
+        statusEl.textContent = `Configuració activa: ${lCount} de localització directa [L] i ${iCount} d'inferència indirecta [I].`;
+      }
+    }
+
+    function renderAll() {
+      renderDocument();
+      renderProgressAndStats();
+      renderQuestions();
+      renderTeacherPanel();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function toggleTeacherPanel() {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (!panel || !btn) return;
+      const isOpening = panel.hasAttribute(`hidden`);
+      if (isOpening) {
+        panel.removeAttribute(`hidden`);
+        btn.setAttribute(`aria-expanded`, `true`);
+      } else {
+        panel.setAttribute(`hidden`, ``);
+        btn.setAttribute(`aria-expanded`, `false`);
+      }
+    }
+
+    function handleSyntaxInputChange(val) {
+      appState.teacherConfig.syntaxText = val;
+      const statusEl = document.getElementById(`syntax-status`);
+      if (statusEl) {
+        statusEl.classList.remove(`is-error`);
+      }
+    }
+
+    function applySyntaxFromInput() {
+      const input = document.getElementById(`syntax-input`);
+      const statusEl = document.getElementById(`syntax-status`);
+      if (!input || !statusEl) return;
+      const parsed = parseTeacherSyntax(input.value);
+      if (!parsed.ok) {
+        statusEl.classList.add(`is-error`);
+        statusEl.textContent = parsed.error;
+        return;
+      }
+      statusEl.classList.remove(`is-error`);
+      appState.teacherConfig.activeIds = parsed.ids;
+      appState.teacherConfig.syntaxText = formatIdsToSyntax(parsed.ids);
+      renderAll();
+      persistState();
+    }
+
+    function applyPreset(syntaxStr) {
+      const input = document.getElementById(`syntax-input`);
+      if (input) input.value = syntaxStr;
+      appState.teacherConfig.syntaxText = syntaxStr;
+      applySyntaxFromInput();
+    }
+
+    function toggleQuestionCode(qId) {
+      const current = new Set(appState.teacherConfig.activeIds);
+      if (current.has(qId)) {
+        if (current.size <= 1) {
+          const statusEl = document.getElementById(`syntax-status`);
+          if (statusEl) {
+            statusEl.classList.add(`is-error`);
+            statusEl.textContent = `Ha de quedar almenys 1 pregunta activa.`;
+          }
+          return;
+        }
+        current.delete(qId);
+      } else {
+        current.add(qId);
+      }
+      const ordered = QUESTIONS.map(function (q) { return q.id; }).filter(function (id) { return current.has(id); });
+      appState.teacherConfig.activeIds = ordered;
+      appState.teacherConfig.syntaxText = formatIdsToSyntax(ordered);
+      const statusEl = document.getElementById(`syntax-status`);
+      if (statusEl) statusEl.classList.remove(`is-error`);
+      renderAll();
+      persistState();
+    }
+
+    function toggleTeacherOption(key, checked) {
+      appState.teacherConfig[key] = !!checked;
+      if (key === `allowHints` && !checked) {
+        hintState = {};
+      }
+      renderAll();
+      persistState();
+    }
+
+    function changeEvalMode(mode) {
+      appState.teacherConfig.evalMode = mode === `exam` ? `exam` : `immediate`;
+      renderAll();
+      persistState();
+    }
+
+    function adjustDocZoom(delta) {
+      const next = Math.max(85, Math.min(150, appState.zoomLevel + delta));
+      appState.zoomLevel = next;
+      renderDocument();
+      persistState();
+    }
+
+    function toggleDocExpand() {
+      appState.isExpanded = !appState.isExpanded;
+      renderDocument();
+      persistState();
+    }
+
+    function selectLetterFilter(letter) {
+      appState.activeLetter = letter;
+      renderDocument();
+      persistState();
+    }
+
+    function filterDocument(query) {
+      appState.searchQuery = query;
+      renderDocument();
+    }
+
+    function clearDocFilters() {
+      appState.searchQuery = ``;
+      appState.activeLetter = `ALL`;
+      const input = document.getElementById(`doc-search-input`);
+      if (input) input.value = ``;
+      renderDocument();
+      persistState();
+    }
+
+    function toggleBookmarkEntry(entryId) {
+      const list = appState.bookmarkedEntries || [];
+      const idx = list.indexOf(entryId);
+      if (idx === -1) list.push(entryId);
+      else list.splice(idx, 1);
+      appState.bookmarkedEntries = list;
+      renderDocument();
+      persistState();
+    }
+
+    function focusQuestion(qId) {
+      appState.focusedQuestionId = qId;
+      renderQuestions();
+      const card = document.getElementById(`q-card-${qId}`);
+      if (card) {
+        card.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function selectAnswer(qId, optIdx) {
+      if (appState.checked[qId] && appState.teacherConfig.evalMode === `immediate`) {
+        appState.checked[qId] = false;
+      }
+      appState.answers[qId] = optIdx;
+      appState.focusedQuestionId = qId;
+      renderProgressAndStats();
+      renderQuestions();
+      persistState();
+    }
+
+    function checkSingleQuestion(qId) {
+      if (typeof appState.answers[qId] !== `number`) return;
+      appState.checked[qId] = true;
+      renderProgressAndStats();
+      renderQuestions();
+      persistState();
+    }
+
+    function evaluateAllQuestions() {
+      const activeQuestions = getActiveQuestions();
+      activeQuestions.forEach(function (q) {
+        if (typeof appState.answers[q.id] === `number`) {
+          appState.checked[q.id] = true;
+        }
+      });
+      renderProgressAndStats();
+      renderQuestions();
+      persistState();
+    }
+
+    function toggleHint(qId) {
+      const next = !hintState[qId];
+      hintState[qId] = next;
+      if (next) {
+        const qObj = QUESTIONS.find(function (item) { return item.id === qId; });
+        if (qObj && qObj.hintLetter) {
+          appState.activeLetter = `ALL`;
+          appState.searchQuery = ``;
+          const searchInput = document.getElementById(`doc-search-input`);
+          if (searchInput) searchInput.value = ``;
+        }
+      }
+      renderDocument();
+      renderQuestions();
+      if (next) {
+        const qObj = QUESTIONS.find(function (item) { return item.id === qId; });
+        if (qObj && qObj.hintEntryIds && qObj.hintEntryIds.length > 0) {
+          const entryEl = document.getElementById(`entry-${qObj.hintEntryIds[0]}`);
+          if (entryEl) {
+            entryEl.scrollIntoView({ behavior: `smooth`, block: `center` });
+          }
+        }
+      }
+    }
+
+    function resetProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.dataset.origText = btn.textContent;
+        btn.textContent = `Confirma reinici`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = btn.dataset.origText || `Reinicia`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = btn.dataset.origText || `Tornar a començar`;
+      }
+      appState.answers = {};
+      appState.checked = {};
+      hintState = {};
+      renderAll();
+      persistState();
+    }
+
+    function exportResultsCsv() {
+      const activeQuestions = getActiveQuestions();
+      const letters = [`A`, `B`, `C`, `D`];
+      const rows = [`Codi,Tipus,Pregunta,Resposta alumne,Resposta correcta,Estat`];
+      activeQuestions.forEach(function (q) {
+        const sel = appState.answers[q.id];
+        const isChecked = !!appState.checked[q.id];
+        const selLabel = typeof sel === `number` ? letters[sel] : `Sense resposta`;
+        const correctLabel = letters[q.correct];
+        let status = `Pendent`;
+        if (isChecked) status = sel === q.correct ? `Correcte` : `Incorrecte`;
+        const safePrompt = `"${q.prompt.replace(/"/g, `""`)}"`;
+        rows.push(`${q.id},[${q.type}],${safePrompt},${selLabel},${correctLabel},${status}`);
+      });
+      const csvContent = rows.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `fitxa71_resultats_comprensio.csv`
+        });
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneState(DEFAULT_STATE), saved);
+            appState.teacherConfig = Object.assign(
+              cloneState(DEFAULT_STATE.teacherConfig),
+              saved.teacherConfig || {}
+            );
+          }
+        } catch (err) {
+          appState = cloneState(DEFAULT_STATE);
+        }
+      }
+
+      const searchInput = document.getElementById(`doc-search-input`);
+      if (searchInput && appState.searchQuery) {
+        searchInput.value = appState.searchQuery;
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`keydown`, function (ev) {
+      if (ev.altKey && (ev.key === `d` || ev.key === `D`)) {
+        ev.preventDefault();
+        toggleTeacherPanel();
+      }
+    });
+
+    initApp();
+  </script>
+</body>
+</html>

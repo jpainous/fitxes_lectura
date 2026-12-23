@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Fitxa de lectura núm. 74 · Menjadora i caixa niu per a ocells</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #f8dcdc;
+      --on-error-container: #7a1d1b;
+
+      /* Diagram craft material tones */
+      --wood-light: #ebd7b3;
+      --wood-mid: #d7b47c;
+      --wood-grain: #b48a52;
+      --wood-dark: #7a5228;
+      --metal-light: #cfd6d6;
+      --metal-mid: #8e9b9c;
+      --soil-tone: #d3c2a8;
+      --seed-tone: #c78b36;
+      --wax-tone: #f7ebd2;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+      --overlay-backdrop: rgb(42 48 43 / 0.68);
+      --highlight-halo: rgb(143 88 34 / 0.28);
+
+      /* Shared tokens */
+      --positive: #2b6e44;
+      --warning: #a3651a;
+      --focus: #366948;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Header */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    .masthead-copy {
+      max-width: 68ch;
+    }
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+    }
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-soft-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: var(--border-soft);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0 0.85rem;
+      font-size: 0.875rem;
+    }
+    .btn[aria-pressed="true"], .btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Canopy Rhythm Strip */
+    .season-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: 0.75rem var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .strip-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 4px;
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .season-cell:hover {
+      transform: translateY(-1px);
+      background-color: var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .season-cell.is-prep {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .season-cell.is-peak {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .season-cell.is-wrong {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Hidden Teacher Config Panel */
+    .teacher-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .teacher-panel[hidden] { display: none; }
+    .teacher-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .teacher-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0;
+    }
+    .teacher-toggles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .toggle-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background-color: var(--background);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      cursor: pointer;
+    }
+    .toggle-tile input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .toggle-title {
+      display: block;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .toggle-desc {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .syntax-box {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .syntax-legend {
+      background-color: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .syntax-legend code {
+      font-family: var(--font-label);
+      background-color: var(--background);
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: var(--on-surface);
+    }
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .syntax-textarea {
+      width: 100%;
+      min-height: 230px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .teacher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .status-msg {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .status-msg.is-ok {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .status-msg.is-err {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .status-msg[hidden] { display: none; }
+
+    /* Main Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .doc-card {
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .zoom-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-width: 48px;
+      text-align: center;
+    }
+
+    /* Part Spotlight Chips */
+    .spotlight-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .chip {
+      min-height: 36px;
+      padding: 0 0.75rem;
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out);
+    }
+    .chip:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .chip.is-active {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    /* Blueprint Viewport */
+    .blueprint-viewport {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      padding: var(--space-md);
+      overflow: auto;
+      max-height: 78vh;
+    }
+    .blueprint-stage {
+      transform-origin: top left;
+      transition: transform var(--dur-short) var(--ease-out);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .sheet-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .sheet-section[hidden] { display: none; }
+    .sheet-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--border-soft);
+      padding-bottom: var(--space-xs);
+    }
+    .sheet-title-row h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--primary);
+    }
+    .sheet-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* SVG Diagram Styling (all tokens from :root) */
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-wood-light { fill: var(--wood-light); stroke: var(--wood-dark); stroke-width: 1.8; }
+    .svg-wood-mid { fill: var(--wood-mid); stroke: var(--wood-dark); stroke-width: 1.8; }
+    .svg-wood-grain { stroke: var(--wood-grain); stroke-width: 1.1; fill: none; opacity: 0.7; }
+    .svg-metal { fill: var(--metal-light); stroke: var(--on-surface); stroke-width: 1.6; }
+    .svg-metal-band { fill: var(--metal-mid); stroke: var(--on-surface); stroke-width: 1.6; }
+    .svg-soil { fill: var(--soil-tone); stroke: var(--wood-dark); stroke-width: 1.5; }
+    .svg-seed { fill: var(--seed-tone); }
+    .svg-nail { fill: var(--on-surface); }
+    .svg-hole { fill: var(--on-surface); stroke: var(--wood-dark); stroke-width: 1.5; }
+    .svg-wax { stroke: var(--tertiary); stroke-width: 3; stroke-dasharray: 5 3; fill: none; }
+    .svg-dim-line { stroke: var(--tertiary); stroke-width: 1.5; }
+    .svg-leader { stroke: var(--primary); stroke-width: 1.4; stroke-dasharray: 3 3; fill: none; }
+    .svg-text-title {
+      font-family: var(--font-label);
+      font-size: 13px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+    .svg-text-dim {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--tertiary);
+    }
+    .svg-text-note {
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      fill: var(--on-surface);
+    }
+    .svg-text-sub {
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-callout-box {
+      fill: var(--surface-container-low);
+      stroke: var(--outline-variant);
+      stroke-width: 1.2;
+      rx: 8;
+    }
+    .diagram-part {
+      transition: opacity var(--dur-short) var(--ease-in-out), filter var(--dur-short) var(--ease-out);
+      cursor: pointer;
+    }
+    .diagram-stage-dimmed .diagram-part {
+      opacity: 0.35;
+    }
+    .diagram-stage-dimmed .diagram-part.is-spotlight {
+      opacity: 1;
+      filter: drop-shadow(0 0 6px var(--highlight-halo));
+    }
+
+    /* Structured Notes Grid inside Document */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .note-box {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 4px solid var(--primary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .note-box:hover {
+      background-color: var(--surface-container);
+    }
+    .note-box.is-spotlight {
+      background-color: var(--tertiary-container);
+      border-left-color: var(--tertiary);
+    }
+    .note-box h3 {
+      margin: 0 0 2px 0;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .note-box p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Right Column: Summary + Questions */
+    .quiz-column {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .big-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      align-items: center;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .q-card.is-correct {
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+    .q-card.is-wrong {
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .q-type-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .q-type-badge.is-direct {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .q-type-badge[hidden] { display: none; }
+    .q-prompt {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.38;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.94rem;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .option-btn.is-selected {
+      background-color: var(--surface-container-high);
+      box-shadow: inset 0 0 0 2px var(--primary);
+      font-weight: 700;
+    }
+    .option-btn.is-opt-correct {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+      font-weight: 700;
+    }
+    .option-btn.is-opt-wrong {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+    .opt-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-btn.is-opt-correct .opt-letter {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-opt-wrong .opt-letter {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+    .q-feedback {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-left: 4px solid var(--primary);
+    }
+    .q-feedback.is-wrong-fb {
+      border-left-color: var(--error);
+    }
+    .q-feedback[hidden] { display: none; }
+
+    /* Expandable Fullscreen Lightbox */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: var(--overlay-backdrop);
+      display: grid;
+      place-items: center;
+      padding: var(--space-md);
+    }
+    .lightbox-overlay[hidden] { display: none; }
+    .lightbox-dialog {
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      width: min(1160px, 100%);
+      height: min(92vh, 920px);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .lightbox-bar {
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+    .lightbox-scroll {
+      overflow: auto;
+      padding: var(--space-lg);
+    }
+    .lightbox-stage {
+      transform-origin: top left;
+      transition: transform var(--dur-short) var(--ease-out);
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--border-soft);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .blueprint-viewport {
+        max-height: none;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .card, .q-card, .teacher-panel {
+        padding: var(--space-md);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="masthead">
+      <div class="masthead-copy">
+        <p class="kicker">Fitxa de lectura núm. 74 · Comprensió de textos instructius</p>
+        <h1>Menjadora i caixa niu per a ocells</h1>
+        <p class="lede">Observa amb atenció els dos dissenys, les mides en centímetres, els materials i les indicacions de muntatge per respondre les 14 preguntes.</p>
+      </div>
+      <div class="masthead-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-teacher-toggle" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span>Configuració docent</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Canopy Cycle / Question Progress Strip -->
+    <section class="season-strip" aria-label="Progrés de les preguntes">
+      <div class="strip-meta">
+        <span class="mono-label">Mapa de preguntes</span>
+        <span class="mono-label" id="strip-counter">0 / 14 respostes</span>
+      </div>
+      <div class="season-cells" id="season-cells"></div>
+    </section>
+
+    <!-- Hidden Teacher Configuration Panel -->
+    <section class="teacher-panel" id="teacher-panel" hidden aria-label="Panell de configuració docent">
+      <div class="teacher-head">
+        <div>
+          <p class="kicker">Espai reservat al professorat</p>
+          <h2>Configuració docent i editor [L] / [I]</h2>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="toggleTeacherPanel()">Amaga el panell</button>
+      </div>
+
+      <div class="teacher-toggles">
+        <label class="toggle-tile" for="chk-show-tags">
+          <input type="checkbox" id="chk-show-tags" onchange="onTeacherSettingChange()">
+          <span>
+            <span class="toggle-title">Mostra les etiquetes [L] i [I]</span>
+            <span class="toggle-desc">Visible per al docent; en mode alumne romanen amagades.</span>
+          </span>
+        </label>
+
+        <label class="toggle-tile" for="chk-instant-mode">
+          <input type="checkbox" id="chk-instant-mode" onchange="onTeacherSettingChange()">
+          <span>
+            <span class="toggle-title">Correcció immediata</span>
+            <span class="toggle-desc">Valida cada resposta a l'instant en comptes d'esperar al final.</span>
+          </span>
+        </label>
+
+        <label class="toggle-tile" for="chk-show-key">
+          <input type="checkbox" id="chk-show-key" onchange="onTeacherSettingChange()">
+          <span>
+            <span class="toggle-title">Mostra el solucionari complet</span>
+            <span class="toggle-desc">Destaca totes les opcions correctes i les explicacions per corregir a classe.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="syntax-box">
+        <label class="field-label" for="teacher-syntax-input">Banc de preguntes amb sintaxi [L] / [I]</label>
+        <div class="syntax-legend">
+          Sintaxi per línia: <code>[L]</code> (localització directa) o <code>[I]</code> (inferència indirecta) + espai + <code>Pregunta | Opció A | Opció B | Opció C | Opció D | Explicació</code>. Marca la resposta correcta amb un asterisc <code>*</code> al davant (ex. <code>*2,2 cm</code>).
+        </div>
+        <textarea id="teacher-syntax-input" class="syntax-textarea" spellcheck="false"></textarea>
+        <div class="teacher-actions">
+          <button type="button" class="btn btn-primary btn-sm" onclick="applyTeacherSyntax()">Aplica canvis al qüestionari</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="restoreDefaultQuestions(this)">Restaura les 14 preguntes originals</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="exportResultsCsv()">Exporta resultats (CSV)</button>
+        </div>
+        <div id="teacher-status" class="status-msg" hidden role="status"></div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Workspace -->
+    <main class="workspace-grid">
+      <!-- Left: Expandable Main Document -->
+      <section class="card doc-card" aria-label="Document principal ampliable">
+        <div class="doc-toolbar">
+          <div class="btn-group" role="group" aria-label="Filtre de làmina">
+            <button type="button" class="btn btn-secondary btn-sm is-active" id="view-both" onclick="setDocView('both')">Totes dues</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="view-feeder" onclick="setDocView('feeder')">Menjadora</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="view-nest" onclick="setDocView('nest')">Caixa niu</button>
+          </div>
+          <div class="btn-group" role="group" aria-label="Controls d'ampliació">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="adjustZoom(-0.15)" aria-label="Redueix el zoom">−</button>
+            <span class="zoom-badge" id="zoom-label">100%</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="adjustZoom(0.15)" aria-label="Augmenta el zoom">+</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openLightbox()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+              <span>Amplia</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="spotlight-bar" aria-label="Destaca parts del plànol">
+          <span class="mono-label">Explora zones:</span>
+          <button type="button" class="chip" id="chip-all" onclick="spotlightPart('all')">Tot el disseny</button>
+          <button type="button" class="chip" id="chip-feeder-rim" onclick="spotlightPart('feeder-rim')">Llistó i safata</button>
+          <button type="button" class="chip" id="chip-feeder-catguard" onclick="spotlightPart('feeder-catguard')">Xapa antigats</button>
+          <button type="button" class="chip" id="chip-nest-hole" onclick="spotlightPart('nest-hole')">Forat 2,2 cm i eines</button>
+          <button type="button" class="chip" id="chip-nest-pieces" onclick="spotlightPart('nest-pieces')">Mides 20 / 25 / 12 cm</button>
+          <button type="button" class="chip" id="chip-nest-back" onclick="spotlightPart('nest-back')">Parafina i clavilles</button>
+        </div>
+
+        <div class="blueprint-viewport" id="blueprint-viewport">
+          <div class="blueprint-stage" id="blueprint-stage">
+
+            <!-- SHEET 1: BIRD FEEDER -->
+            <article class="sheet-section" id="section-feeder">
+              <div class="sheet-title-row">
+                <h2>1. Una menjadora per als ocells</h2>
+                <span class="sheet-tag">Mida referència: 22 cm</span>
+              </div>
+
+              <svg class="diagram-svg" viewBox="0 0 680 390" role="img" aria-label="Esquema tècnic d'una menjadora per als ocells amb les seves parts i mides">
+                <!-- Ground / Soil -->
+                <g class="diagram-part" data-part="feeder-post" onclick="spotlightPart('feeder-post')">
+                  <rect x="60" y="330" width="320" height="44" rx="6" class="svg-soil"></rect>
+                  <line x1="75" y1="342" x2="105" y2="342" class="svg-wood-grain"></line>
+                  <line x1="255" y1="354" x2="310" y2="354" class="svg-wood-grain"></line>
+                  <line x1="120" y1="362" x2="170" y2="362" class="svg-wood-grain"></line>
+                  <!-- Thick post driven into soil -->
+                  <rect x="200" y="114" width="34" height="236" class="svg-wood-mid"></rect>
+                  <line x1="210" y1="125" x2="210" y2="335" class="svg-wood-grain"></line>
+                  <line x1="224" y1="140" x2="224" y2="320" class="svg-wood-grain"></line>
+                </g>
+
+                <!-- Metal collar against cats -->
+                <g class="diagram-part" data-part="feeder-catguard" onclick="spotlightPart('feeder-catguard')">
+                  <polygon points="184,215 250,215 266,258 168,258" class="svg-metal-band"></polygon>
+                  <rect x="197" y="205" width="40" height="14" rx="2" class="svg-metal"></rect>
+                  <circle cx="206" cy="212" r="2.2" class="svg-nail"></circle>
+                  <circle cx="217" cy="212" r="2.2" class="svg-nail"></circle>
+                  <circle cx="228" cy="212" r="2.2" class="svg-nail"></circle>
+                  <!-- 22 cm dimension across guard/tray -->
+                  <line x1="168" y1="274" x2="266" y2="274" class="svg-dim-line"></line>
+                  <line x1="168" y1="267" x2="168" y2="281" class="svg-dim-line"></line>
+                  <line x1="266" y1="267" x2="266" y2="281" class="svg-dim-line"></line>
+                  <text x="217" y="292" text-anchor="middle" class="svg-text-dim">22 cm</text>
+                </g>
+
+                <!-- Flat Tray & Small Nail -->
+                <g class="diagram-part" data-part="feeder-tray" onclick="spotlightPart('feeder-tray')">
+                  <rect x="108" y="96" width="218" height="18" rx="2" class="svg-wood-light"></rect>
+                  <!-- Small nail at center -->
+                  <line x1="217" y1="90" x2="217" y2="112" stroke="var(--on-surface)" stroke-width="2.5"></line>
+                  <rect x="211" y="88" width="12" height="4" rx="1" class="svg-nail"></rect>
+                </g>
+
+                <!-- Wooden Rim / Batten + Seeds -->
+                <g class="diagram-part" data-part="feeder-rim" onclick="spotlightPart('feeder-rim')">
+                  <rect x="104" y="76" width="14" height="38" rx="2" class="svg-wood-mid"></rect>
+                  <rect x="316" y="76" width="14" height="38" rx="2" class="svg-wood-mid"></rect>
+                  <rect x="118" y="86" width="198" height="10" class="svg-wood-light"></rect>
+                  <!-- Seeds inside tray -->
+                  <ellipse cx="145" cy="91" rx="4" ry="2.2" class="svg-seed"></ellipse>
+                  <ellipse cx="162" cy="90" rx="3.5" ry="2" class="svg-seed"></ellipse>
+                  <ellipse cx="185" cy="92" rx="4" ry="2.2" class="svg-seed"></ellipse>
+                  <ellipse cx="255" cy="91" rx="3.8" ry="2.2" class="svg-seed"></ellipse>
+                  <ellipse cx="275" cy="90" rx="4.2" ry="2" class="svg-seed"></ellipse>
+                  <ellipse cx="294" cy="92" rx="3.6" ry="2" class="svg-seed"></ellipse>
+                </g>
+
+                <!-- Callout Boxes & Leader Lines -->
+                <g class="diagram-part" data-part="feeder-rim" onclick="spotlightPart('feeder-rim')">
+                  <line x1="330" y1="84" x2="386" y2="52" class="svg-leader"></line>
+                  <rect x="386" y="22" width="276" height="58" class="svg-callout-box"></rect>
+                  <text x="400" y="45" class="svg-text-note">Aquest llistó de fusta impedeix</text>
+                  <text x="400" y="64" class="svg-text-note">que el menjar caigui.</text>
+                </g>
+
+                <g class="diagram-part" data-part="feeder-tray" onclick="spotlightPart('feeder-tray')">
+                  <line x1="224" y1="90" x2="386" y2="124" class="svg-leader"></line>
+                  <rect x="386" y="96" width="276" height="58" class="svg-callout-box"></rect>
+                  <text x="400" y="119" class="svg-text-note">La safata plana està subjecta</text>
+                  <text x="400" y="138" class="svg-text-note">amb un clau petit.</text>
+                </g>
+
+                <g class="diagram-part" data-part="feeder-catguard" onclick="spotlightPart('feeder-catguard')">
+                  <line x1="258" y1="234" x2="386" y2="210" class="svg-leader"></line>
+                  <rect x="386" y="176" width="276" height="72" class="svg-callout-box"></rect>
+                  <text x="400" y="198" class="svg-text-note">Una xapa de metall clavada</text>
+                  <text x="400" y="216" class="svg-text-note">al voltant del pal impedeix</text>
+                  <text x="400" y="234" class="svg-text-note">que els gats hi pugin.</text>
+                </g>
+
+                <g class="diagram-part" data-part="feeder-post" onclick="spotlightPart('feeder-post')">
+                  <line x1="234" y1="322" x2="386" y2="306" class="svg-leader"></line>
+                  <rect x="386" y="276" width="276" height="54" class="svg-callout-box"></rect>
+                  <text x="400" y="299" class="svg-text-note">Pal gruixut clavat a terra.</text>
+                  <text x="400" y="317" class="svg-text-sub">Base ferma perquè no caigui.</text>
+                </g>
+              </svg>
+            </article>
+
+            <!-- SHEET 2: NESTBOX -->
+            <article class="sheet-section" id="section-nest">
+              <div class="sheet-title-row">
+                <h2>2. Una caixa niu per a ocells molt petits</h2>
+                <span class="sheet-tag">Forat: exactament 2,2 cm</span>
+              </div>
+
+              <!-- Part 2A: Pattern / Cutout Dimensions -->
+              <svg class="diagram-svg" viewBox="0 0 680 430" role="img" aria-label="Plànol de peces i mides de la caixa niu: costats, sostre, davant, terra i part del darrere">
+                <!-- Background label for Cutout Plan -->
+                <text x="16" y="22" class="svg-text-title">PLÀNOL DE PECES I MIDES (EN CENTÍMETRES)</text>
+
+                <!-- COSTAT ESQUERRE (20 cm to 25 cm slope, 12 cm wide) -->
+                <g class="diagram-part" data-part="nest-pieces" onclick="spotlightPart('nest-pieces')">
+                  <polygon points="34,76 118,46 118,196 34,196" class="svg-wood-light"></polygon>
+                  <text x="76" y="138" text-anchor="middle" class="svg-text-title">COSTAT</text>
+                  <text x="24" y="140" text-anchor="middle" class="svg-text-dim" transform="rotate(-90 24 140)">20 cm</text>
+                  <text x="129" y="128" text-anchor="middle" class="svg-text-dim" transform="rotate(-90 129 128)">25 cm</text>
+                </g>
+
+                <!-- SOSTRE (20 cm x 25 cm) -->
+                <g class="diagram-part" data-part="nest-pieces" onclick="spotlightPart('nest-pieces')">
+                  <rect x="164" y="46" width="136" height="150" class="svg-wood-mid"></rect>
+                  <text x="232" y="126" text-anchor="middle" class="svg-text-title">SOSTRE</text>
+                  <text x="232" y="38" text-anchor="middle" class="svg-text-dim">20 cm</text>
+                  <text x="312" y="124" text-anchor="middle" class="svg-text-dim" transform="rotate(-90 312 124)">25 cm</text>
+                </g>
+
+                <!-- COSTAT DRET (20 cm to 25 cm slope) -->
+                <g class="diagram-part" data-part="nest-pieces" onclick="spotlightPart('nest-pieces')">
+                  <polygon points="354,46 438,76 438,196 354,196" class="svg-wood-light"></polygon>
+                  <text x="396" y="138" text-anchor="middle" class="svg-text-title">COSTAT</text>
+                  <text x="342" y="128" text-anchor="middle" class="svg-text-dim" transform="rotate(-90 342 128)">25 cm</text>
+                  <text x="450" y="140" text-anchor="middle" class="svg-text-dim" transform="rotate(-90 450 140)">20 cm</text>
+                </g>
+
+                <!-- DAVANT (20 cm tall, 12 cm wide, hole 2,2 cm high up) -->
+                <g class="diagram-part" data-part="nest-pieces" onclick="spotlightPart('nest-pieces')">
+                  <rect x="44" y="246" width="96" height="136" class="svg-wood-light"></rect>
+                  <text x="92" y="334" text-anchor="middle" class="svg-text-title">DAVANT</text>
+                  <text x="31" y="318" text-anchor="middle" class="svg-text-dim" transform="rotate(-90 31 318)">20 cm</text>
+                  <text x="152" y="318" text-anchor="middle" class="svg-text-dim" transform="rotate(-90 152 318)">20 cm</text>
+                </g>
+
+                <g class="diagram-part" data-part="nest-hole" onclick="spotlightPart('nest-hole')">
+                  <circle cx="92" cy="276" r="14" class="svg-hole"></circle>
+                  <line x1="78" y1="276" x2="106" y2="276" stroke="var(--background)" stroke-width="1.4"></line>
+                  <line x1="92" y1="246" x2="92" y2="262" class="svg-dim-line"></line>
+                  <text x="92" y="236" text-anchor="middle" class="svg-text-dim">Exactament 2,2 cm</text>
+                  <text x="92" y="402" text-anchor="middle" class="svg-text-sub">Tan amunt com sigui possible</text>
+                </g>
+
+                <!-- TERRA / SUELO (12 cm x 12 cm) -->
+                <g class="diagram-part" data-part="nest-pieces" onclick="spotlightPart('nest-pieces')">
+                  <rect x="202" y="264" width="96" height="96" class="svg-wood-mid"></rect>
+                  <text x="250" y="316" text-anchor="middle" class="svg-text-title">TERRA</text>
+                  <text x="250" y="254" text-anchor="middle" class="svg-text-dim">12 cm</text>
+                  <text x="312" y="316" text-anchor="middle" class="svg-text-dim" transform="rotate(-90 312 316)">12 cm</text>
+                </g>
+
+                <!-- PART DEL DARRERE (25 cm tall, with pre-screwed batten & pegs) -->
+                <g class="diagram-part" data-part="nest-back" onclick="spotlightPart('nest-back')">
+                  <rect x="514" y="46" width="110" height="175" class="svg-wood-light"></rect>
+                  <!-- Pre-screwed wooden batten at back -->
+                  <rect x="498" y="102" width="142" height="24" rx="2" class="svg-wood-mid"></rect>
+                  <circle cx="508" cy="114" r="3" class="svg-nail"></circle>
+                  <circle cx="630" cy="114" r="3" class="svg-nail"></circle>
+                  <!-- Peg holes for detachable back -->
+                  <circle cx="528" cy="64" r="4" class="svg-hole"></circle>
+                  <circle cx="610" cy="64" r="4" class="svg-hole"></circle>
+                  <circle cx="528" cy="204" r="4" class="svg-hole"></circle>
+                  <circle cx="610" cy="204" r="4" class="svg-hole"></circle>
+                  <text x="569" y="156" text-anchor="middle" class="svg-text-title">PART DEL</text>
+                  <text x="569" y="172" text-anchor="middle" class="svg-text-title">DARRERE</text>
+                  <text x="485" y="138" text-anchor="middle" class="svg-text-dim" transform="rotate(-90 485 138)">25 cm</text>
+                </g>
+
+                <!-- Assembled 3D Nestbox + Tools Preview -->
+                <g class="diagram-part" data-part="nest-seams" onclick="spotlightPart('nest-seams')">
+                  <!-- 3D Box Body -->
+                  <polygon points="400,276 474,276 474,386 400,386" class="svg-wood-light"></polygon>
+                  <polygon points="474,276 530,248 530,358 474,386" class="svg-wood-mid"></polygon>
+                  <!-- Sloped Roof -->
+                  <polygon points="390,278 478,278 542,244 454,244" class="svg-wood-mid"></polygon>
+                  <!-- Paraffin seam highlight -->
+                  <line x1="400" y1="276" x2="400" y2="386" class="svg-wax"></line>
+                  <line x1="474" y1="276" x2="474" y2="386" class="svg-wax"></line>
+                  <line x1="400" y1="386" x2="474" y2="386" class="svg-wax"></line>
+                  <rect x="546" y="256" width="120" height="58" class="svg-callout-box"></rect>
+                  <text x="556" y="280" class="svg-text-note">Tapa les juntures</text>
+                  <text x="556" y="298" class="svg-text-note">amb parafina.</text>
+                </g>
+
+                <!-- Hole on 3D box + Pegs callout -->
+                <g class="diagram-part" data-part="nest-hole" onclick="spotlightPart('nest-hole')">
+                  <circle cx="437" cy="306" r="11" class="svg-hole"></circle>
+                </g>
+                <g class="diagram-part" data-part="nest-back" onclick="spotlightPart('nest-back')">
+                  <!-- Pegs sticking out -->
+                  <rect x="526" y="266" width="14" height="5" rx="2" class="svg-wood-dark" style="fill: var(--wood-dark);"></rect>
+                  <rect x="526" y="340" width="14" height="5" rx="2" class="svg-wood-dark" style="fill: var(--wood-dark);"></rect>
+                  <rect x="546" y="328" width="120" height="72" class="svg-callout-box"></rect>
+                  <text x="556" y="350" class="svg-text-note">Clavilles de fusta</text>
+                  <text x="556" y="368" class="svg-text-sub">per fer el darrere</text>
+                  <text x="556" y="384" class="svg-text-sub">desmuntable.</text>
+                </g>
+              </svg>
+
+              <!-- Workshop Instructions Cards (linked to spotlight) -->
+              <div class="notes-grid">
+                <div class="note-box" data-part="nest-hole" onclick="spotlightPart('nest-hole')">
+                  <h3>Mida i forma del forat</h3>
+                  <p>Si fas un forat massa gran, els pardals el faran servir. Ha de fer <strong>exactament 2,2 cm</strong> i anar <strong>tan amunt com sigui possible</strong>.</p>
+                </div>
+                <div class="note-box" data-part="nest-hole" onclick="spotlightPart('nest-hole')">
+                  <h3>Eines per obrir l'orifici</h3>
+                  <p>Marca l'orifici amb un <strong>compàs</strong>. Per foradar-lo, utilitza primer <strong>l'enformador</strong> i després la <strong>llima</strong>.</p>
+                </div>
+                <div class="note-box" data-part="nest-seams" onclick="spotlightPart('nest-seams')">
+                  <h3>Aïllament de les juntures</h3>
+                  <p>Un cop ajuntades les peces de fusta, <strong>tapa les juntures amb parafina</strong>.</p>
+                </div>
+                <div class="note-box" data-part="nest-back" onclick="spotlightPart('nest-back')">
+                  <h3>Part del darrere i llistó</h3>
+                  <p><strong>Abans de muntar-la</strong>, cargola un llistó de fusta al darrere. Si fas uns orificis i hi poses <strong>clavilles de fusta</strong>, serà desmuntable.</p>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Highlight Summary + 14 Questions -->
+      <section class="quiz-column" aria-label="Qüestionari de comprensió lectora">
+        <div class="card is-leaf-highlight">
+          <p class="kicker" style="color: var(--on-primary-container);">Activitat interactiva</p>
+          <div class="summary-top">
+            <div>
+              <span class="mono-label" style="color: var(--on-primary-container);">Resultat de comprensió</span>
+              <div class="big-figure" id="score-readout">0 / 14 respostes</div>
+              <p id="mode-caption" style="margin: 0; font-size: 0.9rem;">Respon totes les preguntes i prem «Comprova» per validar la fitxa.</p>
+            </div>
+          </div>
+
+          <div class="summary-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-check-all" onclick="checkAllAnswers()">Comprova les respostes</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-quiz" onclick="resetStudentAnswers(this)">Reinicia respostes</button>
+          </div>
+
+          <div class="summary-actions" style="margin-top: var(--space-sm);">
+            <div class="filter-row" role="group" aria-label="Filtra preguntes">
+              <button type="button" class="chip is-active" id="flt-all" onclick="setQuestionFilter('all')">Totes (14)</button>
+              <button type="button" class="chip" id="flt-pending" onclick="setQuestionFilter('pending')">Pendents</button>
+              <button type="button" class="chip" id="flt-L" onclick="setQuestionFilter('L')" hidden>[L] Localització</button>
+              <button type="button" class="chip" id="flt-I" onclick="setQuestionFilter('I')" hidden>[I] Inferència</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="questions-list" id="questions-list"></div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Fitxa de lectura interactiva en català · Taller de natura i bricolatge</span>
+      <span id="save-indicator" class="mono-label">Estat desat automàticament</span>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Expandable Lightbox -->
+  <div class="lightbox-overlay" id="doc-lightbox" hidden role="dialog" aria-modal="true" aria-label="Làmina ampliada">
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <span class="mono-label">Vista ampliada de la làmina tècnica</span>
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="adjustLightboxZoom(-0.2)" aria-label="Redueix el zoom ampliat">−</button>
+          <span class="zoom-badge" id="lb-zoom-label">100%</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="adjustLightboxZoom(0.2)" aria-label="Augmenta el zoom ampliat">+</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="closeLightbox()">Tanca l'ampliació</button>
+        </div>
+      </div>
+      <div class="lightbox-scroll">
+        <div class="lightbox-stage" id="lightbox-stage"></div>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const DEFAULT_SYNTAX = `[L] Quins dos elements es poden construir seguint els dissenys d'aquesta fitxa? | Un abeurador per a gats i una gàbia metàl·lica | *Una menjadora per als ocells i una caixa niu per a ocells molt petits | Un niu per a pardals i un suport de ferro per a testos | Una teulada de fusta i una escala per a arbres | Els títols dels dos dissenys indiquen explícitament què es construeix: «Una menjadora per als ocells» i «Una caixa niu per a ocells molt petits». | all
+[L] Quin element de la menjadora impedeix que el menjar caigui de la safata? | Un clau petit al centre | Una xapa de metall clavada al pal | *Un llistó de fusta al voltant de la safata | Una capa de parafina a les juntures | La indicació superior del plànol assenyala que aquest llistó de fusta impedeix que el menjar caigui. | feeder-rim
+[L] Com s'ha de subjectar la safata plana de la menjadora al pal gruixut? | *Amb un clau petit | Amb dues clavilles de fusta | Amb un llistó cargolat al darrere | Amb cinta adhesiva i parafina | Al dibuix de la menjadora s'indica literalment: «La safata plana està subjecta amb un clau petit». | feeder-tray
+[L] Què cal fer amb el pal gruixut perquè la menjadora no caigui i es mantingui dreta? | Lligar-lo amb una corda a un arbre | Recolzar-lo sobre una base de 12 cm | *Clavar-lo a terra | Cargolar-lo a la paret del darrere | La indicació inferior del disseny especifica que és un «pal gruixut clavat a terra». | feeder-post
+[L] Quin element impedeix que els gats pugin fins a la menjadora? | Un segon llistó de fusta de 22 cm | *Una xapa de metall clavada al voltant del pal | L'alçada de 25 cm de la caixa | Un forat estret de 2,2 cm | Les instruccions indiquen que «una xapa de metall clavada al voltant del pal impedeix que els gats hi pugin». | feeder-catguard
+[L] Quines dues eines s'han d'utilitzar, i en quin ordre, per obrir el forat de la caixa niu? | Primer el compàs i després un clau petit | Primer un tornavís i després una serra | *Primer l'enformador i després la llima | Primer la llima i després l'enformador | El text explica que l'orifici es marca amb un compàs i que «el forat es pot fer utilitzant primer l'enformador i després la llima». | nest-hole
+[L] Quin diàmetre exacte ha de tenir el forat d'entrada de la caixa niu? | 12 cm | 20 cm | 2,5 cm | *2,2 cm | La cota que assenyala l'orifici frontal indica: «Exactament 2,2 cm». | nest-hole
+[L] Quina alçada té la part frontal (davant) de la caixa niu? | 12 cm | *20 cm | 22 cm | 25 cm | Al plànol de peces, la peça etiquetada com a «Davant» mesura 20 cm d'alçada. | nest-pieces
+[L] Amb què s'han de tapar les juntures de la caixa niu? | Amb xapa de metall | Amb cola blanca | *Amb parafina | Amb serradures | Una de les indicacions de muntatge de la caixa niu diu: «Tapa les juntures amb parafina». | nest-seams
+[L] Què hem de fer perquè la part del darrere de la caixa niu sigui desmuntable? | Deixar-la sense clavar ni cargolar | *Fer uns orificis i introduir-hi unes clavilles de fusta | Subjectar-la amb una xapa de metall | Col·locar-hi un llistó de 22 cm a la base | Les instruccions indiquen: «Si fas uns orificis i hi introdueixes unes clavilles de fusta, la part del darrere serà desmuntable». | nest-back
+[I] Si la part frontal de la caixa niu fa 20 cm d'alçada i la part del darrere en fa 25 cm, com quedarà col·locada la teulada un cop muntada? | Completament horitzontal i plana | *Inclinada cap endavant, perquè hi ha 5 cm de diferència entre el darrere i el davant | Inclinada cap enrere, perquè el davant és més alt que el darrere | En forma de piràmide punxeguda al centre | Com que la paret del darrere fa 25 cm i la del davant 20 cm, els costats tenen pendent i el sostre queda inclinat 5 cm cap endavant. | nest-pieces
+[I] Per què cal respectar estrictament la mida de 2,2 cm i no fer un forat més gran a la caixa niu? | Perquè si fos més gran entraria massa llum i es desfaria la parafina | Perquè els gats hi podrien ficar el cap per menjar | *Perquè la caixa està pensada per a ocells molt petits i, si el forat fos més gran, l'ocuparien els pardals | Perquè amb el compàs no es poden dibuixar cercles més grans | El text relaciona totes dues idees: la caixa és «per a ocells molt petits» i adverteix que «si fas un forat massa gran, els pardals el faran servir». | nest-hole
+[I] Quina utilitat pràctica té que la part del darrere de la caixa niu sigui desmuntable mitjançant clavilles de fusta? | Permetre que els ocells entrin tant pel davant com pel darrere | *Poder obrir l'interior de la caixa sense fer-la malbé per netejar-la o revisar-la | Evitar haver d'utilitzar cap clau ni cargol en tota la construcció | Poder canviar la mida del forat frontal segons l'estació de l'any | Com que les juntures es tapen amb parafina, poder treure les clavilles i obrir el darrere permet netejar o inspeccionar el niu sense trencar la caixa. | nest-back
+[I] Per què la instrucció indica cargolar el llistó de fusta a la part del darrere abans de muntar la caixa niu? | Perquè el llistó serveix per mesurar els 12 cm del terra abans de tallar-lo | Perquè després el llistó es fa servir per subjectar la safata de la menjadora | *Perquè és més còmode i segur cargolar-lo amb la peça plana sobre la taula abans de tancar l'estructura | Perquè el llistó impedeix que els gats pugin pel forat de 2,2 cm | Treballar sobre la fusta solta i plana facilita cargolar el llistó de subjecció sense forçar les parets ni fer malbé les juntures de la caixa muntada. | nest-back`;
+
+    const appState = {
+      syntaxText: DEFAULT_SYNTAX,
+      questions: [],
+      answers: {},
+      checked: false,
+      showTags: false,
+      instantMode: false,
+      showKey: false,
+      docView: 'both',
+      zoom: 1,
+      lbZoom: 1,
+      spotlight: 'all',
+      filter: 'all'
+    };
+
+    function parseSyntax(rawText) {
+      const lines = rawText.split('\n').map(function(l) { return l.trim(); }).filter(function(l) { return l.length > 0; });
+      const parsed = [];
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const match = line.match(/^\[(L|I)\]\s+(.+)$/i);
+        if (!match) {
+          return { ok: false, error: `Línia ${i + 1}: ha de començar per [L] o [I] seguit d'un espai.` };
+        }
+        const type = match[1].toUpperCase();
+        const parts = match[2].split('|').map(function(p) { return p.trim(); });
+        if (parts.length < 4) {
+          return { ok: false, error: `Línia ${i + 1}: cal incloure pregunta, com a mínim dues opcions separades per | i una explicació.` };
+        }
+        const prompt = parts[0];
+        let explanation = '';
+        let optionCandidates = parts.slice(1);
+        if (optionCandidates.length >= 5) {
+          explanation = optionCandidates[4];
+        }
+        let partRef = 'all';
+        if (optionCandidates.length >= 6) {
+          partRef = optionCandidates[5] || 'all';
+        }
+        const rawOptions = optionCandidates.slice(0, 4);
+        let correctIndex = -1;
+        const options = rawOptions.map(function(opt, idx) {
+          if (opt.startsWith('*')) {
+            correctIndex = idx;
+            return opt.slice(1).trim();
+          }
+          return opt;
+        });
+        if (correctIndex === -1) {
+          return { ok: false, error: `Línia ${i + 1}: falta marcar la resposta correcta amb un asterisc (*).` };
+        }
+        parsed.push({
+          id: i + 1,
+          type: type,
+          prompt: prompt,
+          options: options,
+          correctIndex: correctIndex,
+          explanation: explanation || `Comprova aquesta dada directament a la làmina tècnica.`,
+          partRef: partRef
+        });
+      }
+      if (parsed.length === 0) {
+        return { ok: false, error: `No s'ha trobat cap pregunta vàlida. Afegeix línies amb [L] o [I].` };
+      }
+      return { ok: true, questions: parsed };
+    }
+
+    async function persistState() {
+      const indicator = document.getElementById('save-indicator');
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            syntaxText: appState.syntaxText,
+            answers: appState.answers,
+            checked: appState.checked,
+            showTags: appState.showTags,
+            instantMode: appState.instantMode,
+            showKey: appState.showKey,
+            docView: appState.docView,
+            filter: appState.filter
+          });
+          if (indicator) indicator.textContent = `Progrés desat`;
+        } catch (err) {
+          if (indicator) indicator.textContent = `Sense connexió de desament`;
+        }
+      }
+    }
+
+    function renderStrip() {
+      const container = document.getElementById('season-cells');
+      const counter = document.getElementById('strip-counter');
+      if (!container || !counter) return;
+
+      const answeredCount = appState.questions.filter(function(q) {
+        return typeof appState.answers[q.id] === 'number';
+      }).length;
+      counter.textContent = `${answeredCount} / ${appState.questions.length} respostes`;
+
+      let html = '';
+      for (let i = 0; i < appState.questions.length; i++) {
+        const q = appState.questions[i];
+        const chosen = appState.answers[q.id];
+        const hasAns = typeof chosen === 'number';
+        const showEval = appState.checked || appState.instantMode || appState.showKey;
+        let cls = 'season-cell';
+        if (hasAns && showEval) {
+          cls += (chosen === q.correctIndex) ? ' is-peak' : ' is-wrong';
+        } else if (hasAns) {
+          cls += ' is-prep';
+        }
+        const label = q.id < 10 ? `0${q.id}` : `${q.id}`;
+        const tagPrefix = appState.showTags ? `[${q.type}] ` : '';
+        html += `<button type="button" class="${cls}" onclick="scrollToQuestion(${q.id})" title="${tagPrefix}Pregunta ${q.id}">${label}</button>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderSummary() {
+      const readout = document.getElementById('score-readout');
+      const caption = document.getElementById('mode-caption');
+      const checkBtn = document.getElementById('btn-check-all');
+      const fltL = document.getElementById('flt-L');
+      const fltI = document.getElementById('flt-I');
+      if (!readout || !caption) return;
+
+      const total = appState.questions.length;
+      let answered = 0;
+      let correct = 0;
+      let directCount = 0;
+      let infCount = 0;
+
+      for (let i = 0; i < total; i++) {
+        const q = appState.questions[i];
+        if (q.type === 'L') directCount++;
+        if (q.type === 'I') infCount++;
+        if (typeof appState.answers[q.id] === 'number') {
+          answered++;
+          if (appState.answers[q.id] === q.correctIndex) correct++;
+        }
+      }
+
+      if (fltL && fltI) {
+        fltL.hidden = !appState.showTags;
+        fltI.hidden = !appState.showTags;
+        fltL.textContent = `[L] Localització (${directCount})`;
+        fltI.textContent = `[I] Inferència (${infCount})`;
+      }
+
+      const fltAll = document.getElementById('flt-all');
+      if (fltAll) fltAll.textContent = `Totes (${total})`;
+
+      const showEval = appState.checked || appState.instantMode || appState.showKey;
+      if (showEval && (answered > 0 || appState.showKey)) {
+        const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+        readout.textContent = `${correct} / ${total} encerts (${pct}%)`;
+        caption.textContent = appState.showKey
+          ? `Solucionari docent actiu: es mostren totes les respostes correctes.`
+          : `Has respost ${answered} de ${total} preguntes. Revisa les explicacions per millorar.`;
+      } else {
+        readout.textContent = `${answered} / ${total} respostes`;
+        caption.textContent = appState.instantMode
+          ? `Correcció immediata activa: selecciona una opció per veure el resultat.`
+          : `Respon totes les preguntes i prem «Comprova les respostes» per validar la fitxa.`;
+      }
+
+      if (checkBtn) {
+        checkBtn.hidden = appState.instantMode;
+        checkBtn.textContent = appState.checked ? `Actualitza la correcció` : `Comprova les respostes`;
+      }
+    }
+
+    function renderQuestions() {
+      const listEl = document.getElementById('questions-list');
+      if (!listEl) return;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const filtered = appState.questions.filter(function(q) {
+        if (appState.filter === 'pending') return typeof appState.answers[q.id] !== 'number';
+        if (appState.filter === 'L') return q.type === 'L';
+        if (appState.filter === 'I') return q.type === 'I';
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="card"><p style="margin:0;">No hi ha cap pregunta pendent amb el filtre actual. Pots tornar a mostrar <strong>Totes</strong> les preguntes.</p></div>`;
+        return;
+      }
+
+      let html = '';
+      for (let i = 0; i < filtered.length; i++) {
+        const q = filtered[i];
+        const chosen = appState.answers[q.id];
+        const hasAns = typeof chosen === 'number';
+        const showEval = appState.showKey || (appState.checked && hasAns) || (appState.instantMode && hasAns) || (appState.checked && !hasAns);
+
+        let cardCls = 'q-card';
+        if (showEval && hasAns) {
+          cardCls += (chosen === q.correctIndex) ? ' is-correct' : ' is-wrong';
+        }
+
+        const badgeCls = q.type === 'L' ? 'q-type-badge is-direct' : 'q-type-badge';
+        const badgeText = q.type === 'L' ? '[L] Localització directa' : '[I] Inferència indirecta';
+        const badgeHidden = appState.showTags ? '' : 'hidden';
+
+        let optionsHtml = '';
+        for (let j = 0; j < q.options.length; j++) {
+          let optCls = 'option-btn';
+          const isSelected = chosen === j;
+          if (showEval) {
+            if (j === q.correctIndex) {
+              optCls += ' is-opt-correct';
+            } else if (isSelected && j !== q.correctIndex) {
+              optCls += ' is-opt-wrong';
+            }
+          } else if (isSelected) {
+            optCls += ' is-selected';
+          }
+          optionsHtml += `<button type="button" class="${optCls}" role="radio" aria-checked="${isSelected ? 'true' : 'false'}" onclick="selectOption(${q.id}, ${j})"><span class="opt-letter">${letters[j]}</span><span>${escapeHtml(q.options[j])}</span></button>`;
+        }
+
+        let fbHidden = 'hidden';
+        let fbCls = 'q-feedback';
+        let fbText = '';
+        if (showEval) {
+          fbHidden = '';
+          if (hasAns && chosen === q.correctIndex) {
+            fbText = `<strong>Correcte.</strong> ${escapeHtml(q.explanation)}`;
+          } else if (hasAns) {
+            fbCls += ' is-wrong-fb';
+            fbText = `<strong>Revisa-ho.</strong> ${escapeHtml(q.explanation)}`;
+          } else if (appState.showKey) {
+            fbText = `<strong>Solució:</strong> ${escapeHtml(q.explanation)}`;
+          } else {
+            fbCls += ' is-wrong-fb';
+            fbText = `<strong>Sense respondre.</strong> ${escapeHtml(q.explanation)}`;
+          }
+        }
+
+        const numLabel = q.id < 10 ? `0${q.id}` : `${q.id}`;
+        html += `
+          <article class="${cardCls}" id="q-card-${q.id}">
+            <div class="q-head">
+              <span class="q-num">Pregunta ${numLabel} de ${appState.questions.length}</span>
+              <span class="${badgeCls}" ${badgeHidden}>${badgeText}</span>
+            </div>
+            <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+            <div class="options-grid" role="radiogroup" aria-label="Opcions de la pregunta ${q.id}">
+              ${optionsHtml}
+            </div>
+            <div class="${fbCls}" ${fbHidden}>
+              <span>${fbText}</span>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="locateInBlueprint('${escapeHtml(q.partRef)}')">Localitza a la làmina</button>
+            </div>
+          </article>
+        `;
+      }
+      listEl.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function selectOption(qId, optIdx) {
+      appState.answers[qId] = optIdx;
+      renderStrip();
+      renderSummary();
+      renderQuestions();
+      persistState();
+    }
+
+    function checkAllAnswers() {
+      appState.checked = true;
+      renderStrip();
+      renderSummary();
+      renderQuestions();
+      persistState();
+    }
+
+    function resetStudentAnswers(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Clica de nou per reiniciar`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Reinicia respostes`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Reinicia respostes`;
+      }
+      appState.answers = {};
+      appState.checked = false;
+      renderStrip();
+      renderSummary();
+      renderQuestions();
+      persistState();
+    }
+
+    function setQuestionFilter(flt) {
+      appState.filter = flt;
+      const ids = ['flt-all', 'flt-pending', 'flt-L', 'flt-I'];
+      for (let i = 0; i < ids.length; i++) {
+        const el = document.getElementById(ids[i]);
+        if (el) el.classList.toggle('is-active', ids[i] === `flt-${flt}`);
+      }
+      renderQuestions();
+      persistState();
+    }
+
+    function scrollToQuestion(qId) {
+      if (appState.filter !== 'all') {
+        setQuestionFilter('all');
+      }
+      const el = document.getElementById(`q-card-${qId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function setDocView(view) {
+      appState.docView = view;
+      const feeder = document.getElementById('section-feeder');
+      const nest = document.getElementById('section-nest');
+      if (feeder) feeder.hidden = (view === 'nest');
+      if (nest) nest.hidden = (view === 'feeder');
+
+      const btns = ['both', 'feeder', 'nest'];
+      for (let i = 0; i < btns.length; i++) {
+        const b = document.getElementById(`view-${btns[i]}`);
+        if (b) b.classList.toggle('is-active', btns[i] === view);
+      }
+      persistState();
+    }
+
+    function adjustZoom(delta) {
+      appState.zoom = Math.min(1.75, Math.max(0.85, Math.round((appState.zoom + delta) * 100) / 100));
+      const stage = document.getElementById('blueprint-stage');
+      const lbl = document.getElementById('zoom-label');
+      if (stage) {
+        stage.style.transform = `scale(${appState.zoom})`;
+        stage.style.width = `${Math.round(100 / appState.zoom)}%`;
+      }
+      if (lbl) lbl.textContent = `${Math.round(appState.zoom * 100)}%`;
+    }
+
+    function spotlightPart(partKey) {
+      appState.spotlight = partKey;
+      const stage = document.getElementById('blueprint-stage');
+      if (stage) {
+        if (partKey === 'all') {
+          stage.classList.remove('diagram-stage-dimmed');
+        } else {
+          stage.classList.add('diagram-stage-dimmed');
+        }
+        const parts = stage.querySelectorAll('[data-part]');
+        for (let i = 0; i < parts.length; i++) {
+          const p = parts[i];
+          p.classList.toggle('is-spotlight', p.dataset.part === partKey);
+        }
+      }
+      const chipIds = ['all', 'feeder-rim', 'feeder-catguard', 'nest-hole', 'nest-pieces', 'nest-back'];
+      for (let i = 0; i < chipIds.length; i++) {
+        const c = document.getElementById(`chip-${chipIds[i]}`);
+        if (c) c.classList.toggle('is-active', chipIds[i] === partKey);
+      }
+    }
+
+    function locateInBlueprint(partRef) {
+      if (partRef.startsWith('feeder-') && appState.docView === 'nest') {
+        setDocView('both');
+      } else if (partRef.startsWith('nest-') && appState.docView === 'feeder') {
+        setDocView('both');
+      }
+      spotlightPart(partRef);
+      const vp = document.getElementById('blueprint-viewport');
+      if (vp) vp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function openLightbox() {
+      const lb = document.getElementById('doc-lightbox');
+      const lbStage = document.getElementById('lightbox-stage');
+      const srcStage = document.getElementById('blueprint-stage');
+      if (!lb || !lbStage || !srcStage) return;
+
+      lbStage.innerHTML = srcStage.innerHTML;
+      appState.lbZoom = 1;
+      applyLightboxZoom();
+      lb.hidden = false;
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('doc-lightbox');
+      if (lb) lb.hidden = true;
+    }
+
+    function adjustLightboxZoom(delta) {
+      appState.lbZoom = Math.min(2, Math.max(0.8, Math.round((appState.lbZoom + delta) * 100) / 100));
+      applyLightboxZoom();
+    }
+
+    function applyLightboxZoom() {
+      const lbStage = document.getElementById('lightbox-stage');
+      const lbl = document.getElementById('lb-zoom-label');
+      if (lbStage) {
+        lbStage.style.transform = `scale(${appState.lbZoom})`;
+        lbStage.style.width = `${Math.round(100 / appState.lbZoom)}%`;
+      }
+      if (lbl) lbl.textContent = `${Math.round(appState.lbZoom * 100)}%`;
+    }
+
+    function toggleTeacherPanel() {
+      const panel = document.getElementById('teacher-panel');
+      const btn = document.getElementById('btn-teacher-toggle');
+      if (!panel || !btn) return;
+      const opening = panel.hidden;
+      panel.hidden = !opening;
+      btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    }
+
+    function onTeacherSettingChange() {
+      const chkTags = document.getElementById('chk-show-tags');
+      const chkInstant = document.getElementById('chk-instant-mode');
+      const chkKey = document.getElementById('chk-show-key');
+      appState.showTags = chkTags ? chkTags.checked : false;
+      appState.instantMode = chkInstant ? chkInstant.checked : false;
+      appState.showKey = chkKey ? chkKey.checked : false;
+
+      if (!appState.showTags && (appState.filter === 'L' || appState.filter === 'I')) {
+        setQuestionFilter('all');
+      }
+      renderStrip();
+      renderSummary();
+      renderQuestions();
+      persistState();
+    }
+
+    function applyTeacherSyntax() {
+      const textarea = document.getElementById('teacher-syntax-input');
+      const status = document.getElementById('teacher-status');
+      if (!textarea || !status) return;
+
+      const res = parseSyntax(textarea.value);
+      if (!res.ok) {
+        status.hidden = false;
+        status.className = 'status-msg is-err';
+        status.textContent = res.error;
+        return;
+      }
+
+      appState.syntaxText = textarea.value;
+      appState.questions = res.questions;
+      appState.answers = {};
+      appState.checked = false;
+
+      const lCount = res.questions.filter(function(q) { return q.type === 'L'; }).length;
+      const iCount = res.questions.filter(function(q) { return q.type === 'I'; }).length;
+      status.hidden = false;
+      status.className = 'status-msg is-ok';
+      status.textContent = `Qüestionari actualitzat: ${res.questions.length} preguntes (${lCount} [L] i ${iCount} [I]).`;
+
+      renderStrip();
+      renderSummary();
+      renderQuestions();
+      persistState();
+    }
+
+    function restoreDefaultQuestions(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirma la restauració`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Restaura les 14 preguntes originals`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Restaura les 14 preguntes originals`;
+      }
+      const textarea = document.getElementById('teacher-syntax-input');
+      const status = document.getElementById('teacher-status');
+      appState.syntaxText = DEFAULT_SYNTAX;
+      if (textarea) textarea.value = DEFAULT_SYNTAX;
+      const res = parseSyntax(DEFAULT_SYNTAX);
+      if (res.ok) {
+        appState.questions = res.questions;
+        appState.answers = {};
+        appState.checked = false;
+      }
+      if (status) {
+        status.hidden = false;
+        status.className = 'status-msg is-ok';
+        status.textContent = `S'han restaurat les 14 preguntes originals (10 [L] + 4 [I]).`;
+      }
+      renderStrip();
+      renderSummary();
+      renderQuestions();
+      persistState();
+    }
+
+    function exportResultsCsv() {
+      const rows = ['Num,Tipus,Pregunta,Resposta_Alumne,Resposta_Correcta,Resultat'];
+      for (let i = 0; i < appState.questions.length; i++) {
+        const q = appState.questions[i];
+        const chosenIdx = appState.answers[q.id];
+        const chosenTxt = typeof chosenIdx === 'number' ? q.options[chosenIdx] : 'Sense respondre';
+        const correctTxt = q.options[q.correctIndex];
+        const okTxt = typeof chosenIdx === 'number' ? (chosenIdx === q.correctIndex ? 'Correcte' : 'Incorrecte') : 'Pendent';
+        const line = [
+          q.id,
+          q.type,
+          `"${q.prompt.replace(/"/g, '""')}"`,
+          `"${chosenTxt.replace(/"/g, '""')}"`,
+          `"${correctTxt.replace(/"/g, '""')}"`,
+          okTxt
+        ].join(',');
+        rows.push(line);
+      }
+      const csv = rows.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'fitxa74_resultats.csv'
+        });
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    async function initApp() {
+      let saved = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          saved = await window.notebookAppApi.getAppState();
+        } catch (err) {
+          saved = null;
+        }
+      }
+
+      if (saved && typeof saved === 'object') {
+        if (typeof saved.syntaxText === 'string' && saved.syntaxText.trim().length > 0) {
+          appState.syntaxText = saved.syntaxText;
+        }
+        if (saved.answers && typeof saved.answers === 'object') {
+          appState.answers = saved.answers;
+        }
+        appState.checked = Boolean(saved.checked);
+        appState.showTags = Boolean(saved.showTags);
+        appState.instantMode = Boolean(saved.instantMode);
+        appState.showKey = Boolean(saved.showKey);
+        if (saved.docView) appState.docView = saved.docView;
+        if (saved.filter) appState.filter = saved.filter;
+      }
+
+      const parsed = parseSyntax(appState.syntaxText);
+      if (parsed.ok) {
+        appState.questions = parsed.questions;
+      } else {
+        appState.syntaxText = DEFAULT_SYNTAX;
+        appState.questions = parseSyntax(DEFAULT_SYNTAX).questions;
+      }
+
+      const textarea = document.getElementById('teacher-syntax-input');
+      if (textarea) textarea.value = appState.syntaxText;
+
+      const chkTags = document.getElementById('chk-show-tags');
+      const chkInstant = document.getElementById('chk-instant-mode');
+      const chkKey = document.getElementById('chk-show-key');
+      if (chkTags) chkTags.checked = appState.showTags;
+      if (chkInstant) chkInstant.checked = appState.instantMode;
+      if (chkKey) chkKey.checked = appState.showKey;
+
+      setDocView(appState.docView);
+      spotlightPart('all');
+      setQuestionFilter(appState.filter);
+      renderStrip();
+      renderSummary();
+      renderQuestions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

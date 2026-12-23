@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="riso">
+  <title>Fitxa de lectura núm. 75 — Discriminació visual</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Riso) */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      /* Ink */
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      /* Rules */
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      /* Accents */
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #0f7b4c;
+      --positive-surface: #e4f7ee;
+      --error-surface: #fdeaea;
+      --warning: #9a4706;
+
+      /* Focus ring */
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Fonts */
+      --font-headline: 'Archivo', sans-serif;
+      --font-body: 'Work Sans', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --ink-hairline: 1px solid var(--outline-variant);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-pink: 3px 3px 0 var(--secondary);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+    [hidden] { display: none !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Riso Typography & Stamps */
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.03;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+      margin: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      white-space: nowrap;
+    }
+    .stamp--outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+    }
+    .stamp--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+    }
+
+    /* Ink Blocks */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm-pink);
+      padding: var(--space-lg);
+    }
+    .ink-block--blue {
+      box-shadow: var(--offset-sm);
+    }
+    .ink-block--yellow {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn--primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+    .btn--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm-pink);
+    }
+    .btn--yellow:hover:not(:disabled) {
+      box-shadow: 2px 2px 0 var(--secondary);
+    }
+    .btn--ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: none;
+    }
+    .btn--ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+      transform: none;
+      box-shadow: none;
+    }
+    .btn--sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: none;
+      transform: translate(2px, 2px);
+    }
+
+    /* Header */
+    .hero-header {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--ink-border);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .stamp-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .hero-lede {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+
+    /* Key Figures Strip */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .metric-tile:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-sm);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-note {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    /* Teacher Panel (Hidden by default) */
+    .teacher-panel {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      animation: slideDown var(--dur-short) var(--ease-out);
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .teacher-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--ink-border);
+    }
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .teacher-card {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: var(--body-size);
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .syntax-textarea {
+      width: 100%;
+      min-height: 210px;
+      padding: var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .syntax-textarea:focus-visible {
+      box-shadow: var(--offset-sm);
+    }
+    .teacher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .teacher-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--positive);
+    }
+    .teacher-status--error {
+      color: var(--error);
+    }
+
+    /* Main Workspace Layout */
+    .workspace-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .workspace-layout.is-expanded {
+      grid-template-columns: 1fr;
+    }
+
+    /* Expandable Visual Document */
+    .document-panel {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .workspace-layout.is-expanded .document-panel {
+      box-shadow: var(--offset-blue);
+    }
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--ink-border);
+    }
+    .doc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .doc-hint {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .highlight-mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 0.35em;
+      font-weight: 700;
+      border-radius: var(--rounded);
+    }
+
+    /* 6 Discrimination Grids */
+    .grids-canvas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      --cell-font-size: 0.95rem;
+      --cell-pad-y: 0.45rem;
+    }
+    .workspace-layout.is-expanded .grids-canvas {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      --cell-font-size: 1.125rem;
+      --cell-pad-y: 0.65rem;
+    }
+    .grids-canvas[data-zoom="125"] {
+      --cell-font-size: 1.125rem;
+      --cell-pad-y: 0.6rem;
+    }
+    .grids-canvas[data-zoom="150"] {
+      --cell-font-size: 1.325rem;
+      --cell-pad-y: 0.78rem;
+    }
+    .workspace-layout.is-expanded .grids-canvas[data-zoom="125"] {
+      --cell-font-size: 1.275rem;
+      --cell-pad-y: 0.75rem;
+    }
+    .workspace-layout.is-expanded .grids-canvas[data-zoom="150"] {
+      --cell-font-size: 1.45rem;
+      --cell-pad-y: 0.9rem;
+    }
+    @container (max-width: 520px) {
+      .grids-canvas {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .visual-card {
+      background: var(--background);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md) var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .visual-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .visual-card-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin: 0;
+    }
+    .marked-count {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: var(--ink-border);
+      border-left: var(--ink-border);
+      background: var(--surface-container-low);
+    }
+    .matrix-cell {
+      appearance: none;
+      border: 0;
+      border-right: var(--ink-border);
+      border-bottom: var(--ink-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--cell-font-size);
+      padding: var(--cell-pad-y) 0.15rem;
+      min-height: 38px;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+      user-select: none;
+    }
+    .matrix-cell:hover {
+      background: var(--surface-container);
+    }
+    .matrix-cell.is-marked {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 2px var(--outline);
+    }
+
+    /* Fullscreen Lightbox Overlay for Document */
+    .doc-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      padding: var(--space-lg);
+      overflow-y: auto;
+      display: grid;
+      align-content: start;
+      gap: var(--space-lg);
+    }
+    .doc-lightbox-inner {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .doc-lightbox .grids-canvas {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      --cell-font-size: 1.35rem;
+      --cell-pad-y: 0.8rem;
+    }
+
+    /* Questions Section */
+    .questions-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .questions-toolbar {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .questions-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .global-banner {
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--surface-container-high);
+      font-weight: 600;
+    }
+    .questions-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .q-card.is-correct {
+      background: var(--positive-surface);
+      box-shadow: var(--offset-sm);
+    }
+    .q-card.is-incorrect {
+      background: var(--error-surface);
+      box-shadow: var(--offset-sm-pink);
+    }
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .q-num-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-number {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--on-surface);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      padding: 2px 8px;
+    }
+    .type-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-radius: var(--rounded-full);
+      padding: 2px 10px;
+      border: var(--ink-border);
+    }
+    .type-badge--L {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+    }
+    .type-badge--I {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .q-prompt {
+      margin: 0;
+      font-weight: 600;
+      font-size: 1.02rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .q-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .q-input-group {
+      flex: 1 1 200px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .q-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 600;
+    }
+    .q-input:focus-visible {
+      box-shadow: var(--offset-sm);
+    }
+    .q-feedback {
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-left: 4px solid var(--primary);
+      background: var(--surface-container);
+    }
+    .q-feedback--ok {
+      border-left-color: var(--positive);
+      color: var(--positive);
+      background: var(--surface-container-low);
+    }
+    .q-feedback--err {
+      border-left-color: var(--error);
+      color: var(--error);
+      background: var(--surface-container-low);
+    }
+    .q-feedback--hint {
+      border-left-color: var(--warning);
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+    .q-solution {
+      font-size: 0.9rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-left: 4px solid var(--tertiary);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--ink-border);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 920px) {
+      .workspace-layout {
+        grid-template-columns: 1fr;
+      }
+      .workspace-layout.is-expanded .grids-canvas,
+      .doc-lightbox .grids-canvas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .grids-canvas,
+      .workspace-layout.is-expanded .grids-canvas,
+      .doc-lightbox .grids-canvas {
+        grid-template-columns: 1fr;
+      }
+      .ink-block, .document-panel, .q-card, .teacher-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER (without original school header) -->
+    <header class="hero-header">
+      <div class="hero-top">
+        <div class="stamp-group">
+          <span class="stamp">Fitxa de lectura núm. 75</span>
+          <span class="stamp stamp--outline">Discriminació visual</span>
+        </div>
+        <button
+          type="button"
+          id="btn-toggle-teacher"
+          class="btn btn--ghost btn--sm"
+          aria-expanded="false"
+          aria-controls="teacher-panel"
+          onclick="toggleTeacherPanel()"
+        >
+          Configuració docent
+        </button>
+      </div>
+
+      <h1 class="misregister">Atenció i discriminació visual</h1>
+      <p class="hero-lede">
+        Observa amb atenció els sis quadres de lletres, números, grups de lletres i síl·labes.
+        Marca les caselles que vulguis per ajudar-te a comptar i respon les 14 preguntes de localització i inferència.
+      </p>
+
+      <div class="metrics-row">
+        <div class="metric-tile">
+          <span class="metric-label">Progrés respost</span>
+          <span class="metric-value" id="metric-answered">0 / 14</span>
+          <span class="metric-note" id="metric-filter-note">14 preguntes actives</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">Encerts verificats</span>
+          <span class="metric-value" id="metric-correct">0 / 14</span>
+          <span class="metric-note" id="metric-accuracy">Prem «Comprova totes» o comprova una per una</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">Cronòmetre d'atenció</span>
+          <span class="metric-value" id="metric-timer">00:00</span>
+          <div class="timer-controls">
+            <button type="button" class="btn btn--sm btn--yellow" id="btn-timer-toggle" onclick="toggleTimer()">Inicia</button>
+            <button type="button" class="btn btn--sm btn--ghost" onclick="resetTimer()">Zero</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- HIDDEN TEACHER CONFIGURATION PANEL ([L] and [I] syntax) -->
+    <section id="teacher-panel" class="teacher-panel" hidden aria-label="Panell de configuració docent">
+      <div class="teacher-header">
+        <div>
+          <span class="stamp stamp--yellow">Àrea docent · Sintaxi [L] i [I]</span>
+          <h2 class="section-title" style="margin-top: var(--space-xs);">Configuració de la fitxa</h2>
+        </div>
+        <button type="button" class="btn btn--sm btn--ghost" onclick="toggleTeacherPanel()">Tanca panell</button>
+      </div>
+
+      <div class="teacher-grid">
+        <div class="teacher-card">
+          <span class="field-label">Opcions de visualització</span>
+          <label class="toggle-row">
+            <input type="checkbox" id="chk-show-tags" onchange="onTeacherOptionChange()">
+            <span>Mostra les etiquetes <code>[L]</code> i <code>[I]</code> a l'alumnat</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="chk-show-solutions" onchange="onTeacherOptionChange()">
+            <span>Mostra el solucionari i les justificacions a cada pregunta</span>
+          </label>
+        </div>
+
+        <div class="teacher-card">
+          <span class="field-label">Filtre per nivell de comprensió</span>
+          <div class="filter-pills" role="group" aria-label="Filtra preguntes per tipus">
+            <button type="button" class="btn btn--sm" id="filter-all" aria-pressed="true" onclick="setQuestionFilter('ALL')">Totes</button>
+            <button type="button" class="btn btn--sm" id="filter-L" aria-pressed="false" onclick="setQuestionFilter('L')">Només [L] Directes</button>
+            <button type="button" class="btn btn--sm" id="filter-I" aria-pressed="false" onclick="setQuestionFilter('I')">Només [I] Inferència</button>
+          </div>
+          <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);" id="teacher-counts-summary">
+            Configuració actual: 10 [L] · 4 [I] · Total: 14 preguntes.
+          </p>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="teacher-syntax-editor">
+          Editor ràpid amb sintaxi [L] i [I] (una pregunta per línia: <code>[L] Enunciat || resp1; resp2 || Explicació</code>)
+        </label>
+        <textarea id="teacher-syntax-editor" class="syntax-textarea" spellcheck="false"></textarea>
+        <div class="teacher-actions">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn--primary btn--sm" onclick="applyTeacherSyntax()">Aplica preguntes [L] / [I]</button>
+            <button type="button" class="btn btn--sm" onclick="restoreDefaultQuestions()">Restaura les 14 originals</button>
+          </div>
+          <span id="teacher-status" class="teacher-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace-layout" id="workspace-layout">
+      <!-- EXPANDABLE MAIN DOCUMENT -->
+      <section class="document-panel" id="document-section" aria-label="Document principal de discriminació visual">
+        <div class="doc-toolbar">
+          <h2 class="section-title">Quadres d'observació visual</h2>
+          <div class="doc-controls" role="group" aria-label="Controls d'ampliació i marcatge del document">
+            <button type="button" class="btn btn--sm" id="zoom-100" aria-pressed="true" onclick="setDocZoom('100')">100%</button>
+            <button type="button" class="btn btn--sm" id="zoom-125" aria-pressed="false" onclick="setDocZoom('125')">125%</button>
+            <button type="button" class="btn btn--sm" id="zoom-150" aria-pressed="false" onclick="setDocZoom('150')">150%</button>
+            <button type="button" class="btn btn--sm btn--yellow" id="btn-expand-doc" aria-pressed="false" onclick="toggleExpandDocument()">Amplia a tota l'amplada</button>
+            <button type="button" class="btn btn--sm btn--primary" onclick="openLightbox()">Pantalla completa</button>
+            <button type="button" class="btn btn--sm btn--ghost" onclick="clearMarkedCells()">Neteja marques</button>
+          </div>
+        </div>
+
+        <p class="doc-hint">
+          <span>Fes clic sobre qualsevol casella per <span class="highlight-mark">marcar-la</span> mentre comptes repeticions o elements únics.</span>
+          <span class="marked-count" id="total-marked-label">0 caselles marcades</span>
+        </p>
+
+        <div class="grids-canvas" id="grids-canvas" data-zoom="100"></div>
+      </section>
+
+      <!-- INTERACTIVE QUESTIONS (10 [L] + 4 [I]) -->
+      <section class="questions-panel" id="questions-section" aria-label="Preguntes de comprensió i discriminació visual">
+        <div class="questions-toolbar">
+          <div>
+            <h2 class="section-title">Observo i contesto</h2>
+            <span style="font-size: 0.9rem; color: var(--on-surface-variant);" id="questions-subtitle">
+              10 preguntes de localització directa i 4 d'inferència indirecta
+            </span>
+          </div>
+          <div class="questions-actions">
+            <button type="button" class="btn btn--primary btn--sm" onclick="checkAllQuestions()">Comprova totes</button>
+            <button type="button" class="btn btn--sm" id="btn-reset-all" onclick="resetAllAnswers(this)">Reinicia</button>
+            <button type="button" class="btn btn--sm btn--ghost" onclick="exportResults()">Exporta (.txt)</button>
+          </div>
+        </div>
+
+        <div id="global-feedback" class="global-banner" hidden aria-live="polite"></div>
+
+        <div class="questions-list" id="questions-list"></div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Fitxa de lectura núm. 75 · Adaptació interactiva en català basada en els quadres de discriminació visual de la col·lecció de fitxes de comprensió lectora.</span>
+      <span>25 caselles per quadre (5 × 5) · 10 [L] + 4 [I]</span>
+    </footer>
+  </div>
+
+  <!-- EXPANDED FULLSCREEN VIEW OF MAIN DOCUMENT -->
+  <div id="doc-lightbox" class="doc-lightbox" hidden role="dialog" aria-modal="true" aria-label="Document principal ampliat">
+    <div class="doc-lightbox-inner">
+      <div class="doc-toolbar">
+        <div>
+          <span class="stamp">Vista ampliada</span>
+          <h2 class="section-title" style="margin-top: var(--space-xs);">Quadres d'observació visual — Fitxa núm. 75</h2>
+        </div>
+        <div class="doc-controls">
+          <button type="button" class="btn btn--sm btn--ghost" onclick="clearMarkedCells()">Neteja marques</button>
+          <button type="button" class="btn btn--primary btn--sm" id="btn-close-lightbox" onclick="closeLightbox()">Tanca la vista ampliada (Esc)</button>
+        </div>
+      </div>
+      <div class="grids-canvas" id="lightbox-grids-canvas" data-zoom="150"></div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA: 6 Visual Discrimination Grids (5x5 each = 25 cells per grid)
+       ========================================================================= */
+    const VISUAL_GRIDS = [
+      {
+        id: `q1`,
+        title: `Quadre 1 · Lletres`,
+        rows: [
+          [`N`, `F`, `R`, `D`, `K`],
+          [`S`, `G`, `A`, `H`, `T`],
+          [`X`, `B`, `P`, `Y`, `L`],
+          [`E`, `M`, `C`, `J`, `Z`],
+          [`V`, `P`, `Q`, `W`, `U`]
+        ]
+      },
+      {
+        id: `q2`,
+        title: `Quadre 2 · Números`,
+        rows: [
+          [`3`, `9`, `2`, `4`, `9`],
+          [`2`, `5`, `8`, `6`, `0`],
+          [`8`, `1`, `3`, `1`, `4`],
+          [`6`, `3`, `2`, `5`, `2`],
+          [`4`, `1`, `8`, `2`, `6`]
+        ]
+      },
+      {
+        id: `q3`,
+        title: `Quadre 3 · Grups de lletres (I)`,
+        rows: [
+          [`co`, `sp`, `mb`, `rz`, `kl`],
+          [`mn`, `hd`, `tr`, `sp`, `uo`],
+          [`fj`, `wd`, `ai`, `td`, `wd`],
+          [`ab`, `sp`, `rz`, `mb`, `fj`],
+          [`xv`, `ol`, `wd`, `ol`, `sp`]
+        ]
+      },
+      {
+        id: `q4`,
+        title: `Quadre 4 · Grups de lletres (II)`,
+        rows: [
+          [`mt`, `cb`, `pc`, `xñ`, `ad`],
+          [`lx`, `sn`, `xñ`, `uh`, `eg`],
+          [`eg`, `ir`, `ad`, `mt`, `vs`],
+          [`vs`, `pc`, `eo`, `cb`, `sn`],
+          [`td`, `uh`, `td`, `eo`, `ir`]
+        ]
+      },
+      {
+        id: `q5`,
+        title: `Quadre 5 · Grups de lletres (III)`,
+        rows: [
+          [`nt`, `ao`, `bc`, `mn`, `hr`],
+          [`sp`, `hr`, `kh`, `pb`, `xy`],
+          [`mn`, `ue`, `ño`, `nt`, `jr`],
+          [`ls`, `nt`, `wt`, `sp`, `ao`],
+          [`zd`, `mb`, `uf`, `wt`, `cg`]
+        ]
+      },
+      {
+        id: `q6`,
+        title: `Quadre 6 · Síl·labes`,
+        rows: [
+          [`IN`, `SAL`, `BRU`, `MO`, `BA`],
+          [`FA`, `BA`, `TI`, `PLA`, `FA`],
+          [`ER`, `TRI`, `SU`, `TI`, `BRU`],
+          [`TRI`, `BRA`, `MO`, `ER`, `SAL`],
+          [`BRA`, `SU`, `TRI`, `BRA`, `IN`]
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       DEFAULT QUESTIONS: 10 [L] Direct Localization + 4 [I] Indirect Inference
+       ========================================================================= */
+    const DEFAULT_QUESTIONS = [
+      {
+        type: `L`,
+        prompt: `Al Quadre 1 (lletres), quina lletra es repeteix dues vegades?`,
+        answers: [`p`, `lletra p`, `la p`],
+        displayAnswer: `P`,
+        hint: `Revisa les columnes centrals de les files 3 i 5 del Quadre 1.`,
+        explanation: `La lletra P apareix 2 vegades (fila 3, columna 3 i fila 5, columna 2); la resta de lletres només surten un cop.`
+      },
+      {
+        type: `L`,
+        prompt: `Al Quadre 2 (números), hi ha un número que no es repeteix (només surt una vegada). Quin és?`,
+        answers: [`0`, `zero`, `el 0`],
+        displayAnswer: `0`,
+        hint: `Mira l'extrem dret de les dues primeres files del Quadre 2.`,
+        explanation: `El 0 només apareix una vegada (fila 2, columna 5). Tots els altres dígits presents es repeteixen com a mínim dues vegades.`
+      },
+      {
+        type: `L`,
+        prompt: `Al Quadre 2 (números), quin dígit apareix més vegades (5 vegades en total)?`,
+        answers: [`2`, `dos`, `el 2`],
+        displayAnswer: `2`,
+        hint: `Compta quantes vegades surt el 2, especialment a la fila 4.`,
+        explanation: `El 2 apareix 5 vegades: fila 1 (col. 3), fila 2 (col. 1), fila 4 (col. 3 i col. 5) i fila 5 (col. 4).`
+      },
+      {
+        type: `L`,
+        prompt: `Al Quadre 3 (grups de lletres I), un grup està repetit quatre vegades. Quin és?`,
+        answers: [`sp`],
+        displayAnswer: `sp`,
+        hint: `Busca un grup que apareix a la fila 1, fila 2, fila 4 i fila 5 del Quadre 3.`,
+        explanation: `El grup «sp» apareix 4 vegades (F1C2, F2C4, F4C2 i F5C5).`
+      },
+      {
+        type: `L`,
+        prompt: `Al Quadre 3 (grups de lletres I), quin grup de lletres es repeteix exactament tres vegades?`,
+        answers: [`wd`],
+        displayAnswer: `wd`,
+        hint: `Fixa't en la fila 3 i la fila 5 del Quadre 3.`,
+        explanation: `El grup «wd» surt dues vegades a la fila 3 (col. 2 i col. 5) i una a la fila 5 (col. 3): 3 vegades en total.`
+      },
+      {
+        type: `L`,
+        prompt: `Al Quadre 4 (grups de lletres II), hi ha un grup de lletres que no es repeteix cap vegada. Quin és?`,
+        answers: [`lx`],
+        displayAnswer: `lx`,
+        hint: `Comença pel marge esquerre de la fila 2 del Quadre 4 i comprova si té parella.`,
+        explanation: `El grup «lx» (fila 2, columna 1) és l'únic sense parella al Quadre 4; els altres 12 grups surten 2 vegades cadascun.`
+      },
+      {
+        type: `L`,
+        prompt: `Al Quadre 5 (grups de lletres III), un grup de lletres està repetit tres vegades. Quin és?`,
+        answers: [`nt`],
+        displayAnswer: `nt`,
+        hint: `El trobaràs al principi de la fila 1, i també a les files 3 i 4 del Quadre 5.`,
+        explanation: `El grup «nt» apareix 3 vegades (F1C1, F3C4 i F4C2).`
+      },
+      {
+        type: `L`,
+        prompt: `Al Quadre 6 (síl·labes), quina síl·laba apareix una sola vegada?`,
+        answers: [`pla`],
+        displayAnswer: `PLA`,
+        hint: `Revisa la fila 2 del Quadre 6, prop de la quarta columna.`,
+        explanation: `La síl·laba «PLA» (fila 2, columna 4) és l'única que només surt una vegada al Quadre 6.`
+      },
+      {
+        type: `L`,
+        prompt: `Al Quadre 6 (síl·labes), quines dues síl·labes es repeteixen tres vegades cadascuna?`,
+        answers: [`tri i bra`, `tri, bra`, `bra i tri`, `bra, tri`, `tri bra`, `bra tri`],
+        displayAnswer: `TRI i BRA`,
+        allRequired: [`tri`, `bra`],
+        hint: `Totes dues tenen tres lletres i surten sobretot a les tres últimes files del Quadre 6.`,
+        explanation: `«TRI» (F3C2, F4C1, F5C3) i «BRA» (F4C2, F5C1, F5C4) apareixen 3 vegades cadascuna.`
+      },
+      {
+        type: `L`,
+        prompt: `Quantes caselles té cadascun dels sis quadres d'aquesta fitxa?`,
+        answers: [`25`, `vint-i-cinc`, `25 caselles`],
+        displayAnswer: `25 caselles`,
+        hint: `Multiplica el nombre de files pel nombre de columnes d'un quadre.`,
+        explanation: `Cada quadre té 5 files per 5 columnes, és a dir, 25 caselles.`
+      },
+      {
+        type: `I`,
+        prompt: `Al Quadre 2 (números), hi apareixen gairebé totes les xifres del 0 al 9, però n'hi falta una. Quina xifra no hi és enlloc?`,
+        answers: [`7`, `set`, `el 7`],
+        displayAnswer: `7`,
+        hint: `Ves comprovant mentalment de 0 a 9 quina xifra no trobes dins el Quadre 2.`,
+        explanation: `Hi apareixen el 0, 1, 2, 3, 4, 5, 6, 8 i 9, però el 7 no hi és en cap de les 25 caselles.`
+      },
+      {
+        type: `I`,
+        prompt: `Al Quadre 1 (lletres) hi ha 24 lletres diferents perquè una es repeteix. Si hi busques les cinc vocals, quines dues vocals hi falten?`,
+        answers: [`i o`, `i, o`, `i i o`, `o i`, `o, i`, `o i i`],
+        displayAnswer: `I, O`,
+        allRequired: [`i`, `o`],
+        hint: `Busca una per una la A, la E, la I, la O i la U dins el Quadre 1.`,
+        explanation: `Al Quadre 1 hi ha la A (F2C3), la E (F4C1) i la U (F5C5), però hi falten les vocals I i O.`
+      },
+      {
+        type: `I`,
+        prompt: `Compara el Quadre 3 i el Quadre 5: quin grup de dues lletres és el més repetit del Quadre 3 (4 vegades) i també torna a aparèixer repetit al Quadre 5 (2 vegades)?`,
+        answers: [`sp`],
+        displayAnswer: `sp`,
+        hint: `Comprova si el grup que surt 4 cops al Quadre 3 també apareix al Quadre 5.`,
+        explanation: `El grup «sp» passa de sortir 4 vegades al Quadre 3 a sortir-ne 2 al Quadre 5 (F2C1 i F4C4).`
+      },
+      {
+        type: `I`,
+        prompt: `Al Quadre 6 (síl·labes), dues síl·labes comencen per «BR-» (BRU i BRA). Quantes caselles sumen entre totes dues?`,
+        answers: [`5`, `cinc`, `5 caselles`],
+        displayAnswer: `5 caselles`,
+        hint: `Compta quantes vegades surt BRU i suma-hi les aparicions de BRA.`,
+        explanation: `«BRU» apareix 2 vegades i «BRA» 3 vegades: entre totes dues ocupen 5 caselles del Quadre 6.`
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE
+       ========================================================================= */
+    let appState = {
+      questions: cloneDefaultQuestions(),
+      answers: {},
+      checked: {},
+      hintsOpen: {},
+      markedCells: {},
+      zoom: `100`,
+      expanded: false,
+      teacherOpen: false,
+      showTags: false,
+      showSolutions: false,
+      filter: `ALL`,
+      elapsedSeconds: 0,
+      timerRunning: false
+    };
+
+    let timerIntervalId = null;
+
+    function cloneDefaultQuestions() {
+      return DEFAULT_QUESTIONS.map(function (q) {
+        return {
+          type: q.type,
+          prompt: q.prompt,
+          answers: q.answers.slice(),
+          displayAnswer: q.displayAnswer,
+          allRequired: q.allRequired ? q.allRequired.slice() : null,
+          hint: q.hint,
+          explanation: q.explanation
+        };
+      });
+    }
+
+    /* =========================================================================
+       SYNTAX SERIALIZER & PARSER FOR [L] / [I] TEACHER PANEL
+       ========================================================================= */
+    function serializeQuestionsToSyntax(questions) {
+      return questions.map(function (q) {
+        const prefix = `[` + q.type + `] `;
+        const ansList = q.answers && q.answers.length ? q.answers.join(`; `) : q.displayAnswer;
+        const exp = q.explanation ? q.explanation : ``;
+        return `${prefix}${q.prompt} || ${ansList} || ${exp}`;
+      }).join(`\n`);
+    }
+
+    function parseQuestionsFromSyntax(text) {
+      const lines = text.split(`\n`).map(function (l) { return l.trim(); }).filter(function (l) { return l.length > 0; });
+      const parsed = [];
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) {
+          return { error: `La línia ${i + 1} ha de començar amb [L] o [I].` };
+        }
+        const type = match[1].toUpperCase();
+        const parts = match[2].split(`||`).map(function (p) { return p.trim(); });
+        const prompt = parts[0];
+        if (!prompt) {
+          return { error: `La línia ${i + 1} no té enunciat.` };
+        }
+        const rawAnswers = parts[1] ? parts[1].split(`;`).map(function (a) { return a.trim(); }).filter(Boolean) : [];
+        if (rawAnswers.length === 0) {
+          return { error: `La línia ${i + 1} necessita almenys una resposta després de «||».` };
+        }
+        const explanation = parts[2] || ``;
+        parsed.push({
+          type: type,
+          prompt: prompt,
+          answers: rawAnswers.map(normalizeAnswer),
+          displayAnswer: rawAnswers[0],
+          allRequired: null,
+          hint: `Observa amb atenció el quadre corresponent per verificar la resposta.`,
+          explanation: explanation
+        });
+      }
+      if (parsed.length === 0) {
+        return { error: `Escriu almenys una pregunta amb [L] o [I].` };
+      }
+      return { questions: parsed };
+    }
+
+    /* =========================================================================
+       ANSWER NORMALIZATION & VALIDATION
+       ========================================================================= */
+    function normalizeAnswer(str) {
+      return String(str || ``)
+        .toLowerCase()
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``)
+        .replace(/[«»"'.,;:()]/g, ` `)
+        .replace(/\s+/g, ` `)
+        .trim();
+    }
+
+    function evaluateQuestion(idx, rawValue) {
+      const q = appState.questions[idx];
+      if (!q) return false;
+      const norm = normalizeAnswer(rawValue);
+      if (!norm) return false;
+
+      if (q.allRequired && q.allRequired.length > 0) {
+        const tokens = norm.split(/[\s,;/-]+/).filter(Boolean);
+        return q.allRequired.every(function (req) {
+          return tokens.indexOf(normalizeAnswer(req)) !== -1;
+        });
+      }
+
+      return q.answers.some(function (ans) {
+        return norm === normalizeAnswer(ans);
+      });
+    }
+
+    /* =========================================================================
+       RENDERING: VISUAL GRIDS (MAIN + LIGHTBOX)
+       ========================================================================= */
+    function renderGridsInto(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.setAttribute(`data-zoom`, appState.zoom);
+
+      let html = ``;
+      VISUAL_GRIDS.forEach(function (grid) {
+        let markedCount = 0;
+        let cellsHtml = ``;
+        for (let r = 0; r < grid.rows.length; r++) {
+          for (let c = 0; c < grid.rows[r].length; c++) {
+            const cellKey = `${grid.id}-${r}-${c}`;
+            const isMarked = Boolean(appState.markedCells[cellKey]);
+            if (isMarked) markedCount++;
+            const val = grid.rows[r][c];
+            cellsHtml += `<button type="button" class="matrix-cell${isMarked ? ` is-marked` : ``}" aria-pressed="${isMarked ? `true` : `false`}" aria-label="${grid.title}, fila ${r + 1}, columna ${c + 1}: ${val}" onclick="toggleGridCell('${cellKey}')">${escapeHtml(val)}</button>`;
+          }
+        }
+        html += `
+          <article class="visual-card">
+            <div class="visual-card-header">
+              <h3 class="visual-card-title">${escapeHtml(grid.title)}</h3>
+              <span class="marked-count">${markedCount > 0 ? `${markedCount} marcades` : `5 × 5`}</span>
+            </div>
+            <div class="matrix-grid" role="group" aria-label="${escapeHtml(grid.title)}">
+              ${cellsHtml}
+            </div>
+          </article>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderAllGrids() {
+      renderGridsInto(`grids-canvas`);
+      const lightbox = document.getElementById(`doc-lightbox`);
+      if (lightbox && !lightbox.hidden) {
+        renderGridsInto(`lightbox-grids-canvas`);
+      }
+      const totalMarked = Object.keys(appState.markedCells).filter(function (k) {
+        return appState.markedCells[k];
+      }).length;
+      const markedLabel = document.getElementById(`total-marked-label`);
+      if (markedLabel) {
+        markedLabel.textContent = totalMarked === 1 ? `1 casella marcada` : `${totalMarked} caselles marcades`;
+      }
+    }
+
+    /* =========================================================================
+       RENDERING: QUESTIONS & METRICS
+       ========================================================================= */
+    function renderQuestions() {
+      const list = document.getElementById(`questions-list`);
+      if (!list) return;
+
+      let html = ``;
+      let visibleCount = 0;
+
+      appState.questions.forEach(function (q, idx) {
+        if (appState.filter !== `ALL` && q.type !== appState.filter) {
+          return;
+        }
+        visibleCount++;
+        const userVal = appState.answers[idx] !== undefined ? appState.answers[idx] : ``;
+        const status = appState.checked[idx]; // true | false | undefined
+        const hintVisible = Boolean(appState.hintsOpen[idx]);
+
+        let cardClass = `q-card`;
+        if (status === true) cardClass += ` is-correct`;
+        if (status === false) cardClass += ` is-incorrect`;
+
+        let badgeHtml = ``;
+        if (appState.showTags) {
+          const typeLabel = q.type === `L` ? `[L] Localització directa` : `[I] Inferència indirecta`;
+          badgeHtml = `<span class="type-badge type-badge--${q.type}">${typeLabel}</span>`;
+        }
+
+        let feedbackHtml = ``;
+        if (status === true) {
+          feedbackHtml = `<div class="q-feedback q-feedback--ok">Correcte! ${escapeHtml(q.explanation || ``)}</div>`;
+        } else if (status === false) {
+          feedbackHtml = `<div class="q-feedback q-feedback--err">Encara no coincideix. Torna a revisar el quadre o activa una pista.</div>`;
+        }
+
+        let hintHtml = ``;
+        if (hintVisible && q.hint) {
+          hintHtml = `<div class="q-feedback q-feedback--hint">Pista: ${escapeHtml(q.hint)}</div>`;
+        }
+
+        let solutionHtml = ``;
+        if (appState.showSolutions) {
+          solutionHtml = `<div class="q-solution"><strong>Solució docent [${q.type}]:</strong> ${escapeHtml(q.displayAnswer)}${q.explanation ? ` — ${escapeHtml(q.explanation)}` : ``}</div>`;
+        }
+
+        html += `
+          <article class="${cardClass}" id="q-card-${idx}">
+            <div class="q-head">
+              <div class="q-num-wrap">
+                <span class="q-number">Pregunta ${idx + 1}</span>
+                ${badgeHtml}
+              </div>
+              <button type="button" class="btn btn--sm btn--ghost" onclick="toggleHint(${idx})">
+                ${hintVisible ? `Amaga pista` : `Pista`}
+              </button>
+            </div>
+            <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+            <div class="q-input-row">
+              <div class="q-input-group">
+                <label class="field-label" for="q-input-${idx}">La teva resposta</label>
+                <input
+                  type="text"
+                  id="q-input-${idx}"
+                  class="q-input"
+                  value="${escapeAttr(userVal)}"
+                  oninput="onAnswerInput(${idx}, this.value)"
+                  onkeydown="onAnswerKeydown(event, ${idx})"
+                >
+              </div>
+              <button type="button" class="btn btn--sm btn--yellow" onclick="checkSingleQuestion(${idx})">Comprova</button>
+            </div>
+            ${hintHtml}
+            ${feedbackHtml}
+            ${solutionHtml}
+          </article>
+        `;
+      });
+
+      if (visibleCount === 0) {
+        html = `<div class="ink-block">No hi ha preguntes per al filtre seleccionat.</div>`;
+      }
+
+      list.innerHTML = html;
+      updateMetrics();
+    }
+
+    function updateMetrics() {
+      const total = appState.questions.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+      let countL = 0;
+      let countI = 0;
+
+      appState.questions.forEach(function (q, idx) {
+        if (q.type === `L`) countL++;
+        if (q.type === `I`) countI++;
+        const val = appState.answers[idx];
+        if (val && val.trim().length > 0) answeredCount++;
+        if (appState.checked[idx] === true) correctCount++;
+      });
+
+      const elAns = document.getElementById(`metric-answered`);
+      if (elAns) elAns.textContent = `${answeredCount} / ${total}`;
+
+      const elCorr = document.getElementById(`metric-correct`);
+      if (elCorr) elCorr.textContent = `${correctCount} / ${total}`;
+
+      const elAcc = document.getElementById(`metric-accuracy`);
+      if (elAcc) {
+        const checkedTotal = Object.keys(appState.checked).length;
+        if (checkedTotal === 0) {
+          elAcc.textContent = `Prem «Comprova totes» o comprova una per una`;
+        } else {
+          const pct = Math.round((correctCount / total) * 100);
+          elAcc.textContent = `${pct}% completat correctament`;
+        }
+      }
+
+      const elFilterNote = document.getElementById(`metric-filter-note`);
+      if (elFilterNote) {
+        if (appState.filter === `ALL`) {
+          elFilterNote.textContent = `${countL} [L] + ${countI} [I] · ${total} actives`;
+        } else if (appState.filter === `L`) {
+          elFilterNote.textContent = `Filtre actiu: només ${countL} de localització [L]`;
+        } else {
+          elFilterNote.textContent = `Filtre actiu: només ${countI} d'inferència [I]`;
+        }
+      }
+
+      const elSub = document.getElementById(`questions-subtitle`);
+      if (elSub) {
+        elSub.textContent = `${countL} preguntes de localització directa i ${countI} d'inferència indirecta`;
+      }
+
+      const elTeacherSummary = document.getElementById(`teacher-counts-summary`);
+      if (elTeacherSummary) {
+        elTeacherSummary.textContent = `Configuració actual: ${countL} [L] · ${countI} [I] · Total: ${total} preguntes.`;
+      }
+    }
+
+    /* =========================================================================
+       INTERACTIVE HANDLERS (All hoisted `function` declarations)
+       ========================================================================= */
+    function toggleGridCell(cellKey) {
+      appState.markedCells[cellKey] = !appState.markedCells[cellKey];
+      renderAllGrids();
+      persistState();
+    }
+
+    function clearMarkedCells() {
+      appState.markedCells = {};
+      renderAllGrids();
+      persistState();
+    }
+
+    function setDocZoom(zoomLevel) {
+      appState.zoom = zoomLevel;
+      [`100`, `125`, `150`].forEach(function (z) {
+        const btn = document.getElementById(`zoom-${z}`);
+        if (btn) btn.setAttribute(`aria-pressed`, z === zoomLevel ? `true` : `false`);
+      });
+      renderAllGrids();
+      persistState();
+    }
+
+    function toggleExpandDocument() {
+      appState.expanded = !appState.expanded;
+      applyLayoutExpansion();
+      persistState();
+    }
+
+    function applyLayoutExpansion() {
+      const ws = document.getElementById(`workspace-layout`);
+      const btn = document.getElementById(`btn-expand-doc`);
+      if (ws) ws.classList.toggle(`is-expanded`, appState.expanded);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, appState.expanded ? `true` : `false`);
+        btn.textContent = appState.expanded ? `Redueix a dues columnes` : `Amplia a tota l'amplada`;
+      }
+    }
+
+    function openLightbox() {
+      const lb = document.getElementById(`doc-lightbox`);
+      if (!lb) return;
+      lb.hidden = false;
+      renderGridsInto(`lightbox-grids-canvas`);
+      const closeBtn = document.getElementById(`btn-close-lightbox`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById(`doc-lightbox`);
+      if (!lb) return;
+      lb.hidden = true;
+    }
+
+    function onAnswerInput(idx, value) {
+      appState.answers[idx] = value;
+      if (appState.checked[idx] !== undefined) {
+        delete appState.checked[idx];
+        const card = document.getElementById(`q-card-${idx}`);
+        if (card) {
+          card.classList.remove(`is-correct`, `is-incorrect`);
+          const fb = card.querySelector(`.q-feedback--ok, .q-feedback--err`);
+          if (fb) fb.remove();
+        }
+      }
+      updateMetrics();
+      persistState();
+    }
+
+    function onAnswerKeydown(event, idx) {
+      if (event.key === `Enter`) {
+        event.preventDefault();
+        checkSingleQuestion(idx);
+      }
+    }
+
+    function checkSingleQuestion(idx) {
+      const val = appState.answers[idx] || ``;
+      const isOk = evaluateQuestion(idx, val);
+      appState.checked[idx] = isOk;
+      renderQuestions();
+      const input = document.getElementById(`q-input-${idx}`);
+      if (input) input.focus();
+      persistState();
+    }
+
+    function checkAllQuestions() {
+      let correctCount = 0;
+      appState.questions.forEach(function (q, idx) {
+        if (appState.filter !== `ALL` && q.type !== appState.filter) return;
+        const ok = evaluateQuestion(idx, appState.answers[idx] || ``);
+        appState.checked[idx] = ok;
+        if (ok) correctCount++;
+      });
+      renderQuestions();
+
+      const banner = document.getElementById(`global-feedback`);
+      if (banner) {
+        const activeList = appState.questions.filter(function (q) {
+          return appState.filter === `ALL` || q.type === appState.filter;
+        });
+        banner.hidden = false;
+        banner.textContent = `Has encertat ${correctCount} de ${activeList.length} preguntes visibles. Revisa els quadres marcats en vermell si vols tornar-ho a intentar.`;
+      }
+      persistState();
+    }
+
+    function toggleHint(idx) {
+      appState.hintsOpen[idx] = !appState.hintsOpen[idx];
+      renderQuestions();
+      persistState();
+    }
+
+    function resetAllAnswers(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma reinici`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reinicia`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reinicia`;
+      }
+      appState.answers = {};
+      appState.checked = {};
+      appState.hintsOpen = {};
+      const banner = document.getElementById(`global-feedback`);
+      if (banner) banner.hidden = true;
+      renderQuestions();
+      persistState();
+    }
+
+    /* =========================================================================
+       TIMER CONTROLS
+       ========================================================================= */
+    function formatTime(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      const mm = m < 10 ? `0${m}` : `${m}`;
+      const ss = s < 10 ? `0${s}` : `${s}`;
+      return `${mm}:${ss}`;
+    }
+
+    function renderTimer() {
+      const el = document.getElementById(`metric-timer`);
+      if (el) el.textContent = formatTime(appState.elapsedSeconds);
+      const btn = document.getElementById(`btn-timer-toggle`);
+      if (btn) btn.textContent = appState.timerRunning ? `Pausa` : `Inicia`;
+    }
+
+    function toggleTimer() {
+      if (appState.timerRunning) {
+        appState.timerRunning = false;
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      } else {
+        appState.timerRunning = true;
+        clearInterval(timerIntervalId);
+        timerIntervalId = setInterval(function () {
+          appState.elapsedSeconds++;
+          renderTimer();
+          if (appState.elapsedSeconds % 5 === 0) persistState();
+        }, 1000);
+      }
+      renderTimer();
+      persistState();
+    }
+
+    function resetTimer() {
+      appState.timerRunning = false;
+      appState.elapsedSeconds = 0;
+      clearInterval(timerIntervalId);
+      timerIntervalId = null;
+      renderTimer();
+      persistState();
+    }
+
+    /* =========================================================================
+       TEACHER CONFIGURATION PANEL ([L] and [I] syntax)
+       ========================================================================= */
+    function toggleTeacherPanel() {
+      appState.teacherOpen = !appState.teacherOpen;
+      applyTeacherPanelState();
+      persistState();
+    }
+
+    function applyTeacherPanelState() {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (panel) panel.hidden = !appState.teacherOpen;
+      if (btn) btn.setAttribute(`aria-expanded`, appState.teacherOpen ? `true` : `false`);
+
+      const chkTags = document.getElementById(`chk-show-tags`);
+      if (chkTags) chkTags.checked = appState.showTags;
+
+      const chkSol = document.getElementById(`chk-show-solutions`);
+      if (chkSol) chkSol.checked = appState.showSolutions;
+
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      if (editor && document.activeElement !== editor) {
+        editor.value = serializeQuestionsToSyntax(appState.questions);
+      }
+
+      [`ALL`, `L`, `I`].forEach(function (f) {
+        const fBtn = document.getElementById(`filter-${f === `ALL` ? `all` : f}`);
+        if (fBtn) fBtn.setAttribute(`aria-pressed`, appState.filter === f ? `true` : `false`);
+      });
+    }
+
+    function onTeacherOptionChange() {
+      const chkTags = document.getElementById(`chk-show-tags`);
+      const chkSol = document.getElementById(`chk-show-solutions`);
+      appState.showTags = chkTags ? chkTags.checked : false;
+      appState.showSolutions = chkSol ? chkSol.checked : false;
+      renderQuestions();
+      persistState();
+    }
+
+    function setQuestionFilter(filterCode) {
+      appState.filter = filterCode;
+      applyTeacherPanelState();
+      renderQuestions();
+      persistState();
+    }
+
+    function applyTeacherSyntax() {
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      const status = document.getElementById(`teacher-status`);
+      if (!editor) return;
+
+      const result = parseQuestionsFromSyntax(editor.value);
+      if (result.error) {
+        if (status) {
+          status.textContent = result.error;
+          status.classList.add(`teacher-status--error`);
+        }
+        return;
+      }
+
+      appState.questions = result.questions;
+      appState.answers = {};
+      appState.checked = {};
+      appState.hintsOpen = {};
+      const banner = document.getElementById(`global-feedback`);
+      if (banner) banner.hidden = true;
+
+      renderQuestions();
+      applyTeacherPanelState();
+      if (status) {
+        status.textContent = `Aplicades ${appState.questions.length} preguntes amb sintaxi [L] i [I].`;
+        status.classList.remove(`teacher-status--error`);
+      }
+      persistState();
+    }
+
+    function restoreDefaultQuestions() {
+      appState.questions = cloneDefaultQuestions();
+      appState.answers = {};
+      appState.checked = {};
+      appState.hintsOpen = {};
+      appState.filter = `ALL`;
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      if (editor) editor.value = serializeQuestionsToSyntax(appState.questions);
+      const status = document.getElementById(`teacher-status`);
+      if (status) {
+        status.textContent = `Restaurades les 14 preguntes originals (10 [L] + 4 [I]).`;
+        status.classList.remove(`teacher-status--error`);
+      }
+      applyTeacherPanelState();
+      renderQuestions();
+      persistState();
+    }
+
+    /* =========================================================================
+       EXPORT REPORT
+       ========================================================================= */
+    function exportResults() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.triggerFileDownload !== `function`) return;
+      const lines = [
+        `FITXA DE LECTURA NÚM. 75 — DISCRIMINACIÓ VISUAL`,
+        `Temps registrat: ${formatTime(appState.elapsedSeconds)}`,
+        `--------------------------------------------------`
+      ];
+      let okTotal = 0;
+      appState.questions.forEach(function (q, idx) {
+        const userAns = appState.answers[idx] || `(sense resposta)`;
+        const ok = evaluateQuestion(idx, appState.answers[idx] || ``);
+        if (ok) okTotal++;
+        lines.push(`${idx + 1}. [${q.type}] ${q.prompt}`);
+        lines.push(`   Resposta alumne: ${userAns} -> ${ok ? `CORRECTE` : `PENDENT / INCORRECTE (Solució: ${q.displayAnswer})`}`);
+      });
+      lines.push(`--------------------------------------------------`);
+      lines.push(`Total encerts: ${okTotal} / ${appState.questions.length}`);
+
+      window.notebookAppApi.triggerFileDownload({
+        content: lines.join(`\n`),
+        contentType: `text/plain`,
+        encoding: `UTF-8`,
+        filename: `fitxa-75-resultats.txt`
+      });
+    }
+
+    /* =========================================================================
+       HELPERS & STATE PERSISTENCE (notebookAppApi)
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, `&#39;`);
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          questions: appState.questions,
+          answers: appState.answers,
+          checked: appState.checked,
+          hintsOpen: appState.hintsOpen,
+          markedCells: appState.markedCells,
+          zoom: appState.zoom,
+          expanded: appState.expanded,
+          showTags: appState.showTags,
+          showSolutions: appState.showSolutions,
+          filter: appState.filter,
+          elapsedSeconds: appState.elapsedSeconds
+        });
+      } catch (err) {
+        /* Ignore storage errors gracefully */
+      }
+    }
+
+    async function initApp() {
+      document.addEventListener(`keydown`, function (e) {
+        if (e.key === `Escape`) {
+          const lb = document.getElementById(`doc-lightbox`);
+          if (lb && !lb.hidden) closeLightbox();
+        }
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.questions) && saved.questions.length > 0) appState.questions = saved.questions;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (saved.checked && typeof saved.checked === `object`) appState.checked = saved.checked;
+            if (saved.hintsOpen && typeof saved.hintsOpen === `object`) appState.hintsOpen = saved.hintsOpen;
+            if (saved.markedCells && typeof saved.markedCells === `object`) appState.markedCells = saved.markedCells;
+            if (saved.zoom) appState.zoom = saved.zoom;
+            if (typeof saved.expanded === `boolean`) appState.expanded = saved.expanded;
+            if (typeof saved.showTags === `boolean`) appState.showTags = saved.showTags;
+            if (typeof saved.showSolutions === `boolean`) appState.showSolutions = saved.showSolutions;
+            if (saved.filter) appState.filter = saved.filter;
+            if (typeof saved.elapsedSeconds === `number`) appState.elapsedSeconds = saved.elapsedSeconds;
+          }
+        } catch (err) {
+          /* Start fresh on load error */
+        }
+      }
+
+      setDocZoom(appState.zoom);
+      applyLayoutExpansion();
+      applyTeacherPanelState();
+      renderTimer();
+      renderAllGrids();
+      renderQuestions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
