@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Fitxa de lectura núm. 66 — Un ecosistema aquàtic i l'aquascopi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy style tokens */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* 2. Extended semantic & diagram tokens harmonized with Canopy */
+      --positive: #2d6a43;
+      --positive-container: #d8efe0;
+      --on-positive-container: #1b432a;
+      --warning: #8f5822;
+      --warning-container: #f2d4a7;
+      --on-warning-container: #5c3608;
+      --error-container: #fae1df;
+      --on-error-container: #7a1c1a;
+      --water-tint: #dce9ed;
+      --water-deep: #4b6b78;
+      --water-stroke: #34525e;
+      --backdrop: rgb(42 48 43 / 0.55);
+
+      --focus: #366948;
+
+      /* 3. Type scale (Focused Tool) */
+      --display-size:  clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size:  clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size:     clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size:    0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Dynamic reading zoom factor */
+      --doc-scale: 1;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subtitle {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Almanac Step Strip (Canopy Signature #2) */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .season-strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-in-out);
+    }
+
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    .season-cell:hover {
+      transform: translateY(-1px);
+    }
+
+    .season-cell.is-active {
+      box-shadow: 0 0 0 2px var(--on-surface);
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+      display: block;
+    }
+
+    .is-leaf-highlight .metric-label {
+      color: var(--on-primary-container);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .metric-caption {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .is-leaf-highlight .metric-caption {
+      color: var(--on-primary-container);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+    }
+
+    .is-leaf-highlight .progress-track {
+      background: var(--background);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Main Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .workspace-grid.is-expanded-doc {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Reading Document Panel */
+    .document-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .panel-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-soft-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: var(--border-soft);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      padding: 0 var(--space-xs);
+      min-width: 48px;
+      text-align: center;
+    }
+
+    /* Scalable Reading Body */
+    .reading-sheet {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: var(--border-soft);
+      font-size: calc(var(--body-size) * var(--doc-scale));
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .reading-sheet p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .materials-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .tag-pill.is-green {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Step List inside Reading Document */
+    .steps-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      transition: background-color var(--dur-short) var(--ease-in-out), box-shadow var(--dur-short) var(--ease-out);
+      cursor: pointer;
+    }
+
+    .step-item:hover {
+      background: var(--surface-container);
+    }
+
+    .step-item.is-highlighted {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .step-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .eco-callout {
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Technical SVG Schematic */
+    .diagram-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+    }
+
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 var(--space-sm) 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .aquascope-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-bg-sky { fill: var(--background); }
+    .svg-water { fill: var(--water-tint); }
+    .svg-water-wave { stroke: var(--water-deep); stroke-width: 2; fill: none; }
+    .svg-soil { fill: var(--surface-container-high); }
+    .svg-pipe-body { fill: var(--surface-container); stroke: var(--on-surface); stroke-width: 2; }
+    .svg-pipe-rim { fill: var(--tertiary-container); stroke: var(--tertiary); stroke-width: 2; }
+    .svg-window { fill: var(--primary-container); stroke: var(--primary); stroke-width: 2.5; }
+    .svg-tape { fill: var(--tertiary); }
+    .svg-plant { stroke: var(--primary); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .svg-leaf { fill: var(--primary); }
+    .svg-fish { fill: var(--data-3); }
+    .svg-dim-line { stroke: var(--secondary); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .svg-callout-line { stroke: var(--on-surface-variant); stroke-width: 1.25; }
+    .svg-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+    .svg-label-sub {
+      font-family: var(--font-body);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-hotspot { cursor: pointer; transition: opacity var(--dur-micro) var(--ease-out); }
+    .svg-hotspot:hover { opacity: 0.85; }
+
+    /* Quiz Section */
+    .quiz-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-controls-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .q-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .q-card.is-correct {
+      box-shadow: inset 4px 0 0 var(--positive), var(--shadow-soft);
+    }
+
+    .q-card.is-wrong {
+      box-shadow: inset 4px 0 0 var(--error), var(--shadow-soft);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .q-number {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+
+    .q-type-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--secondary);
+    }
+
+    .q-type-badge.is-local {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .q-type-badge.is-infer {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .q-prompt {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    @container (min-width: 520px) {
+      .options-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .option-btn.is-selected {
+      background: var(--surface-container-high);
+      box-shadow: inset 0 0 0 2px var(--primary);
+      font-weight: 700;
+    }
+
+    .option-btn.is-option-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      box-shadow: inset 0 0 0 2px var(--positive);
+      font-weight: 700;
+    }
+
+    .option-btn.is-option-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+
+    .option-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.is-selected .option-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-option-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-option-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .feedback-banner.is-ok {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .feedback-banner.is-err {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .quiz-actions-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .inline-status {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 1.25em;
+    }
+
+    .inline-status.is-error {
+      color: var(--error);
+    }
+
+    /* Footer & Discreet Teacher Trigger */
+    .page-footer {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Hidden Teacher Configuration Panel */
+    .teacher-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 2px dashed var(--outline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .teacher-panel[hidden] {
+      display: none;
+    }
+
+    .teacher-settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      background: var(--background);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+
+    .select-input, .syntax-textarea {
+      width: 100%;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+    }
+
+    .select-input {
+      min-height: 44px;
+      padding-right: var(--space-xl);
+    }
+
+    .syntax-textarea {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      min-height: 280px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .syntax-guide {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.875rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .syntax-code {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      background: var(--background);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: block;
+      overflow-x: auto;
+    }
+
+    /* Expanded Document Lightbox Modal */
+    .doc-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+
+    .doc-modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .doc-modal {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      width: min(980px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft-hover);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .doc-modal-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .card, .document-panel, .q-card, .quiz-actions-bar, .teacher-panel {
+        padding: var(--space-md);
+      }
+      .reading-sheet {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <p class="kicker">Comprensió lectora · Ciències naturals · Fitxa núm. 66</p>
+      <h1>Un ecosistema aquàtic i com construir un aquascopi</h1>
+      <p class="subtitle">Llegeix el document principal amb atenció, explora l'esquema ampliable del taller d'experiments i respon les 14 preguntes de comprensió.</p>
+    </header>
+
+    <!-- Canopy Almanac Step-Rhythm Strip -->
+    <nav class="season-strip" aria-label="Passos de construcció de l'aquascopi">
+      <span class="season-strip-label">Taller de construcció · 4 passos</span>
+      <div class="season-cells">
+        <button type="button" class="season-cell is-prep" data-step="1" onclick="highlightStep(1)">01 Talla</button>
+        <button type="button" class="season-cell is-prep" data-step="2" onclick="highlightStep(2)">02 Enganxa</button>
+        <button type="button" class="season-cell is-peak" data-step="3" onclick="highlightStep(3)">03 Segella</button>
+        <button type="button" class="season-cell is-peak" data-step="4" onclick="highlightStep(4)">04 Llima i observa</button>
+      </div>
+    </nav>
+
+    <!-- Progress Summary Row -->
+    <section class="summary-grid" aria-label="Resum de progrés">
+      <div class="card is-leaf-highlight">
+        <span class="metric-label">Progrés global</span>
+        <p class="metric-value" id="metric-total">0 / 14</p>
+        <p class="metric-caption" id="metric-score">0 encerts verificats</p>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="metric-label">Localització directa</span>
+        <p class="metric-value" id="metric-local">0 / 10</p>
+        <p class="metric-caption" id="metric-local-cap">Dades explícites al text</p>
+      </div>
+
+      <div class="card">
+        <span class="metric-label">Inferència indirecta</span>
+        <p class="metric-value" id="metric-infer">0 / 4</p>
+        <p class="metric-caption" id="metric-infer-cap">Raonament i deducció</p>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Interactive Workspace -->
+    <main class="workspace-grid" id="workspace-grid">
+      <!-- Document Principal Ampliable -->
+      <section class="document-panel" aria-labelledby="doc-heading">
+        <div class="panel-toolbar">
+          <div>
+            <span class="metric-label">Document principal</span>
+            <h2 id="doc-heading">Fitxa núm. 66 · L'aquascopi</h2>
+          </div>
+          <div class="toolbar-actions" role="group" aria-label="Controls d'ampliació del document">
+            <button type="button" class="btn btn-secondary btn-compact" onclick="changeDocZoom(-0.12)" aria-label="Redueix la mida del text">A−</button>
+            <span class="zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="changeDocZoom(0.12)" aria-label="Augmenta la mida del text">A+</button>
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-toggle-width" onclick="toggleDocWidth()">Amplia amplada</button>
+            <button type="button" class="btn btn-primary btn-compact" id="btn-open-modal" onclick="openDocModal()">Obre ampliat</button>
+          </div>
+        </div>
+
+        <article class="reading-sheet" id="reading-sheet-content">
+          <div>
+            <h3>Un ecosistema aquàtic</h3>
+            <p>Per exemple, pots visitar un riu —o encara més fàcil!— un toll d'aigua on podràs observar la vida animal i vegetal subaquàtica. Si visites un riu, ha de ser de llit lent perquè l'onatge no pertorbi la teva investigació; per fer-ho, has de crear un <strong>aquascopi</strong>.</p>
+          </div>
+
+          <div class="diagram-box">
+            <div class="diagram-caption">
+              <span>Esquema tècnic de l'aquascopi</span>
+              <span id="diagram-step-hint">Prem un pas per destacar-lo</span>
+            </div>
+            <svg class="aquascope-svg" viewBox="0 0 640 340" role="img" aria-labelledby="svg-title svg-desc">
+              <title id="svg-title">Esquema de construcció i ús d'un aquascopi</title>
+              <desc id="svg-desc">Diagrama d'un tub de plàstic de 8 cm de diàmetre submergit suaument en un toll d'aigua, amb finestra transparent de 0,5 cm, adhesiu interior, cinta adhesiva exterior amb segell hermètic de 0,5 cm, vores llimades i rebaix per al nas.</desc>
+
+              <!-- Sky & Ground -->
+              <rect x="0" y="0" width="640" height="205" class="svg-bg-sky" />
+              <rect x="0" y="205" width="640" height="105" class="svg-water" />
+              <rect x="0" y="310" width="640" height="30" class="svg-soil" />
+
+              <!-- Water surface waves -->
+              <path d="M0 205 Q 40 199 80 205 T 160 205 T 240 205 T 320 205 T 400 205 T 480 205 T 560 205 T 640 205" class="svg-water-wave" />
+
+              <!-- Underwater flora and fauna -->
+              <path d="M120 310 Q 112 275 126 245" class="svg-plant" />
+              <path d="M135 310 Q 145 280 138 255" class="svg-plant" />
+              <ellipse cx="122" cy="252" rx="6" ry="3" class="svg-leaf" />
+              <ellipse cx="141" cy="264" rx="6" ry="3" class="svg-leaf" />
+              <path d="M485 310 Q 478 270 492 238" class="svg-plant" />
+              <path d="M502 310 Q 512 278 504 252" class="svg-plant" />
+              <!-- Small fish -->
+              <ellipse cx="320" cy="272" rx="16" ry="8" class="svg-fish" />
+              <polygon points="335,272 346,265 346,279" class="svg-fish" />
+
+              <!-- Aquascope Pipe -->
+              <g class="svg-hotspot" onclick="highlightStep(4)">
+                <!-- Main pipe body -->
+                <polygon points="245,56 355,56 355,244 245,244" class="svg-pipe-body" />
+                <!-- Top rim smoothed & nose notch -->
+                <path d="M245,56 L282,56 Q300,72 318,56 L355,56 L355,66 L318,66 Q300,82 282,66 L245,66 Z" class="svg-pipe-rim" />
+              </g>
+
+              <!-- Step 1 & 2: Transparent Window & Adhesive -->
+              <g class="svg-hotspot" onclick="highlightStep(1)">
+                <rect x="249" y="236" width="102" height="10" rx="2" class="svg-window" />
+              </g>
+
+              <!-- Step 3: Exterior Waterproof Tape -->
+              <g class="svg-hotspot" onclick="highlightStep(3)">
+                <rect x="239" y="220" width="8" height="30" rx="2" class="svg-tape" />
+                <rect x="353" y="220" width="8" height="30" rx="2" class="svg-tape" />
+                <rect x="239" y="246" width="22" height="6" rx="2" class="svg-tape" />
+                <rect x="339" y="246" width="22" height="6" rx="2" class="svg-tape" />
+              </g>
+
+              <!-- Diameter dimension line -->
+              <line x1="245" y1="34" x2="355" y2="34" class="svg-dim-line" />
+              <line x1="245" y1="28" x2="245" y2="40" class="svg-callout-line" />
+              <line x1="355" y1="28" x2="355" y2="40" class="svg-callout-line" />
+              <text x="300" y="24" text-anchor="middle" class="svg-label">Ø 8 cm (tub de canonada)</text>
+
+              <!-- Callout annotations -->
+              <!-- Top right: nose notch & smoothed rim -->
+              <line x1="355" y1="60" x2="405" y2="60" class="svg-callout-line" />
+              <text x="412" y="57" class="svg-label">PAS 4 · ULLS I NAS</text>
+              <text x="412" y="72" class="svg-label-sub">Vores llimades i rebaix nasal</text>
+
+              <!-- Left middle: adhesive interior -->
+              <line x1="245" y1="185" x2="195" y2="185" class="svg-callout-line" />
+              <text x="188" y="181" text-anchor="end" class="svg-label">PAS 2 · ADHESIU</text>
+              <text x="188" y="196" text-anchor="end" class="svg-label-sub">Interior del tub i vora del cercle</text>
+
+              <!-- Left bottom: transparent window -->
+              <line x1="249" y1="241" x2="195" y2="255" class="svg-callout-line" />
+              <text x="188" y="253" text-anchor="end" class="svg-label">PAS 1 · FINESTRA (0,5 cm)</text>
+              <text x="188" y="268" text-anchor="end" class="svg-label-sub">Cercle = dimensió interna</text>
+
+              <!-- Right bottom: tape seal -->
+              <line x1="361" y1="238" x2="412" y2="238" class="svg-callout-line" />
+              <text x="419" y="235" class="svg-label">PAS 3 · SEGELL HERMÈTIC</text>
+              <text x="419" y="250" text-anchor="start" class="svg-label-sub">Cinta exterior sobresurt 0,5 cm</text>
+
+              <!-- Ecosystem label -->
+              <text x="20" y="295" class="svg-label">RIU DE LLIT LENT O TOLL D'AIGUA</text>
+            </svg>
+          </div>
+
+          <div>
+            <h3>Com es fa un aquascopi?</h3>
+            <div class="materials-strip" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">
+              <span class="tag-pill">Tub de plàstic Ø 8 cm</span>
+              <span class="tag-pill">Plàstic transparent 0,5 cm</span>
+              <span class="tag-pill is-green">Adhesiu per a plàstic</span>
+              <span class="tag-pill is-green">Cinta adhesiva</span>
+            </div>
+
+            <ol class="steps-list">
+              <li class="step-item" data-step-item="1" role="button" tabindex="0" onclick="highlightStep(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();highlightStep(1);}">
+                <span class="step-num">1</span>
+                <span>Aconsegueix un tub de plàstic per a canonades de 8 cm de diàmetre i, a més, un tros de plàstic transparent d'uns 0,5 cm de gruix. Talla un cercle de la mida de la dimensió interna del tub.</span>
+              </li>
+              <li class="step-item" data-step-item="2" role="button" tabindex="0" onclick="highlightStep(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();highlightStep(2);}">
+                <span class="step-num">2</span>
+                <span>Aplica un adhesiu per a plàstic a l'interior del tub i també a la vora del cercle; col·loca la finestra (cercle) al seu lloc.</span>
+              </li>
+              <li class="step-item" data-step-item="3" role="button" tabindex="0" onclick="highlightStep(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();highlightStep(3);}">
+                <span class="step-num">3</span>
+                <span>Col·loca una cinta adhesiva al voltant de l'exterior del tub, deixant que sobresurti mig centímetre més enllà de l'extrem del tub. Enganxa aquesta part de la cinta a la «finestra» per aconseguir un segell hermètic.</span>
+              </li>
+              <li class="step-item" data-step-item="4" role="button" tabindex="0" onclick="highlightStep(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();highlightStep(4);}">
+                <span class="step-num">4</span>
+                <span>A l'altre extrem del tub, on col·locaràs els ulls, llima les vores per donar-li suavitat i fes-hi un rebaix per acomodar el nas davant del tub. Ara la part final... agenolla't a la vora de l'aigua i introdueix-lo suaument dins l'aigua: podràs observar la vida aquàtica.</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="eco-callout">
+            <span class="metric-label">Taller d'experiments · Reflexió ecològica</span>
+            <p>L'aquascopi és un exemple entre molts que pots utilitzar per observar la vida que hi ha en alguns ecosistemes. Quan deteriorem l'ambient en què vivim, no només deixem lleig el lloc, sinó que estem destruint les espècies que hi habiten.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Interactive Questions Workspace -->
+      <section class="quiz-panel" aria-labelledby="quiz-heading">
+        <div class="quiz-controls-card">
+          <div>
+            <span class="metric-label">Activitat d'observació i comprensió</span>
+            <h2 id="quiz-heading">Observo i contesto (14 preguntes)</h2>
+          </div>
+
+          <div class="filter-group" id="filter-group" role="group" aria-label="Filtra les preguntes">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true" onclick="setQuestionFilter('all')">Totes</button>
+            <button type="button" class="filter-pill" data-filter="pending" aria-pressed="false" onclick="setQuestionFilter('pending')">Pendents</button>
+            <button type="button" class="filter-pill" data-filter="L" id="filter-btn-L" aria-pressed="false" onclick="setQuestionFilter('L')" hidden>Localització (10)</button>
+            <button type="button" class="filter-pill" data-filter="I" id="filter-btn-I" aria-pressed="false" onclick="setQuestionFilter('I')" hidden>Inferència (4)</button>
+          </div>
+        </div>
+
+        <div class="questions-list" id="questions-container"></div>
+
+        <div class="quiz-actions-bar">
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-primary" id="btn-check-all" onclick="checkAllQuestions()">Comprova totes les respostes</button>
+            <button type="button" class="btn btn-secondary" onclick="exportStudentResults()">Exporta resultats</button>
+            <button type="button" class="btn btn-ghost" id="btn-reset-quiz" onclick="resetQuizProgress(this)">Reinicia respostes</button>
+          </div>
+          <span class="inline-status" id="quiz-status-msg" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Hidden Teacher Configuration Panel -->
+    <section class="teacher-panel" id="teacher-panel" aria-labelledby="teacher-heading" hidden>
+      <div class="panel-toolbar">
+        <div>
+          <span class="metric-label">Espai reservat per al professorat</span>
+          <h2 id="teacher-heading">Configuració docent · Sintaxi [L] / [I]</h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-compact" onclick="toggleTeacherPanel()">Amaga el panell</button>
+      </div>
+
+      <div class="teacher-settings-grid">
+        <div class="field-group">
+          <label class="field-label" for="teacher-mode-select">Mode de correcció</label>
+          <select class="select-input" id="teacher-mode-select" onchange="updateTeacherQuickSetting()">
+            <option value="practice">Pràctica immediata (per pregunta o global)</option>
+            <option value="exam">Avaluació (només corregeix en acabar)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Opcions de visualització</span>
+          <label class="checkbox-row">
+            <input type="checkbox" id="teacher-show-tags" onchange="updateTeacherQuickSetting()">
+            <span>Mostra les etiquetes [L] / [I] a l'alumnat</span>
+          </label>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Ordre de les respostes</span>
+          <label class="checkbox-row">
+            <input type="checkbox" id="teacher-shuffle-opts" onchange="updateTeacherQuickSetting()">
+            <span>Barreja l'ordre de les opcions A–D</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="syntax-guide">
+        <strong>Sintaxi per definir preguntes amb <code>[L]</code> (Localització directa) i <code>[I]</code> (Inferència indirecta):</strong>
+        <span>Escriu una pregunta per línia seguint aquest patró. Marca amb un asterisc (<code>*</code>) l'opció correcta i afegeix l'explicació opcional rere <code>||</code>:</span>
+        <code class="syntax-code">[L] Quin diàmetre ha de tenir el tub? | 5 cm | *8 cm | 10 cm | 0,5 cm || El pas 1 indica un tub de 8 cm de diàmetre.</code>
+        <code class="syntax-code">[I] Per què cal segellar la finestra? | Per decorar | *Per evitar que entri aigua | Perquè suri | Per tallar-la || Sense un segell hermètic entraria aigua i no es veuria res.</code>
+      </div>
+
+      <div class="field-group">
+        <div class="panel-toolbar" style="border-bottom: 0; padding-bottom: 0;">
+          <label class="field-label" for="teacher-syntax-input">Banc de preguntes en sintaxi [L] / [I]</label>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-secondary btn-compact" onclick="insertExampleQuestion('L')">+ Exemple [L]</button>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="insertExampleQuestion('I')">+ Exemple [I]</button>
+          </div>
+        </div>
+        <textarea class="syntax-textarea" id="teacher-syntax-input" oninput="validateSyntaxPreview()"></textarea>
+        <span class="inline-status" id="teacher-syntax-status"></span>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-primary" onclick="applyTeacherConfig()">Aplica i desa configuració</button>
+        <button type="button" class="btn btn-ghost" id="btn-restore-defaults" onclick="restoreDefaultQuestions(this)">Restaura 10 [L] + 4 [I] originals</button>
+        <span class="inline-status" id="teacher-save-msg" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <!-- Discreet Footer with Hidden Teacher Toggle -->
+    <footer class="page-footer">
+      <span>Fitxa de lectura núm. 66 · Adaptació interactiva en català sobre ecosistemes aquàtics i l'aquascopi.</span>
+      <button type="button" class="btn btn-ghost btn-compact" id="btn-teacher-toggle" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+        Configuració docent
+      </button>
+    </footer>
+  </div>
+
+  <!-- Expanded Document Modal (Document principal ampliable) -->
+  <div class="doc-modal-backdrop" id="doc-modal-backdrop" hidden onclick="handleBackdropClick(event)">
+    <div class="doc-modal" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+      <div class="doc-modal-header">
+        <div>
+          <span class="metric-label">Lectura ampliada · Fitxa núm. 66</span>
+          <h2 id="doc-modal-title">Un ecosistema aquàtic i com construir un aquascopi</h2>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-secondary btn-compact" onclick="changeDocZoom(-0.12)" aria-label="Redueix la mida">A−</button>
+          <span class="zoom-readout" id="modal-zoom-readout">100%</span>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="changeDocZoom(0.12)" aria-label="Augmenta la mida">A+</button>
+          <button type="button" class="btn btn-primary btn-compact" id="btn-close-modal" onclick="closeDocModal()">Tanca (Esc)</button>
+        </div>
+      </div>
+      <div id="doc-modal-body"></div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DEFAULT_QUESTIONS_SYNTAX = `[L] Quin tipus de riu s'aconsella visitar per fer la investigació amb l'aquascopi? | Un riu cabalós i amb cascades | *Un riu de llit lent | Un riu subterrani | Un riu molt profund i fred || El text indica que si visites un riu ha de ser de llit lent perquè l'onatge no pertorbi la investigació.
+[L] Quina alternativa «més fàcil» que un riu proposa el text per observar la vida subaquàtica? | Un estany congelat | *Un toll d'aigua | Un aquari de vidre | La vora del mar || Al començament del text s'explica que, encara més fàcil que un riu, pots visitar un toll d'aigua.
+[L] Quin diàmetre ha de tenir el tub de plàstic per a canonades? | 0,5 cm de diàmetre | 5 cm de diàmetre | *8 cm de diàmetre | 18 cm de diàmetre || El pas 1 demana un tub de plàstic per a canonades de 8 cm de diàmetre.
+[L] Quin gruix aproximat ha de tenir el tros de plàstic transparent? | *Uns 0,5 cm de gruix | Uns 8 cm de gruix | Uns 2 cm de gruix | Un mil·límetre de gruix || El pas 1 especifica un tros de plàstic transparent d'uns 0,5 cm de gruix.
+[L] De quina mida s'ha de tallar el cercle de plàstic transparent? | Més gran que la vora exterior del tub | *De la mida de la dimensió interna del tub | De la meitat del diàmetre del tub | De la mateixa llargada que el tub || Al pas 1 s'indica que cal tallar un cercle de la mida de la dimensió interna del tub.
+[L] On s'ha d'aplicar l'adhesiu per a plàstic abans de col·locar la finestra? | Només a la part exterior del tub | A l'extrem on s'hi posaran els ulls | *A l'interior del tub i també a la vora del cercle | Al damunt de la cinta adhesiva || El pas 2 indica aplicar adhesiu a l'interior del tub i també a la vora del cercle.
+[L] Quina llargada ha de sobresortir la cinta adhesiva més enllà de l'extrem del tub? | Dos centímetres | Vuit centímetres | *Mig centímetre (0,5 cm) | Un centímetre i mig || El pas 3 diu que la cinta ha de sobresortir mig centímetre més enllà de l'extrem del tub.
+[L] Què cal fer a l'extrem del tub on es col·loquen els ulls per donar-li suavitat? | Cobrir-lo amb un tros de plàstic transparent | Posar-hi cinta adhesiva per fora | *Llimar les vores | Aplicar-hi adhesiu per a plàstic || El pas 4 explica que cal llimar les vores de l'extrem superior per donar-li suavitat.
+[L] Per a quina part de la cara s'ha de fer un rebaix a l'extrem superior del tub? | Per a les orelles | Per a la barbeta | Per al front | *Per acomodar el nas || El pas 4 indica fer un rebaix per acomodar el nas davant del tub.
+[L] Segons el text, què estem destruint quan deteriorem l'ambient en què vivim? | Únicament els tubs de les canonades | Només la bellesa visual del paisatge | *Les espècies que hi habiten | L'onatge dels rius lents || La reflexió final assenyala que en deteriorar l'ambient estem destruint les espècies que hi habiten.
+[I] Per què cal aconseguir un «segell hermètic» amb l'adhesiu i la cinta a la finestra inferior de l'aquascopi? | Perquè el tub no floti massa damunt de l'aigua | *Per evitar que entri aigua dins del tub i permetre veure-hi amb nitidesa | Per protegir les espècies aquàtiques de l'adhesiu | Per poder-hi recolzar el nas còmodament || En submergir el tub dins l'aigua, un tancament hermètic impedeix que l'aigua inundi l'interior i distorsioni la visió.
+[I] Per què creus que un riu amb molt d'onatge o corrent fort dificultaria l'ús de l'aquascopi? | *Perquè el moviment brusc de l'aigua enterboliria la visió, mouria l'instrument i espantaria els animals | Perquè el plàstic transparent es desfaria en contacte amb l'onatge | Perquè els rius ràpids no tenen cap mena de vida animal ni vegetal | Perquè l'onatge faria massa soroll per escoltar les explicacions || Un corrent fort mou el tub, aixeca sediments i dispersa els organismes que volem observar amb calma.
+[I] Per què el pas 4 recomana llimar les vores i fer un rebaix per al nas abans d'utilitzar l'aquascopi? | Per fer que la finestra transparent s'enganxi millor al fons | Per augmentar el diàmetre del tub de 8 cm a 10 cm | *Per evitar ferides o talls en acostar-hi la cara i poder mirar còmodament sense que entri llum lateral | Per deixar sortir l'aigua que ha entrat per la part de baix || El plàstic tallat pot tenir vores aspres; llimar-lo evita esgarrapades i el rebaix permet ajustar els ulls al tub.
+[I] Quina relació hi ha entre l'ús de l'aquascopi i la reflexió final sobre el deteriorament del medi ambient? | Que l'aquascopi serveix per netejar els rius contaminats | *Que conèixer i observar de prop la vida aquàtica ajuda a valorar la importància de protegir els ecosistemes i les seves espècies | Que només es poden construir aquascopis si recollim plàstics abandonats al bosc | Que fer experiments als tolls d'aigua és la causa principal de la contaminació || Observar directament la riquesa de la fauna i flora subaquàtica fomenta el respecte i la conservació del medi natural.`;
+
+    let appState = {
+      docScale: 1,
+      expandedDocWidth: false,
+      activeStep: null,
+      questionFilter: 'all',
+      teacherMode: 'practice',
+      showTypeTags: false,
+      shuffleOptions: false,
+      questionsSyntax: DEFAULT_QUESTIONS_SYNTAX,
+      answers: {},
+      checked: {},
+      optionOrders: {}
+    };
+
+    let parsedQuestions = [];
+    let lastFocusedBeforeModal = null;
+
+    function parseQuestionsSyntax(rawText) {
+      const lines = (rawText || '').split('\n');
+      const questions = [];
+      const errors = [];
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) {
+          errors.push(`Línia ${i + 1}: ha de començar per [L] o [I].`);
+          continue;
+        }
+
+        const qType = match[1].toUpperCase();
+        const rest = match[2];
+        const explSplit = rest.split('||');
+        const mainPart = explSplit[0].trim();
+        const explanation = explSplit.length > 1 ? explSplit.slice(1).join('||').trim() : '';
+
+        const segments = mainPart.split('|').map(function(s) { return s.trim(); }).filter(function(s) { return s.length > 0; });
+        if (segments.length < 3) {
+          errors.push(`Línia ${i + 1}: cal enunciat i com a mínim 2 opcions separades per "|".`);
+          continue;
+        }
+
+        const prompt = segments[0];
+        const rawOptions = segments.slice(1);
+        let correctIndex = -1;
+        const cleanOptions = [];
+
+        for (let j = 0; j < rawOptions.length; j++) {
+          let opt = rawOptions[j];
+          if (opt.charAt(0) === '*') {
+            if (correctIndex === -1) correctIndex = j;
+            opt = opt.slice(1).trim();
+          }
+          cleanOptions.push(opt);
+        }
+
+        if (correctIndex === -1) {
+          errors.push(`Línia ${i + 1}: marca l'opció correcta amb un asterisc (*).`);
+          continue;
+        }
+
+        questions.push({
+          id: `q_${questions.length + 1}`,
+          type: qType,
+          prompt: prompt,
+          options: cleanOptions,
+          correctIndex: correctIndex,
+          explanation: explanation
+        });
+      }
+
+      return { questions: questions, errors: errors };
+    }
+
+    function getOptionOrderForQuestion(q) {
+      const len = q.options.length;
+      if (!appState.shuffleOptions) {
+        const seq = [];
+        for (let i = 0; i < len; i++) seq.push(i);
+        return seq;
+      }
+      if (Array.isArray(appState.optionOrders[q.id]) && appState.optionOrders[q.id].length === len) {
+        return appState.optionOrders[q.id];
+      }
+      const order = [];
+      for (let i = 0; i < len; i++) order.push(i);
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = order[i];
+        order[i] = order[j];
+        order[j] = tmp;
+      }
+      appState.optionOrders[q.id] = order;
+      return order;
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* Silently ignore transient save error */
+        }
+      }
+    }
+
+    function highlightStep(stepNum) {
+      const nextStep = appState.activeStep === stepNum ? null : stepNum;
+      appState.activeStep = nextStep;
+
+      const stripBtns = document.querySelectorAll('.season-cell');
+      stripBtns.forEach(function(btn) {
+        const isMatch = Number(btn.getAttribute('data-step')) === nextStep;
+        btn.classList.toggle('is-active', isMatch);
+      });
+
+      const stepItems = document.querySelectorAll('.step-item');
+      stepItems.forEach(function(item) {
+        const isMatch = Number(item.getAttribute('data-step-item')) === nextStep;
+        item.classList.toggle('is-highlighted', isMatch);
+      });
+
+      const hint = document.getElementById('diagram-step-hint');
+      if (hint) {
+        const labels = {
+          1: `Pas 1 destacat: talla el cercle de 0,5 cm`,
+          2: `Pas 2 destacat: enganxa la finestra al tub`,
+          3: `Pas 3 destacat: segella amb cinta (0,5 cm)`,
+          4: `Pas 4 destacat: llima, fes rebaix i observa`
+        };
+        hint.textContent = nextStep ? labels[nextStep] : `Prem un pas per destacar-lo`;
+      }
+      saveState();
+    }
+
+    function changeDocZoom(delta) {
+      const next = Math.min(1.48, Math.max(0.88, Number((appState.docScale + delta).toFixed(2))));
+      appState.docScale = next;
+      applyDocZoom();
+      saveState();
+    }
+
+    function applyDocZoom() {
+      document.documentElement.style.setProperty('--doc-scale', String(appState.docScale));
+      const pct = `${Math.round(appState.docScale * 100)}%`;
+      const r1 = document.getElementById('zoom-readout');
+      const r2 = document.getElementById('modal-zoom-readout');
+      if (r1) r1.textContent = pct;
+      if (r2) r2.textContent = pct;
+    }
+
+    function toggleDocWidth() {
+      appState.expandedDocWidth = !appState.expandedDocWidth;
+      applyDocWidth();
+      saveState();
+    }
+
+    function applyDocWidth() {
+      const grid = document.getElementById('workspace-grid');
+      const btn = document.getElementById('btn-toggle-width');
+      if (grid) grid.classList.toggle('is-expanded-doc', appState.expandedDocWidth);
+      if (btn) btn.textContent = appState.expandedDocWidth ? `Vista dividida` : `Amplia amplada`;
+    }
+
+    function openDocModal() {
+      const backdrop = document.getElementById('doc-modal-backdrop');
+      const modalBody = document.getElementById('doc-modal-body');
+      const sheet = document.getElementById('reading-sheet-content');
+      if (!backdrop || !modalBody || !sheet) return;
+
+      lastFocusedBeforeModal = document.activeElement;
+      modalBody.innerHTML = '';
+      const clone = sheet.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.querySelectorAll('[id]').forEach(function(el) {
+        el.removeAttribute('id');
+      });
+      clone.querySelectorAll('[aria-labelledby]').forEach(function(el) {
+        el.removeAttribute('aria-labelledby');
+      });
+      modalBody.appendChild(clone);
+
+      backdrop.hidden = false;
+      const closeBtn = document.getElementById('btn-close-modal');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeDocModal() {
+      const backdrop = document.getElementById('doc-modal-backdrop');
+      if (!backdrop || backdrop.hidden) return;
+      backdrop.hidden = true;
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+        lastFocusedBeforeModal.focus();
+      }
+    }
+
+    function handleBackdropClick(event) {
+      const backdrop = document.getElementById('doc-modal-backdrop');
+      if (event.target === backdrop) {
+        closeDocModal();
+      }
+    }
+
+    function setQuestionFilter(filterKey) {
+      appState.questionFilter = filterKey;
+      const pills = document.querySelectorAll('.filter-pill');
+      pills.forEach(function(pill) {
+        pill.setAttribute('aria-pressed', pill.getAttribute('data-filter') === filterKey ? 'true' : 'false');
+      });
+      renderQuestions();
+      saveState();
+    }
+
+    function selectOption(qId, originalOptIndex) {
+      if (appState.checked[qId] && appState.teacherMode === 'exam') return;
+      appState.answers[qId] = originalOptIndex;
+      if (appState.checked[qId] && appState.teacherMode === 'practice') {
+        delete appState.checked[qId];
+      }
+      renderQuestions();
+      updateMetrics();
+      saveState();
+    }
+
+    function checkSingleQuestion(qId) {
+      if (appState.answers[qId] === undefined) return;
+      appState.checked[qId] = true;
+      renderQuestions();
+      updateMetrics();
+      saveState();
+    }
+
+    function checkAllQuestions() {
+      const statusMsg = document.getElementById('quiz-status-msg');
+      let answeredCount = 0;
+      parsedQuestions.forEach(function(q) {
+        if (appState.answers[q.id] !== undefined) {
+          appState.checked[q.id] = true;
+          answeredCount++;
+        }
+      });
+
+      if (answeredCount === 0) {
+        if (statusMsg) {
+          statusMsg.textContent = `Selecciona com a mínim una resposta abans de comprovar.`;
+          statusMsg.classList.add('is-error');
+        }
+        return;
+      }
+
+      if (statusMsg) {
+        statusMsg.classList.remove('is-error');
+        statusMsg.textContent = `S'han comprovat ${answeredCount} de ${parsedQuestions.length} preguntes.`;
+      }
+      renderQuestions();
+      updateMetrics();
+      saveState();
+    }
+
+    function resetQuizProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Prem de nou per reiniciar`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Reinicia respostes`;
+      }
+      appState.answers = {};
+      appState.checked = {};
+      appState.optionOrders = {};
+      const statusMsg = document.getElementById('quiz-status-msg');
+      if (statusMsg) {
+        statusMsg.classList.remove('is-error');
+        statusMsg.textContent = `Respostes reiniciades.`;
+      }
+      renderQuestions();
+      updateMetrics();
+      saveState();
+    }
+
+    function updateMetrics() {
+      let totalQ = parsedQuestions.length;
+      let localTotal = 0;
+      let inferTotal = 0;
+      let answeredTotal = 0;
+      let correctTotal = 0;
+      let localCorrect = 0;
+      let localAnswered = 0;
+      let inferCorrect = 0;
+      let inferAnswered = 0;
+
+      parsedQuestions.forEach(function(q) {
+        if (q.type === 'L') localTotal++;
+        else inferTotal++;
+
+        const isAnswered = appState.answers[q.id] !== undefined;
+        const isChecked = Boolean(appState.checked[q.id]);
+        const isRight = isChecked && appState.answers[q.id] === q.correctIndex;
+
+        if (isAnswered) {
+          answeredTotal++;
+          if (q.type === 'L') localAnswered++;
+          else inferAnswered++;
+        }
+        if (isRight) {
+          correctTotal++;
+          if (q.type === 'L') localCorrect++;
+          else inferCorrect++;
+        }
+      });
+
+      const elTotal = document.getElementById('metric-total');
+      const elScore = document.getElementById('metric-score');
+      const elFill = document.getElementById('progress-fill');
+      const elLocal = document.getElementById('metric-local');
+      const elLocalCap = document.getElementById('metric-local-cap');
+      const elInfer = document.getElementById('metric-infer');
+      const elInferCap = document.getElementById('metric-infer-cap');
+
+      if (elTotal) elTotal.textContent = `${answeredTotal} / ${totalQ}`;
+      if (elScore) {
+        const checkedCount = Object.keys(appState.checked).length;
+        elScore.textContent = checkedCount > 0 ? `${correctTotal} encerts verificats de ${checkedCount}` : `Cap resposta comprovada encara`;
+      }
+      if (elFill) {
+        const pct = totalQ > 0 ? Math.round((answeredTotal / totalQ) * 100) : 0;
+        elFill.style.width = `${pct}%`;
+      }
+      if (elLocal) elLocal.textContent = `${localAnswered} / ${localTotal}`;
+      if (elLocalCap) elLocalCap.textContent = localCorrect > 0 ? `${localCorrect} encerts directes` : `Dades explícites al text`;
+      if (elInfer) elInfer.textContent = `${inferAnswered} / ${inferTotal}`;
+      if (elInferCap) elInferCap.textContent = inferCorrect > 0 ? `${inferCorrect} encerts d'inferència` : `Raonament i deducció`;
+
+      const fL = document.getElementById('filter-btn-L');
+      const fI = document.getElementById('filter-btn-I');
+      const qHeading = document.getElementById('quiz-heading');
+      if (qHeading) {
+        qHeading.textContent = `Observo i contesto (${totalQ} preguntes)`;
+      }
+      if (fL) {
+        fL.hidden = !appState.showTypeTags;
+        fL.textContent = `Localització (${localTotal})`;
+      }
+      if (fI) {
+        fI.hidden = !appState.showTypeTags;
+        fI.textContent = `Inferència (${inferTotal})`;
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      if (!container) return;
+
+      const visibleQuestions = parsedQuestions.filter(function(q) {
+        if (appState.questionFilter === 'pending') return appState.answers[q.id] === undefined;
+        if (appState.questionFilter === 'L' && appState.showTypeTags) return q.type === 'L';
+        if (appState.questionFilter === 'I' && appState.showTypeTags) return q.type === 'I';
+        return true;
+      });
+
+      if (visibleQuestions.length === 0) {
+        container.innerHTML = `<div class="card"><p style="margin:0;">No hi ha preguntes pendents en aquest filtre. Prem «Totes» per revisar el qüestionari complet.</p></div>`;
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+      let html = '';
+
+      visibleQuestions.forEach(function(q) {
+        const globalNum = parsedQuestions.indexOf(q) + 1;
+        const selected = appState.answers[q.id];
+        const isChecked = Boolean(appState.checked[q.id]);
+        const isCorrect = isChecked && selected === q.correctIndex;
+        const cardStateClass = isChecked ? (isCorrect ? 'is-correct' : 'is-wrong') : '';
+        const order = getOptionOrderForQuestion(q);
+
+        const typeBadge = appState.showTypeTags
+          ? `<span class="q-type-badge ${q.type === 'L' ? 'is-local' : 'is-infer'}">[${q.type}] ${q.type === 'L' ? 'Localització directa' : 'Inferència indirecta'}</span>`
+          : '';
+
+        let optionsHtml = '';
+        order.forEach(function(origIdx, displayIdx) {
+          const optText = q.options[origIdx];
+          const isSelected = selected === origIdx;
+          let optClass = 'option-btn';
+          if (isChecked) {
+            if (origIdx === q.correctIndex) optClass += ' is-option-correct';
+            else if (isSelected) optClass += ' is-option-wrong';
+          } else if (isSelected) {
+            optClass += ' is-selected';
+          }
+
+          optionsHtml += `
+            <button type="button" class="${optClass}" onclick="selectOption('${q.id}', ${origIdx})" aria-pressed="${isSelected ? 'true' : 'false'}">
+              <span class="option-letter">${letters[displayIdx] || displayIdx + 1}</span>
+              <span>${escapeHtml(optText)}</span>
+            </button>
+          `;
+        });
+
+        let footerHtml = '';
+        if (appState.teacherMode === 'practice' && !isChecked) {
+          footerHtml = `
+            <div class="q-footer">
+              <button type="button" class="btn btn-secondary btn-compact" onclick="checkSingleQuestion('${q.id}')" ${selected === undefined ? 'disabled' : ''}>
+                Comprova aquesta pregunta
+              </button>
+            </div>
+          `;
+        } else if (isChecked) {
+          const expl = q.explanation ? ` — ${escapeHtml(q.explanation)}` : '';
+          footerHtml = `
+            <div class="feedback-banner ${isCorrect ? 'is-ok' : 'is-err'}">
+              <strong>${isCorrect ? 'Correcte!' : 'Resposta incorrecta.'}</strong>${expl}
+            </div>
+          `;
+        }
+
+        html += `
+          <div class="card-wrapper">
+            <article class="q-card ${cardStateClass}">
+              <div class="q-header">
+                <span class="q-number">Pregunta ${String(globalNum).padStart(2, '0')} de ${parsedQuestions.length}</span>
+                ${typeBadge}
+              </div>
+              <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+              <div class="options-grid">
+                ${optionsHtml}
+              </div>
+              ${footerHtml}
+            </article>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* Hidden Teacher Panel Logic */
+    function toggleTeacherPanel() {
+      const panel = document.getElementById('teacher-panel');
+      const btn = document.getElementById('btn-teacher-toggle');
+      if (!panel || !btn) return;
+      const willOpen = panel.hidden;
+      panel.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      if (willOpen) {
+        syncTeacherFormFromState();
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function syncTeacherFormFromState() {
+      const modeSel = document.getElementById('teacher-mode-select');
+      const showTags = document.getElementById('teacher-show-tags');
+      const shuffleOpts = document.getElementById('teacher-shuffle-opts');
+      const syntaxInput = document.getElementById('teacher-syntax-input');
+
+      if (modeSel) modeSel.value = appState.teacherMode;
+      if (showTags) showTags.checked = Boolean(appState.showTypeTags);
+      if (shuffleOpts) shuffleOpts.checked = Boolean(appState.shuffleOptions);
+      if (syntaxInput) syntaxInput.value = appState.questionsSyntax;
+      validateSyntaxPreview();
+    }
+
+    function updateTeacherQuickSetting() {
+      const modeSel = document.getElementById('teacher-mode-select');
+      const showTags = document.getElementById('teacher-show-tags');
+      const shuffleOpts = document.getElementById('teacher-shuffle-opts');
+
+      if (modeSel) appState.teacherMode = modeSel.value;
+      if (showTags) appState.showTypeTags = showTags.checked;
+      if (shuffleOpts) {
+        if (appState.shuffleOptions !== shuffleOpts.checked) {
+          appState.optionOrders = {};
+        }
+        appState.shuffleOptions = shuffleOpts.checked;
+      }
+
+      if (!appState.showTypeTags && (appState.questionFilter === 'L' || appState.questionFilter === 'I')) {
+        appState.questionFilter = 'all';
+      }
+
+      renderQuestions();
+      updateMetrics();
+      saveState();
+    }
+
+    function validateSyntaxPreview() {
+      const syntaxInput = document.getElementById('teacher-syntax-input');
+      const status = document.getElementById('teacher-syntax-status');
+      if (!syntaxInput || !status) return null;
+
+      const result = parseQuestionsSyntax(syntaxInput.value);
+      const countL = result.questions.filter(function(q) { return q.type === 'L'; }).length;
+      const countI = result.questions.filter(function(q) { return q.type === 'I'; }).length;
+
+      if (result.errors.length > 0) {
+        status.classList.add('is-error');
+        status.textContent = `${result.errors[0]} (Vàlides: ${countL} [L] · ${countI} [I])`;
+      } else {
+        status.classList.remove('is-error');
+        status.textContent = `Sintaxi correcta: ${countL} preguntes [L] · ${countI} preguntes [I] · Total: ${result.questions.length}.`;
+      }
+      return result;
+    }
+
+    function insertExampleQuestion(typeCode) {
+      const syntaxInput = document.getElementById('teacher-syntax-input');
+      if (!syntaxInput) return;
+      const sample = typeCode === 'L'
+        ? `[L] En quina posició ens hem de col·locar a la vora de l'aigua segons el pas 4? | Asseguts | *Agenollats | Drets | Estirats || El pas 4 indica literalment: «agenolla't a la vora de l'aigua».`
+        : `[I] Per què és millor un toll d'aigua per començar l'observació? | Perquè l'aigua sempre és més calenta | *Perquè no té corrent ni onatge que mogui l'aquascopi | Perquè hi ha menys plantes aquàtiques | Perquè el tub no s'hi mulla || En un toll l'aigua està quieta i resulta més senzill mantenir estable la visió.`;
+      syntaxInput.value = syntaxInput.value.trim() + '\n' + sample;
+      validateSyntaxPreview();
+    }
+
+    function applyTeacherConfig() {
+      const syntaxInput = document.getElementById('teacher-syntax-input');
+      const saveMsg = document.getElementById('teacher-save-msg');
+      if (!syntaxInput) return;
+
+      const parsed = parseQuestionsSyntax(syntaxInput.value);
+      if (parsed.errors.length > 0 || parsed.questions.length === 0) {
+        if (saveMsg) {
+          saveMsg.classList.add('is-error');
+          saveMsg.textContent = parsed.errors[0] || `Afegeix com a mínim una pregunta vàlida abans de desar.`;
+        }
+        return;
+      }
+
+      appState.questionsSyntax = syntaxInput.value;
+      appState.answers = {};
+      appState.checked = {};
+      appState.optionOrders = {};
+      parsedQuestions = parsed.questions;
+
+      if (saveMsg) {
+        saveMsg.classList.remove('is-error');
+        saveMsg.textContent = `Configuració aplicada: ${parsedQuestions.length} preguntes actives.`;
+      }
+
+      renderQuestions();
+      updateMetrics();
+      saveState();
+    }
+
+    function restoreDefaultQuestions(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirma restauració`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Restaura 10 [L] + 4 [I] originals`;
+      }
+
+      appState.questionsSyntax = DEFAULT_QUESTIONS_SYNTAX;
+      appState.answers = {};
+      appState.checked = {};
+      appState.optionOrders = {};
+      parsedQuestions = parseQuestionsSyntax(appState.questionsSyntax).questions;
+
+      syncTeacherFormFromState();
+      renderQuestions();
+      updateMetrics();
+      saveState();
+
+      const saveMsg = document.getElementById('teacher-save-msg');
+      if (saveMsg) {
+        saveMsg.classList.remove('is-error');
+        saveMsg.textContent = `S'han restaurat les 14 preguntes originals (10 [L] + 4 [I]).`;
+      }
+    }
+
+    function exportStudentResults() {
+      let lines = [
+        `FITXA DE LECTURA NÚM. 66 — UN ECOSISTEMA AQUÀTIC I L'AQUASCOPI`,
+        `================================================================`,
+        ``
+      ];
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      parsedQuestions.forEach(function(q, idx) {
+        const sel = appState.answers[q.id];
+        const ansText = sel !== undefined ? q.options[sel] : `(Sense resposta)`;
+        const ok = sel === q.correctIndex;
+        if (sel !== undefined) answeredCount++;
+        if (ok) correctCount++;
+        lines.push(`${idx + 1}. [${q.type}] ${q.prompt}`);
+        lines.push(`   Resposta: ${ansText} | Estat: ${sel === undefined ? 'Pendent' : (ok ? 'Correcta' : 'Incorrecta')}`);
+      });
+
+      lines.push(``);
+      lines.push(`Resum: ${answeredCount}/${parsedQuestions.length} respostes · ${correctCount} encerts.`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join('\n'),
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'fitxa66_aquascopi_resultats.txt'
+        });
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeDocModal();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'd') {
+        e.preventDefault();
+        toggleTeacherPanel();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', async function() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (e) {
+          /* Fall back cleanly to default state */
+        }
+      }
+
+      const parsed = parseQuestionsSyntax(appState.questionsSyntax);
+      parsedQuestions = parsed.questions.length > 0
+        ? parsed.questions
+        : parseQuestionsSyntax(DEFAULT_QUESTIONS_SYNTAX).questions;
+
+      applyDocZoom();
+      applyDocWidth();
+      if (appState.activeStep) {
+        const s = appState.activeStep;
+        appState.activeStep = null;
+        highlightStep(s);
+      }
+
+      setQuestionFilter(appState.questionFilter || 'all');
+      renderQuestions();
+      updateMetrics();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

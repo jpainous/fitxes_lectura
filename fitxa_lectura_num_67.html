@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Fitxa de lectura 67 · Cartell taurí de Zamora (San Pedro 2007)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Poster & semantic UI tokens (no raw hex outside :root) */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --positive-border: #9bc9b3;
+      --warning: #785008;
+      --warning-bg: #fdf3dc;
+      --error-bg: #fdeceb;
+      --error-border: #eab3ae;
+      --info-bg: #eaf1f4;
+      --info-border: #b3ccd6;
+      --focus: #1f4e5f;
+
+      --poster-paper: #f6ecd7;
+      --poster-paper-deep: #ebdcb9;
+      --poster-ink: #1e1915;
+      --poster-crimson: #9e221b;
+      --poster-crimson-soft: #f5dfdd;
+      --poster-ochre: #8c5a12;
+      --poster-gold-band: #d69c2f;
+      --poster-border-frame: #402f22;
+      --scrim: rgba(23, 24, 26, 0.72);
+      --border-subtle: #c8c4b8;
+      --tag-chip-bg: #f5e6c4;
+
+      /* 3. Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* 4. Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1260px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 68ch;
+      line-height: 1.45;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-subtle);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border-color: transparent;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-danger-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .btn-icon {
+      min-width: 44px;
+      padding: 0 var(--space-sm);
+    }
+
+    /* Metrics strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 0.6vw, 1.875rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Action & filter toolbar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .filter-pill {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Main two-column workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Document viewer column */
+    .document-pane {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      container-type: inline-size;
+    }
+    .pane-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .pane-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pane-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+    .pane-subtitle {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      min-width: 3.5ch;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .poster-scroll-frame {
+      overflow: auto;
+      max-height: 760px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .poster-zoom-stage {
+      transform-origin: top center;
+      transition: transform var(--dur-short) var(--ease-out);
+      width: 100%;
+      max-width: 540px;
+    }
+
+    /* Authentic 2007 Zamora Bullring Poster Card (NO school header) */
+    .poster-sheet {
+      background: var(--poster-paper);
+      color: var(--poster-ink);
+      border: 3px solid var(--poster-border-frame);
+      box-shadow: inset 0 0 0 4px var(--poster-paper), inset 0 0 0 6px var(--poster-crimson);
+      padding: var(--space-lg);
+      font-family: var(--font-headline);
+      position: relative;
+    }
+    .poster-crest {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-bottom: 2px solid var(--poster-crimson);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .poster-emblem {
+      width: 56px;
+      height: 40px;
+      color: var(--poster-crimson);
+      margin-bottom: var(--space-xs);
+    }
+    .poster-top-kicker {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--poster-ochre);
+    }
+    .poster-main-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.8rem);
+      line-height: 1.08;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--poster-crimson);
+      margin: var(--space-xs) 0;
+    }
+    .poster-occasion {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--poster-ink);
+      max-width: 38ch;
+      line-height: 1.35;
+    }
+    .poster-summary-band {
+      background: var(--poster-crimson);
+      color: var(--on-error);
+      text-align: center;
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+      border: 1px solid var(--poster-border-frame);
+    }
+    .poster-count-line {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .poster-dates-line {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.875rem;
+      margin-top: 2px;
+    }
+    .poster-time-pill {
+      display: inline-block;
+      margin-top: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      text-transform: uppercase;
+    }
+
+    .poster-events-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+    @container (max-width: 440px) {
+      .poster-events-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .poster-event-box {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--poster-border-frame);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .poster-event-date {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--poster-ochre);
+      border-bottom: 1px solid var(--poster-paper-deep);
+      padding-bottom: 3px;
+    }
+    .poster-event-type {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      color: var(--poster-crimson);
+      margin-top: 2px;
+    }
+    .poster-cast-list {
+      list-style: none;
+      margin: var(--space-xs) 0 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--poster-ink);
+    }
+    .poster-cast-note {
+      font-weight: 500;
+      font-style: italic;
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .poster-sponsor-badge {
+      margin-top: var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--poster-paper-deep);
+      border: 1px solid var(--poster-ochre);
+      color: var(--poster-ink);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      align-self: flex-start;
+    }
+    .poster-foot-note {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px dashed var(--poster-ochre);
+      text-align: center;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--poster-ochre);
+    }
+    .poster-expand-hint {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Questions Column */
+    .questions-pane {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .section-head-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .section-head-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .mode-indicator {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .question-card.is-correct {
+      border-left: 4px solid var(--positive);
+    }
+    .question-card.is-incorrect {
+      border-left: 4px solid var(--error);
+    }
+    .question-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .question-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .tag-type {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--badge-radius);
+      letter-spacing: 0.05em;
+    }
+    .tag-type-L {
+      background: var(--info-bg);
+      color: var(--secondary);
+      border: 1px solid var(--info-border);
+    }
+    .tag-type-I {
+      background: var(--tag-chip-bg);
+      color: var(--tertiary);
+      border: 1px solid var(--poster-gold-band);
+    }
+    .question-stem {
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .option-btn.is-selected {
+      background: var(--info-bg);
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+      font-weight: 600;
+    }
+    .option-btn.is-correct-answer {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: inset 0 0 0 1px var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .option-btn.is-wrong-selected {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+      color: var(--on-surface);
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .option-btn.is-selected .option-letter {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-correct-answer .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong-selected .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      margin-top: var(--space-xs);
+    }
+    .feedback-box.feedback-ok {
+      background: var(--positive-bg);
+      border: 1px solid var(--positive-border);
+      color: var(--on-surface);
+    }
+    .feedback-box.feedback-ko {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--on-surface);
+    }
+
+    .exam-submit-bar {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Hidden Teacher Panel */
+    .teacher-panel {
+      background: var(--surface-container);
+      border-top: 3px solid var(--primary);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-left: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .teacher-panel[hidden] {
+      display: none;
+    }
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .diagnostic-box, .config-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .diagnostic-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .diagnostic-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .diagnostic-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+    .select-input, .syntax-textarea {
+      width: 100%;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+    }
+    .select-input {
+      min-height: 44px;
+      padding: 0 2rem 0 var(--space-sm);
+    }
+    .syntax-textarea {
+      min-height: 290px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+    .status-banner.status-ok {
+      background: var(--positive-bg);
+      border: 1px solid var(--positive-border);
+      color: var(--on-surface);
+    }
+    .status-banner.status-err {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--on-surface);
+    }
+    .status-banner.status-info {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+    }
+    .teacher-trigger {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .teacher-trigger:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--border-subtle);
+    }
+
+    /* Lightbox Modal for Expanded Document */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--scrim);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+    .modal-dialog {
+      background: var(--background);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      width: 100%;
+      max-width: 920px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+    }
+    .modal-body {
+      overflow: auto;
+      padding: var(--space-lg);
+      background: var(--surface-container);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .modal-zoom-stage {
+      transform-origin: top center;
+      transition: transform var(--dur-short) var(--ease-out);
+      width: 100%;
+      max-width: 680px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .workspace-grid,
+      .teacher-grid {
+        grid-template-columns: 1fr;
+      }
+      .poster-scroll-frame {
+        max-height: 560px;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .question-card {
+        padding: var(--space-md);
+      }
+      .poster-sheet {
+        padding: var(--space-md);
+      }
+      .poster-events-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Fitxa 67</span>
+          <span class="dossier-meta">Comprensió lectora · Cartell taurí · Zamora 2007</span>
+        </div>
+        <span class="dossier-meta" id="header-question-count">14 qüestions · [L] / [I]</span>
+      </div>
+      <h1 class="title">Lectura i anàlisi d'un cartell de fira</h1>
+      <p class="standfirst">Observa amb detall el cartell de la Plaça de Toros de Zamora (Fira i Festes de San Pedro 2007) i respon les preguntes de localització directa i d'inferència.</p>
+    </header>
+
+    <!-- Resultats i progrés (visió immediata de l'estat) -->
+    <section aria-label="Resum de progrés i resultats">
+      <div class="metrics-grid">
+        <div class="figure-card">
+          <span class="figure-label">Progrés completat</span>
+          <div class="figure-value" id="metric-progress">0 / 14</div>
+          <span class="figure-sub" id="metric-progress-sub">Cap pregunta resposta encara</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <span class="figure-label">Encerts globals</span>
+          <div class="figure-value" id="metric-score">—</div>
+          <span class="figure-sub" id="metric-score-sub">Avaluació en curs</span>
+        </div>
+
+        <div class="figure-card">
+          <span class="figure-label">Localització directa</span>
+          <div class="figure-value" id="metric-l-score">0 / 10</div>
+          <span class="figure-sub">Dades explícites al cartell</span>
+        </div>
+
+        <div class="figure-card">
+          <span class="figure-label">Inferència indirecta</span>
+          <div class="figure-value" id="metric-i-score">0 / 4</div>
+          <span class="figure-sub">Deducció i relació d'informació</span>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-group" role="group" aria-label="Filtrar preguntes">
+          <button type="button" class="filter-pill" id="filter-all" aria-pressed="true" onclick="setQuestionFilter('all')">Totes (14)</button>
+          <button type="button" class="filter-pill" id="filter-pending" aria-pressed="false" onclick="setQuestionFilter('pending')">Pendents</button>
+          <button type="button" class="filter-pill" id="filter-wrong" aria-pressed="false" onclick="setQuestionFilter('wrong')">Per revisar</button>
+        </div>
+        <div class="filter-group">
+          <button type="button" class="btn btn-secondary" onclick="exportStudentReport()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Exportar resultats
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-reset-quiz" onclick="handleResetQuiz(this)">Reiniciar fitxa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Espai principal: Document ampliable + Qüestionari -->
+    <main class="workspace-grid">
+      <!-- Document principal ampliable -->
+      <section class="document-pane" aria-label="Document principal: cartell taurí de Zamora">
+        <div class="pane-header">
+          <div class="pane-title-group">
+            <span class="pane-kicker">Document principal</span>
+            <span class="pane-subtitle">Cartell reproduït sense capçalera escolar</span>
+          </div>
+          <div class="zoom-controls">
+            <button type="button" class="btn btn-secondary btn-icon" aria-label="Reduir zoom del cartell" onclick="adjustInlineZoom(-15)">−</button>
+            <span class="zoom-readout" id="inline-zoom-readout">100%</span>
+            <button type="button" class="btn btn-secondary btn-icon" aria-label="Augmentar zoom del cartell" onclick="adjustInlineZoom(15)">+</button>
+            <button type="button" class="btn btn-primary" onclick="openPosterModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              Ampliar
+            </button>
+          </div>
+        </div>
+
+        <div class="poster-scroll-frame" id="inline-poster-frame">
+          <div class="poster-zoom-stage" id="inline-poster-stage">
+            <!-- Contingut del cartell clonat aquí i al modal -->
+            <article class="poster-sheet" id="poster-template-source" aria-label="Cartell Plaza de Toros de Zamora 2007">
+              <div class="poster-crest">
+                <svg class="poster-emblem" viewBox="0 0 80 54" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M12 42 C12 22, 68 22, 68 42" />
+                  <path d="M22 42 C22 29, 58 29, 58 42" />
+                  <line x1="8" y1="42" x2="72" y2="42" />
+                  <path d="M26 14 Q40 24 54 14" />
+                  <circle cx="40" cy="11" r="4" />
+                </svg>
+                <span class="poster-top-kicker">Feria Monumental · Junio – Julio</span>
+                <h2 class="poster-main-title">Plaza de Toros de Zamora</h2>
+                <p class="poster-occasion">Con motivo de sus Tradicionales Feria y Fiestas de San Pedro 2007</p>
+              </div>
+
+              <div class="poster-summary-band">
+                <div class="poster-count-line">4 Grandiosos Festejos Taurinos, 4</div>
+                <div class="poster-dates-line">Los días 29, 30 de junio y 1 de julio</div>
+                <span class="poster-time-pill">A las 7 de la tarde</span>
+              </div>
+
+              <div class="poster-events-grid">
+                <div class="poster-event-box">
+                  <div>
+                    <div class="poster-event-date">Viernes · 29 de junio 2007</div>
+                    <div class="poster-event-type">Grandiosa Corrida de Toros</div>
+                  </div>
+                  <ul class="poster-cast-list">
+                    <li>Manuel Díaz «El Cordobés»</li>
+                    <li>Francisco Rivera Ordóñez</li>
+                    <li>Javier Valverde</li>
+                  </ul>
+                </div>
+
+                <div class="poster-event-box">
+                  <div>
+                    <div class="poster-event-date">Sábado · 30 de junio 2007</div>
+                    <div class="poster-event-type">Corrida de Rejones</div>
+                  </div>
+                  <ul class="poster-cast-list">
+                    <li>Joao Moura</li>
+                    <li>Pablo Hermoso de Mendoza</li>
+                    <li>José Miguel Callejón</li>
+                  </ul>
+                </div>
+
+                <div class="poster-event-box">
+                  <div>
+                    <div class="poster-event-date">Domingo · 1 de julio 2007</div>
+                    <div class="poster-event-type">Gran Novillada con Picadores</div>
+                  </div>
+                  <ul class="poster-cast-list">
+                    <li>Manuel</li>
+                    <li>Román Pérez</li>
+                    <li>Alberto Durán</li>
+                  </ul>
+                </div>
+
+                <div class="poster-event-box">
+                  <div>
+                    <div class="poster-event-date">Domingo · 1 de julio 2007</div>
+                    <div class="poster-event-type">III Concurso de Cortes «Ciudad de Zamora»</div>
+                  </div>
+                  <div class="poster-sponsor-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+                    Caja Duero
+                  </div>
+                </div>
+              </div>
+
+              <div class="poster-foot-note">
+                Zamora · Tradicionales Feria y Fiestas de San Pedro · 29 i 30 de juny i 1 de juliol de 2007
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="poster-expand-hint">
+          <span>Pots ampliar el cartell per llegir millor els noms i les dates.</span>
+          <button type="button" class="btn btn-ghost" onclick="resetInlineZoom()">Restablir 100%</button>
+        </div>
+      </section>
+
+      <!-- Columna de preguntes -->
+      <section class="questions-pane" aria-label="Qüestionari de comprensió lectora">
+        <div class="section-head-bar">
+          <h2 class="section-head-title">Qüestions de comprensió</h2>
+          <span class="mode-indicator" id="active-mode-label">Correcció immediata</span>
+        </div>
+
+        <div class="questions-list" id="questions-container"></div>
+
+        <div class="exam-submit-bar" id="exam-submit-bar" hidden>
+          <div>
+            <strong>Mode avaluació actiu</strong>
+            <div class="field-hint" id="exam-submit-hint">Respon totes les preguntes abans de corregir el qüestionari.</div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="gradeExamMode()">Corregir qüestionari</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Panell de configuració docent amagat per defecte -->
+    <section class="teacher-panel" id="teacher-panel" hidden aria-label="Panell de configuració docent">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Configuració docent</span>
+          <span class="dossier-meta">Panell avançat · Sintaxi [L] / [I]</span>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="toggleTeacherPanel(false)">Amagar panell</button>
+      </div>
+
+      <div class="teacher-grid">
+        <!-- Diagnòstic i opcions d'aula -->
+        <div class="diagnostic-box">
+          <div>
+            <h3 class="section-head-title">Diagnòstic [L] vs [I]</h3>
+            <p class="field-hint">Anàlisi automàtica de les habilitats de lectura literal i inferencial segons les respostes actuals.</p>
+          </div>
+
+          <div class="diagnostic-row">
+            <div class="diagnostic-row-head">
+              <span>[L] Localització directa</span>
+              <span id="diag-l-readout">0 / 10 (0%)</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="diag-l-bar"></div>
+            </div>
+          </div>
+
+          <div class="diagnostic-row">
+            <div class="diagnostic-row-head">
+              <span>[I] Inferència indirecta</span>
+              <span id="diag-i-readout">0 / 4 (0%)</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="diag-i-bar"></div>
+            </div>
+          </div>
+
+          <div class="status-banner status-info" id="diag-recommendation">
+            Encara no hi ha prou respostes per generar una orientació pedagògica.
+          </div>
+
+          <hr style="border: 0; border-top: 1px solid var(--outline-variant); margin: 0;">
+
+          <div class="form-field">
+            <label class="field-label" for="select-correction-mode">Mode de correcció del qüestionari</label>
+            <select id="select-correction-mode" class="select-input" onchange="updateTeacherSetting('correctionMode', this.value)">
+              <option value="immediate">Correcció immediata (feedback en cada pregunta)</option>
+              <option value="exam">Mode avaluació (corregir totes en acabar)</option>
+            </select>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="chk-show-tags" onchange="updateTeacherSetting('showTags', this.checked)">
+            <span>Mostrar les etiquetes [L] i [I] a l'alumnat</span>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="chk-shuffle-options" onchange="updateTeacherSetting('shuffleOptions', this.checked)">
+            <span>Barrejar l'ordre de les opcions de resposta</span>
+          </label>
+        </div>
+
+        <!-- Editor de sintaxi [L] / [I] -->
+        <div class="config-box">
+          <div class="form-field">
+            <label class="field-label" for="syntax-editor">Editor del banc de preguntes amb sintaxi [L] / [I]</label>
+            <span class="field-hint">
+              Format: inicia cada bloc amb <code>[L]</code> (localització directa) o <code>[I]</code> (inferència indirecta), escriu la resposta correcta precedida per <code>*</code>, les incorrectes amb <code>-</code> i una justificació opcional amb <code>&gt;</code>.
+            </span>
+            <textarea id="syntax-editor" class="syntax-textarea" spellcheck="false" oninput="previewSyntaxCount()"></textarea>
+          </div>
+
+          <div class="status-banner status-info" id="syntax-status">
+            10 preguntes [L] i 4 preguntes [I] preparades.
+          </div>
+
+          <div class="filter-group">
+            <button type="button" class="btn btn-primary" onclick="applySyntaxEditor()">Aplicar canvis [L] / [I]</button>
+            <button type="button" class="btn btn-secondary" onclick="copySyntaxText()">Copiar sintaxi</button>
+            <button type="button" class="btn btn-secondary" id="btn-restore-defaults" onclick="handleRestoreDefaults(this)">Restaurar 14 originals</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Font documental: Fitxa de lectura núm. 67 · Cartell taurí de la Plaza de Toros de Zamora (Fira i Festes de San Pedro 2007).</span>
+      <button type="button" class="teacher-trigger" id="btn-toggle-teacher" onclick="toggleTeacherPanel()" aria-expanded="false" aria-controls="teacher-panel">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Configuració docent (Alt+D)
+      </button>
+    </footer>
+  </div>
+
+  <!-- Modal d'ampliació del cartell -->
+  <div class="modal-backdrop" id="poster-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-poster-title" onclick="handleModalBackdropClick(event)">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <strong id="modal-poster-title">Cartell ampliat · Plaza de Toros de Zamora (2007)</strong>
+          <div class="pane-subtitle">Desplaça't o ajusta el zoom per llegir cada detall</div>
+        </div>
+        <div class="zoom-controls">
+          <button type="button" class="btn btn-secondary btn-icon" aria-label="Reduir zoom ampliat" onclick="adjustModalZoom(-20)">−</button>
+          <span class="zoom-readout" id="modal-zoom-readout">120%</span>
+          <button type="button" class="btn btn-secondary btn-icon" aria-label="Augmentar zoom ampliat" onclick="adjustModalZoom(20)">+</button>
+          <button type="button" class="btn btn-primary" id="btn-close-modal" onclick="closePosterModal()">Tancar (Esc)</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-zoom-stage" id="modal-poster-stage"></div>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DEFAULT_QUESTIONS_SYNTAX = `[L] A la plaça de toros de quina ciutat se celebren els festejos anunciats?
+- Salamanca
+* Zamora
+- Còrdova
+- Valladolid
+> Localització directa: l'encapçalament principal del cartell indica clarament «Plaza de Toros de Zamora».
+
+[L] Amb quin motiu s'organitzen aquests festejos taurins?
+- Per la festivitat de San Juan 2007
+- Per la celebració de la Setmana Santa de Zamora
+* Amb motiu de les tradicionals Fira i Festes de San Pedro 2007
+- Per la inauguració d'un nou recinte firal
+> Localització directa: sota el nom de la plaça s'hi llegeix «Con motivo de sus Tradicionales Feria y Fiestas de San Pedro 2007».
+
+[L] Quants festejos taurins en total anuncia el cartell?
+- 3 festejos taurins
+* 4 festejos taurins
+- 5 festejos taurins
+- 2 festejos taurins
+> Localització directa: la franja central destaca explícitament «4 Grandiosos Festejos Taurinos, 4».
+
+[L] Quins dies abasten els festejos segons el calendari del cartell?
+- Els dies 28, 29 i 30 de juny de 2007
+- Els dies 1, 2 i 3 de juliol de 2007
+- Els dies 29 de juny i 2 de juliol de 2007
+* Els dies 29 i 30 de juny i 1 de juliol de 2007
+> Localització directa: el cartell especifica «Los días 29, 30 de junio y 1 de julio» de l'any 2007.
+
+[L] A quina hora s'anuncien els festejos de la fira?
+* A les 7 de la tarda
+- A les 6 de la tarda
+- A les 8 del vespre
+- A les 5 de la tarda
+> Localització directa: sota els dies de celebració apareix el rètol destacat «A las 7 de la tarde».
+
+[L] Quin dia té lloc la «Corrida de Rejones»?
+- El divendres 29 de juny de 2007
+- El diumenge 1 de juliol de 2007
+* El dissabte 30 de juny de 2007
+- El dilluns 2 de juliol de 2007
+> Localització directa: la casella de la «Corrida de Rejones» correspon al «Sábado · 30 de junio 2007».
+
+[L] Quin d'aquests toreros torea a la «Grandiosa Corrida de Toros» juntament amb Francisco Rivera Ordóñez i Javier Valverde?
+- Pablo Hermoso de Mendoza
+* Manuel Díaz «El Cordobés»
+- Joao Moura
+- Román Pérez
+> Localització directa: al primer bloc de divendres 29 de juny hi figuren Manuel Díaz «El Cordobés», Francisco Rivera Ordóñez i Javier Valverde.
+
+[L] Quina entitat apareix patrocinant el «III Concurso de Cortes Ciudad de Zamora»?
+- Caja Madrid
+- Caixa d'Estalvis de Salamanca
+- Diputació de Zamora
+* Caja Duero
+> Localització directa: al requadre del concurs de retalls s'hi mostra el segell de patrocini «Caja Duero».
+
+[L] Quina edició del Concurs de Retalls («Concurso de Cortes») anuncia el cartell?
+- La primera edició (I Concurso de Cortes)
+- La segona edició (II Concurso de Cortes)
+* La tercera edició (III Concurso de Cortes)
+- La quarta edició (IV Concurso de Cortes)
+> Localització directa: el títol del quart espectacle comença amb el nombre romà III («III Concurso de Cortes»).
+
+[L] En quin dels quatre festejos participa Alberto Durán?
+* A la Gran Novillada con Picadores
+- A la Grandiosa Corrida de Toros
+- A la Corrida de Rejones
+- Al III Concurso de Cortes «Ciudad de Zamora»
+> Localització directa: el nom d'Alberto Durán apareix a la llista de participants de la «Gran Novillada con Picadores» de l'1 de juliol.
+
+[I] Segons l'apartat del cartell on figura anunciat, quina categoria professional té Alberto Durán?
+- És rejonejador a cavall
+* És noviller (toreja en una novellada amb picadors)
+- És matador de toros de la corrida principal
+- És participant del concurs de retalls
+> Inferència indirecta: el cartell no escriu la paraula «noviller» al costat del seu nom, però es dedueix perquè actua dins la «Gran Novillada con Picadores».
+
+[I] Tenint en compte que hi ha 4 festejos repartits entre els dies 29 i 30 de juny i 1 de juliol (3 dies), què es pot deduir sobre el programa?
+- Que només hi ha un festejo cada dia i en sobra un sense data
+- Que els festejos es reparteixen al llarg de quatre dies seguits
+* Que com a mínim un dia —l'1 de juliol— inclou dos festejos diferents
+- Que el divendres 29 de juny la plaça roman tancada
+> Inferència indirecta: 4 festejos en 3 dies implica que un dia dobla programació; mirant els blocs es comprova que l'1 de juliol reuneix la novellada i el concurs de retalls.
+
+[I] Si un espectador vol veure exclusivament toreig a cavall, quin dia ha d'anar a la plaça i quins protagonistes hi veurà?
+- El divendres 29 de juny, amb Manuel Díaz «El Cordobés» i Javier Valverde
+- El diumenge 1 de juliol, amb Román Pérez i Alberto Durán
+- El dissabte 30 de juny, amb Francisco Rivera Ordóñez i Caja Duero
+* El dissabte 30 de juny, amb Joao Moura, Pablo Hermoso de Mendoza i José Miguel Callejón
+> Inferència indirecta: cal associar el concepte de toreig a cavall amb la «Corrida de Rejones» i encreuar la seva data (30 de juny) amb els tres noms d'aquell bloc.
+
+[I] Quina informació històrica i festiva es desprèn de la combinació del títol del concurs («III Concurso de Cortes») i del motiu de la fira («San Pedro»)?
+- Que és la primera vegada absoluta que se celebra aquest concurs a Zamora
+* Que el concurs ja té dues edicions prèvies i que els festejos coincideixen amb les festes del patró al voltant del 29 de juny
+- Que el concurs substitueix totes les corrides tradicionals de la ciutat
+- Que la xifra romana «III» indica que només hi participen tres retalladors
+> Inferència indirecta: «III» indica continuïtat respecte de dues edicions anteriors, i la data del 29 de juny coincideix tradicionalment amb la festivitat de Sant Pere.`;
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+    let appState = {
+      syntaxText: DEFAULT_QUESTIONS_SYNTAX,
+      questions: [],
+      answers: {}, // { questionId: selectedOptionText }
+      examSubmitted: false,
+      filter: 'all',
+      inlineZoom: 100,
+      modalZoom: 120,
+      teacherOpen: false,
+      settings: {
+        showTags: false,
+        correctionMode: 'immediate',
+        shuffleOptions: false
+      }
+    };
+
+    function parseSyntaxQuestions(rawText) {
+      const lines = rawText.split(/\r?\n/);
+      const parsed = [];
+      let current = null;
+      let errors = [];
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+
+        const headerMatch = line.match(/^\[(L|I)\]\s+(.+)$/i);
+        if (headerMatch) {
+          if (current) {
+            validateParsedQuestion(current, parsed.length + 1, errors);
+            parsed.push(current);
+          }
+          current = {
+            id: `q_${parsed.length + 1}`,
+            type: headerMatch[1].toUpperCase(),
+            stem: headerMatch[2].trim(),
+            options: [],
+            correctText: '',
+            explanation: ''
+          };
+        } else if (line.startsWith('*') && current) {
+          const optText = line.slice(1).trim();
+          if (optText) {
+            current.options.push(optText);
+            current.correctText = optText;
+          }
+        } else if (line.startsWith('-') && current) {
+          const optText = line.slice(1).trim();
+          if (optText) {
+            current.options.push(optText);
+          }
+        } else if (line.startsWith('>') && current) {
+          const expText = line.slice(1).trim();
+          current.explanation = current.explanation
+            ? `${current.explanation} ${expText}`
+            : expText;
+        } else {
+          errors.push(`Línia ${i + 1}: format no reconegut («${line.slice(0, 32)}…»).`);
+        }
+      }
+
+      if (current) {
+        validateParsedQuestion(current, parsed.length + 1, errors);
+        parsed.push(current);
+      }
+
+      if (parsed.length === 0) {
+        errors.push(`No s'ha detectat cap pregunta amb [L] o [I].`);
+      }
+
+      return { questions: parsed, errors };
+    }
+
+    function validateParsedQuestion(q, num, errors) {
+      if (q.options.length < 2) {
+        errors.push(`Pregunta ${num}: calen com a mínim 2 opcions de resposta.`);
+      }
+      if (!q.correctText) {
+        errors.push(`Pregunta ${num}: falta marcar la resposta correcta amb «*».`);
+      }
+    }
+
+    function getDisplayOptions(q) {
+      const opts = q.options.slice();
+      if (!appState.settings.shuffleOptions) {
+        return opts;
+      }
+      // Deterministic shuffle per question id so choices don't jump during click
+      const seed = q.id.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = (seed + i * 7) % (i + 1);
+        const tmp = opts[i];
+        opts[i] = opts[j];
+        opts[j] = tmp;
+      }
+      return opts;
+    }
+
+    function computeStats() {
+      const qs = appState.questions;
+      const total = qs.length;
+      const lList = qs.filter((q) => q.type === 'L');
+      const iList = qs.filter((q) => q.type === 'I');
+
+      let answered = 0;
+      let correct = 0;
+      let lCorrect = 0;
+      let iCorrect = 0;
+
+      const showResults = appState.settings.correctionMode === 'immediate' || appState.examSubmitted;
+
+      qs.forEach((q) => {
+        const ans = appState.answers[q.id];
+        if (ans !== undefined && ans !== '') {
+          answered += 1;
+          if (ans === q.correctText) {
+            correct += 1;
+            if (q.type === 'L') lCorrect += 1;
+            if (q.type === 'I') iCorrect += 1;
+          }
+        }
+      });
+
+      return {
+        total,
+        answered,
+        correct,
+        lTotal: lList.length,
+        lCorrect,
+        iTotal: iList.length,
+        iCorrect,
+        showResults
+      };
+    }
+
+    function renderAll() {
+      renderMetrics();
+      renderQuestions();
+      renderTeacherDiagnostics();
+      syncControlStates();
+    }
+
+    function syncControlStates() {
+      const filterAll = document.getElementById('filter-all');
+      const filterPending = document.getElementById('filter-pending');
+      const filterWrong = document.getElementById('filter-wrong');
+      if (filterAll) {
+        filterAll.textContent = `Totes (${appState.questions.length})`;
+        filterAll.setAttribute('aria-pressed', appState.filter === 'all' ? 'true' : 'false');
+      }
+      if (filterPending) {
+        filterPending.setAttribute('aria-pressed', appState.filter === 'pending' ? 'true' : 'false');
+      }
+      if (filterWrong) {
+        filterWrong.setAttribute('aria-pressed', appState.filter === 'wrong' ? 'true' : 'false');
+      }
+
+      const modeLabel = document.getElementById('active-mode-label');
+      if (modeLabel) {
+        modeLabel.textContent = appState.settings.correctionMode === 'immediate'
+          ? 'Correcció immediata'
+          : (appState.examSubmitted ? 'Avaluació corregida' : 'Mode avaluació');
+      }
+
+      const examBar = document.getElementById('exam-submit-bar');
+      if (examBar) {
+        const isExamPending = appState.settings.correctionMode === 'exam' && !appState.examSubmitted;
+        examBar.hidden = !isExamPending;
+        const stats = computeStats();
+        const hint = document.getElementById('exam-submit-hint');
+        if (hint) {
+          hint.textContent = stats.answered === stats.total
+            ? `Has respost totes les ${stats.total} preguntes. Ja pots corregir el qüestionari.`
+            : `Has respost ${stats.answered} de ${stats.total} preguntes.`;
+        }
+      }
+
+      const headerCount = document.getElementById('header-question-count');
+      if (headerCount) {
+        const lCount = appState.questions.filter((q) => q.type === 'L').length;
+        const iCount = appState.questions.filter((q) => q.type === 'I').length;
+        headerCount.textContent = `${appState.questions.length} qüestions · ${lCount} [L] / ${iCount} [I]`;
+      }
+
+      const selMode = document.getElementById('select-correction-mode');
+      if (selMode) selMode.value = appState.settings.correctionMode;
+      const chkTags = document.getElementById('chk-show-tags');
+      if (chkTags) chkTags.checked = Boolean(appState.settings.showTags);
+      const chkShuffle = document.getElementById('chk-shuffle-options');
+      if (chkShuffle) chkShuffle.checked = Boolean(appState.settings.shuffleOptions);
+    }
+
+    function renderMetrics() {
+      const stats = computeStats();
+      const pctProgress = stats.total > 0 ? Math.round((stats.answered / stats.total) * 100) : 0;
+
+      const mProgress = document.getElementById('metric-progress');
+      const mProgressSub = document.getElementById('metric-progress-sub');
+      const barFill = document.getElementById('progress-bar-fill');
+      if (mProgress) mProgress.textContent = `${stats.answered} / ${stats.total}`;
+      if (mProgressSub) {
+        mProgressSub.textContent = stats.answered === 0
+          ? `Cap pregunta resposta encara`
+          : `${pctProgress}% del qüestionari completat`;
+      }
+      if (barFill) barFill.style.width = `${pctProgress}%`;
+
+      const mScore = document.getElementById('metric-score');
+      const mScoreSub = document.getElementById('metric-score-sub');
+      if (mScore && mScoreSub) {
+        if (!stats.showResults || stats.answered === 0) {
+          mScore.textContent = '—';
+          mScoreSub.textContent = appState.settings.correctionMode === 'exam' && !appState.examSubmitted
+            ? `Pendent de corregir al final`
+            : `Avaluació en curs`;
+        } else {
+          const pctScore = Math.round((stats.correct / stats.total) * 100);
+          mScore.textContent = `${stats.correct} / ${stats.total}`;
+          mScoreSub.textContent = `${pctScore}% d'encert global`;
+        }
+      }
+
+      const mL = document.getElementById('metric-l-score');
+      const mI = document.getElementById('metric-i-score');
+      if (mL) {
+        mL.textContent = stats.showResults ? `${stats.lCorrect} / ${stats.lTotal}` : `— / ${stats.lTotal}`;
+      }
+      if (mI) {
+        mI.textContent = stats.showResults ? `${stats.iCorrect} / ${stats.iTotal}` : `— / ${stats.iTotal}`;
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      if (!container) return;
+
+      const showResults = appState.settings.correctionMode === 'immediate' || appState.examSubmitted;
+
+      const filtered = appState.questions.filter((q) => {
+        const ans = appState.answers[q.id];
+        if (appState.filter === 'pending') {
+          return ans === undefined || ans === '';
+        }
+        if (appState.filter === 'wrong') {
+          return showResults && ans !== undefined && ans !== '' && ans !== q.correctText;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        const emptyText = appState.filter === 'pending'
+          ? `Ja has respost totes les preguntes del qüestionari.`
+          : (appState.filter === 'wrong'
+            ? `No hi ha cap resposta incorrecta per revisar ara mateix.`
+            : `No hi ha preguntes disponibles.`);
+        container.innerHTML = `<div class="figure-card"><p style="margin:0;">${escapeHtml(emptyText)}</p></div>`;
+        return;
+      }
+
+      const cardsHtml = filtered.map((q) => {
+        const globalIdx = appState.questions.indexOf(q) + 1;
+        const paddedIdx = globalIdx < 10 ? `0${globalIdx}` : `${globalIdx}`;
+        const userAns = appState.answers[q.id];
+        const hasAnswered = userAns !== undefined && userAns !== '';
+        const isCorrect = hasAnswered && userAns === q.correctText;
+
+        let cardStatusClass = '';
+        if (showResults && hasAnswered) {
+          cardStatusClass = isCorrect ? 'is-correct' : 'is-incorrect';
+        }
+
+        const tagHtml = appState.settings.showTags
+          ? `<span class="tag-type ${q.type === 'L' ? 'tag-type-L' : 'tag-type-I'}">[${q.type}] ${q.type === 'L' ? 'Localització' : 'Inferència'}</span>`
+          : '';
+
+        const displayOpts = getDisplayOptions(q);
+        const optionsHtml = displayOpts.map((optText, optIdx) => {
+          const letter = LETTERS[optIdx] || String(optIdx + 1);
+          const isSelected = userAns === optText;
+          let optClass = '';
+          if (showResults && hasAnswered) {
+            if (optText === q.correctText) {
+              optClass = 'is-correct-answer';
+            } else if (isSelected && optText !== q.correctText) {
+              optClass = 'is-wrong-selected';
+            }
+          } else if (isSelected) {
+            optClass = 'is-selected';
+          }
+
+          return `<button type="button" class="option-btn ${optClass}" onclick="selectOption('${escapeAttr(q.id)}', ${optIdx})" aria-pressed="${isSelected ? 'true' : 'false'}">
+            <span class="option-letter">${letter}</span>
+            <span>${escapeHtml(optText)}</span>
+          </button>`;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (showResults && hasAnswered) {
+          const boxClass = isCorrect ? 'feedback-ok' : 'feedback-ko';
+          const statusLead = isCorrect ? `Correcte.` : `No és exacte. La resposta correcta és: ${escapeHtml(q.correctText)}.`;
+          const extra = q.explanation ? ` ${escapeHtml(q.explanation)}` : '';
+          feedbackHtml = `<div class="feedback-box ${boxClass}"><strong>${statusLead}</strong>${extra}</div>`;
+        }
+
+        return `<article class="question-card ${cardStatusClass}" id="card-${escapeAttr(q.id)}">
+          <div class="question-header">
+            <span class="question-index">Pregunta ${paddedIdx}</span>
+            ${tagHtml}
+          </div>
+          <p class="question-stem">${escapeHtml(q.stem)}</p>
+          <div class="options-grid" role="group" aria-label="Opcions per a la pregunta ${paddedIdx}">
+            ${optionsHtml}
+          </div>
+          ${feedbackHtml}
+        </article>`;
+      }).join('');
+
+      container.innerHTML = cardsHtml;
+    }
+
+    function renderTeacherDiagnostics() {
+      const stats = computeStats();
+      const lPct = stats.lTotal > 0 ? Math.round((stats.lCorrect / stats.lTotal) * 100) : 0;
+      const iPct = stats.iTotal > 0 ? Math.round((stats.iCorrect / stats.iTotal) * 100) : 0;
+
+      const lReadout = document.getElementById('diag-l-readout');
+      const iReadout = document.getElementById('diag-i-readout');
+      const lBar = document.getElementById('diag-l-bar');
+      const iBar = document.getElementById('diag-i-bar');
+      const rec = document.getElementById('diag-recommendation');
+
+      if (lReadout) lReadout.textContent = `${stats.lCorrect} / ${stats.lTotal} (${lPct}%)`;
+      if (iReadout) iReadout.textContent = `${stats.iCorrect} / ${stats.iTotal} (${iPct}%)`;
+      if (lBar) lBar.style.width = `${lPct}%`;
+      if (iBar) iBar.style.width = `${iPct}%`;
+
+      if (rec) {
+        if (stats.answered === 0) {
+          rec.textContent = `Encara no hi ha respostes registrades per generar un diagnòstic [L] / [I].`;
+        } else if (!stats.showResults) {
+          rec.textContent = `Mode avaluació en curs (${stats.answered}/${stats.total} respostes recollides). El diagnòstic final es mostrarà en corregir.`;
+        } else if (lPct >= 75 && iPct < 60) {
+          rec.textContent = `Bon domini en localització literal [L] (${lPct}%), però convé treballar la lectura inferencial [I] (${iPct}%): deduir categories i creuar dates amb blocs.`;
+        } else if (lPct < 60) {
+          rec.textContent = `Cal reforçar la localització directa [L] (${lPct}%): es recomana ampliar el cartell i guiar l'alumnat per blocs visuals abans d'inferir.`;
+        } else if (lPct >= 75 && iPct >= 75) {
+          rec.textContent = `Comprensió sòlida tant en dades explícites [L] (${lPct}%) com en inferències indirectes [I] (${iPct}%).`;
+        } else {
+          rec.textContent = `Progrés equilibrat (${lPct}% en [L], ${iPct}% en [I]). Revisa les qüestions marcades amb el filtre «Per revisar».`;
+        }
+      }
+    }
+
+    function selectOption(questionId, optionIndex) {
+      const q = appState.questions.find((item) => item.id === questionId);
+      if (!q) return;
+      const displayOpts = getDisplayOptions(q);
+      const chosenText = displayOpts[optionIndex];
+      if (chosenText === undefined) return;
+
+      appState.answers[questionId] = chosenText;
+      renderAll();
+      persistState();
+    }
+
+    function setQuestionFilter(filterName) {
+      appState.filter = filterName;
+      renderAll();
+      persistState();
+    }
+
+    function gradeExamMode() {
+      appState.examSubmitted = true;
+      renderAll();
+      persistState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = 'Clica de nou per reiniciar';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            btn.textContent = 'Reiniciar fitxa';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.textContent = 'Reiniciar fitxa';
+      appState.answers = {};
+      appState.examSubmitted = false;
+      appState.filter = 'all';
+      renderAll();
+      persistState();
+    }
+
+    /* Zoom i ampliació del document */
+    function adjustInlineZoom(delta) {
+      appState.inlineZoom = Math.min(180, Math.max(85, appState.inlineZoom + delta));
+      applyInlineZoom();
+      persistState();
+    }
+
+    function resetInlineZoom() {
+      appState.inlineZoom = 100;
+      applyInlineZoom();
+      persistState();
+    }
+
+    function applyInlineZoom() {
+      const stage = document.getElementById('inline-poster-stage');
+      const readout = document.getElementById('inline-zoom-readout');
+      const scale = appState.inlineZoom / 100;
+      if (stage) {
+        stage.style.transform = `scale(${scale})`;
+        stage.style.marginBottom = scale > 1 ? `${Math.round((scale - 1) * 420)}px` : '0px';
+      }
+      if (readout) {
+        readout.textContent = `${appState.inlineZoom}%`;
+      }
+    }
+
+    function openPosterModal() {
+      const modal = document.getElementById('poster-modal');
+      const modalStage = document.getElementById('modal-poster-stage');
+      const sourcePoster = document.getElementById('poster-template-source');
+      if (!modal || !modalStage || !sourcePoster) return;
+
+      modalStage.innerHTML = sourcePoster.outerHTML;
+      const cloned = modalStage.querySelector('#poster-template-source');
+      if (cloned) cloned.removeAttribute('id');
+
+      modal.hidden = false;
+      applyModalZoom();
+      const closeBtn = document.getElementById('btn-close-modal');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closePosterModal() {
+      const modal = document.getElementById('poster-modal');
+      if (modal) modal.hidden = true;
+    }
+
+    function handleModalBackdropClick(event) {
+      const modal = document.getElementById('poster-modal');
+      if (event.target === modal) {
+        closePosterModal();
+      }
+    }
+
+    function adjustModalZoom(delta) {
+      appState.modalZoom = Math.min(180, Math.max(90, appState.modalZoom + delta));
+      applyModalZoom();
+      persistState();
+    }
+
+    function applyModalZoom() {
+      const stage = document.getElementById('modal-poster-stage');
+      const readout = document.getElementById('modal-zoom-readout');
+      const scale = appState.modalZoom / 100;
+      if (stage) {
+        stage.style.transform = `scale(${scale})`;
+        stage.style.marginBottom = scale > 1 ? `${Math.round((scale - 1) * 480)}px` : '0px';
+      }
+      if (readout) {
+        readout.textContent = `${appState.modalZoom}%`;
+      }
+    }
+
+    /* Panell docent amagat amb sintaxi [L] / [I] */
+    function toggleTeacherPanel(forceState) {
+      const panel = document.getElementById('teacher-panel');
+      const btn = document.getElementById('btn-toggle-teacher');
+      if (!panel) return;
+
+      const nextState = typeof forceState === 'boolean' ? forceState : panel.hidden;
+      appState.teacherOpen = nextState;
+      panel.hidden = !nextState;
+      if (btn) {
+        btn.setAttribute('aria-expanded', nextState ? 'true' : 'false');
+      }
+      if (nextState) {
+        const editor = document.getElementById('syntax-editor');
+        if (editor) {
+          editor.value = appState.syntaxText;
+          previewSyntaxCount();
+        }
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      persistState();
+    }
+
+    function updateTeacherSetting(key, value) {
+      appState.settings[key] = value;
+      if (key === 'correctionMode') {
+        appState.examSubmitted = false;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function previewSyntaxCount() {
+      const editor = document.getElementById('syntax-editor');
+      const status = document.getElementById('syntax-status');
+      if (!editor || !status) return;
+
+      const res = parseSyntaxQuestions(editor.value);
+      const lCount = res.questions.filter((q) => q.type === 'L').length;
+      const iCount = res.questions.filter((q) => q.type === 'I').length;
+
+      if (res.errors.length > 0) {
+        status.className = 'status-banner status-err';
+        status.textContent = `${res.errors[0]} (${lCount} [L] · ${iCount} [I] detectades)`;
+      } else {
+        status.className = 'status-banner status-info';
+        status.textContent = `Sintaxi vàlida: ${lCount} preguntes [L] i ${iCount} preguntes [I] detectades.`;
+      }
+    }
+
+    function applySyntaxEditor() {
+      const editor = document.getElementById('syntax-editor');
+      const status = document.getElementById('syntax-status');
+      if (!editor || !status) return;
+
+      const res = parseSyntaxQuestions(editor.value);
+      if (res.errors.length > 0) {
+        status.className = 'status-banner status-err';
+        status.textContent = `No s'ha pogut aplicar: ${res.errors[0]}`;
+        return;
+      }
+
+      appState.syntaxText = editor.value;
+      appState.questions = res.questions;
+      appState.answers = {};
+      appState.examSubmitted = false;
+      appState.filter = 'all';
+
+      const lCount = res.questions.filter((q) => q.type === 'L').length;
+      const iCount = res.questions.filter((q) => q.type === 'I').length;
+      status.className = 'status-banner status-ok';
+      status.textContent = `Canvis aplicats correctament: ${lCount} [L] i ${iCount} [I] actives al qüestionari.`;
+
+      renderAll();
+      persistState();
+    }
+
+    function copySyntaxText() {
+      const editor = document.getElementById('syntax-editor');
+      const status = document.getElementById('syntax-status');
+      if (!editor || !status) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(editor.value).then(() => {
+          status.className = 'status-banner status-ok';
+          status.textContent = `Sintaxi [L] / [I] copiada al porta-retalls.`;
+        }).catch(() => {
+          status.className = 'status-banner status-info';
+          status.textContent = `Selecciona el text del quadre per copiar-lo manualment.`;
+        });
+      }
+    }
+
+    function handleRestoreDefaults(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = 'Confirmar restauració';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            btn.textContent = 'Restaurar 14 originals';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.textContent = 'Restaurar 14 originals';
+
+      appState.syntaxText = DEFAULT_QUESTIONS_SYNTAX;
+      const res = parseSyntaxQuestions(DEFAULT_QUESTIONS_SYNTAX);
+      appState.questions = res.questions;
+      appState.answers = {};
+      appState.examSubmitted = false;
+      appState.filter = 'all';
+
+      const editor = document.getElementById('syntax-editor');
+      const status = document.getElementById('syntax-status');
+      if (editor) editor.value = appState.syntaxText;
+      if (status) {
+        status.className = 'status-banner status-ok';
+        status.textContent = `S'han restaurat les 14 preguntes originals (10 [L] i 4 [I]).`;
+      }
+
+      renderAll();
+      persistState();
+    }
+
+    function exportStudentReport() {
+      const stats = computeStats();
+      const lines = [
+        'FITXA 67 - CARTELL TAURI PLAZA DE TOROS DE ZAMORA (SAN PEDRO 2007)',
+        `Respostes completades: ${stats.answered} / ${stats.total}`,
+        `Encerts globals: ${stats.correct} / ${stats.total}`,
+        `[L] Localitzacio directa: ${stats.lCorrect} / ${stats.lTotal}`,
+        `[I] Inferencia indirecta: ${stats.iCorrect} / ${stats.iTotal}`,
+        '',
+        'DETALL PER PREGUNTA:'
+      ];
+
+      appState.questions.forEach((q, idx) => {
+        const userAns = appState.answers[q.id] || '(Sense resposta)';
+        const isOk = userAns === q.correctText ? 'CORRECTA' : 'INCORRECTA';
+        lines.push(`${idx + 1}. [${q.type}] ${q.stem}`);
+        lines.push(`   Resposta alumne: ${userAns} (${isOk})`);
+        lines.push(`   Resposta correcta: ${q.correctText}`);
+      });
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'fitxa_67_zamora_resultats.txt'
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/[^a-zA-Z0-9_-]/g, '');
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            syntaxText: appState.syntaxText,
+            answers: appState.answers,
+            examSubmitted: appState.examSubmitted,
+            filter: appState.filter,
+            inlineZoom: appState.inlineZoom,
+            modalZoom: appState.modalZoom,
+            settings: appState.settings
+          });
+        }
+      } catch (err) {
+        // Silent fallback when running outside host container
+      }
+    }
+
+    async function initApp() {
+      let saved = null;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          saved = await window.notebookAppApi.getAppState();
+        }
+      } catch (err) {
+        saved = null;
+      }
+
+      if (saved && typeof saved === 'object') {
+        if (typeof saved.syntaxText === 'string' && saved.syntaxText.trim()) {
+          appState.syntaxText = saved.syntaxText;
+        }
+        if (saved.answers && typeof saved.answers === 'object') {
+          appState.answers = saved.answers;
+        }
+        if (typeof saved.examSubmitted === 'boolean') {
+          appState.examSubmitted = saved.examSubmitted;
+        }
+        if (typeof saved.filter === 'string') {
+          appState.filter = saved.filter;
+        }
+        if (typeof saved.inlineZoom === 'number') {
+          appState.inlineZoom = saved.inlineZoom;
+        }
+        if (typeof saved.modalZoom === 'number') {
+          appState.modalZoom = saved.modalZoom;
+        }
+        if (saved.settings && typeof saved.settings === 'object') {
+          appState.settings = Object.assign({}, appState.settings, saved.settings);
+        }
+      }
+
+      const parsed = parseSyntaxQuestions(appState.syntaxText);
+      if (parsed.errors.length === 0 && parsed.questions.length > 0) {
+        appState.questions = parsed.questions;
+      } else {
+        appState.syntaxText = DEFAULT_QUESTIONS_SYNTAX;
+        appState.questions = parseSyntaxQuestions(DEFAULT_QUESTIONS_SYNTAX).questions;
+      }
+
+      applyInlineZoom();
+      renderAll();
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          const modal = document.getElementById('poster-modal');
+          if (modal && !modal.hidden) {
+            closePosterModal();
+          }
+        }
+        if (e.altKey && (e.key === 'd' || e.key === 'D')) {
+          e.preventDefault();
+          toggleTeacherPanel();
+        }
+      });
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Ignore outside host
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

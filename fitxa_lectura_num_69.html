@@ -1,0 +1,2737 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Fitxa de lectura núm. 69 — Mapa meteorològic significatiu de l'INM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ec;
+      --error-bg: #fbeae8;
+      --warning: #b45309;
+      --warning-bg: #fdf3e1;
+      --info-bg: #e5eff3;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Map & Weather palette */
+      --map-ocean: #dcecf2;
+      --map-land-es: #f5f1e4;
+      --map-land-adj: #e8e4d8;
+      --map-border: #8c887b;
+      --map-coast: #4e6e7d;
+      --wx-sun: #e59b00;
+      --wx-cloud-light: #e2e8ed;
+      --wx-cloud-stroke: #566573;
+      --wx-cloud-dark: #7a8b99;
+      --wx-rain: #1c6ea4;
+      --wx-lightning: #d95d00;
+      --wx-fog: #566573;
+      --wx-calima: #a4641e;
+      --wx-sea: #145d78;
+      --wx-wind: #17181a;
+      --temp-hot-max: #b42318;
+      --temp-hot: #b45309;
+      --temp-mild: #2b6e52;
+      --temp-cold: #1a569e;
+      --temp-cold-max: #162e51;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+      --shadow-overlay: 0 20px 50px rgb(23 24 26 / 0.22);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier Header */
+    .dossier-header {
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 72ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      line-height: 1.2;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--secondary); border-color: var(--secondary); }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-container); border-color: var(--on-surface-variant); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-color: transparent;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0 0.75rem;
+      font-size: 0.8125rem;
+    }
+    .btn-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* Cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Teacher Hidden Config Panel */
+    .teacher-panel {
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: none;
+    }
+    .teacher-panel.is-open { display: block; }
+    .teacher-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .teacher-panel-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      margin: 0;
+    }
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--space-lg);
+    }
+    .teacher-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .toggle-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+    }
+    .toggle-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .syntax-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+    .syntax-box code {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.1rem 0.3rem;
+      border-radius: var(--badge-radius);
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .teacher-textarea {
+      width: 100%;
+      min-height: 280px;
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--on-surface-variant);
+      border-radius: var(--rounded);
+      resize: vertical;
+    }
+    .teacher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .parse-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded);
+      background: var(--info-bg);
+      color: var(--secondary);
+    }
+    .parse-status.is-error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    /* Document Principal (Map + Legend) */
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+    .doc-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .doc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container-low);
+    }
+    .zoom-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 0.65rem;
+      background: transparent;
+      border: 0;
+      border-right: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .zoom-btn:last-child { border-right: 0; }
+    .zoom-btn:hover { background: var(--surface-container); }
+    .zoom-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    .doc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .map-sheet {
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .map-sheet-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: 1px solid var(--outline);
+    }
+    .map-sheet-org {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .map-sheet-dates {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .map-viewport {
+      width: 100%;
+      overflow: auto;
+      background: var(--map-ocean);
+      position: relative;
+      min-height: 400px;
+      max-height: 640px;
+    }
+    .map-zoom-stage {
+      transform-origin: top left;
+      transition: transform var(--dur-short) var(--ease-out);
+      width: 100%;
+    }
+    #inm-map-svg, #modal-map-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 400px;
+    }
+    .map-land-es {
+      fill: var(--map-land-es);
+      stroke: var(--map-coast);
+      stroke-width: 1.1;
+    }
+    .map-land-adj {
+      fill: var(--map-land-adj);
+      stroke: var(--map-border);
+      stroke-width: 0.8;
+    }
+    .map-inset-box {
+      fill: var(--map-ocean);
+      stroke: var(--outline);
+      stroke-width: 1.25;
+    }
+    .map-inset-label {
+      font-family: var(--font-label);
+      font-size: 10px;
+      font-weight: 600;
+      fill: var(--on-surface);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .map-sea-label {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 11px;
+      fill: var(--secondary);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .map-border-label {
+      font-family: var(--font-label);
+      font-size: 10px;
+      font-weight: 600;
+      fill: var(--on-surface-variant);
+      letter-spacing: 0.08em;
+      pointer-events: none;
+    }
+    .map-node {
+      cursor: pointer;
+    }
+    .map-node-hit {
+      fill: transparent;
+    }
+    .map-node-ring {
+      fill: none;
+      stroke: var(--primary-container);
+      stroke-width: 3;
+      opacity: 0;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .map-node.is-highlighted .map-node-ring,
+    .map-node:hover .map-node-ring,
+    .map-node:focus-visible .map-node-ring {
+      opacity: 1;
+    }
+    .map-node.is-selected .map-node-ring {
+      stroke: var(--secondary);
+      opacity: 1;
+    }
+    .map-temp-badge {
+      fill: var(--surface-container-low);
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+    }
+    .map-temp-text {
+      font-family: var(--font-label);
+      font-size: 13px;
+      font-weight: 700;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .map-swell-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--wx-sea);
+    }
+
+    .map-inspector {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+      min-height: 52px;
+    }
+    .map-inspector-zone {
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .map-inspector-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Legend Panel */
+    .legend-panel {
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .legend-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .legend-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0;
+    }
+    .legend-group {
+      margin-bottom: var(--space-md);
+    }
+    .legend-group:last-child { margin-bottom: 0; }
+    .legend-group-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: var(--space-xs);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.35rem 0.5rem;
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .legend-item:hover {
+      background: var(--info-bg);
+      border-color: var(--secondary);
+    }
+    .legend-item.is-active {
+      background: var(--primary-container);
+      border-color: var(--outline);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .legend-icon-wrap {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .legend-temp-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+    }
+
+    .doc-footnote {
+      margin-top: var(--space-sm);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Fullscreen Expandable Document Modal */
+    .doc-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgb(23 24 26 / 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .doc-modal.is-open { display: flex; }
+    .doc-modal-dialog {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-overlay);
+      width: min(1320px, 100%);
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .doc-modal-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+    }
+    .doc-modal-body {
+      padding: var(--space-lg);
+      overflow: auto;
+      flex: 1;
+    }
+    .doc-modal-body .map-viewport {
+      max-height: 75vh;
+    }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Quiz Filters & Controls */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .q-card.is-correct {
+      border-left: 4px solid var(--positive);
+    }
+    .q-card.is-wrong {
+      border-left: 4px solid var(--error);
+    }
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .type-badge {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .type-badge.is-L {
+      background: var(--info-bg);
+      color: var(--secondary);
+    }
+    .type-badge.is-I {
+      background: var(--warning-bg);
+      color: var(--tertiary);
+    }
+    .q-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .q-status.is-ok { color: var(--positive); }
+    .q-status.is-err { color: var(--error); }
+    .q-prompt {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 75ch;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 0.85rem;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      font-size: 0.92rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--on-surface-variant);
+    }
+    .option-btn.is-selected {
+      background: var(--info-bg);
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+      font-weight: 600;
+    }
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: inset 0 0 0 1px var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+      color: var(--on-surface);
+    }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .option-btn.is-selected .option-letter {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .open-answer-wrap {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .open-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      background: var(--background);
+      color: var(--on-surface);
+    }
+
+    .q-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+    }
+    .q-feedback.is-ok {
+      background: var(--positive-bg);
+      border-left-color: var(--positive);
+    }
+    .q-feedback.is-err {
+      background: var(--error-bg);
+      border-left-color: var(--error);
+    }
+
+    /* Inline status toast */
+    .inline-notice {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--info-bg);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: none;
+    }
+    .inline-notice.is-visible { display: block; }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .doc-layout { grid-template-columns: 1fr; }
+      .teacher-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .figure-card, .q-card { padding: var(--space-md); }
+      .legend-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+      .doc-modal { padding: var(--space-xs); }
+      .doc-modal-body { padding: var(--space-sm); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Dossier Header (sense capçalera original del centre educatiu) -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Fitxa de lectura núm. 69</span>
+          <span class="dossier-meta">INM · Mapa significatiu · 20–21 de novembre de 2007</span>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-toggle-teacher" onclick="toggleTeacherPanel()" aria-expanded="false" aria-controls="teacher-panel">
+          <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+          <span>Configuració docent</span>
+        </button>
+      </div>
+      <h1 class="title">Mapa meteorològic significatiu de l'INM</h1>
+      <p class="standfirst">Lectura cartogràfica i interpretació dels símbols del temps, l'estat del mar, el vent i les temperatures per al 21 de novembre de 2007.</p>
+    </header>
+
+    <!-- Panell de configuració docent amagat amb sintaxi [L] / [I] -->
+    <section class="teacher-panel" id="teacher-panel" aria-label="Configuració docent">
+      <div class="teacher-panel-head">
+        <div>
+          <p class="section-kicker">Mode docent · Edició i personalització</p>
+          <h2 class="teacher-panel-title">Configuració de la fitxa i banc de preguntes [L] / [I]</h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleTeacherPanel()">
+          <i data-lucide="x" aria-hidden="true"></i>
+          <span>Tancar panell</span>
+        </button>
+      </div>
+
+      <div class="teacher-grid">
+        <div>
+          <span class="field-label">Opcions de visualització i correcció</span>
+          <div class="teacher-options">
+            <label class="toggle-label">
+              <input type="checkbox" id="opt-show-tags" onchange="updateTeacherSettings()">
+              <span>Mostrar les etiquetes <strong>[L]</strong> (Localització) i <strong>[I]</strong> (Inferència) a l'alumnat</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="opt-instant-feedback" onchange="updateTeacherSettings()">
+              <span>Correcció immediata en seleccionar cada resposta</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="opt-show-explanations" onchange="updateTeacherSettings()">
+              <span>Mostrar l'explicació pedagògica en corregir</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="opt-shuffle-questions" onchange="updateTeacherSettings()">
+              <span>Barrejar l'ordre de les preguntes</span>
+            </label>
+          </div>
+
+          <div class="syntax-box">
+            <strong>Sintaxi <code>[L]</code> / <code>[I]</code> (una pregunta per línia):</strong>
+            <p style="margin: 0.4rem 0;">
+              <code>[L]</code> = Localització directa<br>
+              <code>[I]</code> = Inferència indirecta
+            </p>
+            <p style="margin: 0.4rem 0;">
+              <strong>Test d'opcions múltiples:</strong><br>
+              <code>[L] Pregunta? :: Opció A* | Opció B | Opció C :: Explicació</code><br>
+              (L'asterisc <code>*</code> marca la resposta correcta.)
+            </p>
+            <p style="margin: 0.4rem 0 0 0;">
+              <strong>Resposta oberta:</strong><br>
+              <code>[I] Pregunta? :: Resposta model :: Explicació</code>
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <label for="teacher-editor" class="field-label">Editor de preguntes en sintaxi [L] / [I]</label>
+          <textarea id="teacher-editor" class="teacher-textarea" oninput="previewParsedSyntax()"></textarea>
+          <div class="teacher-actions">
+            <span id="parse-status" class="parse-status">Detectades: 10 [L] · 4 [I]</span>
+            <button type="button" class="btn btn-primary btn-sm" onclick="applyTeacherQuestions()">
+              <i data-lucide="check" aria-hidden="true"></i>
+              <span>Aplicar canvis</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="restoreDefaultQuestions(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Restaurar originals (10 L + 4 I)</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportConfigText()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>Exportar sintaxi</span>
+            </button>
+          </div>
+          <div id="teacher-notice" class="inline-notice" style="margin-top: var(--space-sm);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Document Principal Ampliable (Mapa + Llegenda) -->
+    <section class="figure-card" aria-labelledby="doc-heading">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">01 · Document d'observació</p>
+          <h2 class="section-title" id="doc-heading">Mapa significatiu i llegenda de símbols</h2>
+        </div>
+        <div class="doc-controls">
+          <div class="zoom-group" role="group" aria-label="Control de zoom del mapa">
+            <button type="button" class="zoom-btn is-active" id="zoom-100" onclick="setMapZoom(1)">100%</button>
+            <button type="button" class="zoom-btn" id="zoom-135" onclick="setMapZoom(1.35)">135%</button>
+            <button type="button" class="zoom-btn" id="zoom-175" onclick="setMapZoom(1.75)">175%</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openExpandModal()">
+            <i data-lucide="maximize-2" aria-hidden="true"></i>
+            <span>Ampliar document</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="doc-layout" id="main-doc-layout">
+        <!-- Mapa meteorològic -->
+        <div class="map-sheet">
+          <div class="map-sheet-banner">
+            <span class="map-sheet-org">Ministeri de Medi Ambient · Institut Nacional de Meteorologia (INM)</span>
+            <span class="map-sheet-dates">Elaborat: dt. 20/11/2007 · Vàlid: dc. 21/11/2007 (0–24 h)</span>
+          </div>
+          <div class="map-viewport" id="main-map-viewport">
+            <div class="map-zoom-stage" id="main-zoom-stage">
+              <svg id="inm-map-svg" viewBox="0 0 760 540" role="img" aria-label="Mapa meteorològic significatiu d'Espanya i zones marítimes del 21 de novembre de 2007"></svg>
+            </div>
+          </div>
+          <div class="map-inspector" id="map-inspector">
+            <div>
+              <span class="map-inspector-zone" id="inspector-zone">Explora el mapa o la llegenda</span>
+              <span id="inspector-detail"> · Fes clic damunt qualsevol zona del mapa o sobre un símbol de la llegenda per inspeccionar-lo.</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-highlight" onclick="clearMapHighlight()" style="display:none;">Netejar selecció</button>
+          </div>
+        </div>
+
+        <!-- Llegenda oficial INM -->
+        <aside class="legend-panel" aria-label="Llegenda de símbols del mapa significatiu">
+          <div class="legend-header">
+            <h3 class="legend-title">Símbols mapa significatiu · Llegenda</h3>
+            <span class="dossier-meta">Clica per localitzar</span>
+          </div>
+          <div id="legend-container"></div>
+        </aside>
+      </div>
+
+      <div class="doc-footnote">
+        <span>Font: Institut Nacional de Meteorologia (INM), Ministeri de Medi Ambient. Prohibida la reproducció total o parcial sense autorització expressa per escrit.</span>
+        <span>Geometria base: Natural Earth (domini públic)</span>
+      </div>
+    </section>
+
+    <!-- Resultats i progrés -->
+    <section aria-label="Resum del qüestionari">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Progrés total</div>
+          <div class="kpi-value" id="kpi-progress">0 / 14</div>
+          <div class="kpi-sub" id="kpi-progress-sub">Cap pregunta resposta encara</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Qualificació</div>
+          <div class="kpi-value" id="kpi-score">—</div>
+          <div class="kpi-sub" id="kpi-score-sub">Respon i comprova per veure la nota</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Localització directa [L]</div>
+          <div class="kpi-value" id="kpi-l-score">0 / 10</div>
+          <div class="kpi-sub">Dades explícites al mapa i llegenda</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Inferència indirecta [I]</div>
+          <div class="kpi-value" id="kpi-i-score">0 / 4</div>
+          <div class="kpi-sub">Relació i deducció cartogràfica</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qüestionari: Observo i contesto -->
+    <section aria-labelledby="quiz-heading">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">02 · Observo i contesto</p>
+          <h2 class="section-title" id="quiz-heading">Preguntes de comprensió i interpretació</h2>
+        </div>
+      </div>
+
+      <div class="quiz-controls">
+        <div class="filter-pills" role="group" aria-label="Filtrar preguntes">
+          <button type="button" class="btn btn-secondary btn-sm btn-active" id="filter-all" onclick="setQuestionFilter('all')">Totes (14)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="filter-L" onclick="setQuestionFilter('L')">Localització directa (10)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="filter-I" onclick="setQuestionFilter('I')">Inferència indirecta (4)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="filter-pending" onclick="setQuestionFilter('pending')">Pendents</button>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-check-all" onclick="checkAllAnswers()">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Comprovar respostes</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportStudentResults()">
+            <i data-lucide="file-text" aria-hidden="true"></i>
+            <span>Exportar resum</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-quiz" onclick="resetQuizAnswers(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Reiniciar</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-notice" class="inline-notice" style="margin-bottom: var(--space-md);"></div>
+      <div class="questions-list" id="questions-container"></div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Fitxa interactiva adaptada al català · Mapa significatiu de l'INM (20–21 de novembre de 2007)</span>
+      <span>Progrés desat automàticament</span>
+    </footer>
+  </div>
+
+  <!-- Modal d'ampliació del document principal -->
+  <div class="doc-modal" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="doc-modal-dialog">
+      <div class="doc-modal-head">
+        <div>
+          <span class="dossier-pill">Vista ampliada</span>
+          <span id="modal-title" style="font-family: var(--font-headline); font-weight: 600; font-size: 1.2rem; margin-left: var(--space-sm);">Mapa meteorològic significatiu de l'INM i llegenda</span>
+        </div>
+        <div class="doc-controls">
+          <div class="zoom-group" role="group" aria-label="Zoom en vista ampliada">
+            <button type="button" class="zoom-btn is-active" id="modal-zoom-100" onclick="setModalZoom(1)">100%</button>
+            <button type="button" class="zoom-btn" id="modal-zoom-140" onclick="setModalZoom(1.4)">140%</button>
+            <button type="button" class="zoom-btn" id="modal-zoom-180" onclick="setModalZoom(1.8)">180%</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeExpandModal()">
+            <i data-lucide="x" aria-hidden="true"></i>
+            <span>Tancar</span>
+          </button>
+        </div>
+      </div>
+      <div class="doc-modal-body">
+        <div class="doc-layout">
+          <div class="map-sheet">
+            <div class="map-sheet-banner">
+              <span class="map-sheet-org">Ministeri de Medi Ambient · Institut Nacional de Meteorologia (INM)</span>
+              <span class="map-sheet-dates">Elaborat: dt. 20/11/2007 · Vàlid: dc. 21/11/2007 (0–24 h)</span>
+            </div>
+            <div class="map-viewport" id="modal-map-viewport">
+              <div class="map-zoom-stage" id="modal-zoom-stage">
+                <svg id="modal-map-svg" viewBox="0 0 760 540" role="img" aria-label="Vista ampliada del mapa meteorològic significatiu"></svg>
+              </div>
+            </div>
+            <div class="map-inspector">
+              <div>
+                <span class="map-inspector-zone" id="modal-inspector-zone">Explora el mapa ampliat</span>
+                <span id="modal-inspector-detail"> · Clica damunt qualsevol símbol per llegir-ne el detall.</span>
+              </div>
+            </div>
+          </div>
+          <div class="legend-panel">
+            <div class="legend-header">
+              <h3 class="legend-title">Símbols mapa significatiu · Llegenda</h3>
+              <span class="dossier-meta">Referència completa</span>
+            </div>
+            <div id="modal-legend-container"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. DADES DEL MAPA METEOROLÒGIC I LLEGENDA (INM 20-21/11/2007)
+    // =========================================================================
+    const LEGEND_GROUPS = [
+      {
+        id: `sky`,
+        title: `Estat del cel i fenòmens`,
+        items: [
+          { id: `sere`, label: `Serè`, es: `Despejado`, desc: `Cel completament clar, sense núvols.` },
+          { id: `ennuvolat`, label: `Ennuvolat`, es: `Nuboso`, desc: `Alternança de sol i núvols.` },
+          { id: `molt_ennuvolat`, label: `Molt ennuvolat`, es: `Muy Nuboso`, desc: `Predomini de núvols amb poques clarianes.` },
+          { id: `cobert`, label: `Cobert`, es: `Cubierto`, desc: `Cel tapat totalment per núvols densos.` },
+          { id: `plugim`, label: `Plugim`, es: `Llovizna`, desc: `Precipitació molt fina i lleugera.` },
+          { id: `pluja`, label: `Pluja`, es: `Lluvia`, desc: `Precipitació líquida moderada o persistent.` },
+          { id: `ruixat`, label: `Ruixat`, es: `Chubasco`, desc: `Precipitació intensa i de curta durada.` },
+          { id: `tempesta`, label: `Tempesta`, es: `Tormenta`, desc: `Núvol amb aparell elèctric (llamps i trons).` },
+          { id: `calamarsa`, label: `Calamarsa`, es: `Granizo`, desc: `Precipitació en forma de grans de gel.` },
+          { id: `neu`, label: `Neu`, es: `Nieve`, desc: `Precipitació sòlida en forma de flocs.` },
+          { id: `boirina`, label: `Boirina`, es: `Bruma`, desc: `Terbolesa lleugera que redueix una mica la visibilitat.` },
+          { id: `boira`, label: `Boira`, es: `Niebla`, desc: `Núvol baix arran de terra que redueix molt la visibilitat.` },
+          { id: `calitja`, label: `Calitja`, es: `Calima`, desc: `Partícules fines de pols en suspensió en aire sec.` }
+        ]
+      },
+      {
+        id: `wind`,
+        title: `Vent`,
+        items: [
+          { id: `vent_fluix`, label: `Fluix`, es: `Flojo`, desc: `Vent suau de baixa intensitat.` },
+          { id: `vent_moderat`, label: `Moderat`, es: `Moderado`, desc: `Vent apreciable amb ratxes mitjanes.` },
+          { id: `vent_fort`, label: `Fort`, es: `Fuerte`, desc: `Vent intens que dificulta activitats a l'aire lliure.` },
+          { id: `vent_molt_fort`, label: `Molt fort`, es: `Muy Fuerte`, desc: `Temporal de vent amb ratxes molt intenses.` }
+        ]
+      },
+      {
+        id: `sea`,
+        title: `Estat del mar`,
+        items: [
+          { id: `mar_arrissada`, label: `Arrissada`, es: `Rizada`, desc: `Mar pràcticament tranquil·la amb petites ones.` },
+          { id: `mar_marejol`, label: `Marejol`, es: `Marejadilla`, desc: `Onatge lleuger amb crestes petites.` },
+          { id: `mar_maror`, label: `Maror`, es: `Marejada`, desc: `Onatge moderat amb crestes visibles.` },
+          { id: `mar_forta_maror`, label: `Forta maror`, es: `Fuerte Marejada`, desc: `Ones altes i freqüents amb escuma abundant.` },
+          { id: `mar_gruixuda`, label: `Gruixuda`, es: `Gruesa`, desc: `Onatge intens perillós per a embarcacions petites.` },
+          { id: `mar_molt_gruixuda`, label: `Molt gruixuda`, es: `Muy Gruesa`, desc: `Temporal marítim sever.` },
+          { id: `mar_arbrada`, label: `Arbrada`, es: `Arbolada`, desc: `Ones molt altes i rompents extrems.` },
+          { id: `mar_muntanyosa`, label: `Muntanyosa`, es: `Montañosa`, desc: `Estat de la mar extremadament perillós.` },
+          { id: `mar_fons`, label: `Mar de fons (m)`, es: `Mar de Fondo`, desc: `Onatge llarg generat lluny de la costa (alçada en metres).` }
+        ]
+      },
+      {
+        id: `temp`,
+        title: `Temperatures`,
+        items: [
+          { id: `temp_C`, label: `Molt de calor`, code: `C`, es: `Mucho calor`, desc: `Temperatures molt elevades.` },
+          { id: `temp_c`, label: `Calor`, code: `c`, es: `calor`, desc: `Temperatures càlides.` },
+          { id: `temp_T`, label: `Temperat`, code: `T`, es: `Templado`, desc: `Temperatures suaus i agradables.` },
+          { id: `temp_f`, label: `Fred`, code: `f`, es: `frío`, desc: `Temperatures baixes.` },
+          { id: `temp_F`, label: `Molt de fred`, code: `F`, es: `Mucho frío`, desc: `Temperatures gèlides o sota zero.` }
+        ]
+      }
+    ];
+
+    // Zones meteorològiques col·locades al mapa (coordenades reals [lon, lat])
+    const MAP_OBSERVATIONS = [
+      {
+        id: `obs-galicia`,
+        zone: `Galícia (Nord-oest)`,
+        lon: -8.1, lat: 42.7,
+        inset: false,
+        kind: `weather`,
+        symbols: [`pluja`, `vent_fort`, `temp_f`],
+        sky: `pluja`,
+        wind: { id: `vent_fort`, angle: 120 },
+        temp: { id: `temp_f`, code: `f` },
+        summary: `Cel molt ennuvolat amb pluja persistent, vent fort de component nord-oest i ambient fred (f).`
+      },
+      {
+        id: `obs-cantabric`,
+        zone: `Cantàbric oriental (Nord)`,
+        lon: -3.2, lat: 43.1,
+        inset: false,
+        kind: `weather`,
+        symbols: [`tempesta`, `ruixat`, `vent_fort`],
+        sky: `tempesta`,
+        wind: { id: `vent_fort`, angle: 135 },
+        temp: null,
+        summary: `Ruixats i tempesta activa al nord peninsular amb vent fort.`
+      },
+      {
+        id: `obs-pirineus`,
+        zone: `Pirineus / Frontera amb França`,
+        lon: 0.7, lat: 42.55,
+        inset: false,
+        kind: `weather`,
+        symbols: [`neu`, `cobert`, `vent_moderat`, `temp_F`],
+        sky: `neu`,
+        wind: { id: `vent_moderat`, angle: 170 },
+        temp: { id: `temp_F`, code: `F` },
+        summary: `Cel cobert amb nevades als Pirineus (frontera amb França), vent moderat del nord i molt de fred (F).`
+      },
+      {
+        id: `obs-meseta-nord`,
+        zone: `Meseta Nord (Conca del Duero)`,
+        lon: -4.9, lat: 41.65,
+        inset: false,
+        kind: `weather`,
+        symbols: [`boira`, `temp_f`],
+        sky: `boira`,
+        wind: null,
+        temp: { id: `temp_f`, code: `f` },
+        summary: `Bancs de boira densos a la Meseta Nord amb temperatura freda (f).`
+      },
+      {
+        id: `obs-centre`,
+        zone: `Centre peninsular (Madrid)`,
+        lon: -3.6, lat: 40.25,
+        inset: false,
+        kind: `weather`,
+        symbols: [`ennuvolat`, `vent_fluix`, `temp_f`],
+        sky: `ennuvolat`,
+        wind: { id: `vent_fluix`, angle: 90 },
+        temp: { id: `temp_f`, code: `f` },
+        summary: `Dia ennuvolat al centre de la Península Ibèrica, vent fluix i ambient fred (f).`
+      },
+      {
+        id: `obs-extremadura`,
+        zone: `Oest peninsular (Extremadura)`,
+        lon: -6.1, lat: 39.1,
+        inset: false,
+        kind: `weather`,
+        symbols: [`molt_ennuvolat`, `temp_T`],
+        sky: `molt_ennuvolat`,
+        wind: null,
+        temp: { id: `temp_T`, code: `T` },
+        summary: `Cel molt ennuvolat a l'oest peninsular amb temperatura temperada (T).`
+      },
+      {
+        id: `obs-catalunya`,
+        zone: `Catalunya (Nord-est)`,
+        lon: 1.9, lat: 41.55,
+        inset: false,
+        kind: `weather`,
+        symbols: [`plugim`, `temp_T`],
+        sky: `plugim`,
+        wind: null,
+        temp: { id: `temp_T`, code: `T` },
+        summary: `Cel ennuvolat amb plugims al litoral i prelitoral català i ambient temperat (T).`
+      },
+      {
+        id: `obs-llevant`,
+        zone: `Sud-est (Múrcia i Alacant)`,
+        lon: -0.9, lat: 38.15,
+        inset: false,
+        kind: `weather`,
+        symbols: [`sere`, `temp_T`],
+        sky: `sere`,
+        wind: null,
+        temp: { id: `temp_T`, code: `T` },
+        summary: `Cel serè i assolellat al sud-est peninsular amb temperatura temperada (T).`
+      },
+      {
+        id: `obs-andalusia`,
+        zone: `Andalusia (Sud peninsular)`,
+        lon: -4.6, lat: 37.45,
+        inset: false,
+        kind: `weather`,
+        symbols: [`sere`, `temp_f`],
+        sky: `sere`,
+        wind: null,
+        temp: { id: `temp_f`, code: `f` },
+        summary: `Cel serè a gran part d'Andalusia però amb ambient fred (f).`
+      },
+      {
+        id: `obs-balears`,
+        zone: `Illes Balears`,
+        lon: 2.95, lat: 39.65,
+        inset: false,
+        kind: `weather`,
+        symbols: [`ruixat`, `vent_moderat`, `temp_T`],
+        sky: `ruixat`,
+        wind: { id: `vent_moderat`, angle: 210 },
+        temp: { id: `temp_T`, code: `T` },
+        summary: `Ruixats a les Illes Balears, vent moderat i temperatura temperada (T).`
+      },
+      {
+        id: `obs-mar-atlantic`,
+        zone: `Atlàntic Nord (Costa de Galícia)`,
+        lon: -10.3, lat: 43.4,
+        inset: false,
+        kind: `sea`,
+        symbols: [`mar_gruixuda`, `mar_fons`],
+        sea: `mar_gruixuda`,
+        swell: `2 m.`,
+        summary: `Mar gruixuda davant les costes gallegues amb mar de fons de 2 metres.`
+      },
+      {
+        id: `obs-mar-cantabric`,
+        zone: `Mar Cantàbrica`,
+        lon: -4.6, lat: 44.35,
+        inset: false,
+        kind: `sea`,
+        symbols: [`mar_forta_maror`],
+        sea: `mar_forta_maror`,
+        swell: null,
+        summary: `Forta maror a la mar Cantàbrica.`
+      },
+      {
+        id: `obs-mar-catala`,
+        zone: `Mar Mediterrània (Nord / Balear)`,
+        lon: 3.4, lat: 40.95,
+        inset: false,
+        kind: `sea`,
+        symbols: [`mar_marejol`],
+        sea: `mar_marejol`,
+        swell: null,
+        summary: `Marejol entre la costa catalana i les Illes Balears.`
+      },
+      {
+        id: `obs-mar-alacant`,
+        zone: `Mediterrani Sud-oest`,
+        lon: 0.4, lat: 37.75,
+        inset: false,
+        kind: `sea`,
+        symbols: [`mar_arrissada`],
+        sea: `mar_arrissada`,
+        swell: null,
+        summary: `Mar arrissada (molt tranquil·la) a la costa d'Alacant i Múrcia.`
+      },
+      {
+        id: `obs-mar-alboran`,
+        zone: `Estret de Gibraltar / Mar d'Alboran`,
+        lon: -4.3, lat: 35.9,
+        inset: false,
+        kind: `sea`,
+        symbols: [`mar_maror`, `vent_moderat`],
+        sea: `mar_maror`,
+        wind: { id: `vent_moderat`, angle: 260 },
+        summary: `Maror i vent moderat a l'Estret i la mar d'Alboran.`
+      },
+      {
+        id: `obs-canaries`,
+        zone: `Illes Canàries`,
+        lon: -15.8, lat: 28.4,
+        inset: true,
+        kind: `weather`,
+        symbols: [`ennuvolat`, `temp_T`],
+        sky: `ennuvolat`,
+        wind: null,
+        temp: { id: `temp_T`, code: `T` },
+        summary: `Cel ennuvolat a les Illes Canàries amb temperatures temperades (T).`
+      },
+      {
+        id: `obs-mar-canaries`,
+        zone: `Oceà Atlàntic (Canàries)`,
+        lon: -14.2, lat: 27.65,
+        inset: true,
+        kind: `sea`,
+        symbols: [`mar_marejol`],
+        sea: `mar_marejol`,
+        swell: null,
+        summary: `Marejol a les aigües de les Illes Canàries.`
+      }
+    ];
+
+    // =========================================================================
+    // 2. BANC DE PREGUNTES PER DEFECTE EN SINTAXI [L] / [I] (10 [L] + 4 [I])
+    // =========================================================================
+    const DEFAULT_QUESTIONS_SYNTAX = `[L] Quin dia es va elaborar aquest mapa meteorològic i per a quina data és vàlid? :: Elaborat el dimarts 20 de novembre de 2007 i vàlid per al dimecres 21 de novembre de 2007* | Elaborat el dimecres 21 de novembre de 2007 i vàlid per al dijous 22 de novembre de 2007 | Elaborat el dilluns 19 de novembre de 2007 i vàlid per a tota la setmana | Elaborat el 20 de desembre de 2007 i vàlid per al 21 de desembre de 2007 :: La capçalera del mapa indica literalment «Elaborat: dt. 20/11/2007 · Vàlid: dc. 21/11/2007 (0–24 h)».
+[L] Com estarà el cel a les Illes Canàries segons el mapa? :: Ennuvolat* | Cobert amb tempesta | Amb neu i calamarsa | Amb boira densa :: Al requadre inferior esquerre de les Illes Canàries apareix el símbol d'ennuvolat (sol parcialment tapat per un núvol).
+[L] A Andalusia, farà calor o fred? :: Fred (f)* | Calor (c) | Molt de calor (C) | No hi apareix cap lletra :: Damunt Andalusia hi ha marcada la lletra «f» minúscula de color blau, que a la llegenda correspon a «Fred».
+[L] Quina temperatura indica el mapa a la frontera amb França (Pirineus)? :: Molt de fred (F)* | Temperat (T) | Calor (c) | Fred moderat (f) :: A la serralada pirinenca, tocant a França, hi figura la «F» majúscula, que segons la llegenda significa «Molt de fred».
+[L] Quin temps s'espera al nord de la Península Ibèrica (Galícia i costa del Cantàbric)? :: Pluja a Galícia, ruixats i tempesta al Cantàbric i vent fort* | Cel serè i vent fluix arreu | Calitja intensa i molta calor | Boira sense precipitacions :: Al nord-oest apareix el símbol de pluja amb vent fort, i al Cantàbric oriental el símbol de tempesta amb vent fort.
+[L] Al centre de la Península Ibèrica (entorn de Madrid), el dia estarà serè o ennuvolat? :: Ennuvolat* | Serè | Cobert de neu | Amb tempesta elèctrica :: Al centre peninsular s'hi observa el símbol d'«Ennuvolat» (sol amb núvol) acompanyat de vent fluix.
+[L] Quin símbol de la llegenda representa la tempesta? :: Un núvol fosc amb un llamp groc-taronja a sota* | Tres ratlles horitzontals paral·leles | Un signe d'infinit de color ocre | Un núvol gris amb estrelles de neu :: A l'apartat «Estat del cel i fenòmens» de la llegenda, la tempesta es dibuixa amb un núvol i un llamp.
+[L] Quin estat del mar marca el mapa davant de la costa de Galícia i quina alçada té la mar de fons? :: Mar gruixuda i mar de fons de 2 metres* | Mar arrissada sense mar de fons | Marejol i mar de fons de 5 metres | Mar muntanyosa i mar de fons d'1 metre :: Al nord-oest atlàntic s'hi veu la icona de «Gruixuda» juntament amb la fletxa ondulada i la xifra «2 m.».
+[L] Què significa la lletra «T» majúscula a l'apartat de temperatures de la llegenda? :: Temperat* | Tempesta | Tramuntana | Tarda :: A la llegenda de temperatures, la «T» indica un ambient «Temperat» (ni fred ni calor).
+[L] Quin organisme oficial elabora aquest mapa meteorològic? :: L'Institut Nacional de Meteorologia (INM), del Ministeri de Medi Ambient* | El Servei de Trànsit i Carreteres | La Direcció General de Marina Mercant | L'Agència Espacial Europea :: La banda superior del document identifica clarament el «Ministeri de Medi Ambient · Institut Nacional de Meteorologia (INM)».
+[I] Relacionant el mapa amb la llegenda, per què als Pirineus la precipitació apareix en forma de neu i no de pluja? :: Perquè la temperatura a la zona és de «Molt de fred» (F), que afavoreix que caigui neu en lloc d'aigua líquida* | Perquè el vent bufa des de les Illes Balears cap al nord | Perquè la mar Cantàbrica té marejol | Perquè hi ha calitja en suspensió a l'atmosfera :: Combinant el símbol de neu amb la lletra «F» (Molt de fred) s'entén que el fred intens congela la precipitació.
+[I] En quina zona marítima serà més arriscada la navegació d'embarcacions petites el 21 de novembre? :: A l'Atlàntic nord i mar Cantàbrica, on coincideixen vent fort, mar gruixuda, forta maror i mar de fons de 2 m* | Al litoral d'Alacant i Múrcia, on la mar està arrissada | Entre Catalunya i les Balears, on només hi ha marejol | A les aigües de les Illes Canàries, amb marejol suau :: La combinació de vent fort i onatge gruixut/forta maror al nord contrasta amb la calma relativa del Mediterrani i Canàries.
+[I] Quina dificultat específica trobarà un conductor a primera hora a la Meseta Nord que no tindrà al sud-est (Múrcia i Alacant)? :: Poca visibilitat per la boira i ambient fred (f), mentre que al sud-est el cel és serè i temperat (T)* | Tempestes elèctriques i mar de fons a la carretera | Calitja sahariana i molta calor (C) | Nevades intenses a nivell del mar :: A la conca del Duero hi figura el símbol de «Boira» i «f», a diferència del sud-est on el cel és «Serè» i «T».
+[I] Si un titular afirmés «Calor generalitzada i calma absoluta arreu d'Espanya el 21 de novembre», quines evidències del mapa ho desmenteixen? :: En cap lloc del mapa apareixen «c» o «C» (només F, f i T) i al nord i Balears hi ha pluges, tempestes, neu i mar alterada* | Només s'hi veuen símbols de sol i cap dada de temperatura | Les Illes Canàries no surten representades al document | Totes les zones tenen la lletra «C» menys Catalunya :: Ni les temperatures ni els fenòmens de precipitació i vent del nord avalen una situació càlida i estable.`;
+
+    // =========================================================================
+    // 3. ESTAT DE L'APLICACIÓ I PERSISTÈNCIA
+    // =========================================================================
+    let appState = {
+      settings: {
+        showTags: true,
+        instantFeedback: true,
+        showExplanations: true,
+        shuffleQuestions: false
+      },
+      customSyntax: DEFAULT_QUESTIONS_SYNTAX,
+      answers: {},       // { [index]: selectedOptionIndex | string }
+      checked: false,    // si s'ha premut Comprovar
+      filter: `all`,
+      teacherOpen: false
+    };
+
+    let parsedQuestions = [];
+    let activeHighlightSymbol = null;
+    let activeZoneId = null;
+
+    // =========================================================================
+    // 4. PARSER DE SINTAXI [L] / [I]
+    // =========================================================================
+    function parseSyntaxQuestions(rawText) {
+      const lines = (rawText || ``).split(`\n`).map(l => l.trim()).filter(l => l.length > 0);
+      const list = [];
+      const errors = [];
+
+      lines.forEach((line, idx) => {
+        const match = line.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) {
+          errors.push(`Línia ${idx + 1}: falta el prefix [L] o [I].`);
+          return;
+        }
+        const type = match[1].toUpperCase();
+        const body = match[2];
+        const parts = body.split(`::`).map(p => p.trim());
+        const prompt = parts[0] || ``;
+        if (!prompt) {
+          errors.push(`Línia ${idx + 1}: enunciat buit.`);
+          return;
+        }
+
+        const optionsPart = parts[1] || ``;
+        const explanation = parts[2] || ``;
+
+        if (optionsPart.includes(`|`)) {
+          const rawOpts = optionsPart.split(`|`).map(o => o.trim()).filter(Boolean);
+          let correctIdx = 0;
+          const options = rawOpts.map((opt, oIdx) => {
+            if (opt.endsWith(`*`)) {
+              correctIdx = oIdx;
+              return opt.slice(0, -1).trim();
+            }
+            if (opt.startsWith(`*`)) {
+              correctIdx = oIdx;
+              return opt.slice(1).trim();
+            }
+            return opt;
+          });
+          list.push({
+            id: `q-${idx}-${type}`,
+            num: list.length + 1,
+            type,
+            mode: `mc`,
+            prompt,
+            options,
+            correctIdx,
+            explanation
+          });
+        } else {
+          list.push({
+            id: `q-${idx}-${type}`,
+            num: list.length + 1,
+            type,
+            mode: `open`,
+            prompt,
+            modelAnswer: optionsPart,
+            explanation
+          });
+        }
+      });
+
+      return { questions: list, errors };
+    }
+
+    // =========================================================================
+    // 5. GENERADOR D'ICONES VECTORIALS (COMPARTIT MAPA <-> LLEGENDA)
+    // =========================================================================
+    function getWeatherSymbolMarkup(id, size) {
+      const s = size || 28;
+      switch (id) {
+        case `sere`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="6.5" fill="var(--wx-sun)" stroke="var(--wx-wind)" stroke-width="1"/>
+            <g stroke="var(--wx-sun)" stroke-width="2" stroke-linecap="round">
+              <line x1="16" y1="3" x2="16" y2="6.5"/><line x1="16" y1="25.5" x2="16" y2="29"/>
+              <line x1="3" y1="16" x2="6.5" y2="16"/><line x1="25.5" y1="16" x2="29" y2="16"/>
+              <line x1="6.8" y1="6.8" x2="9.3" y2="9.3"/><line x1="22.7" y1="22.7" x2="25.2" y2="25.2"/>
+              <line x1="25.2" y1="6.8" x2="22.7" y2="9.3"/><line x1="9.3" y1="22.7" x2="6.8" y2="25.2"/>
+            </g>
+          </svg>`;
+        case `ennuvolat`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="12" cy="11" r="5" fill="var(--wx-sun)" stroke="var(--wx-wind)" stroke-width="0.9"/>
+            <g stroke="var(--wx-sun)" stroke-width="1.6" stroke-linecap="round">
+              <line x1="12" y1="3" x2="12" y2="5"/><line x1="4" y1="11" x2="6" y2="11"/>
+              <line x1="6.3" y1="5.3" x2="7.8" y2="6.8"/><line x1="17.7" y1="5.3" x2="16.2" y2="6.8"/>
+            </g>
+            <path d="M10 23h13a4.2 4.2 0 0 0 .4-8.4A5.5 5.5 0 0 0 12.6 13a4.5 4.5 0 0 0-2.6 10z" fill="var(--wx-cloud-light)" stroke="var(--wx-cloud-stroke)" stroke-width="1.3"/>
+          </svg>`;
+        case `molt_ennuvolat`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="9.5" cy="10" r="4" fill="var(--wx-sun)"/>
+            <path d="M8 24h15.5a4.5 4.5 0 0 0 .5-8.9A6 6 0 0 0 12.5 13a4.8 4.8 0 0 0-4.5 11z" fill="var(--wx-cloud-light)" stroke="var(--wx-cloud-stroke)" stroke-width="1.4"/>
+            <path d="M14 25h11a3 3 0 0 0 .3-6A4.2 4.2 0 0 0 17 17.5a3.5 3.5 0 0 0-3 7.5z" fill="var(--wx-cloud-dark)" stroke="var(--wx-wind)" stroke-width="1.1"/>
+          </svg>`;
+        case `cobert`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M7.5 22h17a4.5 4.5 0 0 0 .5-9A6.2 6.2 0 0 0 13 10.5a5 5 0 0 0-5.5 11.5z" fill="var(--wx-cloud-dark)" stroke="var(--wx-wind)" stroke-width="1.3"/>
+          </svg>`;
+        case `plugim`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M7.5 18.5h17a4.2 4.2 0 0 0 .4-8.3A5.8 5.8 0 0 0 13.3 8a4.6 4.6 0 0 0-5.8 10.5z" fill="var(--wx-cloud-light)" stroke="var(--wx-cloud-stroke)" stroke-width="1.3"/>
+            <g fill="var(--wx-rain)">
+              <circle cx="11" cy="22.5" r="1.3"/><circle cx="16" cy="24.5" r="1.3"/><circle cx="21" cy="22.5" r="1.3"/>
+              <circle cx="13.5" cy="27" r="1.3"/><circle cx="18.5" cy="27" r="1.3"/>
+            </g>
+          </svg>`;
+        case `pluja`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M7.5 18h17a4.2 4.2 0 0 0 .4-8.3A5.8 5.8 0 0 0 13.3 7.5 4.6 4.6 0 0 0 7.5 18z" fill="var(--wx-cloud-dark)" stroke="var(--wx-wind)" stroke-width="1.2"/>
+            <g stroke="var(--wx-rain)" stroke-width="2" stroke-linecap="round">
+              <line x1="11" y1="21" x2="9" y2="27"/><line x1="16.5" y1="21" x2="14.5" y2="27"/><line x1="22" y1="21" x2="20" y2="27"/>
+            </g>
+          </svg>`;
+        case `ruixat`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="10" cy="9" r="3.8" fill="var(--wx-sun)"/>
+            <path d="M8.5 18.5h16a4 4 0 0 0 .4-8A5.4 5.4 0 0 0 14 8.5a4.4 4.4 0 0 0-5.5 10z" fill="var(--wx-cloud-light)" stroke="var(--wx-cloud-stroke)" stroke-width="1.3"/>
+            <g stroke="var(--wx-rain)" stroke-width="2.2" stroke-linecap="round">
+              <line x1="12" y1="21" x2="10" y2="28"/><line x1="17.5" y1="21" x2="15.5" y2="28"/><line x1="22.5" y1="21" x2="20.5" y2="28"/>
+            </g>
+          </svg>`;
+        case `tempesta`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M7 17.5h18a4.2 4.2 0 0 0 .4-8.3A5.8 5.8 0 0 0 13.5 7 4.7 4.7 0 0 0 7 17.5z" fill="var(--wx-cloud-dark)" stroke="var(--wx-wind)" stroke-width="1.2"/>
+            <polygon points="16.5,17.5 12,24 16,24 14,30 21.5,21.5 17.5,21.5" fill="var(--wx-lightning)" stroke="var(--wx-wind)" stroke-width="0.7"/>
+          </svg>`;
+        case `calamarsa`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M7.5 17.5h17a4.2 4.2 0 0 0 .4-8.3A5.8 5.8 0 0 0 13.3 7 4.6 4.6 0 0 0 7.5 17.5z" fill="var(--wx-cloud-dark)" stroke="var(--wx-wind)" stroke-width="1.2"/>
+            <polygon points="11,21 9,26 13,26" fill="var(--surface-container-low)" stroke="var(--wx-rain)" stroke-width="1.3"/>
+            <polygon points="17,22 15,27 19,27" fill="var(--surface-container-low)" stroke="var(--wx-rain)" stroke-width="1.3"/>
+            <polygon points="22.5,21 20.5,26 24.5,26" fill="var(--surface-container-low)" stroke="var(--wx-rain)" stroke-width="1.3"/>
+          </svg>`;
+        case `neu`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M7.5 18h17a4.2 4.2 0 0 0 .4-8.3A5.8 5.8 0 0 0 13.3 7.5 4.6 4.6 0 0 0 7.5 18z" fill="var(--wx-cloud-light)" stroke="var(--wx-cloud-stroke)" stroke-width="1.3"/>
+            <g stroke="var(--wx-rain)" stroke-width="1.5" stroke-linecap="round">
+              <line x1="11" y1="21.5" x2="11" y2="26.5"/><line x1="8.8" y1="24" x2="13.2" y2="24"/>
+              <line x1="16.5" y1="22.5" x2="16.5" y2="27.5"/><line x1="14.3" y1="25" x2="18.7" y2="25"/>
+              <line x1="22" y1="21.5" x2="22" y2="26.5"/><line x1="19.8" y1="24" x2="24.2" y2="24"/>
+            </g>
+          </svg>`;
+        case `boirina`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <g stroke="var(--wx-fog)" stroke-width="2.2" stroke-linecap="round">
+              <line x1="6" y1="13" x2="26" y2="13"/>
+              <line x1="6" y1="19" x2="26" y2="19"/>
+            </g>
+          </svg>`;
+        case `boira`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <g stroke="var(--wx-fog)" stroke-width="2.4" stroke-linecap="round">
+              <line x1="5" y1="10" x2="27" y2="10"/>
+              <line x1="5" y1="16" x2="27" y2="16"/>
+              <line x1="5" y1="22" x2="27" y2="22"/>
+            </g>
+          </svg>`;
+        case `calitja`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M11 12a4 4 0 1 0 3.4 6.1L17.6 14A4 4 0 1 1 21 20a4 4 0 0 1-3.4-6.1L14.4 18A4 4 0 0 1 11 12z" fill="none" stroke="var(--wx-calima)" stroke-width="2.2"/>
+          </svg>`;
+        case `vent_fluix`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <line x1="5" y1="16" x2="25" y2="16" stroke="var(--wx-wind)" stroke-width="2" stroke-linecap="round"/>
+            <polyline points="20,11 26,16 20,21" fill="none" stroke="var(--wx-wind)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`;
+        case `vent_moderat`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <line x1="5" y1="16" x2="24" y2="16" stroke="var(--wx-wind)" stroke-width="2.2" stroke-linecap="round"/>
+            <polygon points="20,10 28,16 20,22" fill="none" stroke="var(--wx-wind)" stroke-width="2"/>
+          </svg>`;
+        case `vent_fort`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <line x1="4" y1="16" x2="21" y2="16" stroke="var(--wx-wind)" stroke-width="2.6" stroke-linecap="round"/>
+            <polygon points="19,9 28,16 19,23" fill="var(--wx-wind)"/>
+          </svg>`;
+        case `vent_molt_fort`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <line x1="3" y1="16" x2="15" y2="16" stroke="var(--wx-wind)" stroke-width="2.8" stroke-linecap="round"/>
+            <polygon points="13,9 21,16 13,23" fill="var(--wx-wind)"/>
+            <polygon points="20,9 29,16 20,23" fill="var(--wx-wind)"/>
+          </svg>`;
+        case `mar_arrissada`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M5 18q5.5-4 11 0t11 0" fill="none" stroke="var(--wx-sea)" stroke-width="2" stroke-linecap="round"/>
+          </svg>`;
+        case `mar_marejol`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <polyline points="5,20 11,13 16,20 21,13 27,20" fill="none" stroke="var(--wx-sea)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>`;
+        case `mar_maror`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <polyline points="4,22 10,11 16,22 22,11 28,22" fill="none" stroke="var(--wx-sea)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>`;
+        case `mar_forta_maror`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <polyline points="3,22 8,10 13,22 18,10 23,22 28,10" fill="none" stroke="var(--wx-sea)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>`;
+        case `mar_gruixuda`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M4 22 L10 9 L16 22 L22 9 L28 22 Z" fill="none" stroke="var(--wx-sea)" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>`;
+        case `mar_molt_gruixuda`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <polygon points="4,23 10,9 16,23" fill="var(--wx-sea)"/>
+            <polygon points="16,23 22,9 28,23" fill="var(--wx-sea)"/>
+          </svg>`;
+        case `mar_arbrada`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M4 23 C8 12, 16 7, 22 12 C25 15, 22 19, 18 17 C21 20, 26 21, 28 23" fill="none" stroke="var(--wx-sea)" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>`;
+        case `mar_muntanyosa`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <polygon points="3,24 9.5,7 16,24" fill="var(--wx-sea)"/>
+            <polygon points="16,24 22.5,7 29,24" fill="var(--wx-sea)"/>
+            <line x1="3" y1="24" x2="29" y2="24" stroke="var(--wx-sea)" stroke-width="2"/>
+          </svg>`;
+        case `mar_fons`:
+          return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M4 17q4-4 8 0t8 0t6-2" fill="none" stroke="var(--wx-sea)" stroke-width="2.2" stroke-linecap="round"/>
+            <polyline points="22,11 27,15 22,19" fill="none" stroke="var(--wx-sea)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`;
+        default:
+          return ``;
+      }
+    }
+
+    function getTempColorVar(tempId) {
+      switch (tempId) {
+        case `temp_C`: return `var(--temp-hot-max)`;
+        case `temp_c`: return `var(--temp-hot)`;
+        case `temp_T`: return `var(--temp-mild)`;
+        case `temp_f`: return `var(--temp-cold)`;
+        case `temp_F`: return `var(--temp-cold-max)`;
+        default: return `var(--on-surface)`;
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDERITZAT DEL MAPA VECTORIAL (D3 + TOPOJSON NATURAL EARTH 50m)
+    // =========================================================================
+    let cachedTopo = null;
+
+    function loadMapAndRender() {
+      const url = `https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json`;
+      if (typeof d3 === `undefined` || typeof topojson === `undefined`) {
+        renderMapFallback(`inm-map-svg`, false);
+        renderMapFallback(`modal-map-svg`, true);
+        return;
+      }
+      fetch(url)
+        .then(r => {
+          if (!r.ok) throw new Error(`HTTP ` + r.status);
+          return r.json();
+        })
+        .then(topo => {
+          cachedTopo = topo;
+          renderSvgMap(`inm-map-svg`, false);
+          renderSvgMap(`modal-map-svg`, true);
+        })
+        .catch(() => {
+          renderMapFallback(`inm-map-svg`, false);
+          renderMapFallback(`modal-map-svg`, true);
+        });
+    }
+
+    function renderMapFallback(svgId, isModal) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      svgEl.innerHTML = ``;
+      const proj = (lon, lat) => [
+        390 + (lon + 3.0) * 39,
+        265 - (lat - 40.0) * 49
+      ];
+      const canProj = (lon, lat) => [
+        126 + (lon + 15.8) * 36,
+        458 - (lat - 28.35) * 42
+      ];
+      svgEl.insertAdjacentHTML(`beforeend`, `<rect x="0" y="0" width="760" height="540" fill="var(--map-ocean)"/>`);
+      svgEl.insertAdjacentHTML(`beforeend`, `<path class="map-land-es" d="M 150,120 L 240,105 L 430,130 L 580,175 L 620,195 L 555,250 L 520,335 L 465,415 L 330,445 L 255,440 L 220,390 L 185,360 L 145,280 Z"/>`);
+      svgEl.insertAdjacentHTML(`beforeend`, `<rect class="map-inset-box" x="16" y="392" width="220" height="132" rx="4"/>`);
+      svgEl.insertAdjacentHTML(`beforeend`, `<text class="map-inset-label" x="26" y="410">Illes Canàries</text>`);
+      drawMapOverlays(svgEl, proj, canProj, isModal);
+    }
+
+    function renderSvgMap(svgId, isModal) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl || !cachedTopo) return;
+      const svg = d3.select(svgEl);
+      svg.selectAll(`*`).remove();
+
+      const countries = topojson.feature(cachedTopo, cachedTopo.objects.countries);
+      const spainFeature = countries.features.find(f => f.properties && f.properties.name === `Spain`);
+      const neighborNames = new Set([`Portugal`, `France`, `Andorra`, `Morocco`, `Algeria`, `United Kingdom`]);
+      const neighborFeatures = countries.features.filter(f => f.properties && neighborNames.has(f.properties.name));
+
+      const mainProj = d3.geoMercator()
+        .center([-2.8, 40.15])
+        .scale(2250)
+        .translate([390, 260]);
+      const mainPath = d3.geoPath(mainProj);
+
+      const canProj = d3.geoMercator()
+        .center([-15.7, 28.35])
+        .scale(2050)
+        .translate([126, 456]);
+      const canPath = d3.geoPath(canProj);
+
+      // Defs for clipping Canary Islands inset
+      const defs = svg.append(`defs`);
+      defs.append(`clipPath`)
+        .attr(`id`, isModal ? `clip-can-modal` : `clip-can-main`)
+        .append(`rect`)
+        .attr(`x`, 16).attr(`y`, 392).attr(`width`, 220).attr(`height`, 132);
+
+      // Main ocean background
+      svg.append(`rect`)
+        .attr(`x`, 0).attr(`y`, 0).attr(`width`, 760).attr(`height`, 540)
+        .attr(`fill`, `var(--map-ocean)`);
+
+      // Neighbors
+      svg.append(`g`)
+        .selectAll(`path`)
+        .data(neighborFeatures)
+        .join(`path`)
+        .attr(`class`, `map-land-adj`)
+        .attr(`d`, mainPath);
+
+      // Spain main
+      if (spainFeature) {
+        svg.append(`path`)
+          .datum(spainFeature)
+          .attr(`class`, `map-land-es`)
+          .attr(`d`, mainPath);
+      }
+
+      // Geographic sea / border labels
+      svg.append(`text`).attr(`class`, `map-sea-label`).attr(`x`, 45).attr(`y`, 235).text(`OCEÀ ATLÀNTIC`);
+      svg.append(`text`).attr(`class`, `map-sea-label`).attr(`x`, 315).attr(`y`, 52).text(`MAR CANTÀBRICA`);
+      svg.append(`text`).attr(`class`, `map-sea-label`).attr(`x`, 605).attr(`y`, 315).text(`MAR MEDITERRÀNIA`);
+      svg.append(`text`).attr(`class`, `map-border-label`).attr(`x`, 560).attr(`y`, 95).text(`FRANÇA`);
+      svg.append(`text`).attr(`class`, `map-border-label`).attr(`x`, 148).attr(`y`, 308).text(`PORTUGAL`);
+
+      // Canary Islands inset frame
+      svg.append(`rect`)
+        .attr(`class`, `map-inset-box`)
+        .attr(`x`, 16).attr(`y`, 392).attr(`width`, 220).attr(`height`, 132)
+        .attr(`rx`, 3);
+
+      if (spainFeature) {
+        svg.append(`g`)
+          .attr(`clip-path`, isModal ? `url(#clip-can-modal)` : `url(#clip-can-main)`)
+          .append(`path`)
+          .datum(spainFeature)
+          .attr(`class`, `map-land-es`)
+          .attr(`d`, canPath);
+      }
+      svg.append(`text`)
+        .attr(`class`, `map-inset-label`)
+        .attr(`x`, 26).attr(`y`, 410)
+        .text(`Illes Canàries`);
+
+      drawMapOverlays(svgEl, mainProj, canProj, isModal);
+    }
+
+    function drawMapOverlays(svgEl, mainProj, canProj, isModal) {
+      const ns = `http://www.w3.org/2000/svg`;
+      const layer = document.createElementNS(ns, `g`);
+      layer.setAttribute(`class`, `map-observations-layer`);
+
+      MAP_OBSERVATIONS.forEach(obs => {
+        const pt = obs.inset
+          ? (typeof canProj === `function` ? canProj([obs.lon, obs.lat]) : canProj(obs.lon, obs.lat))
+          : (typeof mainProj === `function` ? mainProj([obs.lon, obs.lat]) : mainProj(obs.lon, obs.lat));
+        if (!pt || Number.isNaN(pt[0]) || Number.isNaN(pt[1])) return;
+
+        const g = document.createElementNS(ns, `g`);
+        g.setAttribute(`class`, `map-node`);
+        g.setAttribute(`tabindex`, `0`);
+        g.setAttribute(`role`, `button`);
+        g.setAttribute(`aria-label`, `${obs.zone}: ${obs.summary}`);
+        g.setAttribute(`data-obs-id`, obs.id);
+        g.setAttribute(`data-symbols`, obs.symbols.join(`,`));
+        g.setAttribute(`transform`, `translate(${pt[0].toFixed(1)}, ${pt[1].toFixed(1)})`);
+
+        g.addEventListener(`click`, () => selectObservation(obs));
+        g.addEventListener(`keydown`, (e) => {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            selectObservation(obs);
+          }
+        });
+
+        // Selection ring
+        const ring = document.createElementNS(ns, `circle`);
+        ring.setAttribute(`class`, `map-node-ring`);
+        ring.setAttribute(`cx`, `0`);
+        ring.setAttribute(`cy`, `0`);
+        ring.setAttribute(`r`, `25`);
+        g.appendChild(ring);
+
+        // Hit target
+        const hit = document.createElementNS(ns, `circle`);
+        hit.setAttribute(`class`, `map-node-hit`);
+        hit.setAttribute(`cx`, `0`);
+        hit.setAttribute(`cy`, `0`);
+        hit.setAttribute(`r`, `24`);
+        g.appendChild(hit);
+
+        if (obs.kind === `weather`) {
+          // Sky icon centered
+          const iconG = document.createElementNS(ns, `g`);
+          iconG.setAttribute(`transform`, `translate(-17, -17)`);
+          iconG.innerHTML = getWeatherSymbolMarkup(obs.sky, 34);
+          g.appendChild(iconG);
+
+          // Temperature badge offset top-right
+          if (obs.temp) {
+            const bg = document.createElementNS(ns, `circle`);
+            bg.setAttribute(`class`, `map-temp-badge`);
+            bg.setAttribute(`cx`, `19`);
+            bg.setAttribute(`cy`, `-12`);
+            bg.setAttribute(`r`, `10`);
+            g.appendChild(bg);
+
+            const txt = document.createElementNS(ns, `text`);
+            txt.setAttribute(`class`, `map-temp-text`);
+            txt.setAttribute(`x`, `19`);
+            txt.setAttribute(`y`, `-12`);
+            txt.setAttribute(`fill`, getTempColorVar(obs.temp.id));
+            txt.textContent = obs.temp.code;
+            g.appendChild(txt);
+          }
+
+          // Wind arrow offset bottom-left
+          if (obs.wind) {
+            const windG = document.createElementNS(ns, `g`);
+            windG.setAttribute(`transform`, `translate(-22, 16) rotate(${obs.wind.angle}, 11, 11)`);
+            windG.innerHTML = getWeatherSymbolMarkup(obs.wind.id, 22);
+            g.appendChild(windG);
+          }
+        } else {
+          // Sea state icon
+          const seaG = document.createElementNS(ns, `g`);
+          seaG.setAttribute(`transform`, `translate(-15, -15)`);
+          seaG.innerHTML = getWeatherSymbolMarkup(obs.sea, 30);
+          g.appendChild(seaG);
+
+          if (obs.swell) {
+            const swellG = document.createElementNS(ns, `g`);
+            swellG.setAttribute(`transform`, `translate(-14, 10)`);
+            swellG.innerHTML = getWeatherSymbolMarkup(`mar_fons`, 24);
+            g.appendChild(swellG);
+
+            const lbl = document.createElementNS(ns, `text`);
+            lbl.setAttribute(`class`, `map-swell-label`);
+            lbl.setAttribute(`x`, `12`);
+            lbl.setAttribute(`y`, `24`);
+            lbl.textContent = obs.swell;
+            g.appendChild(lbl);
+          }
+
+          if (obs.wind) {
+            const windG = document.createElementNS(ns, `g`);
+            windG.setAttribute(`transform`, `translate(10, -14) rotate(${obs.wind.angle}, 11, 11)`);
+            windG.innerHTML = getWeatherSymbolMarkup(obs.wind.id, 22);
+            g.appendChild(windG);
+          }
+        }
+
+        layer.appendChild(g);
+      });
+
+      svgEl.appendChild(layer);
+    }
+
+    // =========================================================================
+    // 7. LLEGENDA INTERACTIVA I INSPECTOR DEL MAPA
+    // =========================================================================
+    function renderLegend(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.innerHTML = LEGEND_GROUPS.map(group => {
+        const itemsHtml = group.items.map(item => {
+          const isActive = activeHighlightSymbol === item.id;
+          const iconHtml = item.code
+            ? `<span class="legend-temp-pill" style="color:${getTempColorVar(item.id)};">${item.code}</span>`
+            : `<span class="legend-icon-wrap">${getWeatherSymbolMarkup(item.id, 26)}</span>`;
+          return `<button type="button" class="legend-item ${isActive ? `is-active` : ``}" onclick="toggleLegendHighlight('${item.id}')" title="${item.desc}">
+            ${iconHtml}
+            <span>${item.label}</span>
+          </button>`;
+        }).join(``);
+
+        return `<div class="legend-group">
+          <h4 class="legend-group-title">${group.title}</h4>
+          <div class="legend-grid">${itemsHtml}</div>
+        </div>`;
+      }).join(``);
+    }
+
+    function toggleLegendHighlight(symbolId) {
+      if (activeHighlightSymbol === symbolId) {
+        clearMapHighlight();
+        return;
+      }
+      activeHighlightSymbol = symbolId;
+      activeZoneId = null;
+
+      let foundItem = null;
+      LEGEND_GROUPS.forEach(g => {
+        const match = g.items.find(i => i.id === symbolId);
+        if (match) foundItem = match;
+      });
+
+      const matchingObs = MAP_OBSERVATIONS.filter(o => o.symbols.includes(symbolId));
+      const zonesText = matchingObs.length
+        ? `Present al mapa a: ${matchingObs.map(o => o.zone).join(`, `)}.`
+        : `Aquest símbol de la llegenda no apareix representat al mapa del 21/11/2007.`;
+
+      updateInspector(
+        foundItem ? `Símbol: ${foundItem.label}` : `Símbol seleccionat`,
+        `${foundItem ? foundItem.desc : ``} ${zonesText}`
+      );
+      syncMapHighlights();
+      renderLegend(`legend-container`);
+      renderLegend(`modal-legend-container`);
+    }
+
+    function selectObservation(obs) {
+      activeZoneId = obs.id;
+      activeHighlightSymbol = null;
+      updateInspector(obs.zone, obs.summary);
+      syncMapHighlights();
+      renderLegend(`legend-container`);
+      renderLegend(`modal-legend-container`);
+    }
+
+    function clearMapHighlight() {
+      activeHighlightSymbol = null;
+      activeZoneId = null;
+      updateInspector(
+        `Explora el mapa o la llegenda`,
+        `Fes clic damunt qualsevol zona del mapa o sobre un símbol de la llegenda per inspeccionar-lo.`
+      );
+      syncMapHighlights();
+      renderLegend(`legend-container`);
+      renderLegend(`modal-legend-container`);
+    }
+
+    function updateInspector(zoneTitle, detailText) {
+      const z1 = document.getElementById(`inspector-zone`);
+      const d1 = document.getElementById(`inspector-detail`);
+      const z2 = document.getElementById(`modal-inspector-zone`);
+      const d2 = document.getElementById(`modal-inspector-detail`);
+      const clearBtn = document.getElementById(`btn-clear-highlight`);
+
+      if (z1) z1.textContent = zoneTitle;
+      if (d1) d1.textContent = ` · ${detailText}`;
+      if (z2) z2.textContent = zoneTitle;
+      if (d2) d2.textContent = ` · ${detailText}`;
+      if (clearBtn) {
+        clearBtn.style.display = (activeHighlightSymbol || activeZoneId) ? `inline-flex` : `none`;
+      }
+    }
+
+    function syncMapHighlights() {
+      const nodes = document.querySelectorAll(`.map-node`);
+      nodes.forEach(node => {
+        const obsId = node.getAttribute(`data-obs-id`);
+        const syms = (node.getAttribute(`data-symbols`) || ``).split(`,`);
+        node.classList.toggle(`is-highlighted`, Boolean(activeHighlightSymbol && syms.includes(activeHighlightSymbol)));
+        node.classList.toggle(`is-selected`, Boolean(activeZoneId && obsId === activeZoneId));
+      });
+    }
+
+    // =========================================================================
+    // 8. ZOOM I AMPLIACIÓ DEL DOCUMENT
+    // =========================================================================
+    function setMapZoom(factor) {
+      const stage = document.getElementById(`main-zoom-stage`);
+      if (stage) {
+        stage.style.transform = `none`;
+        stage.style.width = `${factor * 100}%`;
+      }
+      const ids = { 1: `zoom-100`, 1.35: `zoom-135`, 1.75: `zoom-175` };
+      Object.entries(ids).forEach(([k, id]) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.classList.toggle(`is-active`, Number(k) === factor);
+      });
+    }
+
+    function setModalZoom(factor) {
+      const stage = document.getElementById(`modal-zoom-stage`);
+      if (stage) {
+        stage.style.transform = `none`;
+        stage.style.width = `${factor * 100}%`;
+      }
+      const ids = { 1: `modal-zoom-100`, 1.4: `modal-zoom-140`, 1.8: `modal-zoom-180` };
+      Object.entries(ids).forEach(([k, id]) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.classList.toggle(`is-active`, Number(k) === factor);
+      });
+    }
+
+    function openExpandModal() {
+      const modal = document.getElementById(`doc-modal`);
+      if (!modal) return;
+      modal.classList.add(`is-open`);
+      document.body.style.overflow = `hidden`;
+      setModalZoom(1);
+    }
+
+    function closeExpandModal() {
+      const modal = document.getElementById(`doc-modal`);
+      if (!modal) return;
+      modal.classList.remove(`is-open`);
+      document.body.style.overflow = ``;
+    }
+
+    // =========================================================================
+    // 9. QÜESTIONARI INTERACTIU I PUNTUACIÓ
+    // =========================================================================
+    function getDisplayQuestions() {
+      const arr = parsedQuestions.slice();
+      if (appState.settings.shuffleQuestions) {
+        // Deterministic shuffle by prompt hash so UI stays stable while answering
+        arr.sort((a, b) => a.prompt.localeCompare(b.prompt, `ca`));
+      }
+      return arr;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      const allQs = getDisplayQuestions();
+      const filtered = allQs.filter(q => {
+        if (appState.filter === `L`) return q.type === `L`;
+        if (appState.filter === `I`) return q.type === `I`;
+        if (appState.filter === `pending`) {
+          const val = appState.answers[q.id];
+          return val === undefined || val === ``;
+        }
+        return true;
+      });
+
+      // Update filter button counts
+      const countL = allQs.filter(q => q.type === `L`).length;
+      const countI = allQs.filter(q => q.type === `I`).length;
+      const fAll = document.getElementById(`filter-all`);
+      const fL = document.getElementById(`filter-L`);
+      const fI = document.getElementById(`filter-I`);
+      if (fAll) fAll.textContent = `Totes (${allQs.length})`;
+      if (fL) fL.textContent = `Localització directa (${countL})`;
+      if (fI) fI.textContent = `Inferència indirecta (${countI})`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="figure-card">
+          <p style="margin:0; color: var(--on-surface-variant);">No hi ha preguntes en aquest filtre. Selecciona «Totes» per veure el qüestionari complet.</p>
+        </div>`;
+        updateKpis();
+        return;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`, `E`, `F`];
+
+      container.innerHTML = filtered.map((q, visualIdx) => {
+        const userAns = appState.answers[q.id];
+        const hasAns = userAns !== undefined && userAns !== ``;
+        const shouldReveal = appState.checked || (appState.settings.instantFeedback && hasAns);
+
+        let cardStatusClass = ``;
+        let statusText = ``;
+        if (q.mode === `mc` && shouldReveal && hasAns) {
+          if (Number(userAns) === q.correctIdx) {
+            cardStatusClass = `is-correct`;
+            statusText = `<span class="q-status is-ok">Correcta</span>`;
+          } else {
+            cardStatusClass = `is-wrong`;
+            statusText = `<span class="q-status is-err">Incorrecta</span>`;
+          }
+        } else if (q.mode === `open` && shouldReveal && hasAns) {
+          statusText = `<span class="q-status is-ok">Desada</span>`;
+        }
+
+        const tagHtml = appState.settings.showTags
+          ? `<span class="type-badge ${q.type === `L` ? `is-L` : `is-I`}">${q.type === `L` ? `[L] Localització directa` : `[I] Inferència indirecta`}</span>`
+          : ``;
+
+        let bodyHtml = ``;
+        if (q.mode === `mc`) {
+          const optsHtml = q.options.map((optText, oIdx) => {
+            const isSelected = hasAns && Number(userAns) === oIdx;
+            let stateCls = isSelected ? `is-selected` : ``;
+            if (shouldReveal) {
+              if (oIdx === q.correctIdx) {
+                stateCls = `is-correct`;
+              } else if (isSelected && oIdx !== q.correctIdx) {
+                stateCls = `is-wrong`;
+              }
+            }
+            return `<button type="button" class="option-btn ${stateCls}" onclick="selectMcOption('${q.id}', ${oIdx})">
+              <span class="option-letter">${letters[oIdx] || oIdx + 1}</span>
+              <span>${escapeHtml(optText)}</span>
+            </button>`;
+          }).join(``);
+          bodyHtml = `<div class="options-grid">${optsHtml}</div>`;
+        } else {
+          const valStr = typeof userAns === `string` ? userAns : ``;
+          bodyHtml = `<div class="open-answer-wrap">
+            <label class="field-label" for="open-${q.id}">La teva resposta</label>
+            <input type="text" id="open-${q.id}" class="open-input" value="${escapeHtml(valStr)}" onchange="saveOpenAnswer('${q.id}', this.value)" placeholder="Escriu la teva resposta basada en el mapa...">
+          </div>`;
+        }
+
+        let feedbackHtml = ``;
+        if (shouldReveal) {
+          if (q.mode === `mc` && hasAns) {
+            const isRight = Number(userAns) === q.correctIdx;
+            const expText = appState.settings.showExplanations && q.explanation
+              ? ` ${escapeHtml(q.explanation)}`
+              : ``;
+            feedbackHtml = `<div class="q-feedback ${isRight ? `is-ok` : `is-err`}">
+              <strong>${isRight ? `Molt bé.` : `Revisa el document.`}</strong>
+              ${!isRight ? `Resposta correcta: <em>${escapeHtml(q.options[q.correctIdx])}</em>.` : ``}${expText}
+            </div>`;
+          } else if (q.mode === `open` && (q.modelAnswer || q.explanation)) {
+            feedbackHtml = `<div class="q-feedback">
+              ${q.modelAnswer ? `<strong>Resposta de referència:</strong> ${escapeHtml(q.modelAnswer)}. ` : ``}
+              ${appState.settings.showExplanations && q.explanation ? escapeHtml(q.explanation) : ``}
+            </div>`;
+          }
+        }
+
+        return `<article class="q-card ${cardStatusClass}">
+          <div class="q-head">
+            <div class="q-meta">
+              <span class="index-num">${String(q.num).padStart(2, `0`)}</span>
+              ${tagHtml}
+            </div>
+            ${statusText}
+          </div>
+          <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+          ${bodyHtml}
+          ${feedbackHtml}
+        </article>`;
+      }).join(``);
+
+      updateKpis();
+    }
+
+    function selectMcOption(qId, optIdx) {
+      appState.answers[qId] = optIdx;
+      persistAppState();
+      renderQuestions();
+    }
+
+    function saveOpenAnswer(qId, val) {
+      appState.answers[qId] = val.trim();
+      persistAppState();
+      renderQuestions();
+    }
+
+    function setQuestionFilter(filterKey) {
+      appState.filter = filterKey;
+      const mapIds = { all: `filter-all`, L: `filter-L`, I: `filter-I`, pending: `filter-pending` };
+      Object.entries(mapIds).forEach(([k, id]) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.classList.toggle(`btn-active`, k === filterKey);
+      });
+      persistAppState();
+      renderQuestions();
+    }
+
+    function checkAllAnswers() {
+      appState.checked = true;
+      persistAppState();
+      renderQuestions();
+      const notice = document.getElementById(`quiz-notice`);
+      if (notice) {
+        const total = parsedQuestions.length;
+        const answered = parsedQuestions.filter(q => appState.answers[q.id] !== undefined && appState.answers[q.id] !== ``).length;
+        notice.textContent = answered < total
+          ? `Correcció mostrada. Has respost ${answered} de ${total} preguntes.`
+          : `Totes les ${total} preguntes han estat comprovades.`;
+        notice.classList.add(`is-visible`);
+      }
+    }
+
+    function resetQuizAnswers(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Clica de nou per reiniciar`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            if (span) span.textContent = `Reiniciar`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Reiniciar`;
+      }
+      appState.answers = {};
+      appState.checked = false;
+      const notice = document.getElementById(`quiz-notice`);
+      if (notice) notice.classList.remove(`is-visible`);
+      persistAppState();
+      renderQuestions();
+    }
+
+    function updateKpis() {
+      const total = parsedQuestions.length;
+      const lQs = parsedQuestions.filter(q => q.type === `L`);
+      const iQs = parsedQuestions.filter(q => q.type === `I`);
+
+      let answered = 0;
+      let correctTotal = 0;
+      let mcTotal = 0;
+      let lCorrect = 0;
+      let iCorrect = 0;
+
+      parsedQuestions.forEach(q => {
+        const ans = appState.answers[q.id];
+        const hasAns = ans !== undefined && ans !== ``;
+        if (hasAns) answered++;
+        if (q.mode === `mc`) {
+          mcTotal++;
+          const reveal = appState.checked || (appState.settings.instantFeedback && hasAns);
+          if (reveal && hasAns && Number(ans) === q.correctIdx) {
+            correctTotal++;
+            if (q.type === `L`) lCorrect++;
+            if (q.type === `I`) iCorrect++;
+          }
+        }
+      });
+
+      const kProg = document.getElementById(`kpi-progress`);
+      const kProgSub = document.getElementById(`kpi-progress-sub`);
+      const kScore = document.getElementById(`kpi-score`);
+      const kScoreSub = document.getElementById(`kpi-score-sub`);
+      const kL = document.getElementById(`kpi-l-score`);
+      const kI = document.getElementById(`kpi-i-score`);
+
+      if (kProg) kProg.textContent = `${answered} / ${total}`;
+      if (kProgSub) {
+        kProgSub.textContent = answered === 0
+          ? `Cap pregunta resposta encara`
+          : (answered === total ? `Qüestionari completat` : `Falten ${total - answered} preguntes`);
+      }
+
+      const showScore = appState.checked || (appState.settings.instantFeedback && answered > 0);
+      if (kScore) {
+        kScore.textContent = showScore && mcTotal > 0 ? `${Math.round((correctTotal / mcTotal) * 100)}%` : `—`;
+      }
+      if (kScoreSub) {
+        kScoreSub.textContent = showScore && mcTotal > 0
+          ? `${correctTotal} encerts de ${mcTotal} preguntes d'opció`
+          : `Respon i comprova per veure la nota`;
+      }
+      if (kL) kL.textContent = `${lCorrect} / ${lQs.length}`;
+      if (kI) kI.textContent = `${iCorrect} / ${iQs.length}`;
+    }
+
+    // =========================================================================
+    // 10. PANELL DE CONFIGURACIÓ DOCENT ([L] / [I])
+    // =========================================================================
+    function toggleTeacherPanel() {
+      appState.teacherOpen = !appState.teacherOpen;
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (panel) panel.classList.toggle(`is-open`, appState.teacherOpen);
+      if (btn) btn.setAttribute(`aria-expanded`, String(appState.teacherOpen));
+      persistAppState();
+    }
+
+    function syncTeacherControlsFromState() {
+      const s = appState.settings;
+      const cTags = document.getElementById(`opt-show-tags`);
+      const cInst = document.getElementById(`opt-instant-feedback`);
+      const cExp = document.getElementById(`opt-show-explanations`);
+      const cShuf = document.getElementById(`opt-shuffle-questions`);
+      const editor = document.getElementById(`teacher-editor`);
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+
+      if (cTags) cTags.checked = Boolean(s.showTags);
+      if (cInst) cInst.checked = Boolean(s.instantFeedback);
+      if (cExp) cExp.checked = Boolean(s.showExplanations);
+      if (cShuf) cShuf.checked = Boolean(s.shuffleQuestions);
+      if (editor) editor.value = appState.customSyntax || DEFAULT_QUESTIONS_SYNTAX;
+      if (panel) panel.classList.toggle(`is-open`, Boolean(appState.teacherOpen));
+      if (btn) btn.setAttribute(`aria-expanded`, String(Boolean(appState.teacherOpen)));
+
+      previewParsedSyntax();
+    }
+
+    function updateTeacherSettings() {
+      const cTags = document.getElementById(`opt-show-tags`);
+      const cInst = document.getElementById(`opt-instant-feedback`);
+      const cExp = document.getElementById(`opt-show-explanations`);
+      const cShuf = document.getElementById(`opt-shuffle-questions`);
+
+      appState.settings.showTags = cTags ? cTags.checked : true;
+      appState.settings.instantFeedback = cInst ? cInst.checked : true;
+      appState.settings.showExplanations = cExp ? cExp.checked : true;
+      appState.settings.shuffleQuestions = cShuf ? cShuf.checked : false;
+
+      persistAppState();
+      renderQuestions();
+    }
+
+    function previewParsedSyntax() {
+      const editor = document.getElementById(`teacher-editor`);
+      const badge = document.getElementById(`parse-status`);
+      if (!editor || !badge) return;
+
+      const res = parseSyntaxQuestions(editor.value);
+      const countL = res.questions.filter(q => q.type === `L`).length;
+      const countI = res.questions.filter(q => q.type === `I`).length;
+
+      if (res.errors.length > 0) {
+        badge.classList.add(`is-error`);
+        badge.textContent = `${res.errors[0]} (${countL} [L] · ${countI} [I] vàlides)`;
+      } else {
+        badge.classList.remove(`is-error`);
+        badge.textContent = `Detectades: ${countL} [L] · ${countI} [I] · Total: ${res.questions.length}`;
+      }
+    }
+
+    function applyTeacherQuestions() {
+      const editor = document.getElementById(`teacher-editor`);
+      const notice = document.getElementById(`teacher-notice`);
+      if (!editor) return;
+
+      const res = parseSyntaxQuestions(editor.value);
+      if (res.questions.length === 0) {
+        if (notice) {
+          notice.textContent = `No s'ha pogut aplicar: afegeix almenys una pregunta vàlida amb prefix [L] o [I].`;
+          notice.classList.add(`is-visible`);
+        }
+        return;
+      }
+
+      appState.customSyntax = editor.value;
+      parsedQuestions = res.questions;
+      appState.answers = {};
+      appState.checked = false;
+      persistAppState();
+      renderQuestions();
+
+      if (notice) {
+        notice.textContent = `S'han aplicat ${res.questions.length} preguntes correctament al qüestionari.`;
+        notice.classList.add(`is-visible`);
+      }
+    }
+
+    function restoreDefaultQuestions(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Clica per confirmar restauració`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            if (span) span.textContent = `Restaurar originals (10 L + 4 I)`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Restaurar originals (10 L + 4 I)`;
+      }
+      appState.customSyntax = DEFAULT_QUESTIONS_SYNTAX;
+      const editor = document.getElementById(`teacher-editor`);
+      if (editor) editor.value = DEFAULT_QUESTIONS_SYNTAX;
+      parsedQuestions = parseSyntaxQuestions(DEFAULT_QUESTIONS_SYNTAX).questions;
+      appState.answers = {};
+      appState.checked = false;
+      previewParsedSyntax();
+      persistAppState();
+      renderQuestions();
+
+      const notice = document.getElementById(`teacher-notice`);
+      if (notice) {
+        notice.textContent = `Preguntes originals (10 [L] + 4 [I]) restaurades.`;
+        notice.classList.add(`is-visible`);
+      }
+    }
+
+    function exportConfigText() {
+      const text = appState.customSyntax || DEFAULT_QUESTIONS_SYNTAX;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fitxa_69_config_LI.txt`
+        });
+      }
+    }
+
+    function exportStudentResults() {
+      const lines = [
+        `FITXA DE LECTURA NÚM. 69 — MAPA METEOROLÒGIC SIGNIFICATIU INM (20-21/11/2007)`,
+        `=========================================================================`,
+        ``
+      ];
+      parsedQuestions.forEach(q => {
+        const ans = appState.answers[q.id];
+        let ansStr = `(Sense resposta)`;
+        let statusStr = `Pendent`;
+        if (q.mode === `mc` && ans !== undefined && ans !== ``) {
+          ansStr = q.options[Number(ans)] || ans;
+          statusStr = Number(ans) === q.correctIdx ? `CORRECTA` : `INCORRECTA (Correcta: ${q.options[q.correctIdx]})`;
+        } else if (q.mode === `open` && ans) {
+          ansStr = ans;
+          statusStr = `Resposta oberta`;
+        }
+        lines.push(`${String(q.num).padStart(2, `0`)}. [${q.type}] ${q.prompt}`);
+        lines.push(`    Resposta: ${ansStr} — ${statusStr}`);
+        lines.push(``);
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join(`\n`),
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fitxa_69_respostes.txt`
+        });
+      }
+    }
+
+    // =========================================================================
+    // 11. UTILITATS I INICIALITZACIÓ
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function persistAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silenciós si l'entorn no admet persistència
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              settings: Object.assign({}, appState.settings, saved.settings || {}),
+              customSyntax: saved.customSyntax || DEFAULT_QUESTIONS_SYNTAX,
+              answers: saved.answers || {},
+              checked: Boolean(saved.checked),
+              filter: saved.filter || `all`,
+              teacherOpen: Boolean(saved.teacherOpen)
+            };
+          }
+        }
+      } catch (e) {
+        // Continua amb l'estat per defecte
+      }
+
+      const parsed = parseSyntaxQuestions(appState.customSyntax);
+      parsedQuestions = parsed.questions.length > 0
+        ? parsed.questions
+        : parseSyntaxQuestions(DEFAULT_QUESTIONS_SYNTAX).questions;
+
+      syncTeacherControlsFromState();
+      setQuestionFilter(appState.filter);
+      renderLegend(`legend-container`);
+      renderLegend(`modal-legend-container`);
+      loadMapAndRender();
+
+      document.addEventListener(`keydown`, (e) => {
+        if (e.key === `Escape`) closeExpandModal();
+      });
+
+      const modalBackdrop = document.getElementById(`doc-modal`);
+      if (modalBackdrop) {
+        modalBackdrop.addEventListener(`click`, (e) => {
+          if (e.target === modalBackdrop) closeExpandModal();
+        });
+      }
+
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
