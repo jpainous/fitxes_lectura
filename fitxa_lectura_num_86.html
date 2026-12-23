@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Fitxa de lectura núm. 86 — Dos Torres</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-secondary: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e4eff3;
+      --on-secondary-container: #153844;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fdecec;
+      --on-error-container: #7a1710;
+
+      /* Semantic tokens */
+      --positive: #1d6b47;
+      --positive-container: #e4f3eb;
+      --on-positive-container: #11442c;
+      --warning: #9a5b00;
+      --warning-container: #fef3d6;
+      --highlight-bg: #fff0ad;
+      --highlight-border: #d99000;
+      --backdrop: rgb(23 24 26 / 0.64);
+      --shadow-modal: 0 20px 50px rgb(23 24 26 / 0.22);
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Focus */
+      --focus: #1f4e5f;
+      --focus-ring: 3px solid var(--focus);
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Document zoom variable */
+      --doc-zoom: 1;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier bar & Header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-header {
+      padding-bottom: var(--space-xs);
+    }
+    .title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      margin: var(--space-xs) 0 0;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      max-width: 68ch;
+      line-height: 1.45;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      line-height: 1.2;
+      cursor: pointer;
+      border: 1px solid var(--border-secondary);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-accent {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Scorecard / Metrics row */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.9rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Teacher configuration panel (hidden by default) */
+    .teacher-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-left: var(--card-border);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .teacher-panel[hidden] {
+      display: none;
+    }
+    .teacher-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .teacher-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .teacher-block {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .check-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .syntax-help {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+    }
+    .syntax-code {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+      word-break: break-word;
+    }
+    .syntax-textarea {
+      width: 100%;
+      min-height: 210px;
+      padding: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--border-secondary);
+      border-radius: var(--rounded);
+      resize: vertical;
+    }
+    .teacher-status {
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .teacher-status.is-visible {
+      display: block;
+    }
+    .teacher-status.is-ok {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border: 1px solid var(--positive);
+    }
+    .teacher-status.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border: 1px solid var(--error);
+    }
+
+    /* Main split workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Section bars inside workspace */
+    .panel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .panel-bar-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .panel-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 3.2rem;
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    /* Primary Document Sheet */
+    .document-column {
+      position: sticky;
+      top: var(--space-md);
+    }
+    .document-viewport {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      max-height: 82vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .doc-content {
+      font-size: calc(1rem * var(--doc-zoom));
+      line-height: 1.65;
+      color: var(--on-surface);
+      transition: font-size var(--dur-micro) var(--ease-out);
+    }
+    .doc-header {
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .doc-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.85em;
+      line-height: 1.1;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    .doc-subtitle {
+      font-family: var(--font-label);
+      font-size: 0.72em;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+    }
+    .doc-section {
+      margin-bottom: var(--space-lg);
+    }
+    .doc-section:last-child {
+      margin-bottom: 0;
+    }
+    .doc-section-title {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25em;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.75em;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--badge-radius);
+    }
+    .doc-paragraph {
+      margin: 0 0 var(--space-sm);
+      max-width: 65ch;
+    }
+    .doc-paragraph:last-child {
+      margin-bottom: 0;
+    }
+    .doc-facts-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+    .doc-fact-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .doc-fact-k {
+      font-family: var(--font-label);
+      font-size: 0.68em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.05em;
+    }
+    .doc-fact-v {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05em;
+      color: var(--on-surface);
+    }
+    .doc-map-box {
+      margin-top: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .doc-map-caption {
+      font-family: var(--font-label);
+      font-size: 0.7em;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .doc-map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Evidence highlights inside document */
+    .ev-span {
+      border-radius: 2px;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .ev-span.is-highlighted {
+      background-color: var(--highlight-bg);
+      box-shadow: 0 0 0 2px var(--highlight-border);
+      padding-inline: 2px;
+    }
+
+    /* Quiz column */
+    .quiz-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    .question-card.is-correct {
+      border-left: 4px solid var(--positive);
+    }
+    .question-card.is-incorrect {
+      border-left: 4px solid var(--error);
+    }
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .question-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .tag-type {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      letter-spacing: 0.04em;
+    }
+    .tag-type.is-l {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .tag-type.is-i {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+    }
+    .tag-section {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .question-status-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .question-status-pill.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .question-status-pill.is-incorrect {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .question-text {
+      margin: 0;
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--border-secondary);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 1.5rem;
+      height: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .option-btn.is-selected-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+      box-shadow: inset 0 0 0 1px var(--positive);
+    }
+    .option-btn.is-selected-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-selected-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    .option-btn.is-selected-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .option-btn.is-reveal-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+    }
+    .option-btn.is-reveal-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .feedback-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+    }
+    .feedback-box.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .feedback-box.is-incorrect {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .feedback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    /* Modal for expanded reading */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: var(--backdrop);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+    }
+    .modal-overlay[hidden] {
+      display: none;
+    }
+    .modal-dialog {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-modal);
+      width: min(960px, 100%);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+    }
+    .modal-body {
+      padding: var(--space-xl);
+      overflow-y: auto;
+      background: var(--surface-container-low);
+    }
+
+    /* Footer source note */
+    .source-footer {
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .document-column {
+        position: static;
+      }
+      .document-viewport {
+        max-height: 60vh;
+      }
+      .teacher-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .document-viewport {
+        padding: var(--space-md);
+      }
+      .question-card {
+        padding: var(--space-md);
+      }
+      .modal-overlay {
+        padding: var(--space-sm);
+      }
+      .modal-body {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="hero-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Fitxa de lectura núm. 86</span>
+          <span class="dossier-meta">Comprensió lectora · Monografia de Dos Torres</span>
+        </div>
+        <div class="dossier-bar-actions">
+          <button type="button" class="btn btn-compact" id="btn-toggle-teacher" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            Configuració docent
+          </button>
+          <button type="button" class="btn btn-compact" id="btn-reset-quiz" onclick="handleResetQuiz(this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Reiniciar respostes
+          </button>
+        </div>
+      </div>
+
+      <h1 class="title">Dos Torres: territori, història, patrimoni i tradicions</h1>
+      <p class="standfirst">Llegeix atentament la monografia sobre la vila de Dos Torres i respon les qüestions de localització directa [L] i inferència indirecta [I] amb correcció immediata.</p>
+    </header>
+
+    <!-- Live Scorecard -->
+    <section class="metrics-grid" aria-label="Resum de resultats">
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>Puntuació global</span>
+        </div>
+        <div class="figure-value" id="stat-total-score">0 / 14</div>
+        <div class="figure-sub" id="stat-total-pct">0% d'encert sobre respostes fetes</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>Localització directa</span>
+          <span class="tag-type is-l">[L]</span>
+        </div>
+        <div class="figure-value" id="stat-l-score">0 / 10</div>
+        <div class="figure-sub" id="stat-l-sub">Cerca explícita al text</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>Inferència indirecta</span>
+          <span class="tag-type is-i">[I]</span>
+        </div>
+        <div class="figure-value" id="stat-i-score">0 / 4</div>
+        <div class="figure-sub" id="stat-i-sub">Deducció i síntesi</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>Progrés de la fitxa</span>
+        </div>
+        <div class="figure-value" id="stat-progress">0 / 14</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-bar-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hidden-by-default Teacher Configuration Panel -->
+    <section class="teacher-panel" id="teacher-panel" hidden aria-label="Panell de configuració docent">
+      <div class="teacher-header">
+        <div>
+          <h2 class="teacher-title">Panell de configuració docent · Sintaxi [L] / [I]</h2>
+          <p class="figure-sub" style="margin: 0;">Filtra la tipologia cognitiva, controla les ajudes de lectura i personalitza el banc de preguntes amb marques [L] i [I].</p>
+        </div>
+        <div class="dossier-bar-actions">
+          <button type="button" class="btn btn-compact" onclick="exportResultsCsv()">Exportar resultats (CSV)</button>
+          <button type="button" class="btn btn-compact" onclick="toggleTeacherPanel()">Amagar panell</button>
+        </div>
+      </div>
+
+      <div class="teacher-grid">
+        <div class="teacher-block">
+          <div>
+            <span class="field-label">Filtre de preguntes actives ([L] / [I])</span>
+            <div class="filter-row">
+              <button type="button" class="btn btn-compact is-active" id="filter-all" onclick="setQuestionFilter('ALL')">Totes ([L] + [I])</button>
+              <button type="button" class="btn btn-compact" id="filter-l" onclick="setQuestionFilter('L')">Només [L]</button>
+              <button type="button" class="btn btn-compact" id="filter-i" onclick="setQuestionFilter('I')">Només [I]</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">Opcions pedagògiques</span>
+            <div class="check-group">
+              <label class="check-item" for="cfg-show-tags">
+                <input type="checkbox" id="cfg-show-tags" checked onchange="toggleConfigOption('showTags', this.checked)">
+                <span>Mostrar etiquetes [L] / [I] a l'alumnat</span>
+              </label>
+              <label class="check-item" for="cfg-show-explanations">
+                <input type="checkbox" id="cfg-show-explanations" checked onchange="toggleConfigOption('showExplanations', this.checked)">
+                <span>Mostrar justificació immediata en corregir</span>
+              </label>
+              <label class="check-item" for="cfg-allow-locate">
+                <input type="checkbox" id="cfg-allow-locate" checked onchange="toggleConfigOption('allowLocate', this.checked)">
+                <span>Activar el botó «Localitza al text» després de respondre</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="teacher-block">
+          <div>
+            <label class="field-label" for="teacher-syntax-editor">Editor del banc de preguntes en sintaxi [L] / [I]</label>
+            <div class="syntax-help">
+              Cada línia representa una pregunta. Marca la resposta correcta amb un asterisc <strong>*</strong> al davant.
+              <code class="syntax-code">[L] {Secció} Pregunta | *Opció correcta | Opció 2 | Opció 3 | Opció 4 | Justificació</code>
+              <code class="syntax-code">[I] {Secció} Pregunta d'inferència | Opció 1 | *Opció correcta | Opció 3 | Opció 4 | Justificació</code>
+            </div>
+          </div>
+
+          <textarea class="syntax-textarea" id="teacher-syntax-editor" spellcheck="false"></textarea>
+
+          <div class="teacher-status" id="teacher-syntax-status" role="status" aria-live="polite"></div>
+
+          <div class="filter-row">
+            <button type="button" class="btn btn-primary" onclick="applySyntaxEditor()">Aplicar sintaxi [L] / [I]</button>
+            <button type="button" class="btn" onclick="appendSyntaxTemplate('L')">+ Afegir plantilla [L]</button>
+            <button type="button" class="btn" onclick="appendSyntaxTemplate('I')">+ Afegir plantilla [I]</button>
+            <button type="button" class="btn" id="btn-restore-defaults" onclick="handleRestoreDefaults(this)">Restaurar fitxa original</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Split Workspace: Document + Questions -->
+    <main class="workspace-grid">
+      <!-- Left: Primary Document -->
+      <section class="document-column" aria-label="Document principal: Monografia de Dos Torres">
+        <div class="panel-bar">
+          <div class="panel-bar-title">
+            <span class="dossier-pill">Text</span>
+            <h2 class="panel-heading">Document principal</h2>
+          </div>
+          <div class="zoom-controls">
+            <button type="button" class="btn btn-compact" onclick="adjustInlineZoom(-0.1)" aria-label="Reduir zoom del document">A−</button>
+            <span class="zoom-readout" id="inline-zoom-readout">100%</span>
+            <button type="button" class="btn btn-compact" onclick="adjustInlineZoom(0.1)" aria-label="Augmentar zoom del document">A+</button>
+            <button type="button" class="btn btn-compact" onclick="resetInlineZoom()">100%</button>
+            <button type="button" class="btn btn-accent btn-compact" id="btn-open-modal" onclick="openDocModal()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+              Ampliar
+            </button>
+          </div>
+        </div>
+
+        <div class="document-viewport" id="inline-doc-viewport">
+          <article class="doc-content" id="inline-doc-content">
+            <!-- Rendered by JS from single canonical monograph source so inline and modal stay in sync -->
+          </article>
+        </div>
+      </section>
+
+      <!-- Right: Comprehension Questions -->
+      <section aria-label="Activitats de comprensió lectora">
+        <div class="panel-bar">
+          <div class="panel-bar-title">
+            <span class="dossier-pill">Activitats</span>
+            <h2 class="panel-heading">Observo i contesto</h2>
+          </div>
+          <span class="dossier-meta" id="active-filter-badge">14 preguntes · 10 [L] · 4 [I]</span>
+        </div>
+
+        <div class="quiz-list" id="quiz-container"></div>
+      </section>
+    </main>
+
+    <footer class="source-footer">
+      <span>Font documental: Fitxa de lectura núm. 86 — Monografia de la vila de Dos Torres (Los Pedroches, Còrdova).</span>
+      <span>Taxonomia lectora: [L] Localització directa · [I] Inferència indirecta.</span>
+    </footer>
+  </div>
+
+  <!-- Expanded Document Modal -->
+  <div class="modal-overlay" id="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-doc-title" onclick="handleModalBackdropClick(event)">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="panel-bar-title">
+          <span class="dossier-pill">Lectura ampliada</span>
+          <h2 class="modal-title" id="modal-doc-title">Dos Torres · Monografia</h2>
+        </div>
+        <div class="zoom-controls">
+          <button type="button" class="btn btn-compact" onclick="adjustModalZoom(-0.15)" aria-label="Reduir zoom al modal">A−</button>
+          <span class="zoom-readout" id="modal-zoom-readout">120%</span>
+          <button type="button" class="btn btn-compact" onclick="adjustModalZoom(0.15)" aria-label="Augmentar zoom al modal">A+</button>
+          <button type="button" class="btn btn-primary btn-compact" id="btn-close-modal" onclick="closeDocModal()">Tancar [Esc]</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modal-doc-body">
+        <article class="doc-content" id="modal-doc-content"></article>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const MONOGRAPH_HTML = `
+      <header class="doc-header">
+        <div>
+          <h3 class="doc-title">Dos Torres</h3>
+          <span class="doc-subtitle">Monografia de la vila · Comarca de Los Pedroches</span>
+        </div>
+        <span class="dossier-meta">Fitxa núm. 86</span>
+      </header>
+
+      <section class="doc-section">
+        <h4 class="doc-section-title"><span class="index-num">01</span> Perfil</h4>
+        <p class="doc-paragraph">
+          <span class="ev-span" data-ev="ev-perfil-ubicacio">Vila situada al nord de la província de Còrdova, a la comarca de Los Pedroches, a 585 metres d'altitud.</span>
+          <span class="ev-span" data-ev="ev-perfil-poblacio">La poblen 2.564 habitants.</span>
+          La seva distància fins a Còrdova és de 83 quilòmetres.
+          <span class="ev-span" data-ev="ev-perfil-limits">El terme municipal té 144,1 quilòmetres quadrats i limita amb els de Villaralto, El Viso, Santa Eufemia, El Guijo, Pedroche, Pozoblanco, Añora, Alcaracejos i Villanueva del Duque, i amb la província de Ciudad Real.</span>
+          <span class="ev-span" data-ev="ev-perfil-gentilici">Gentilici: <em>usías</em>.</span>
+        </p>
+
+        <div class="doc-facts-strip" aria-label="Dades bàsiques de Dos Torres">
+          <div class="doc-fact-item">
+            <span class="doc-fact-k">Altitud</span>
+            <span class="doc-fact-v">585 m</span>
+          </div>
+          <div class="doc-fact-item">
+            <span class="doc-fact-k">Població</span>
+            <span class="doc-fact-v">2.564 hab.</span>
+          </div>
+          <div class="doc-fact-item">
+            <span class="doc-fact-k">Superfície</span>
+            <span class="doc-fact-v">144,1 km²</span>
+          </div>
+          <div class="doc-fact-item">
+            <span class="doc-fact-k">Distància a Còrdova</span>
+            <span class="doc-fact-v">83 km</span>
+          </div>
+          <div class="doc-fact-item">
+            <span class="doc-fact-k">Gentilici</span>
+            <span class="doc-fact-v"><em>Usías</em></span>
+          </div>
+        </div>
+
+        <div class="doc-map-box">
+          <div class="doc-map-caption">Esquema territorial · Termes limítrofs esmentats a la fitxa</div>
+          <svg class="doc-map-svg" viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema dels límits territorials de Dos Torres amb nou municipis i la província de Ciudad Real">
+            <rect x="2" y="2" width="596" height="216" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <!-- Nord: Ciudad Real -->
+            <rect x="195" y="12" width="210" height="28" rx="4" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1"/>
+            <text x="300" y="30" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--tertiary)">NORD · PROVÍNCIA DE CIUDAD REAL</text>
+
+            <!-- Línees de connexió -->
+            <g stroke="var(--outline-variant)" stroke-width="1.2" stroke-dasharray="3 3">
+              <line x1="300" y1="86" x2="300" y2="40"/>
+              <line x1="230" y1="100" x2="105" y2="62"/>
+              <line x1="225" y1="110" x2="95" y2="110"/>
+              <line x1="230" y1="120" x2="105" y2="158"/>
+              <line x1="255" y1="130" x2="180" y2="186"/>
+              <line x1="345" y1="130" x2="420" y2="186"/>
+              <line x1="370" y1="120" x2="495" y2="158"/>
+              <line x1="375" y1="110" x2="505" y2="110"/>
+              <line x1="370" y1="100" x2="495" y2="62"/>
+              <line x1="300" y1="134" x2="300" y2="176"/>
+            </g>
+
+            <!-- Municipis limítrofs (9) -->
+            <g font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">
+              <rect x="20" y="48" width="110" height="24" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+              <text x="75" y="64" text-anchor="middle">Santa Eufemia</text>
+
+              <rect x="20" y="98" width="90" height="24" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+              <text x="65" y="114" text-anchor="middle">El Viso</text>
+
+              <rect x="20" y="148" width="110" height="24" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+              <text x="75" y="164" text-anchor="middle">Villaralto</text>
+
+              <rect x="135" y="182" width="100" height="24" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+              <text x="185" y="198" text-anchor="middle">Alcaracejos</text>
+
+              <rect x="242" y="176" width="116" height="32" rx="4" fill="var(--secondary-container)" stroke="var(--secondary)"/>
+              <text x="300" y="190" text-anchor="middle" font-size="10" fill="var(--on-secondary-container)">Villanueva del Duque</text>
+              <text x="300" y="203" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--secondary)">CÒRDOVA (83 KM)</text>
+
+              <rect x="366" y="182" width="96" height="24" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+              <text x="414" y="198" text-anchor="middle">Añora</text>
+
+              <rect x="470" y="148" width="110" height="24" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+              <text x="525" y="164" text-anchor="middle">Pozoblanco</text>
+
+              <rect x="490" y="98" width="90" height="24" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+              <text x="535" y="114" text-anchor="middle">Pedroche</text>
+
+              <rect x="470" y="48" width="110" height="24" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+              <text x="525" y="64" text-anchor="middle">El Guijo</text>
+            </g>
+
+            <!-- Centre: Dos Torres -->
+            <rect x="220" y="84" width="160" height="50" rx="6" fill="var(--primary)" stroke="var(--primary)"/>
+            <text x="300" y="106" text-anchor="middle" font-family="Source Serif 4, serif" font-size="15" font-weight="700" fill="var(--on-primary)">Dos Torres</text>
+            <text x="300" y="123" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--primary-container)">585 m · 144,1 km²</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h4 class="doc-section-title"><span class="index-num">02</span> Pinzellada històrica</h4>
+        <p class="doc-paragraph">
+          <span class="ev-span" data-ev="ev-hist-unio">Amb el seu nom actual, Dos Torres va sorgir el 1839, fruit de la unió en un municipi de Torrefranca i Torremilano.</span>
+          <span class="ev-span" data-ev="ev-hist-frontera">La concentració gradual de veïns cap a finals del segle XV al voltant de Torre del Milano —fortalesa aïllada fins aleshores— va donar lloc a una població a la frontera de la jurisdicció de Còrdova i el senyoriu de Santa Eufemia.</span>
+          <span class="ev-span" data-ev="ev-hist-senyoriu">El titular d'aquest senyoriu va designar amb el nom de Torrefranca el barri situat al seu territori, tot i que no va aconseguir estendre els dominis a la resta de Torremilano, població de reialenc component de les <em>Siete Villas de los Pedroches</em>,</span>
+          <span class="ev-span" data-ev="ev-hist-felip">que entre 1660 i 1747 van pertànyer al Marquesado del Carpio arran de la seva venda per Felip IV.</span>
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h4 class="doc-section-title"><span class="index-num">03</span> Pedra sobre pedra</h4>
+        <p class="doc-paragraph">
+          <span class="ev-span" data-ev="ev-patr-asuncion">La parròquia de la Asunción és d'estil gòtic i es va iniciar a la segona meitat del segle XV, època a la qual corresponen les seves tres naus, la central amb enteixinat mudèjar;</span>
+          <span class="ev-span" data-ev="ev-patr-capcalera">de finals del XVI són ja tant la capçalera, coberta per volta estrellada, com les capelles gòtiques.</span>
+          <span class="ev-span" data-ev="ev-patr-santiago">Al districte de Torrefranca perviu l'edifici de l'antiga parròquia de Santiago, d'una nau, sustentada per arcs transversals de maó.</span>
+          <span class="ev-span" data-ev="ev-patr-ermites">Abunden les ermites al perímetre urbà, gairebé totes del XVI; la més vistosa és la de la patrona, Nuestra Señora de Loreto, amb bella portalada del XVIII; les altres estan dedicades a San Bartolomé, San Roque, Cristo de la Caridad i San Sebastián.</span>
+          <span class="ev-span" data-ev="ev-patr-llindes">Algunes cases antigues, dels segles XV i XVI, conserven artístiques llindes llaurades en granit.</span>
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h4 class="doc-section-title"><span class="index-num">04</span> Mesa i diversió</h4>
+        <p class="doc-paragraph">
+          <span class="ev-span" data-ev="ev-fest-sanroque">A mitjans d'agost dedica Dos Torres al seu patró San Roque la Fira gran (<em>Feria mayor</em>), el programa de la qual inclou festejos taurins.</span>
+          El Diumenge de Pentecosta se celebra la Virgen de Guía —que posseeix també aquí una germandat d'organització paramilitar—, i el primer diumenge de maig la patrona, la Virgen de Loreto.
+        </p>
+        <p class="doc-paragraph">
+          Plat típic de Dos Torres són les <em>migas tostás</em>, però no s'ha d'oblidar la seva xarcuteria casolana derivada del porc.
+          <span class="ev-span" data-ev="ev-gast-postres">Entre els postres, <em>roscos</em> d'anís i vi, <em>hojuelas</em> i <em>perrunas</em>.</span>
+          El Dilluns de Pasqua es menja l'<em>hornazo</em> en les tradicionals excursions campestres.
+        </p>
+      </section>
+    `;
+
+    const DEFAULT_QUESTIONS = [
+      {
+        id: `q1`,
+        type: `L`,
+        section: `Perfil`,
+        prompt: `A quina comarca del nord de la província de Còrdova està situada la vila de Dos Torres i a quina altitud?`,
+        options: [
+          `A la comarca de Los Pedroches, a 585 metres d'altitud.`,
+          `A la comarca de Sierra Morena, a 830 metres d'altitud.`,
+          `Al Marquesado del Carpio, a 144 metres d'altitud.`,
+          `Al terme de Ciudad Real, a 558 metres d'altitud.`
+        ],
+        correctIndex: 0,
+        explanation: `Al primer paràgraf de Perfil s'indica textualment que és una vila situada al nord de la província, a Los Pedroches, a 585 metres d'altitud.`,
+        evidenceId: `ev-perfil-ubicacio`
+      },
+      {
+        id: `q2`,
+        type: `L`,
+        section: `Perfil`,
+        prompt: `Quants habitants poblen Dos Torres i quin n'és el gentilici?`,
+        options: [
+          `2.654 habitants; el gentilici és pedrocheños.`,
+          `2.564 habitants; el gentilici és usías.`,
+          `1.839 habitants; el gentilici és torremilanos.`,
+          `2.564 habitants; el gentilici és torrefrancos.`
+        ],
+        correctIndex: 1,
+        explanation: `L'apartat Perfil especifica: «La poblen 2.564 habitants» i tanca indicant «Gentilici: usías».`,
+        evidenceId: `ev-perfil-poblacio`
+      },
+      {
+        id: `q3`,
+        type: `L`,
+        section: `Pinzellada històrica`,
+        prompt: `En quin any va sorgir Dos Torres amb el seu nom actual i de la unió de quins dos municipis prové?`,
+        options: [
+          `El 1660, de la unió de Torre del Milano i Santa Eufemia.`,
+          `El 1747, de la unió de Dos Torres i Villaralto.`,
+          `El 1839, de la unió de Torrefranca i Torremilano.`,
+          `El 1839, de la unió de Pedroche i Pozoblanco.`
+        ],
+        correctIndex: 2,
+        explanation: `A Pinzellada històrica es llegeix que Dos Torres va sorgir el 1839 fruit de la unió en un municipi de Torrefranca i Torremilano.`,
+        evidenceId: `ev-hist-unio`
+      },
+      {
+        id: `q4`,
+        type: `L`,
+        section: `Pinzellada històrica`,
+        prompt: `Quin monarca va vendre les Siete Villas de los Pedroches perquè passessin a pertànyer al Marquesado del Carpio entre 1660 i 1747?`,
+        options: [
+          `Felip IV.`,
+          `Carles III.`,
+          `Felip II.`,
+          `Alfons XIII.`
+        ],
+        correctIndex: 0,
+        explanation: `Al final de Pinzellada històrica s'indica que van pertànyer al Marquesado del Carpio «arran de la seva venda per Felip IV».`,
+        evidenceId: `ev-hist-felip`
+      },
+      {
+        id: `q5`,
+        type: `L`,
+        section: `Pedra sobre pedra`,
+        prompt: `Quin estil arquitectònic té la parròquia de la Asunción i quin tipus de coberta presenta la seva nau central?`,
+        options: [
+          `Estil romànic, amb la nau central sustentada per arcs de maó.`,
+          `Estil barroc, amb la nau central coberta per volta estrellada.`,
+          `Estil neoclàssic, amb una sola nau i llindes de granit.`,
+          `Estil gòtic, amb la nau central coberta amb enteixinat mudèjar.`
+        ],
+        correctIndex: 3,
+        explanation: `El text explica que la parròquia de la Asunción és d'estil gòtic i que la seva nau central compta amb enteixinat mudèjar.`,
+        evidenceId: `ev-patr-asuncion`
+      },
+      {
+        id: `q6`,
+        type: `L`,
+        section: `Pedra sobre pedra`,
+        prompt: `Quantes naus té l'edifici de l'antiga parròquia de Santiago, al districte de Torrefranca, i què la sustenta?`,
+        options: [
+          `Una sola nau, sustentada per arcs transversals de maó.`,
+          `Tres naus, sustentades per columnes de granit llaurat.`,
+          `Dues naus, cobertes amb una volta estrellada del segle XVI.`,
+          `Tres naus, amb un enteixinat mudèjar a la nau central.`
+        ],
+        correctIndex: 0,
+        explanation: `L'apartat Pedra sobre pedra assenyala que al districte de Torrefranca perviu l'antiga parròquia de Santiago, d'una nau, sustentada per arcs transversals de maó.`,
+        evidenceId: `ev-patr-santiago`
+      },
+      {
+        id: `q7`,
+        type: `L`,
+        section: `Pedra sobre pedra`,
+        prompt: `Quina és l'ermita més vistosa del perímetre urbà i de quin segle data la seva portalada?`,
+        options: [
+          `La de San Sebastián, amb una portalada gòtica del segle XV.`,
+          `La de Nuestra Señora de Loreto, amb una bella portalada del segle XVIII.`,
+          `La de San Roque, construïda íntegrament al segle XVII.`,
+          `La de la Virgen de Guía, amb portalada mudèjar del segle XVI.`
+        ],
+        correctIndex: 1,
+        explanation: `El text afirma que l'ermita més vistosa és la de la patrona, Nuestra Señora de Loreto, amb bella portalada del segle XVIII.`,
+        evidenceId: `ev-patr-ermites`
+      },
+      {
+        id: `q8`,
+        type: `L`,
+        section: `Pedra sobre pedra`,
+        prompt: `A quins edificis pertanyen les artístiques llindes llaurades en granit que es conserven a la vila?`,
+        options: [
+          `A la fortalesa aïllada de Torre del Milano del segle XIV.`,
+          `A les capelles gòtiques de la parròquia de la Asunción.`,
+          `A algunes cases antigues dels segles XV i XVI.`,
+          `A les quatre ermites secundàries del perímetre urbà.`
+        ],
+        correctIndex: 2,
+        explanation: `L'última frase de Pedra sobre pedra indica literalment que «Algunes cases antigues, dels segles XV i XVI, conserven artístiques llindes llaurades en granit».`,
+        evidenceId: `ev-patr-llindes`
+      },
+      {
+        id: `q9`,
+        type: `L`,
+        section: `Mesa i diversió`,
+        prompt: `Quan se celebra la Fira gran (Feria mayor) de Dos Torres i a qui està dedicada?`,
+        options: [
+          `El primer diumenge de maig, dedicada a la Virgen de Loreto.`,
+          `El Diumenge de Pentecosta, dedicada a la Virgen de Guía.`,
+          `El Dilluns de Pasqua, dedicada a San Bartolomé.`,
+          `A mitjans d'agost, dedicada al patró San Roque.`
+        ],
+        correctIndex: 3,
+        explanation: `A Mesa i diversió s'indica clarament que a mitjans d'agost Dos Torres dedica al seu patró San Roque la Fira gran (Feria mayor).`,
+        evidenceId: `ev-fest-sanroque`
+      },
+      {
+        id: `q10`,
+        type: `L`,
+        section: `Mesa i diversió`,
+        prompt: `Quins són els tres postres típics que s'esmenten a la monografia?`,
+        options: [
+          `Roscos d'anís i vi, hojuelas i perrunas.`,
+          `Migas tostás, hornazo i xarcuteria casolana.`,
+          `Hojuelas, migas tostás i roscos de Pasqua.`,
+          `Perrunas, hornazo i formatge de Los Pedroches.`
+        ],
+        correctIndex: 0,
+        explanation: `L'apartat gastronòmic distingeix entre el plat típic (migas tostás), l'hornazo de Pasqua i els postres típics: roscos d'anís i vi, hojuelas i perrunas.`,
+        evidenceId: `ev-gast-postres`
+      },
+      {
+        id: `q11`,
+        type: `I`,
+        section: `Perfil`,
+        prompt: `A partir de la llista de límits territorials de Dos Torres, què podem deduir sobre la seva ubicació geogràfica?`,
+        options: [
+          `Que és la capital de la comarca perquè té el terme municipal més extens.`,
+          `Que és un municipi fronterer de la província de Còrdova, ja que limita alhora amb nou termes municipals veïns i amb una província diferent, Ciudad Real.`,
+          `Que es troba més a prop de Ciudad Real que de Còrdova capital, a menys de 83 km.`,
+          `Que limita únicament amb poblacions situades al sud del terme de Pozoblanco.`
+        ],
+        correctIndex: 1,
+        explanation: `Cal comptar els nou municipis limítrofs esmentats al text i relacionar-ho amb el fet que està situat al nord de la província, en contacte directe amb Ciudad Real.`,
+        evidenceId: `ev-perfil-limits`
+      },
+      {
+        id: `q12`,
+        type: `I`,
+        section: `Pinzellada històrica`,
+        prompt: `Per què durant segles van coexistir dos nuclis diferenciats (Torrefranca i Torremilano) abans d'unir-se el 1839?`,
+        options: [
+          `Perquè Felip IV va ordenar separar els dos barris el 1747 per vendre'ls per separat.`,
+          `Perquè les Siete Villas de los Pedroches prohibien tenir més d'una parròquia per poble.`,
+          `Perquè el poble va néixer a la frontera entre dues jurisdiccions: un barri pertanyia al senyoriu de Santa Eufemia (Torrefranca) i la resta depenia del reialenc de Còrdova (Torremilano).`,
+          `Perquè el titular de Santa Eufemia va construir dues fortaleses oposades al segle XVIII.`
+        ],
+        correctIndex: 2,
+        explanation: `Aquesta inferència connecta diverses dades de Pinzellada històrica: la població sorgeix a la frontera entre dues jurisdiccions; el senyor anomena Torrefranca la part del seu senyoriu, però no aconsegueix dominar Torremilano, que era població de reialenc.`,
+        evidenceId: `ev-hist-senyoriu`
+      },
+      {
+        id: `q13`,
+        type: `I`,
+        section: `Pedra sobre pedra`,
+        prompt: `Si comparem l'època d'inici de la parròquia de la Asunción amb l'acabament de la seva capçalera i capelles gòtiques, quant de temps va transcórrer aproximadament?`,
+        options: [
+          `Menys de vint anys, perquè tota l'obra es va concloure dins el mateix segle XV.`,
+          `Tres segles sencers, des de la meitat del segle XV fins a la portalada del segle XVIII.`,
+          `Exactament cinquanta anys, entre 1660 i 1747.`,
+          `Més d'un segle, ja que es va iniciar a la segona meitat del segle XV i la capçalera i capelles són de finals del segle XVI.`
+        ],
+        correctIndex: 3,
+        explanation: `El text situa l'inici i les tres naus a la segona meitat del segle XV, i la capçalera i les capelles a finals del segle XVI; deduint l'interval entre totes dues dates resulta més d'un segle.`,
+        evidenceId: `ev-patr-capcalera`
+      },
+      {
+        id: `q14`,
+        type: `I`,
+        section: `Pinzellada històrica + Patrimoni`,
+        prompt: `Quin rastre de l'antic municipi de Torrefranca ha sobreviscut fins avui dins el patrimoni arquitectònic de Dos Torres?`,
+        options: [
+          `L'edifici de l'antiga parròquia de Santiago, que encara perviu al districte que conserva el nom de Torrefranca.`,
+          `La fortalesa aïllada de Torre del Milano, que ara acull les ermites del segle XVI.`,
+          `El palau del Marquesado del Carpio, construït per Felip IV amb arcs de maó.`,
+          `La germandat paramilitar de la Virgen de Guía, fundada per Torrefranca al segle XV.`
+        ],
+        correctIndex: 0,
+        explanation: `Cal relacionar la dada històrica sobre Torrefranca (un dels dos municipis units el 1839) amb el paràgraf patrimonial que explica que al districte de Torrefranca perviu l'antiga parròquia de Santiago.`,
+        evidenceId: `ev-patr-santiago`
+      }
+    ];
+
+    const appState = {
+      questions: cloneDefaultQuestions(),
+      answers: {},
+      filter: `ALL`,
+      config: {
+        showTags: true,
+        showExplanations: true,
+        allowLocate: true
+      },
+      inlineZoom: 1.0,
+      modalZoom: 1.2,
+      teacherOpen: false,
+      activeHighlight: null
+    };
+
+    let lastFocusedBeforeModal = null;
+
+    function cloneDefaultQuestions() {
+      return DEFAULT_QUESTIONS.map(function (q) {
+        return {
+          id: q.id,
+          type: q.type,
+          section: q.section,
+          prompt: q.prompt,
+          options: q.options.slice(),
+          correctIndex: q.correctIndex,
+          explanation: q.explanation,
+          evidenceId: q.evidenceId || ``
+        };
+      });
+    }
+
+    function serializeQuestionsToSyntax(questions) {
+      return questions.map(function (q) {
+        const prefix = q.type === `I` ? `[I]` : `[L]`;
+        const sec = q.section ? ` {` + q.section + `}` : ``;
+        const opts = q.options.map(function (opt, idx) {
+          return idx === q.correctIndex ? `*` + opt : opt;
+        }).join(` | `);
+        const exp = q.explanation ? ` | ` + q.explanation : ``;
+        return prefix + sec + ` ` + q.prompt + ` | ` + opts + exp;
+      }).join(`\n`);
+    }
+
+    function parseSyntaxToQuestions(rawText) {
+      const lines = rawText.split(`\n`).map(function (l) {
+        return l.trim();
+      }).filter(function (l) {
+        return l.length > 0 && !l.startsWith(`#`);
+      });
+
+      if (lines.length === 0) {
+        return { error: `El camp és buit. Escriu com a mínim una línia que comenci per [L] o [I].` };
+      }
+
+      const parsed = [];
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const lineNum = i + 1;
+        const match = line.match(/^\[(L|I)\]\s*(?:\{([^}]+)\}\s*)?(.+)$/i);
+        if (!match) {
+          return {
+            error: `Línia ${lineNum}: ha de començar per [L] o [I] seguit de la pregunta i les opcions separades per "|".`
+          };
+        }
+
+        const qType = match[1].toUpperCase();
+        const qSection = match[2] ? match[2].trim() : `Personalitzada`;
+        const rest = match[3];
+        const parts = rest.split(`|`).map(function (p) {
+          return p.trim();
+        }).filter(function (p) {
+          return p.length > 0;
+        });
+
+        if (parts.length < 3) {
+          return {
+            error: `Línia ${lineNum}: cal indicar la pregunta i com a mínim dues opcions separades per "|".`
+          };
+        }
+
+        const prompt = parts[0];
+        let explanation = ``;
+        let optionCandidates = parts.slice(1);
+
+        // If 6+ parts (prompt + 4 options + explanation) or last part doesn't have * and there are >= 4 options
+        if (optionCandidates.length >= 5) {
+          explanation = optionCandidates[optionCandidates.length - 1];
+          optionCandidates = optionCandidates.slice(0, optionCandidates.length - 1);
+        }
+
+        let correctIndex = -1;
+        const cleanOptions = optionCandidates.map(function (opt, idx) {
+          if (opt.startsWith(`*`)) {
+            if (correctIndex === -1) correctIndex = idx;
+            return opt.slice(1).trim();
+          }
+          return opt;
+        });
+
+        if (correctIndex === -1) {
+          return {
+            error: `Línia ${lineNum}: marca la resposta correcta amb un asterisc (*) al davant (per exemple: | *Resposta correcta).`
+          };
+        }
+
+        const defaultMatch = DEFAULT_QUESTIONS.find(function (dq) {
+          return dq.prompt === prompt;
+        });
+
+        parsed.push({
+          id: `q_` + (i + 1),
+          type: qType,
+          section: qSection,
+          prompt: prompt,
+          options: cleanOptions,
+          correctIndex: correctIndex,
+          explanation: explanation,
+          evidenceId: defaultMatch ? defaultMatch.evidenceId : ``
+        });
+      }
+
+      return { questions: parsed };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function renderMonographDocuments() {
+      const inlineDoc = document.getElementById(`inline-doc-content`);
+      const modalDoc = document.getElementById(`modal-doc-content`);
+      if (inlineDoc) inlineDoc.innerHTML = MONOGRAPH_HTML;
+      if (modalDoc) modalDoc.innerHTML = MONOGRAPH_HTML;
+      applyZoomStyles();
+      applyDocumentHighlight();
+    }
+
+    function applyZoomStyles() {
+      const inlineDoc = document.getElementById(`inline-doc-content`);
+      const modalDoc = document.getElementById(`modal-doc-content`);
+      const inlineReadout = document.getElementById(`inline-zoom-readout`);
+      const modalReadout = document.getElementById(`modal-zoom-readout`);
+
+      if (inlineDoc) inlineDoc.style.setProperty(`--doc-zoom`, String(appState.inlineZoom));
+      if (modalDoc) modalDoc.style.setProperty(`--doc-zoom`, String(appState.modalZoom));
+      if (inlineReadout) inlineReadout.textContent = Math.round(appState.inlineZoom * 100) + `%`;
+      if (modalReadout) modalReadout.textContent = Math.round(appState.modalZoom * 100) + `%`;
+    }
+
+    function adjustInlineZoom(delta) {
+      const next = Math.min(1.6, Math.max(0.8, Math.round((appState.inlineZoom + delta) * 100) / 100));
+      appState.inlineZoom = next;
+      applyZoomStyles();
+      saveState();
+    }
+
+    function resetInlineZoom() {
+      appState.inlineZoom = 1.0;
+      applyZoomStyles();
+      saveState();
+    }
+
+    function adjustModalZoom(delta) {
+      const next = Math.min(1.8, Math.max(0.85, Math.round((appState.modalZoom + delta) * 100) / 100));
+      appState.modalZoom = next;
+      applyZoomStyles();
+      saveState();
+    }
+
+    function openDocModal() {
+      const modal = document.getElementById(`doc-modal`);
+      if (!modal) return;
+      lastFocusedBeforeModal = document.activeElement;
+      modal.hidden = false;
+      applyZoomStyles();
+      applyDocumentHighlight();
+      const closeBtn = document.getElementById(`btn-close-modal`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeDocModal() {
+      const modal = document.getElementById(`doc-modal`);
+      if (!modal) return;
+      modal.hidden = true;
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === `function`) {
+        lastFocusedBeforeModal.focus();
+      }
+    }
+
+    function handleModalBackdropClick(ev) {
+      const modal = document.getElementById(`doc-modal`);
+      if (ev.target === modal) {
+        closeDocModal();
+      }
+    }
+
+    function applyDocumentHighlight() {
+      const allSpans = document.querySelectorAll(`.ev-span`);
+      allSpans.forEach(function (sp) {
+        if (appState.activeHighlight && sp.getAttribute(`data-ev`) === appState.activeHighlight) {
+          sp.classList.add(`is-highlighted`);
+        } else {
+          sp.classList.remove(`is-highlighted`);
+        }
+      });
+    }
+
+    function locateEvidence(evidenceId) {
+      if (!evidenceId) return;
+      appState.activeHighlight = evidenceId;
+      applyDocumentHighlight();
+
+      const modal = document.getElementById(`doc-modal`);
+      const targetRoot = (modal && !modal.hidden)
+        ? document.getElementById(`modal-doc-content`)
+        : document.getElementById(`inline-doc-content`);
+
+      if (!targetRoot) return;
+      const targetSpan = targetRoot.querySelector(`.ev-span[data-ev="` + evidenceId + `"]`);
+      if (targetSpan) {
+        targetSpan.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    function getFilteredQuestions() {
+      if (appState.filter === `L`) {
+        return appState.questions.filter(function (q) { return q.type === `L`; });
+      }
+      if (appState.filter === `I`) {
+        return appState.questions.filter(function (q) { return q.type === `I`; });
+      }
+      return appState.questions;
+    }
+
+    function renderMetrics() {
+      const totalQ = appState.questions.length;
+      const lQuestions = appState.questions.filter(function (q) { return q.type === `L`; });
+      const iQuestions = appState.questions.filter(function (q) { return q.type === `I`; });
+
+      let totalCorrect = 0;
+      let totalAnswered = 0;
+      let lCorrect = 0;
+      let iCorrect = 0;
+
+      appState.questions.forEach(function (q) {
+        const chosen = appState.answers[q.id];
+        if (typeof chosen === `number`) {
+          totalAnswered++;
+          if (chosen === q.correctIndex) {
+            totalCorrect++;
+            if (q.type === `L`) lCorrect++;
+            if (q.type === `I`) iCorrect++;
+          }
+        }
+      });
+
+      const pct = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+      const progressPct = totalQ > 0 ? Math.round((totalAnswered / totalQ) * 100) : 0;
+
+      const elTotalScore = document.getElementById(`stat-total-score`);
+      const elTotalPct = document.getElementById(`stat-total-pct`);
+      const elLScore = document.getElementById(`stat-l-score`);
+      const elIScore = document.getElementById(`stat-i-score`);
+      const elProgress = document.getElementById(`stat-progress`);
+      const elProgressBar = document.getElementById(`progress-bar-fill`);
+
+      if (elTotalScore) elTotalScore.textContent = totalCorrect + ` / ` + totalQ;
+      if (elTotalPct) {
+        elTotalPct.textContent = totalAnswered > 0
+          ? pct + `% d'encert (` + totalAnswered + ` respostes)`
+          : `Cap resposta registrada encara`;
+      }
+      if (elLScore) elLScore.textContent = lCorrect + ` / ` + lQuestions.length;
+      if (elIScore) elIScore.textContent = iCorrect + ` / ` + iQuestions.length;
+      if (elProgress) elProgress.textContent = totalAnswered + ` / ` + totalQ;
+      if (elProgressBar) elProgressBar.style.width = progressPct + `%`;
+
+      const badge = document.getElementById(`active-filter-badge`);
+      if (badge) {
+        const visible = getFilteredQuestions();
+        const visL = visible.filter(function (q) { return q.type === `L`; }).length;
+        const visI = visible.filter(function (q) { return q.type === `I`; }).length;
+        badge.textContent = visible.length + ` preguntes · ` + visL + ` [L] · ` + visI + ` [I]`;
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const visibleQuestions = getFilteredQuestions();
+      if (visibleQuestions.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="margin: 0;">No hi ha cap pregunta activa amb el filtre actual.</p>
+            <button type="button" class="btn btn-primary" onclick="setQuestionFilter('ALL')">Mostrar totes les preguntes</button>
+          </div>
+        `;
+        renderMetrics();
+        return;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`, `E`, `F`];
+      const html = visibleQuestions.map(function (q, index) {
+        const numStr = String(index + 1).padStart(2, `0`);
+        const chosen = appState.answers[q.id];
+        const isAnswered = typeof chosen === `number`;
+        const isCorrect = isAnswered && chosen === q.correctIndex;
+
+        let cardClass = `question-card`;
+        if (isAnswered) {
+          cardClass += isCorrect ? ` is-correct` : ` is-incorrect`;
+        }
+
+        const typeBadgeHtml = appState.config.showTags
+          ? `<span class="tag-type ` + (q.type === `I` ? `is-i` : `is-l`) + `">[` + q.type + `] ` + (q.type === `I` ? `Inferència` : `Localització`) + `</span>`
+          : ``;
+
+        const statusPillHtml = isAnswered
+          ? `<span class="question-status-pill ` + (isCorrect ? `is-correct` : `is-incorrect`) + `">` + (isCorrect ? `Correcte` : `Incorrecte`) + `</span>`
+          : ``;
+
+        const optionsHtml = q.options.map(function (optText, optIdx) {
+          let btnClass = `option-btn`;
+          if (isAnswered) {
+            if (optIdx === chosen && isCorrect) {
+              btnClass += ` is-selected-correct`;
+            } else if (optIdx === chosen && !isCorrect) {
+              btnClass += ` is-selected-wrong`;
+            } else if (optIdx === q.correctIndex && !isCorrect) {
+              btnClass += ` is-reveal-correct`;
+            }
+          }
+          const letter = letters[optIdx] || String(optIdx + 1);
+          return `
+            <button
+              type="button"
+              class="` + btnClass + `"
+              ` + (isAnswered ? `disabled` : ``) + `
+              onclick="selectAnswer('` + escapeHtml(q.id) + `', ` + optIdx + `)">
+              <span class="option-letter">` + letter + `</span>
+              <span>` + escapeHtml(optText) + `</span>
+            </button>
+          `;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (isAnswered) {
+          const explanationText = appState.config.showExplanations && q.explanation
+            ? `<div><strong>` + (isCorrect ? `Molt bé! ` : `Correcció: `) + `</strong>` + escapeHtml(q.explanation) + `</div>`
+            : `<div><strong>` + (isCorrect ? `Resposta correcta.` : `Resposta incorrecta. La correcta és la ` + (letters[q.correctIndex] || ``) + `.`) + `</strong></div>`;
+
+          const locateBtnHtml = appState.config.allowLocate && q.evidenceId
+            ? `<button type="button" class="btn btn-compact" onclick="locateEvidence('` + escapeHtml(q.evidenceId) + `')">Localitza al text</button>`
+            : ``;
+
+          feedbackHtml = `
+            <div class="feedback-box ` + (isCorrect ? `is-correct` : `is-incorrect`) + `" role="status">
+              ` + explanationText + `
+              ` + (locateBtnHtml ? `<div class="feedback-actions">` + locateBtnHtml + `</div>` : ``) + `
+            </div>
+          `;
+        }
+
+        return `
+          <article class="` + cardClass + `" id="card-` + escapeHtml(q.id) + `">
+            <div class="question-meta">
+              <div class="question-tags">
+                <span class="index-num">` + numStr + `</span>
+                ` + typeBadgeHtml + `
+                <span class="tag-section">` + escapeHtml(q.section) + `</span>
+              </div>
+              ` + statusPillHtml + `
+            </div>
+            <h3 class="question-text">` + escapeHtml(q.prompt) + `</h3>
+            <div class="options-grid">
+              ` + optionsHtml + `
+            </div>
+            ` + feedbackHtml + `
+          </article>
+        `;
+      }).join(``);
+
+      container.innerHTML = html;
+      renderMetrics();
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      if (typeof appState.answers[questionId] === `number`) return;
+      appState.answers[questionId] = optionIndex;
+
+      const q = appState.questions.find(function (item) { return item.id === questionId; });
+      if (q && q.evidenceId && appState.config.allowLocate) {
+        appState.activeHighlight = q.evidenceId;
+        applyDocumentHighlight();
+      }
+
+      renderQuiz();
+      saveState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        btn.textContent = `Clica de nou per confirmar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`is-armed`);
+            btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> Reiniciar respostes`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`is-armed`);
+      btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> Reiniciar respostes`;
+
+      appState.answers = {};
+      appState.activeHighlight = null;
+      applyDocumentHighlight();
+      renderQuiz();
+      saveState();
+    }
+
+    function toggleTeacherPanel() {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (!panel || !btn) return;
+
+      appState.teacherOpen = !appState.teacherOpen;
+      panel.hidden = !appState.teacherOpen;
+      btn.setAttribute(`aria-expanded`, appState.teacherOpen ? `true` : `false`);
+      if (appState.teacherOpen) {
+        btn.classList.add(`is-active`);
+        syncTeacherControlsFromState();
+      } else {
+        btn.classList.remove(`is-active`);
+      }
+      saveState();
+    }
+
+    function syncTeacherControlsFromState() {
+      const btnAll = document.getElementById(`filter-all`);
+      const btnL = document.getElementById(`filter-l`);
+      const btnI = document.getElementById(`filter-i`);
+      if (btnAll) btnAll.classList.toggle(`is-active`, appState.filter === `ALL`);
+      if (btnL) btnL.classList.toggle(`is-active`, appState.filter === `L`);
+      if (btnI) btnI.classList.toggle(`is-active`, appState.filter === `I`);
+
+      const chkTags = document.getElementById(`cfg-show-tags`);
+      const chkExp = document.getElementById(`cfg-show-explanations`);
+      const chkLoc = document.getElementById(`cfg-allow-locate`);
+      if (chkTags) chkTags.checked = appState.config.showTags;
+      if (chkExp) chkExp.checked = appState.config.showExplanations;
+      if (chkLoc) chkLoc.checked = appState.config.allowLocate;
+
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      if (editor) editor.value = serializeQuestionsToSyntax(appState.questions);
+    }
+
+    function setQuestionFilter(mode) {
+      appState.filter = mode;
+      syncTeacherControlsFromState();
+      renderQuiz();
+      saveState();
+    }
+
+    function toggleConfigOption(key, value) {
+      appState.config[key] = Boolean(value);
+      renderQuiz();
+      saveState();
+    }
+
+    function showTeacherStatus(msg, isError) {
+      const statusEl = document.getElementById(`teacher-syntax-status`);
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.className = `teacher-status is-visible ` + (isError ? `is-error` : `is-ok`);
+    }
+
+    function applySyntaxEditor() {
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      if (!editor) return;
+      const result = parseSyntaxToQuestions(editor.value);
+      if (result.error) {
+        showTeacherStatus(result.error, true);
+        return;
+      }
+
+      appState.questions = result.questions;
+      appState.answers = {};
+      appState.activeHighlight = null;
+      applyDocumentHighlight();
+      renderQuiz();
+      saveState();
+
+      const countL = appState.questions.filter(function (q) { return q.type === `L`; }).length;
+      const countI = appState.questions.filter(function (q) { return q.type === `I`; }).length;
+      showTeacherStatus(`Aplicat correctament: ` + appState.questions.length + ` preguntes actives (` + countL + ` [L] i ` + countI + ` [I]).`, false);
+    }
+
+    function appendSyntaxTemplate(typeCode) {
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      if (!editor) return;
+      const templateLine = typeCode === `I`
+        ? `[I] {Mesa i diversió} Nova pregunta d'inferència sobre el text | *Resposta correcta | Distractor 1 | Distractor 2 | Distractor 3 | Justificació de la inferència.`
+        : `[L] {Perfil} Nova pregunta de localització directa | *Resposta correcta | Distractor 1 | Distractor 2 | Distractor 3 | Justificació directa al text.`;
+      editor.value = editor.value.trim() ? editor.value.trim() + `\n` + templateLine : templateLine;
+      editor.focus();
+    }
+
+    function handleRestoreDefaults(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        btn.textContent = `Confirmar restauració`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`is-armed`);
+            btn.textContent = `Restaurar fitxa original`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`is-armed`);
+      btn.textContent = `Restaurar fitxa original`;
+
+      appState.questions = cloneDefaultQuestions();
+      appState.answers = {};
+      appState.filter = `ALL`;
+      appState.activeHighlight = null;
+      syncTeacherControlsFromState();
+      applyDocumentHighlight();
+      renderQuiz();
+      saveState();
+      showTeacherStatus(`S'han restaurat les 14 preguntes originals (10 [L] + 4 [I]).`, false);
+    }
+
+    function exportResultsCsv() {
+      const rows = [
+        [`Numero`, `Tipus`, `Seccio`, `Pregunta`, `Estat`, `Resposta_alumnat`, `Resposta_correcta`]
+      ];
+
+      appState.questions.forEach(function (q, idx) {
+        const chosen = appState.answers[q.id];
+        const isAnswered = typeof chosen === `number`;
+        const status = !isAnswered ? `Pendent` : (chosen === q.correctIndex ? `Correcte` : `Incorrecte`);
+        const chosenText = isAnswered ? q.options[chosen] : `-`;
+        const correctText = q.options[q.correctIndex];
+        rows.push([
+          String(idx + 1),
+          `[` + q.type + `]`,
+          q.section,
+          q.prompt,
+          status,
+          chosenText,
+          correctText
+        ]);
+      });
+
+      const csvContent = rows.map(function (row) {
+        return row.map(function (cell) {
+          return `"` + String(cell).replace(/"/g, `""`) + `"`;
+        }).join(`,`);
+      }).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `fitxa_86_dos_torres_resultats.csv`
+        });
+      }
+    }
+
+    async function saveState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          questions: appState.questions,
+          answers: appState.answers,
+          filter: appState.filter,
+          config: appState.config,
+          inlineZoom: appState.inlineZoom,
+          modalZoom: appState.modalZoom
+        });
+      } catch (err) {
+        // Ignore persistence errors silently in non-hosted previews
+      }
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (Array.isArray(saved.questions) && saved.questions.length > 0) {
+        appState.questions = saved.questions;
+      }
+      if (saved.answers && typeof saved.answers === `object`) {
+        appState.answers = saved.answers;
+      }
+      if (saved.filter === `ALL` || saved.filter === `L` || saved.filter === `I`) {
+        appState.filter = saved.filter;
+      }
+      if (saved.config && typeof saved.config === `object`) {
+        appState.config.showTags = saved.config.showTags !== false;
+        appState.config.showExplanations = saved.config.showExplanations !== false;
+        appState.config.allowLocate = saved.config.allowLocate !== false;
+      }
+      if (typeof saved.inlineZoom === `number`) {
+        appState.inlineZoom = Math.min(1.6, Math.max(0.8, saved.inlineZoom));
+      }
+      if (typeof saved.modalZoom === `number`) {
+        appState.modalZoom = Math.min(1.8, Math.max(0.85, saved.modalZoom));
+      }
+    }
+
+    document.addEventListener(`keydown`, function (ev) {
+      if (ev.key === `Escape`) {
+        const modal = document.getElementById(`doc-modal`);
+        if (modal && !modal.hidden) {
+          closeDocModal();
+        }
+      }
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const savedState = await window.notebookAppApi.getAppState();
+          if (savedState) {
+            restoreFromState(savedState);
+          }
+        } catch (err) {
+          // Proceed with defaults if no saved state
+        }
+      }
+
+      renderMonographDocuments();
+      syncTeacherControlsFromState();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

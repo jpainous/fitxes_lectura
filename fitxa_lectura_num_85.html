@@ -1,0 +1,2314 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Fitxa de lectura núm. 85 — Horaris d'autobusos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+      --error-container: #fbeae7;
+
+      /* Semantic */
+      --positive: #00703c;
+      --positive-container: #e3f3eb;
+      --warning: #944b00;
+      --warning-container: #fdf4e7;
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-positive: 5px solid var(--positive);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Timetable zoom scale */
+      --doc-scale: 1;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus treatment (Handbook) */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Top index rule & header */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .index-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .status-tag {
+      display: inline-block;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .status-tag--neutral {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .status-tag--positive {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .status-tag--error {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.75rem;
+      height: 1.75rem;
+      padding: 0 var(--space-xs);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Headings */
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .lead {
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+
+    .hint-text {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+
+    /* Inset callout */
+    .inset {
+      border-left: var(--inset-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      max-width: 72ch;
+    }
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+      background-color: var(--positive-container);
+    }
+    .inset--error {
+      border-left: var(--inset-rule-error);
+      background-color: var(--error-container);
+    }
+
+    /* Grounded buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 2.75rem;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover:not(:disabled) {
+      background-color: var(--tertiary);
+    }
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .button--secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .button--secondary[aria-pressed="true"],
+    .button--secondary[aria-expanded="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--tertiary);
+    }
+
+    .button--compact {
+      min-height: 2.75rem;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    .button--stealth {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      box-shadow: none;
+      min-height: 2.75rem;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .button--stealth:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .button--stealth[aria-expanded="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Hidden Teacher Panel */
+    .teacher-panel {
+      border-left: var(--inset-rule);
+      border-top: 2px solid var(--primary);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .teacher-panel[hidden] {
+      display: none;
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .teacher-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 2.75rem;
+      padding: var(--space-xs) 0;
+      cursor: pointer;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 1.375rem;
+      height: 1.375rem;
+      margin: 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      display: block;
+    }
+    .text-input,
+    .code-textarea,
+    .select-input {
+      width: 100%;
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+      line-height: 1.45;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+      min-height: 2.75rem;
+    }
+    .text-input {
+      min-height: 2.75rem;
+    }
+    .code-textarea {
+      min-height: 14rem;
+      font-size: 0.875rem;
+      resize: vertical;
+    }
+
+    .syntax-box {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      white-space: pre-wrap;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    @media (min-width: 1040px) {
+      .workspace--split {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+        gap: var(--space-xl);
+      }
+    }
+
+    .workspace--expanded {
+      grid-template-columns: 1fr;
+    }
+
+    /* Reading Document (Ficha 85) */
+    .doc-section {
+      border-top: var(--top-index-rule);
+      border-left: 1px solid var(--outline);
+      border-right: 1px solid var(--outline);
+      border-bottom: 1px solid var(--outline);
+      background-color: var(--background);
+    }
+
+    .doc-toolbar {
+      background-color: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .doc-search-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+      flex: 1 1 260px;
+    }
+    .doc-search-form .field-group {
+      flex: 1 1 180px;
+    }
+
+    .doc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+
+    .zoom-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .zoom-buttons {
+      display: flex;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .zoom-readout {
+      min-width: 3.25rem;
+      text-align: center;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.875rem;
+    }
+
+    .doc-canvas {
+      padding: var(--space-lg);
+      font-size: calc(0.9375rem * var(--doc-scale));
+    }
+
+    .doc-masthead {
+      border-bottom: 2px solid var(--outline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .doc-masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .doc-kicker {
+      font-size: calc(1.5em);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .doc-phone-main {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92em;
+    }
+
+    .doc-subtitle {
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .doc-disclaimer {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.88em;
+    }
+
+    /* Timetable 3-column grid */
+    .timetable-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .workspace--expanded .timetable-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    }
+
+    @media (min-width: 720px) {
+      .workspace--split .timetable-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1200px) {
+      .workspace--expanded .timetable-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .company-column {
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+    }
+
+    .company-header {
+      background-color: var(--surface-container-low);
+      border-bottom: 2px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .company-name {
+      font-size: 1em;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--primary);
+    }
+
+    .company-phone {
+      margin: 0;
+      font-size: 0.88em;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .company-subband {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-top: 2px solid var(--outline);
+      border-bottom: 1px solid var(--outline);
+      font-size: 0.86em;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .route-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .route-item {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 0.2rem;
+    }
+    .route-item:last-child {
+      border-bottom: 0;
+    }
+    .route-item--match {
+      background-color: var(--primary-container);
+      border-left: var(--inset-rule);
+    }
+    .route-item--hidden {
+      display: none;
+    }
+
+    .route-town {
+      font-weight: 800;
+      color: var(--on-surface);
+      font-size: 0.96em;
+    }
+
+    .route-schedule {
+      display: grid;
+      grid-template-columns: 5.5em minmax(0, 1fr);
+      gap: var(--space-xs);
+      font-size: 0.86em;
+      line-height: 1.38;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .route-day {
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .route-times {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .empty-search {
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      margin-top: var(--space-md);
+    }
+    .empty-search[hidden] {
+      display: none;
+    }
+
+    /* Questionnaire Section */
+    .quiz-section {
+      display: grid;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .quiz-summary-bar {
+      border-left: var(--inset-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .summary-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-tile {
+      display: grid;
+      gap: 0.125rem;
+    }
+
+    .metric-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 0.5rem;
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .question-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .question-card {
+      border-top: 1px solid var(--outline);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .question-meta-wrap {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 auto;
+    }
+
+    .question-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .question-prompt {
+      margin: 0;
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    .options-fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 2.75rem;
+      padding: var(--space-sm) var(--space-md);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--background);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-label:hover {
+      background-color: var(--surface-container-low);
+    }
+    .option-label--selected {
+      background-color: var(--primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .option-label--correct {
+      background-color: var(--positive-container);
+      box-shadow: inset 5px 0 0 0 var(--positive);
+    }
+    .option-label--wrong {
+      background-color: var(--error-container);
+      box-shadow: inset 5px 0 0 0 var(--error);
+    }
+
+    .option-label input[type="radio"] {
+      width: 1.25rem;
+      height: 1.25rem;
+      margin: 0.125rem 0 0 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-text {
+      color: var(--on-surface);
+      line-height: 1.4;
+    }
+
+    .question-feedback {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      margin-top: var(--space-xs);
+    }
+    .question-feedback--correct {
+      border-left: var(--inset-rule-positive);
+      background-color: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .question-feedback--wrong {
+      border-left: var(--inset-rule-error);
+      background-color: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    .quiz-actions {
+      border-top: 2px solid var(--outline);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .inline-message {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+    .inline-message--error {
+      color: var(--error);
+      border-left: var(--inset-rule-error);
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+    }
+    .inline-message--positive {
+      color: var(--positive);
+      border-left: var(--inset-rule-positive);
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+    }
+
+    .source-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Mobile rules */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .doc-canvas {
+        padding: var(--space-sm);
+      }
+      .route-schedule {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Index Rule -->
+    <header class="index-header">
+      <div class="index-title-group">
+        <span>Fitxa de lectura núm. 85</span>
+        <span class="status-tag">Comprensió lectora</span>
+      </div>
+      <div>
+        <button type="button" id="toggle-teacher-btn" class="button button--stealth" aria-expanded="false" aria-controls="teacher-panel">
+          Configuració docent
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Heading & Instructions -->
+    <section aria-labelledby="page-title">
+      <h1 id="page-title">Horaris d'autobusos des de l'estació de Còrdova</h1>
+      <p class="lead">Consulta les sortides cap a les localitats de la província, les diferents empreses de transport, els dies de servei i els telèfons d'informació per respondre el qüestionari.</p>
+      <div class="inset">
+        <strong>Instruccions:</strong> Llegeix atentament el quadre d'horaris. Pots utilitzar el botó <strong>Ampliar document</strong> o els controls de zoom per consultar les taules amb més claredat, marcar una resposta a cada pregunta i prémer <strong>Corregir la fitxa</strong> al final.
+      </div>
+    </section>
+
+    <!-- Hidden Teacher Configuration Panel ([L] / [I] Syntax) -->
+    <section id="teacher-panel" class="teacher-panel" hidden aria-label="Panell de configuració docent">
+      <div class="index-title-group">
+        <span class="step-badge">D</span>
+        <h2>Panell de configuració docent</h2>
+        <span class="status-tag">Sintaxi [L] / [I]</span>
+      </div>
+      <p class="hint-text">Aquest panell roman ocult per a l'alumnat (drecera de teclat: Alt + D). Permet visibilitzar la tipologia de les preguntes, filtrar-les i editar-les directament mitjançant la sintaxi <code>[L]</code> (localització directa) i <code>[I]</code> (inferència indirecta).</p>
+
+      <div class="teacher-grid">
+        <div class="teacher-options">
+          <h3>Opcions de visualització i correcció</h3>
+          <label class="checkbox-row" for="opt-show-tags">
+            <input type="checkbox" id="opt-show-tags">
+            <span>Mostrar les etiquetes <strong>[L]</strong> i <strong>[I]</strong> a cada pregunta</span>
+          </label>
+          <label class="checkbox-row" for="opt-immediate">
+            <input type="checkbox" id="opt-immediate">
+            <span>Correcció immediata en seleccionar una opció</span>
+          </label>
+          <label class="checkbox-row" for="opt-justification">
+            <input type="checkbox" id="opt-justification" checked>
+            <span>Mostrar justificació detallada quan es corregeix</span>
+          </label>
+
+          <div class="field-group">
+            <label class="field-label" for="opt-filter-type">Filtrar preguntes actives per tipologia</label>
+            <select id="opt-filter-type" class="select-input">
+              <option value="all">Totes les preguntes (10 [L] + 4 [I])</option>
+              <option value="L">Només [L] Localització directa</option>
+              <option value="I">Només [I] Inferència indirecta</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <h3>Guia de sintaxi [L] / [I]</h3>
+          <div class="syntax-box">[L] Enunciat de localització directa
+* Opció correcta (marcada amb asterisc)
+Opció distractiva 1
+Opció distractiva 2
+Opció distractiva 3
+> Justificació breu de la resposta
+
+[I] Enunciat d'inferència indirecta
+Opció distractiva 1
+* Opció correcta
+Opció distractiva 2
+Opció distractiva 3
+> Justificació breu de la resposta</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="teacher-syntax-editor">Editor de preguntes en sintaxi [L] / [I]</label>
+        <textarea id="teacher-syntax-editor" class="code-textarea" spellcheck="false"></textarea>
+      </div>
+
+      <div class="button-row">
+        <button type="button" id="apply-syntax-btn" class="button button--secondary">Aplicar configuració [L] / [I]</button>
+        <button type="button" id="restore-syntax-btn" class="button button--secondary">Restaurar les 14 preguntes originals</button>
+        <button type="button" id="close-teacher-btn" class="button button--secondary">Amagar panell docent</button>
+      </div>
+      <p id="teacher-status-msg" class="inline-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Main Interactive Workspace -->
+    <main id="workspace" class="workspace workspace--split">
+      <!-- Primary Reading Document (Expandable, No School Branding) -->
+      <article id="document-panel" class="doc-section" aria-label="Document principal: Horaris d'autobusos">
+        <div class="doc-toolbar">
+          <div class="doc-search-form">
+            <div class="field-group">
+              <label class="field-label" for="town-search">Cercar localitat al quadre</label>
+              <input type="text" id="town-search" class="text-input" placeholder="Ex: Dos Torres, Hinojosa, Valenzuela…">
+            </div>
+            <button type="button" id="clear-search-btn" class="button button--secondary button--compact">Netejar</button>
+          </div>
+
+          <div class="doc-controls">
+            <div class="zoom-group">
+              <span class="field-label">Mida del text</span>
+              <div class="zoom-buttons">
+                <button type="button" id="zoom-out-btn" class="button button--secondary button--compact" aria-label="Reduir mida del text">A−</button>
+                <span id="zoom-readout" class="zoom-readout">100%</span>
+                <button type="button" id="zoom-in-btn" class="button button--secondary button--compact" aria-label="Augmentar mida del text">A+</button>
+              </div>
+            </div>
+            <button type="button" id="expand-doc-btn" class="button button--secondary" aria-pressed="false">
+              Ampliar document
+            </button>
+          </div>
+        </div>
+
+        <div class="doc-canvas" id="doc-canvas">
+          <div class="doc-masthead">
+            <div class="doc-masthead-top">
+              <h2 class="doc-kicker">Autobusos</h2>
+              <span class="doc-phone-main">Telèfon d'informació: 957 40 40 40</span>
+            </div>
+            <p class="doc-subtitle">Horaris de sortida cap a localitats de la província des de l'estació d'autobusos de Còrdova.</p>
+            <p class="doc-disclaimer">Les empreses d'autobusos poden canviar aquests horaris sense avís previ al diari.</p>
+          </div>
+
+          <div id="timetable-grid" class="timetable-grid">
+            <!-- Populated by JS from verified source data -->
+          </div>
+
+          <div id="empty-search-msg" class="empty-search" hidden>
+            <strong>Cap localitat trobada.</strong> No hi ha cap destinació que coincideixi amb la cerca. Prova amb un altre nom o prem <strong>Netejar</strong> per veure tots els horaris.
+          </div>
+        </div>
+      </article>
+
+      <!-- Reading Comprehension Questions -->
+      <section class="quiz-section" aria-labelledby="quiz-heading">
+        <div>
+          <h2 id="quiz-heading">Observo i contesto</h2>
+          <p class="hint-text" id="quiz-subtitle">14 preguntes de comprensió lectora sobre la fitxa d'horaris.</p>
+        </div>
+
+        <div class="quiz-summary-bar" aria-live="polite">
+          <div class="summary-metrics">
+            <div class="metric-tile">
+              <span class="metric-label">Progrés</span>
+              <span class="metric-value" id="metric-answered">0 / 14</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Encerts</span>
+              <span class="metric-value" id="metric-score">—</span>
+            </div>
+            <div class="metric-tile" id="metric-breakdown-tile" hidden>
+              <span class="metric-label">Desglossament [L] / [I]</span>
+              <span class="metric-value" id="metric-breakdown">—</span>
+            </div>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="question-list" class="question-list">
+          <!-- Questions rendered by JS -->
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" id="check-all-btn" class="button">Corregir la fitxa</button>
+          <button type="button" id="reset-quiz-btn" class="button button--secondary" data-armed="false">Reiniciar respostes</button>
+          <button type="button" id="export-btn" class="button button--secondary">Exportar resultats (.txt)</button>
+        </div>
+        <p id="quiz-status-msg" class="inline-message" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="source-footer">
+      <span>Font de les dades: Fitxa de lectura núm. 85 — Horaris d'autobusos provincials des de l'estació de Còrdova.</span>
+      <span id="footer-mode-note">Estat guardat automàticament en aquesta sessió.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const BUS_COMPANIES = [
+      {
+        id: `urena`,
+        name: `Transportes Ureña`,
+        phone: `Telèfon: 957 76 70 77`,
+        sections: [
+          {
+            subband: null,
+            routes: [
+              {
+                town: `Alcaracejos`,
+                rows: [
+                  { day: `Feiners`, times: `11.25, 14.30, 16.30 (divendres escolar), 19.30 (divendres escolar)` },
+                  { day: `Dissabtes`, times: `11.25, 16.30` },
+                  { day: `Festius`, times: `14.15, 20.00` }
+                ]
+              },
+              {
+                town: `Belalcázar`,
+                rows: [
+                  { day: `Feiners`, times: `07.00, 11.25, 14.30, 16.30 (divendres escolar), 19.30` },
+                  { day: `Dissabtes`, times: `11.25, 16.30` },
+                  { day: `Festius`, times: `14.15, 20.00` }
+                ]
+              },
+              {
+                town: `Belmez`,
+                rows: [
+                  { day: `Feiners`, times: `07.00, 10.00, 12.00, 12.55, 14.45, 16.30, 18.55, 19.55` },
+                  { day: `Dissabtes`, times: `10.00, 14.45, 19.55` },
+                  { day: `Festius`, times: `10.00, 14.45, 19.55` }
+                ]
+              },
+              {
+                town: `Cerro Muriano`,
+                rows: [
+                  { day: `Feiners`, times: `07.00, 11.25, 12.55, 14.30, 19.55` },
+                  { day: `Dissabtes`, times: `11.25, 16.30, 19.55` },
+                  { day: `Festius`, times: `20.00` }
+                ]
+              },
+              {
+                town: `Cruce Villaharta`,
+                rows: [
+                  { day: `Feiners`, times: `07.00, 10.00, 11.25, 12.00, 12.55, 14.30, 14.45, 16.30, 18.55, 19.30, 19.55` },
+                  { day: `Dissabtes`, times: `10.00, 11.25, 14.45, 19.55` },
+                  { day: `Festius`, times: `10.00, 14.15, 14.45, 19.55, 20.00` }
+                ]
+              },
+              {
+                town: `El Vacar`,
+                rows: [
+                  { day: `Feiners`, times: `07.00, 10.00, 11.25, 12.00, 12.55, 14.45, 16.30, 18.55, 19.30, 19.55` },
+                  { day: `Dissabtes`, times: `10.00, 11.25, 14.45, 16.30, 19.55` },
+                  { day: `Festius`, times: `10.00, 14.15, 14.45, 19.55, 20.00` }
+                ]
+              },
+              {
+                town: `Espiel`,
+                rows: [
+                  { day: `Feiners`, times: `07.00, 10.00, 12.00, 12.55, 14.45, 16.30, 18.55, 19.55` },
+                  { day: `Dissabtes`, times: `10.00, 14.45, 19.55` },
+                  { day: `Festius`, times: `10.00, 14.45, 19.55` }
+                ]
+              },
+              {
+                town: `Est. Obejo`,
+                rows: [
+                  { day: `Feiners`, times: `07.00, 11.25, 12.55, 14.30, 19.55` },
+                  { day: `Dissabtes`, times: `11.25, 16.30, 19.55` },
+                  { day: `Festius`, times: `14.15, 19.55` }
+                ]
+              },
+              {
+                town: `Fuente La Lancha`,
+                rows: [
+                  { day: `Feiners`, times: `11.25, 14.30, 16.30 (divendres escolar), 19.30` },
+                  { day: `Dissabtes`, times: `11.25, 16.30` },
+                  { day: `Festius`, times: `14.15, 20.00` }
+                ]
+              },
+              {
+                town: `Fuente Obejuna`,
+                rows: [
+                  { day: `Feiners`, times: `10.00, 12.00, 14.45, 16.30 (divendres escolar), 18.55` },
+                  { day: `Dissabtes`, times: `10.00, 14.45` },
+                  { day: `Festius`, times: `10.00, 14.45` }
+                ]
+              },
+              {
+                town: `Hinojosa`,
+                rows: [
+                  { day: `Feiners`, times: `07.00, 11.25, 14.30, 16.30 (divendres escolar), 19.30` },
+                  { day: `Dissabtes`, times: `11.25, 16.30` },
+                  { day: `Festius`, times: `14.15, 20.00` }
+                ]
+              },
+              {
+                town: `La Granjuela`,
+                rows: [
+                  { day: `Sortides`, times: `12.00, 16.30` }
+                ]
+              },
+              {
+                town: `Los Blázquez`,
+                rows: [
+                  { day: `Sortides`, times: `12.00, 16.30` }
+                ]
+              },
+              {
+                town: `Peñarroya-Pueblonuevo`,
+                rows: [
+                  { day: `Feiners`, times: `07.00, 10.00, 12.00, 12.55, 14.45, 16.30, 18.55, 19.55` },
+                  { day: `Dissabtes`, times: `10.00, 14.45, 19.55` },
+                  { day: `Festius`, times: `10.00, 14.45, 19.55` }
+                ]
+              },
+              {
+                town: `Valsequillo`,
+                rows: [
+                  { day: `Sortides`, times: `12.00, 16.30` }
+                ]
+              },
+              {
+                town: `Villanueva del Duque`,
+                rows: [
+                  { day: `Feiners`, times: `11.25, 14.30, 16.30 (divendres escolar), 19.30` },
+                  { day: `Dissabtes`, times: `11.25, 16.30` },
+                  { day: `Festius`, times: `14.15, 20.00` }
+                ]
+              },
+              {
+                town: `Villanueva del Rey`,
+                rows: [
+                  { day: `Feiners`, times: `07.00, 10.00, 12.00, 12.55, 14.45, 16.30, 18.55, 19.55` },
+                  { day: `Dissabtes`, times: `10.00, 14.45, 19.55` },
+                  { day: `Festius`, times: `10.00, 14.45, 19.55` }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `lopez-linesur`,
+        name: `Auto Transportes López i Lisetur`,
+        phone: `Linesur — Telèfons: 957 27 81 00 i 957 42 15 85`,
+        sections: [
+          {
+            subband: `LINESUR (Tel. 957 27 81 00 i 957 42 15 85)`,
+            routes: [
+              {
+                town: `Adamuz`,
+                rows: [
+                  { day: `Feiners`, times: `12.00, 13.30, 15.30, 18.00, 20.00` },
+                  { day: `Dissabtes`, times: `13.30, 18.00, 20.00` },
+                  { day: `Festius`, times: `17.30, 20.00` }
+                ]
+              },
+              {
+                town: `Alcaracejos`,
+                rows: [
+                  { day: `Feiners`, times: `06.15, 10.30, 13.00, 15.30, 17.00, 18.30, 20.00` },
+                  { day: `Dissabtes`, times: `06.15, 10.30, 13.00, 17.00, 20.00` },
+                  { day: `Festius`, times: `06.15, 10.30, 13.00, 20.00` }
+                ]
+              },
+              {
+                town: `Algallarín`,
+                rows: [
+                  { day: `Sortides`, times: `13.30, 18.00` }
+                ]
+              },
+              {
+                town: `Añora`,
+                rows: [
+                  { day: `Feiners`, times: `13.00, 17.00` },
+                  { day: `Dissabtes`, times: `13.00, 17.00` },
+                  { day: `Festius`, times: `13.00, 20.00` }
+                ]
+              },
+              {
+                town: `Cerro Muriano`,
+                rows: [
+                  { day: `Feiners`, times: `10.30, 13.30, 19.00` },
+                  { day: `Dissabtes`, times: `10.30, 14.00` },
+                  { day: `Festius`, times: `10.30` }
+                ]
+              },
+              {
+                town: `Conquista`,
+                rows: [
+                  { day: `Sortides`, times: `17.00` }
+                ]
+              },
+              {
+                town: `Dos Torres`,
+                rows: [
+                  { day: `Feiners`, times: `13.00, 17.00` },
+                  { day: `Dissabtes`, times: `13.00, 17.00` },
+                  { day: `Festius`, times: `13.00` }
+                ]
+              },
+              {
+                town: `El Vacar`,
+                rows: [
+                  { day: `Feiners`, times: `10.30, 13.30, 19.00` },
+                  { day: `Dissabtes`, times: `10.30, 14.00` },
+                  { day: `Festius`, times: `10.30` }
+                ]
+              },
+              {
+                town: `El Viso`,
+                rows: [
+                  { day: `Feiners`, times: `13.00, 17.00` },
+                  { day: `Dissabtes`, times: `13.00, 17.00` },
+                  { day: `Festius`, times: `13.00` }
+                ]
+              },
+              {
+                town: `Est. Obejo`,
+                rows: [
+                  { day: `Feiners`, times: `10.30, 13.30, 19.00` },
+                  { day: `Dissabtes`, times: `10.30, 14.00` },
+                  { day: `Festius`, times: `06.15, 10.30, 13.00, 20.00` }
+                ]
+              },
+              {
+                town: `Hosp. Comarcal Pedroches`,
+                rows: [
+                  { day: `Sortides`, times: `06.15, 13.00, 20.00` }
+                ]
+              },
+              {
+                town: `Pozoblanco`,
+                rows: [
+                  { day: `Feiners`, times: `06.15, 10.30, 13.00, 15.30, 17.00, 18.30, 20.00` },
+                  { day: `Dissabtes`, times: `06.15, 10.30, 13.00, 17.00, 20.00` },
+                  { day: `Festius`, times: `06.15, 10.30, 13.00, 20.00` }
+                ]
+              },
+              {
+                town: `Santa Eufemia`,
+                rows: [
+                  { day: `Feiners`, times: `13.00, 17.00` },
+                  { day: `Dissabtes`, times: `13.00, 17.00` },
+                  { day: `Festius`, times: `13.00` }
+                ]
+              },
+              {
+                town: `Villaharta`,
+                rows: [
+                  { day: `Feiners`, times: `17.00` },
+                  { day: `Dissabtes`, times: `17.00` },
+                  { day: `Festius`, times: `20.00` }
+                ]
+              },
+              {
+                town: `Villanueva de Córdoba`,
+                rows: [
+                  { day: `Feiners`, times: `10.30, 13.00, 15.30, 17.00, 18.30, 20.00` },
+                  { day: `Dissabtes`, times: `10.30, 13.00, 17.00, 20.00` },
+                  { day: `Festius`, times: `10.30, 13.00, 20.00` }
+                ]
+              }
+            ]
+          },
+          {
+            subband: `Telèfons: 957 40 44 79 i 957 40 03 94`,
+            routes: [
+              {
+                town: `Villafranca`,
+                rows: [
+                  { day: `Feiners`, times: `12.00, 13.30, 15.30, 18.00, 20.00` },
+                  { day: `Dissabtes`, times: `13.30, 18.00, 20.00` },
+                  { day: `Festius`, times: `17.30, 20.00` }
+                ]
+              },
+              {
+                town: `Villaviciosa`,
+                rows: [
+                  { day: `Feiners`, times: `13.30, 19.00` },
+                  { day: `Dissabtes`, times: `14.00` }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `tixe`,
+        name: `TIXE`,
+        phone: `Telèfon: 957 40 45 58`,
+        sections: [
+          {
+            subband: null,
+            routes: [
+              {
+                town: `Bujalance`,
+                rows: [
+                  { day: `Feiners`, times: `07.30, 10.00, 12.00, 13.30, 15.30, 17.15, 19.00, 20.00` },
+                  { day: `Dissabtes`, times: `07.30, 10.00, 13.00, 17.15, 20.00` },
+                  { day: `Festius`, times: `10.00, 14.00, 19.15` }
+                ]
+              },
+              {
+                town: `Cañete`,
+                rows: [
+                  { day: `Feiners`, times: `07.30, 10.00, 12.00, 13.30, 15.30, 17.15, 19.00, 20.00` },
+                  { day: `Dissabtes`, times: `07.30, 10.00, 13.00, 17.15, 20.00` },
+                  { day: `Festius`, times: `10.00, 14.00, 19.15` }
+                ]
+              },
+              {
+                town: `Maruanas`,
+                rows: [
+                  { day: `Feiners`, times: `07.30, 10.00, 12.00, 13.30, 15.30, 17.15, 19.00, 20.00` },
+                  { day: `Dissabtes`, times: `07.30, 10.00, 13.00, 17.15, 20.00` },
+                  { day: `Festius`, times: `10.00, 14.00, 19.15` }
+                ]
+              },
+              {
+                town: `Valenzuela`,
+                rows: [
+                  { day: `Feiners`, times: `17.15` },
+                  { day: `Dissabtes`, times: `13.00` }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const DEFAULT_QUESTIONS_SYNTAX = `[L] A quina estació d'autobusos corresponen aquests horaris de sortida?
+* Estació d'autobusos de Còrdova
+Estació d'autobusos de Pozoblanco
+Estació d'autobusos de Sevilla
+Estació d'autobusos d'Hinojosa
+> L'encapçalament del quadre indica explícitament que són horaris de sortida des de l'estació d'autobusos de Còrdova.
+
+[L] Si vull anar a Dos Torres, quina empresa de transport utilitzaré?
+* Linesur (dins d'Auto Transportes López i Lisetur)
+Transportes Ureña
+Tixe
+Cap de les empreses de la fitxa
+> Dos Torres figura dins de la columna d'Auto Transportes López i Lisetur, a l'apartat de Linesur.
+
+[L] Quin és el telèfon d'informació de Transportes Ureña?
+* 957 76 70 77
+957 40 40 40
+957 27 81 00
+957 40 45 58
+> A la part superior del quadre de Transportes Ureña apareix el telèfon 957 76 70 77.
+
+[L] Quins horaris de sortida té l'autobús que fa el recorregut Còrdova – Hinojosa els dies festius?
+* 14.15 i 20.00
+11.25 i 16.30
+07.00, 11.25, 14.30 i 19.30
+10.00 i 14.45
+> A l'apartat d'Hinojosa (Transportes Ureña), la línia de Festius indica les 14.15 i les 20.00.
+
+[L] Quin és el telèfon general d'informació que apareix a la capçalera del document?
+* 957 40 40 40
+957 40 44 79
+957 42 15 85
+957 76 70 77
+> Sota el títol Autobusos es mostra el telèfon d'informació general: 957 40 40 40.
+
+[L] A quina hora surt l'autobús cap a Conquista amb Linesur?
+* A les 17.00 h
+A les 13.00 h
+A les 10.30 h
+A les 20.00 h
+> A la llista de Linesur, la localitat de Conquista té una única sortida programada a les 17.00 h.
+
+[L] Quins dos telèfons s'indiquen per a l'empresa Linesur?
+* 957 27 81 00 i 957 42 15 85
+957 40 44 79 i 957 40 03 94
+957 76 70 77 i 957 40 40 40
+957 40 45 58 i 957 40 44 79
+> Sota el rètol Linesur s'hi detallen els telèfons 957 27 81 00 i 957 42 15 85.
+
+[L] A quina hora surt l'autobús cap a Valenzuela els dissabtes?
+* A les 13.00 h
+A les 17.15 h
+A les 10.00 h
+A les 20.00 h
+> Dins de la tercera columna (Tixe), Valenzuela té sortida els dissabtes a les 13.00 h.
+
+[L] Quines hores de sortida comparteixen La Granjuela i Los Blázquez?
+* 12.00 i 16.30
+11.25 i 14.30
+07.00 i 19.30
+10.00 i 14.45
+> Tant La Granjuela com Los Blázquez, a Transportes Ureña, tenen les sortides a les 12.00 i a les 16.30.
+
+[L] Quin advertiment fa el document sobre la validesa dels horaris publicats?
+* Les empreses d'autobusos poden canviar aquests horaris sense avís previ al diari.
+Els horaris només són vàlids durant els mesos d'hivern.
+Cal reservar plaça al telèfon d'informació amb 24 hores d'antelació.
+Els autobusos no admeten equipatge els dies festius.
+> Al subtítol s'avisa literalment que les empreses poden canviar aquests horaris sense avís previ al diari.
+
+[I] Un viatger vol anar a Alcaracejos un diumenge (festiu) al matí, abans de les 12.00 h. Quina empresa haurà d'agafar i per què?
+* Linesur, perquè ofereix sortides festives a les 06.15 i a les 10.30, mentre que Transportes Ureña només surt a la tarda (14.15 i 20.00).
+Transportes Ureña, perquè té més sortides matinals els dies festius que Linesur.
+Qualsevol de les dues empreses, ja que totes dues surten a les 10.30 els festius.
+Cap empresa, perquè en festiu no hi ha autobusos cap a Alcaracejos abans del migdia.
+> Comparant les dues empreses que arriben a Alcaracejos en festiu, només Linesur té horaris anteriors a les 12.00 h (06.15 i 10.30).
+
+[I] Un estudiant arriba a l'estació a les 15.00 h d'un divendres no lectiu (sense classe) per anar a Fuente Obejuna. A quina hora sortirà el següent autobús?
+* A les 18.55 h, perquè el servei de les 16.30 h només circula els divendres escolars.
+A les 16.30 h, perquè és un divendres i ja han passat les 14.45 h.
+A les 14.45 h, perquè és l'autobús més proper de la tarda.
+No tindrà autobús fins dissabte al matí a les 10.00 h.
+> A Fuente Obejuna (Transportes Ureña), la sortida de les 16.30 porta la nota «divendres escolar». En ser un divendres no lectiu i haver passat les 14.45, cal esperar el de les 18.55 h.
+
+[I] Si observes els horaris de Bujalance, Cañete i Maruanas (telèfon 957 40 45 58), quina conclusió se'n desprèn?
+* Totes tres localitats comparteixen exactament les mateixes hores de sortida en feiners, dissabtes i festius, cosa que indica que formen part de la mateixa ruta.
+Maruanas té més autobusos en festiu que Bujalance i Cañete.
+Bujalance només té servei els dies feiners i dissabtes, però no els festius.
+Cadascuna de les tres localitats surt a una hora diferent per evitar coincidències.
+> En comparar les tres fitxes, totes indiquen 07.30, 10.00, 12.00, 13.30, 15.30, 17.15, 19.00, 20.00 (feiners); 07.30, 10.00, 13.00, 17.15, 20.00 (dissabtes); i 10.00, 14.00, 19.15 (festius).
+
+[I] Una persona vol viatjar en autobús fins a Villaviciosa un dia festiu. Què ha de saber després de consultar tot el quadre?
+* Que no hi ha cap sortida programada en festiu cap a Villaviciosa (només circula en feiners i dissabtes).
+Que ha de trucar a Transportes Ureña perquè fa la línia els diumenges a les 20.00 h.
+Que té un autobús festiu a les 14.00 h igual que els dissabtes.
+Que hi pot anar amb Linesur a les 17.30 i a les 20.00 h.
+> Villaviciosa només apareix al bloc d'Auto Transportes López i Lisetur amb servei de feiners (13.30, 19.00) i dissabtes (14.00), sense cap horari de festius.`;
+
+    function parseSyntaxQuestions(rawText) {
+      const blocks = rawText
+        .trim()
+        .split(/\n\s*\n+/)
+        .map(b => b.trim())
+        .filter(Boolean);
+
+      if (blocks.length === 0) {
+        return { error: `No s'ha trobat cap bloc de pregunta. Comprova el format [L] / [I].`, questions: [] };
+      }
+
+      const parsed = [];
+      for (let i = 0; i < blocks.length; i++) {
+        const lines = blocks[i].split(`\n`).map(l => l.trim()).filter(Boolean);
+        const headerMatch = lines[0].match(/^\[(L|I)\]\s+(.+)$/i);
+        if (!headerMatch) {
+          return {
+            error: `Error al bloc ${i + 1}: la primera línia ha de començar per [L] o [I] seguit de l'enunciat.`,
+            questions: []
+          };
+        }
+
+        const type = headerMatch[1].toUpperCase();
+        const prompt = headerMatch[2].trim();
+        const options = [];
+        let correctIndex = -1;
+        let justification = ``;
+
+        for (let j = 1; j < lines.length; j++) {
+          const line = lines[j];
+          if (line.startsWith(`>`)) {
+            justification = line.slice(1).trim();
+          } else if (line.startsWith(`*`)) {
+            if (correctIndex !== -1) {
+              return {
+                error: `Error al bloc ${i + 1}: només hi pot haver una opció marcada amb *.`,
+                questions: []
+              };
+            }
+            correctIndex = options.length;
+            options.push(line.slice(1).trim());
+          } else {
+            options.push(line);
+          }
+        }
+
+        if (options.length < 2) {
+          return {
+            error: `Error al bloc ${i + 1}: cal incloure com a mínim dues opcions de resposta.`,
+            questions: []
+          };
+        }
+        if (correctIndex === -1) {
+          return {
+            error: `Error al bloc ${i + 1}: marca l'opció correcta començant la línia amb un asterisc (*).`,
+            questions: []
+          };
+        }
+
+        parsed.push({
+          id: `q_${i + 1}`,
+          type,
+          prompt,
+          options,
+          correctIndex,
+          justification
+        });
+      }
+
+      return { error: null, questions: parsed };
+    }
+
+    const appState = {
+      answers: {},
+      checked: false,
+      docExpanded: false,
+      docZoom: 1,
+      searchQuery: ``,
+      teacherOpen: false,
+      showTags: false,
+      immediateMode: false,
+      showJustification: true,
+      typeFilter: `all`,
+      syntaxText: DEFAULT_QUESTIONS_SYNTAX,
+      questions: []
+    };
+
+    function getVisibleQuestions() {
+      if (appState.typeFilter === `L`) {
+        return appState.questions.filter(q => q.type === `L`);
+      }
+      if (appState.typeFilter === `I`) {
+        return appState.questions.filter(q => q.type === `I`);
+      }
+      return appState.questions;
+    }
+
+    async function saveState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          answers: appState.answers,
+          checked: appState.checked,
+          docExpanded: appState.docExpanded,
+          docZoom: appState.docZoom,
+          searchQuery: appState.searchQuery,
+          showTags: appState.showTags,
+          immediateMode: appState.immediateMode,
+          showJustification: appState.showJustification,
+          typeFilter: appState.typeFilter,
+          syntaxText: appState.syntaxText
+        });
+      } catch (err) {
+        // Ignore transient sandbox persistence errors silently
+      }
+    }
+
+    function renderTimetable() {
+      const container = document.getElementById(`timetable-grid`);
+      const emptyMsg = document.getElementById(`empty-search-msg`);
+      if (!container) return;
+
+      const query = appState.searchQuery.trim().toLowerCase();
+      let totalMatches = 0;
+
+      container.innerHTML = ``;
+
+      for (const company of BUS_COMPANIES) {
+        const col = document.createElement(`section`);
+        col.className = `company-column`;
+        col.setAttribute(`aria-label`, company.name);
+
+        const head = document.createElement(`div`);
+        head.className = `company-header`;
+
+        const h3 = document.createElement(`h3`);
+        h3.className = `company-name`;
+        h3.textContent = company.name;
+        head.appendChild(h3);
+
+        const phoneP = document.createElement(`p`);
+        phoneP.className = `company-phone`;
+        phoneP.textContent = company.phone;
+        head.appendChild(phoneP);
+
+        col.appendChild(head);
+
+        let companyMatches = 0;
+
+        for (const sec of company.sections) {
+          if (sec.subband) {
+            const sub = document.createElement(`div`);
+            sub.className = `company-subband`;
+            sub.textContent = sec.subband;
+            col.appendChild(sub);
+          }
+
+          const ul = document.createElement(`ul`);
+          ul.className = `route-list`;
+
+          for (const route of sec.routes) {
+            const isMatch = query === `` || route.town.toLowerCase().includes(query);
+            if (isMatch) {
+              totalMatches++;
+              companyMatches++;
+            }
+
+            const li = document.createElement(`li`);
+            li.className = `route-item`;
+            if (query !== `` && isMatch) {
+              li.classList.add(`route-item--match`);
+            } else if (query !== `` && !isMatch) {
+              li.classList.add(`route-item--hidden`);
+            }
+
+            const townDiv = document.createElement(`div`);
+            townDiv.className = `route-town`;
+            townDiv.textContent = route.town;
+            li.appendChild(townDiv);
+
+            for (const row of route.rows) {
+              const rowDiv = document.createElement(`div`);
+              rowDiv.className = `route-schedule`;
+
+              const daySpan = document.createElement(`span`);
+              daySpan.className = `route-day`;
+              daySpan.textContent = row.day;
+
+              const timesSpan = document.createElement(`span`);
+              timesSpan.className = `route-times`;
+              timesSpan.textContent = row.times;
+
+              rowDiv.appendChild(daySpan);
+              rowDiv.appendChild(timesSpan);
+              li.appendChild(rowDiv);
+            }
+
+            ul.appendChild(li);
+          }
+
+          col.appendChild(ul);
+        }
+
+        if (query !== `` && companyMatches === 0) {
+          col.style.display = `none`;
+        }
+
+        container.appendChild(col);
+      }
+
+      if (emptyMsg) {
+        emptyMsg.hidden = totalMatches > 0 || query === ``;
+      }
+    }
+
+    function updateDocumentControls() {
+      const workspace = document.getElementById(`workspace`);
+      const expandBtn = document.getElementById(`expand-doc-btn`);
+      const zoomReadout = document.getElementById(`zoom-readout`);
+
+      document.documentElement.style.setProperty(`--doc-scale`, String(appState.docZoom));
+
+      if (zoomReadout) {
+        zoomReadout.textContent = `${Math.round(appState.docZoom * 100)}%`;
+      }
+
+      if (workspace) {
+        workspace.classList.toggle(`workspace--expanded`, appState.docExpanded);
+        workspace.classList.toggle(`workspace--split`, !appState.docExpanded);
+      }
+
+      if (expandBtn) {
+        expandBtn.setAttribute(`aria-pressed`, appState.docExpanded ? `true` : `false`);
+        expandBtn.textContent = appState.docExpanded ? `Reduir document` : `Ampliar document`;
+      }
+    }
+
+    function renderQuestions() {
+      const listEl = document.getElementById(`question-list`);
+      const subtitleEl = document.getElementById(`quiz-subtitle`);
+      if (!listEl) return;
+
+      const visible = getVisibleQuestions();
+      const countL = visible.filter(q => q.type === `L`).length;
+      const countI = visible.filter(q => q.type === `I`).length;
+
+      if (subtitleEl) {
+        if (appState.showTags) {
+          subtitleEl.textContent = `${visible.length} preguntes actives (${countL} de localització directa [L] i ${countI} d'inferència indirecta [I]).`;
+        } else {
+          subtitleEl.textContent = `${visible.length} preguntes de comprensió lectora sobre la fitxa d'horaris.`;
+        }
+      }
+
+      listEl.innerHTML = ``;
+
+      if (visible.length === 0) {
+        const empty = document.createElement(`div`);
+        empty.className = `inset`;
+        empty.textContent = `No hi ha preguntes actives amb el filtre seleccionat. Obre la Configuració docent per seleccionar un altre filtre.`;
+        listEl.appendChild(empty);
+        updateSummary();
+        return;
+      }
+
+      visible.forEach((q, idx) => {
+        const card = document.createElement(`article`);
+        card.className = `question-card`;
+        card.setAttribute(`data-qid`, q.id);
+
+        const header = document.createElement(`div`);
+        header.className = `question-header`;
+
+        const badge = document.createElement(`span`);
+        badge.className = `step-badge`;
+        badge.textContent = String(idx + 1);
+        header.appendChild(badge);
+
+        const metaWrap = document.createElement(`div`);
+        metaWrap.className = `question-meta-wrap`;
+
+        if (appState.showTags) {
+          const tagsRow = document.createElement(`div`);
+          tagsRow.className = `question-tags`;
+
+          const tag = document.createElement(`span`);
+          tag.className = q.type === `L` ? `status-tag` : `status-tag status-tag--neutral`;
+          tag.textContent = q.type === `L`
+            ? `[L] Localització directa`
+            : `[I] Inferència indirecta`;
+          tagsRow.appendChild(tag);
+          metaWrap.appendChild(tagsRow);
+        }
+
+        const prompt = document.createElement(`p`);
+        prompt.className = `question-prompt`;
+        prompt.id = `prompt_${q.id}`;
+        prompt.textContent = q.prompt;
+        metaWrap.appendChild(prompt);
+
+        header.appendChild(metaWrap);
+        card.appendChild(header);
+
+        const fieldset = document.createElement(`fieldset`);
+        fieldset.className = `options-fieldset`;
+        fieldset.setAttribute(`aria-labelledby`, `prompt_${q.id}`);
+
+        const selectedIdx = Object.prototype.hasOwnProperty.call(appState.answers, q.id)
+          ? appState.answers[q.id]
+          : null;
+        const shouldReveal = appState.checked || (appState.immediateMode && selectedIdx !== null);
+
+        q.options.forEach((optText, optIdx) => {
+          const label = document.createElement(`label`);
+          label.className = `option-label`;
+
+          if (selectedIdx === optIdx) {
+            label.classList.add(`option-label--selected`);
+          }
+          if (shouldReveal) {
+            if (optIdx === q.correctIndex) {
+              label.classList.add(`option-label--correct`);
+            } else if (selectedIdx === optIdx && optIdx !== q.correctIndex) {
+              label.classList.add(`option-label--wrong`);
+            }
+          }
+
+          const input = document.createElement(`input`);
+          input.type = `radio`;
+          input.name = `radio_${q.id}`;
+          input.value = String(optIdx);
+          input.checked = selectedIdx === optIdx;
+          input.addEventListener(`change`, () => {
+            handleAnswerSelect(q.id, optIdx);
+          });
+
+          const span = document.createElement(`span`);
+          span.className = `option-text`;
+          span.textContent = optText;
+
+          label.appendChild(input);
+          label.appendChild(span);
+          fieldset.appendChild(label);
+        });
+
+        card.appendChild(fieldset);
+
+        if (shouldReveal) {
+          const isCorrect = selectedIdx === q.correctIndex;
+          const fb = document.createElement(`div`);
+          fb.className = `question-feedback ${isCorrect ? `question-feedback--correct` : `question-feedback--wrong`}`;
+
+          const leadStrong = document.createElement(`strong`);
+          if (selectedIdx === null) {
+            leadStrong.textContent = `Sense resposta. `;
+          } else if (isCorrect) {
+            leadStrong.textContent = `Resposta correcta. `;
+          } else {
+            leadStrong.textContent = `Resposta incorrecta. `;
+          }
+          fb.appendChild(leadStrong);
+
+          if (!isCorrect) {
+            const correctNote = document.createElement(`span`);
+            correctNote.textContent = `Opció correcta: ${q.options[q.correctIndex]}. `;
+            fb.appendChild(correctNote);
+          }
+
+          if (appState.showJustification && q.justification) {
+            const justSpan = document.createElement(`span`);
+            justSpan.textContent = q.justification;
+            fb.appendChild(justSpan);
+          }
+
+          card.appendChild(fb);
+        }
+
+        listEl.appendChild(card);
+      });
+
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const visible = getVisibleQuestions();
+      const answeredEl = document.getElementById(`metric-answered`);
+      const scoreEl = document.getElementById(`metric-score`);
+      const breakdownTile = document.getElementById(`metric-breakdown-tile`);
+      const breakdownEl = document.getElementById(`metric-breakdown`);
+      const fillEl = document.getElementById(`progress-fill`);
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      let lTotal = 0;
+      let lCorrect = 0;
+      let iTotal = 0;
+      let iCorrect = 0;
+
+      for (const q of visible) {
+        const hasAns = Object.prototype.hasOwnProperty.call(appState.answers, q.id);
+        if (q.type === `L`) lTotal++;
+        if (q.type === `I`) iTotal++;
+
+        if (hasAns) {
+          answeredCount++;
+          if (appState.answers[q.id] === q.correctIndex) {
+            correctCount++;
+            if (q.type === `L`) lCorrect++;
+            if (q.type === `I`) iCorrect++;
+          }
+        }
+      }
+
+      if (answeredEl) {
+        answeredEl.textContent = `${answeredCount} / ${visible.length}`;
+      }
+
+      const pct = visible.length > 0 ? Math.round((answeredCount / visible.length) * 100) : 0;
+      if (fillEl) {
+        fillEl.style.width = `${pct}%`;
+      }
+
+      const showResults = appState.checked || (appState.immediateMode && answeredCount > 0);
+      if (scoreEl) {
+        scoreEl.textContent = showResults ? `${correctCount} / ${visible.length}` : `—`;
+      }
+
+      if (breakdownTile && breakdownEl) {
+        if (appState.showTags && showResults) {
+          breakdownTile.hidden = false;
+          breakdownEl.textContent = `[L] ${lCorrect}/${lTotal} · [I] ${iCorrect}/${iTotal}`;
+        } else {
+          breakdownTile.hidden = true;
+        }
+      }
+    }
+
+    function handleAnswerSelect(qid, optIdx) {
+      appState.answers[qid] = optIdx;
+      const resetBtn = document.getElementById(`reset-quiz-btn`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `Reiniciar respostes`;
+      }
+      renderQuestions();
+      saveState();
+    }
+
+    function handleCheckAll() {
+      const visible = getVisibleQuestions();
+      const statusMsg = document.getElementById(`quiz-status-msg`);
+      if (visible.length === 0) return;
+
+      appState.checked = true;
+      renderQuestions();
+      saveState();
+
+      let correct = 0;
+      let unanswered = 0;
+      for (const q of visible) {
+        if (!Object.prototype.hasOwnProperty.call(appState.answers, q.id)) {
+          unanswered++;
+        } else if (appState.answers[q.id] === q.correctIndex) {
+          correct++;
+        }
+      }
+
+      if (statusMsg) {
+        if (unanswered > 0) {
+          statusMsg.className = `inline-message inline-message--error`;
+          statusMsg.textContent = `Correcció completada: ${correct} encerts de ${visible.length}. Queden ${unanswered} preguntes sense respondre.`;
+        } else {
+          statusMsg.className = `inline-message inline-message--positive`;
+          statusMsg.textContent = `Fitxa corregida: ${correct} encerts de ${visible.length} preguntes.`;
+        }
+      }
+    }
+
+    function handleResetQuiz(btn) {
+      const statusMsg = document.getElementById(`quiz-status-msg`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Torna a prémer per reiniciar`;
+        if (statusMsg) {
+          statusMsg.className = `inline-message`;
+          statusMsg.textContent = `Prem una segona vegada "Torna a prémer per reiniciar" per esborrar totes les respostes.`;
+        }
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar respostes`;
+      appState.answers = {};
+      appState.checked = false;
+      if (statusMsg) {
+        statusMsg.className = `inline-message`;
+        statusMsg.textContent = `S'han reiniciat totes les respostes.`;
+      }
+      renderQuestions();
+      saveState();
+    }
+
+    function handleExportResults() {
+      const visible = getVisibleQuestions();
+      const statusMsg = document.getElementById(`quiz-status-msg`);
+      const lines = [
+        `FITXA DE LECTURA NÚM. 85 — HORARIS D'AUTOBUSOS (CÒRDOVA)`,
+        `============================================================`,
+        ``
+      ];
+
+      let correctCount = 0;
+      visible.forEach((q, idx) => {
+        const ansIdx = Object.prototype.hasOwnProperty.call(appState.answers, q.id)
+          ? appState.answers[q.id]
+          : null;
+        const ansText = ansIdx !== null ? q.options[ansIdx] : `(sense resposta)`;
+        const isOk = ansIdx === q.correctIndex;
+        if (isOk) correctCount++;
+
+        const prefix = appState.showTags ? `[${q.type}] ` : ``;
+        lines.push(`${idx + 1}. ${prefix}${q.prompt}`);
+        lines.push(`   Resposta marcada: ${ansText}`);
+        if (appState.checked || appState.immediateMode) {
+          lines.push(`   Estat: ${isOk ? `Correcta` : `Incorrecta (Correcta: ${q.options[q.correctIndex]})`}`);
+        }
+        lines.push(``);
+      });
+
+      lines.push(`Total encerts: ${correctCount} / ${visible.length}`);
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fitxa-85-horaris-autobusos.txt`
+        });
+        if (statusMsg) {
+          statusMsg.className = `inline-message inline-message--positive`;
+          statusMsg.textContent = `Resultats exportats al fitxer fitxa-85-horaris-autobusos.txt.`;
+        }
+      } else if (statusMsg) {
+        statusMsg.className = `inline-message inline-message--error`;
+        statusMsg.textContent = `L'exportació de fitxers no està disponible fora de l'entorn de quadern.`;
+      }
+    }
+
+    function toggleTeacherPanel(forceState) {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`toggle-teacher-btn`);
+      if (!panel || !btn) return;
+
+      const nextState = typeof forceState === `boolean` ? forceState : !appState.teacherOpen;
+      appState.teacherOpen = nextState;
+      panel.hidden = !nextState;
+      btn.setAttribute(`aria-expanded`, nextState ? `true` : `false`);
+      btn.textContent = nextState ? `Amagar configuració docent` : `Configuració docent`;
+
+      if (nextState) {
+        const editor = document.getElementById(`teacher-syntax-editor`);
+        if (editor) editor.value = appState.syntaxText;
+      }
+    }
+
+    function syncTeacherControlsToDOM() {
+      const showTagsEl = document.getElementById(`opt-show-tags`);
+      const immediateEl = document.getElementById(`opt-immediate`);
+      const justEl = document.getElementById(`opt-justification`);
+      const filterEl = document.getElementById(`opt-filter-type`);
+      const editorEl = document.getElementById(`teacher-syntax-editor`);
+
+      if (showTagsEl) showTagsEl.checked = appState.showTags;
+      if (immediateEl) immediateEl.checked = appState.immediateMode;
+      if (justEl) justEl.checked = appState.showJustification;
+      if (filterEl) filterEl.value = appState.typeFilter;
+      if (editorEl) editorEl.value = appState.syntaxText;
+    }
+
+    function applyTeacherSyntax() {
+      const editorEl = document.getElementById(`teacher-syntax-editor`);
+      const statusEl = document.getElementById(`teacher-status-msg`);
+      if (!editorEl) return;
+
+      const result = parseSyntaxQuestions(editorEl.value);
+      if (result.error) {
+        if (statusEl) {
+          statusEl.className = `inline-message inline-message--error`;
+          statusEl.textContent = result.error;
+        }
+        return;
+      }
+
+      appState.syntaxText = editorEl.value.trim();
+      appState.questions = result.questions;
+      appState.answers = {};
+      appState.checked = false;
+
+      const countL = result.questions.filter(q => q.type === `L`).length;
+      const countI = result.questions.filter(q => q.type === `I`).length;
+
+      if (statusEl) {
+        statusEl.className = `inline-message inline-message--positive`;
+        statusEl.textContent = `Configuració aplicada correctament: ${countL} preguntes [L] i ${countI} preguntes [I].`;
+      }
+
+      renderQuestions();
+      saveState();
+    }
+
+    function restoreDefaultQuestions() {
+      const editorEl = document.getElementById(`teacher-syntax-editor`);
+      const statusEl = document.getElementById(`teacher-status-msg`);
+      const parsed = parseSyntaxQuestions(DEFAULT_QUESTIONS_SYNTAX);
+      if (parsed.error) return;
+
+      appState.syntaxText = DEFAULT_QUESTIONS_SYNTAX;
+      appState.questions = parsed.questions;
+      appState.answers = {};
+      appState.checked = false;
+      appState.typeFilter = `all`;
+
+      if (editorEl) editorEl.value = DEFAULT_QUESTIONS_SYNTAX;
+      const filterEl = document.getElementById(`opt-filter-type`);
+      if (filterEl) filterEl.value = `all`;
+
+      if (statusEl) {
+        statusEl.className = `inline-message inline-message--positive`;
+        statusEl.textContent = `S'han restaurat les 14 preguntes originals (10 [L] i 4 [I]).`;
+      }
+
+      renderQuestions();
+      saveState();
+    }
+
+    async function initApp() {
+      const initialParse = parseSyntaxQuestions(DEFAULT_QUESTIONS_SYNTAX);
+      appState.questions = initialParse.questions;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (typeof saved.checked === `boolean`) appState.checked = saved.checked;
+            if (typeof saved.docExpanded === `boolean`) appState.docExpanded = saved.docExpanded;
+            if (typeof saved.docZoom === `number` && saved.docZoom >= 0.85 && saved.docZoom <= 1.45) {
+              appState.docZoom = saved.docZoom;
+            }
+            if (typeof saved.searchQuery === `string`) appState.searchQuery = saved.searchQuery;
+            if (typeof saved.showTags === `boolean`) appState.showTags = saved.showTags;
+            if (typeof saved.immediateMode === `boolean`) appState.immediateMode = saved.immediateMode;
+            if (typeof saved.showJustification === `boolean`) appState.showJustification = saved.showJustification;
+            if (saved.typeFilter === `all` || saved.typeFilter === `L` || saved.typeFilter === `I`) {
+              appState.typeFilter = saved.typeFilter;
+            }
+            if (typeof saved.syntaxText === `string` && saved.syntaxText.trim()) {
+              const restored = parseSyntaxQuestions(saved.syntaxText);
+              if (!restored.error && restored.questions.length > 0) {
+                appState.syntaxText = saved.syntaxText;
+                appState.questions = restored.questions;
+              }
+            }
+          }
+        } catch (err) {
+          // Proceed with default state if retrieval fails
+        }
+      }
+
+      const searchInput = document.getElementById(`town-search`);
+      if (searchInput) {
+        searchInput.value = appState.searchQuery;
+        searchInput.addEventListener(`input`, (e) => {
+          appState.searchQuery = e.target.value;
+          renderTimetable();
+          saveState();
+        });
+      }
+
+      const clearSearchBtn = document.getElementById(`clear-search-btn`);
+      if (clearSearchBtn) {
+        clearSearchBtn.addEventListener(`click`, () => {
+          appState.searchQuery = ``;
+          if (searchInput) searchInput.value = ``;
+          renderTimetable();
+          saveState();
+        });
+      }
+
+      const zoomOutBtn = document.getElementById(`zoom-out-btn`);
+      if (zoomOutBtn) {
+        zoomOutBtn.addEventListener(`click`, () => {
+          appState.docZoom = Math.max(0.85, Math.round((appState.docZoom - 0.1) * 100) / 100);
+          updateDocumentControls();
+          saveState();
+        });
+      }
+
+      const zoomInBtn = document.getElementById(`zoom-in-btn`);
+      if (zoomInBtn) {
+        zoomInBtn.addEventListener(`click`, () => {
+          appState.docZoom = Math.min(1.4, Math.round((appState.docZoom + 0.1) * 100) / 100);
+          updateDocumentControls();
+          saveState();
+        });
+      }
+
+      const expandDocBtn = document.getElementById(`expand-doc-btn`);
+      if (expandDocBtn) {
+        expandDocBtn.addEventListener(`click`, () => {
+          appState.docExpanded = !appState.docExpanded;
+          updateDocumentControls();
+          saveState();
+        });
+      }
+
+      const checkAllBtn = document.getElementById(`check-all-btn`);
+      if (checkAllBtn) checkAllBtn.addEventListener(`click`, handleCheckAll);
+
+      const resetQuizBtn = document.getElementById(`reset-quiz-btn`);
+      if (resetQuizBtn) {
+        resetQuizBtn.addEventListener(`click`, () => handleResetQuiz(resetQuizBtn));
+      }
+
+      const exportBtn = document.getElementById(`export-btn`);
+      if (exportBtn) exportBtn.addEventListener(`click`, handleExportResults);
+
+      const toggleTeacherBtn = document.getElementById(`toggle-teacher-btn`);
+      if (toggleTeacherBtn) toggleTeacherBtn.addEventListener(`click`, () => toggleTeacherPanel());
+
+      const closeTeacherBtn = document.getElementById(`close-teacher-btn`);
+      if (closeTeacherBtn) closeTeacherBtn.addEventListener(`click`, () => toggleTeacherPanel(false));
+
+      const applySyntaxBtn = document.getElementById(`apply-syntax-btn`);
+      if (applySyntaxBtn) applySyntaxBtn.addEventListener(`click`, applyTeacherSyntax);
+
+      const restoreSyntaxBtn = document.getElementById(`restore-syntax-btn`);
+      if (restoreSyntaxBtn) restoreSyntaxBtn.addEventListener(`click`, restoreDefaultQuestions);
+
+      const showTagsEl = document.getElementById(`opt-show-tags`);
+      if (showTagsEl) {
+        showTagsEl.addEventListener(`change`, (e) => {
+          appState.showTags = e.target.checked;
+          renderQuestions();
+          saveState();
+        });
+      }
+
+      const immediateEl = document.getElementById(`opt-immediate`);
+      if (immediateEl) {
+        immediateEl.addEventListener(`change`, (e) => {
+          appState.immediateMode = e.target.checked;
+          renderQuestions();
+          saveState();
+        });
+      }
+
+      const justEl = document.getElementById(`opt-justification`);
+      if (justEl) {
+        justEl.addEventListener(`change`, (e) => {
+          appState.showJustification = e.target.checked;
+          renderQuestions();
+          saveState();
+        });
+      }
+
+      const filterEl = document.getElementById(`opt-filter-type`);
+      if (filterEl) {
+        filterEl.addEventListener(`change`, (e) => {
+          appState.typeFilter = e.target.value;
+          renderQuestions();
+          saveState();
+        });
+      }
+
+      document.addEventListener(`keydown`, (e) => {
+        if (e.altKey && (e.key === `d` || e.key === `D`)) {
+          e.preventDefault();
+          toggleTeacherPanel();
+        }
+      });
+
+      syncTeacherControlsToDOM();
+      updateDocumentControls();
+      renderTimetable();
+      renderQuestions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

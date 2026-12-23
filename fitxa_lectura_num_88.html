@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="broadsheet">
+  <title>Fitxa de lectura núm. 88 — Tradicions (La trikitixa)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=IBM+Plex+Mono:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+      --error-container: #f8dedc;
+      --on-error-container: #6e1510;
+
+      /* Semantic */
+      --positive: #1f6b3b;
+      --positive-container: #dfece3;
+      --on-positive-container: #144a27;
+      --warning: #8a5508;
+      --focus: #990f3d;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+
+      /* Dynamic reading zoom */
+      --doc-zoom: 1;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      font-optical-sizing: auto;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      border-radius: var(--rounded);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Broadsheet Masthead */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .masthead-tag {
+      color: var(--secondary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg) var(--space-md);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .lede {
+      margin: 0;
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      line-height: 1.45;
+    }
+
+    /* Buttons (Square Broadsheet) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .btn:active:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn--primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn--primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn--compact {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    .btn--ghost {
+      background-color: transparent;
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+
+    .btn--ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .btn--active {
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+
+    .btn--active:hover:not(:disabled) {
+      background-color: var(--outline);
+      color: var(--background);
+    }
+
+    /* Key Metrics Row (Column hairlines, no fills) */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-md);
+    }
+
+    .metric-cell {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .metric-cell:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .metric-sub {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .metric-sub--primary {
+      color: var(--primary);
+    }
+
+    /* Progress hairline bar */
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background-color: var(--surface-container);
+      margin-top: var(--space-xs);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-column);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Hidden Teacher Panel */
+    .teacher-panel {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .teacher-panel[hidden] {
+      display: none;
+    }
+
+    .teacher-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-md);
+    }
+
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .teacher-options {
+      display: grid;
+      gap: var(--space-md);
+      border-right: var(--rule-column);
+      padding-right: var(--space-lg);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.35;
+      min-height: 36px;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 2px 0 0 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .syntax-box {
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      padding: var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .syntax-box code {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      background-color: var(--surface-container-low);
+      padding: 1px 4px;
+    }
+
+    .syntax-box ul {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .editor-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .syntax-textarea {
+      width: 100%;
+      min-height: 260px;
+      padding: var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .teacher-status {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border-left: 3px solid var(--primary);
+      margin-top: var(--space-sm);
+    }
+
+    .teacher-status--error {
+      border-left-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .workspace-grid.is-doc-expanded {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-sm);
+    }
+
+    /* Document Panel (Expandable & Zoomable) */
+    .doc-panel {
+      container-type: inline-size;
+    }
+
+    .doc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0 var(--space-md) 0;
+      border-bottom: var(--rule-ink);
+      margin-bottom: var(--space-md);
+    }
+
+    .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .zoom-readout {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      min-width: 52px;
+      text-align: center;
+      padding: 0 var(--space-xs);
+    }
+
+    .article-sheet {
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      padding: var(--space-xl);
+    }
+
+    .article-header {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .article-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: calc(1.85rem * var(--doc-zoom));
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .article-byline {
+      font-family: var(--font-label);
+      font-size: calc(0.84rem * var(--doc-zoom));
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: right;
+    }
+
+    .article-body {
+      font-size: calc(1.03rem * var(--doc-zoom));
+      line-height: 1.62;
+      color: var(--on-surface);
+    }
+
+    @container (min-width: 780px) {
+      .article-body {
+        column-count: 2;
+        column-gap: var(--space-xl);
+        column-rule: var(--rule-column);
+      }
+      .article-figure {
+        break-inside: avoid;
+      }
+    }
+
+    .article-para {
+      margin: 0 0 var(--space-md) 0;
+      padding: var(--space-xs) var(--space-sm);
+      margin-left: calc(var(--space-sm) * -1);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      break-inside: avoid;
+    }
+
+    .article-para.is-highlighted {
+      background-color: var(--primary-container);
+      box-shadow: inset 4px 0 0 var(--primary);
+    }
+
+    .para-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.78em;
+      color: var(--primary);
+      margin-right: var(--space-xs);
+      user-select: none;
+    }
+
+    .para-num[hidden] {
+      display: none;
+    }
+
+    .dropcap {
+      float: left;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 3.1em;
+      line-height: 0.85;
+      padding-right: 0.14em;
+      padding-top: 0.06em;
+      color: var(--primary);
+    }
+
+    .article-figure {
+      margin: 0 0 var(--space-lg) 0;
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+    }
+
+    .article-figure svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 220px;
+      color: var(--on-surface);
+    }
+
+    .article-caption {
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: calc(0.8125rem * var(--doc-zoom));
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-top: var(--rule-column);
+      padding-top: var(--space-xs);
+    }
+
+    /* Questions Column */
+    .questions-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0 var(--space-md) 0;
+      border-bottom: var(--rule-ink);
+      margin-bottom: var(--space-md);
+    }
+
+    .questions-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .q-card {
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .q-card:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-num-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .q-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    .q-tag--inf {
+      color: var(--primary);
+    }
+
+    .q-prompt {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .options-grid {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .option-btn.is-selected {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+      box-shadow: inset 4px 0 0 var(--on-surface);
+      font-weight: 600;
+    }
+
+    .option-btn.is-correct {
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+      box-shadow: inset 4px 0 0 var(--positive);
+      font-weight: 600;
+    }
+
+    .option-btn.is-incorrect {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+
+    .option-letter {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      min-width: 22px;
+      padding-top: 2px;
+    }
+
+    .open-answer-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .open-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .open-input {
+      width: 100%;
+      min-height: 76px;
+      padding: var(--space-sm);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      resize: vertical;
+    }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .q-feedback {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border-left: 3px solid var(--outline);
+      background-color: var(--surface-container-low);
+    }
+
+    .q-feedback--ok {
+      border-left-color: var(--positive);
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .q-feedback--err {
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .q-feedback--guide {
+      border-left-color: var(--tertiary);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .empty-state {
+      padding: var(--space-xl);
+      border: 1px dashed var(--outline);
+      background-color: var(--surface-container-low);
+      text-align: left;
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .teacher-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .teacher-options {
+        border-right: 0;
+        padding-right: 0;
+        border-bottom: var(--rule-column);
+        padding-bottom: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .metrics-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-sm) 0;
+      }
+      .metric-cell:nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .article-sheet {
+        padding: var(--space-md);
+      }
+      .article-byline {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Masthead -->
+    <header>
+      <div class="masthead-line">
+        <div class="masthead-meta">
+          <span>Fitxa de lectura núm. 88</span>
+          <span class="masthead-tag">Comprensió lectora</span>
+        </div>
+        <div class="masthead-meta">
+          <span id="masthead-counts">10 [L] localització · 4 [I] inferència</span>
+          <button
+            type="button"
+            id="btn-toggle-teacher"
+            class="btn btn--ghost btn--compact"
+            aria-expanded="false"
+            aria-controls="teacher-panel"
+            onclick="toggleTeacherPanel()"
+            title="Obre o amaga el panell docent (Alt+D)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            Configuració docent
+          </button>
+        </div>
+      </div>
+
+      <div class="masthead">
+        <h1>Tradicions: la trikitixa i les classes de Kepa Junkera</h1>
+        <p class="lede">
+          Fitxa interactiva de lectura comprensiva basada en l'article «Tradiciones» (Enrique Calduch, 1986). Amplia el document per llegir-lo amb comoditat i respon les preguntes de localització directa i d'inferència indirecta.
+        </p>
+      </div>
+    </header>
+
+    <!-- Hidden Teacher Configuration Panel -->
+    <section id="teacher-panel" class="teacher-panel" aria-label="Panell de configuració docent" hidden>
+      <div class="teacher-header">
+        <div>
+          <span class="section-label">Panell de configuració docent (amagat)</span>
+          <h2>Gestió de la fitxa amb sintaxi [L] i [I]</h2>
+        </div>
+        <div class="action-group">
+          <button type="button" class="btn btn--compact" onclick="exportSummary()">
+            Exporta informe (.txt)
+          </button>
+          <button type="button" class="btn btn--compact" onclick="toggleTeacherPanel()">
+            Amaga el panell
+          </button>
+        </div>
+      </div>
+
+      <div class="teacher-grid">
+        <div class="teacher-options">
+          <div>
+            <span class="section-label">Opcions de la fitxa</span>
+            <label class="check-row">
+              <input type="checkbox" id="cfg-show-tags" onchange="updateTeacherOption('showTags', this.checked)">
+              <span>Mostra les etiquetes [L] i [I] a l'alumnat</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="cfg-instant-check" onchange="updateTeacherOption('instantCheck', this.checked)">
+              <span>Correcció automàtica en marcar una resposta</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="cfg-allow-locate" onchange="updateTeacherOption('allowLocate', this.checked)">
+              <span>Permet el botó «Localitza al text» com a guia</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="cfg-show-para-nums" onchange="updateTeacherOption('showParaNums', this.checked)">
+              <span>Numera els paràgrafs del text (§1–§6)</span>
+            </label>
+          </div>
+
+          <div class="syntax-box">
+            <strong>Guia ràpida de sintaxi [L] i [I]</strong>
+            <ul>
+              <li><code>[L]</code> indica una pregunta de <strong>localització directa</strong>.</li>
+              <li><code>[I]</code> indica una pregunta d'<strong>inferència indirecta</strong>.</li>
+              <li>Separa l'enunciat i les opcions amb <code>|</code> i marca la correcta amb <code>*</code> al davant.</li>
+              <li>Afegeix <code>::</code> al final per indicar l'evidència (ex. <code>§3</code>) o la justificació.</li>
+              <li>Sense <code>|</code> es crea una pregunta oberta: <code>[L] Enunciat :: Resposta guia</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <label for="teacher-syntax-editor" class="editor-label">
+            Banc de preguntes en sintaxi [L] / [I] (una pregunta per línia)
+          </label>
+          <textarea id="teacher-syntax-editor" class="syntax-textarea" spellcheck="false"></textarea>
+          <div id="teacher-syntax-status" class="teacher-status" role="status">
+            10 [L] localització directa · 4 [I] inferència indirecta carregades.
+          </div>
+          <div class="q-actions" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn--primary" onclick="applyTeacherSyntax()">
+              Aplica les preguntes [L] / [I]
+            </button>
+            <button type="button" id="btn-restore-defaults" class="btn" onclick="restoreDefaultQuestions(this)">
+              Restaura les 14 preguntes originals
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Summary Metrics -->
+    <section class="metrics-strip" aria-label="Resum de progrés i puntuació">
+      <div class="metric-cell">
+        <span class="metric-label">Progrés total</span>
+        <span class="metric-value" id="stat-progress">0 / 14</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-label">Encerts comprovats</span>
+        <span class="metric-value" id="stat-score">0 / 14</span>
+        <span class="metric-sub metric-sub--primary" id="stat-accuracy">Sense comprovar</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-label">Localització directa [L]</span>
+        <span class="metric-value" id="stat-loc">0 / 10</span>
+        <span class="metric-sub" id="stat-loc-sub">Dades explícites al text</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-label">Inferència indirecta [I]</span>
+        <span class="metric-value" id="stat-inf">0 / 4</span>
+        <span class="metric-sub" id="stat-inf-sub">Deducció i síntesi</span>
+      </div>
+    </section>
+
+    <!-- Filter & Global Actions Toolbar -->
+    <div class="toolbar">
+      <div class="filter-group" role="group" aria-label="Filtra les preguntes per tipus">
+        <button type="button" id="filter-all" class="btn btn--compact btn--active" onclick="setFilter('all')">
+          Totes (14)
+        </button>
+        <button type="button" id="filter-L" class="btn btn--compact" onclick="setFilter('L')">
+          Localització [L] (10)
+        </button>
+        <button type="button" id="filter-I" class="btn btn--compact" onclick="setFilter('I')">
+          Inferència [I] (4)
+        </button>
+      </div>
+      <div class="action-group">
+        <button type="button" class="btn btn--primary btn--compact" onclick="checkAllQuestions()">
+          Comprova totes les respostes
+        </button>
+        <button type="button" id="btn-reset-all" class="btn btn--compact" onclick="resetStudentWork(this)">
+          Reinicia les respostes
+        </button>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Workspace -->
+    <main id="workspace-grid" class="workspace-grid">
+      <!-- Expandable Primary Document -->
+      <section id="document-panel" class="doc-panel section-open" aria-label="Document principal de lectura">
+        <span class="section-label">Document principal · Article ampliable</span>
+        <div class="doc-controls">
+          <div class="zoom-group" role="group" aria-label="Control de mida del text">
+            <button type="button" class="btn btn--compact" onclick="adjustZoom(-0.1)" aria-label="Redueix la mida del text">
+              A−
+            </button>
+            <span class="zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="btn btn--compact" onclick="adjustZoom(0.1)" aria-label="Augmenta la mida del text">
+              A+
+            </button>
+            <button type="button" class="btn btn--ghost btn--compact" onclick="resetZoom()" aria-label="Restableix la mida al 100%">
+              100%
+            </button>
+          </div>
+          <div class="action-group">
+            <button type="button" id="btn-clear-hl" class="btn btn--ghost btn--compact" onclick="clearHighlights()" hidden>
+              Treu el ressaltat
+            </button>
+            <button
+              type="button"
+              id="btn-expand-doc"
+              class="btn btn--compact"
+              aria-pressed="false"
+              onclick="toggleDocExpand()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+              Amplia el document
+            </button>
+          </div>
+        </div>
+
+        <article class="article-sheet" id="article-sheet">
+          <div class="article-header">
+            <h2 class="article-title">TRADICIONS</h2>
+            <div class="article-byline">
+              <span><strong>Text:</strong> Enrique Calduch (1986)</span>
+              <span><strong>Fotos:</strong> Renzo Palanca</span>
+            </div>
+          </div>
+
+          <div class="article-body">
+            <figure class="article-figure">
+              <svg viewBox="0 0 420 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Editorial ink schematic of a single-row diatonic button accordion (trikitixa) and tambourine (pandereta) -->
+                <!-- Left wooden casing -->
+                <rect x="44" y="34" width="54" height="114" stroke="currentColor" stroke-width="2.5"></rect>
+                <line x1="56" y1="44" x2="56" y2="138" stroke="currentColor" stroke-width="1.5"></line>
+                <!-- Bass buttons (left) -->
+                <circle cx="74" cy="64" r="4.5" stroke="currentColor" stroke-width="1.8"></circle>
+                <circle cx="74" cy="82" r="4.5" stroke="currentColor" stroke-width="1.8"></circle>
+                <circle cx="74" cy="100" r="4.5" stroke="currentColor" stroke-width="1.8"></circle>
+                <circle cx="74" cy="118" r="4.5" stroke="currentColor" stroke-width="1.8"></circle>
+                <!-- Pleated bellows -->
+                <path d="M98 38 L114 30 L128 38 L142 30 L156 38 L170 30 L184 38 L198 30 L212 38" stroke="currentColor" stroke-width="2"></path>
+                <path d="M98 144 L114 152 L128 144 L142 152 L156 144 L170 152 L184 144 L198 152 L212 144" stroke="currentColor" stroke-width="2"></path>
+                <line x1="114" y1="30" x2="114" y2="152" stroke="currentColor" stroke-width="1.4"></line>
+                <line x1="128" y1="38" x2="128" y2="144" stroke="currentColor" stroke-width="1.4"></line>
+                <line x1="142" y1="30" x2="142" y2="152" stroke="currentColor" stroke-width="1.4"></line>
+                <line x1="156" y1="38" x2="156" y2="144" stroke="currentColor" stroke-width="1.4"></line>
+                <line x1="170" y1="30" x2="170" y2="152" stroke="currentColor" stroke-width="1.4"></line>
+                <line x1="184" y1="38" x2="184" y2="144" stroke="currentColor" stroke-width="1.4"></line>
+                <line x1="198" y1="30" x2="198" y2="152" stroke="currentColor" stroke-width="1.4"></line>
+                <!-- Right casing & single row of buttons -->
+                <rect x="212" y="34" width="58" height="114" stroke="currentColor" stroke-width="2.5"></rect>
+                <rect x="220" y="42" width="16" height="98" stroke="currentColor" stroke-width="1.3"></rect>
+                <!-- Single row of melody buttons -->
+                <circle cx="250" cy="48" r="4" fill="currentColor"></circle>
+                <circle cx="250" cy="61" r="4" fill="currentColor"></circle>
+                <circle cx="250" cy="74" r="4" fill="currentColor"></circle>
+                <circle cx="250" cy="87" r="4" fill="currentColor"></circle>
+                <circle cx="250" cy="100" r="4" fill="currentColor"></circle>
+                <circle cx="250" cy="113" r="4" fill="currentColor"></circle>
+                <circle cx="250" cy="126" r="4" fill="currentColor"></circle>
+                <circle cx="250" cy="138" r="4" fill="currentColor"></circle>
+                <!-- Pandereta beside the trikitixa -->
+                <circle cx="342" cy="96" r="42" stroke="currentColor" stroke-width="2.5"></circle>
+                <circle cx="342" cy="96" r="32" stroke="currentColor" stroke-width="1.3"></circle>
+                <circle cx="342" cy="54" r="5" fill="var(--background)" stroke="currentColor" stroke-width="1.6"></circle>
+                <circle cx="378" cy="75" r="5" fill="var(--background)" stroke="currentColor" stroke-width="1.6"></circle>
+                <circle cx="378" cy="117" r="5" fill="var(--background)" stroke="currentColor" stroke-width="1.6"></circle>
+                <circle cx="342" cy="138" r="5" fill="var(--background)" stroke="currentColor" stroke-width="1.6"></circle>
+                <circle cx="306" cy="117" r="5" fill="var(--background)" stroke="currentColor" stroke-width="1.6"></circle>
+                <circle cx="306" cy="75" r="5" fill="var(--background)" stroke="currentColor" stroke-width="1.6"></circle>
+                <!-- Pointer annotation for single button row -->
+                <line x1="256" y1="61" x2="290" y2="34" stroke="var(--primary)" stroke-width="1.5"></line>
+                <text x="294" y="37" fill="var(--primary)" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700">1 FILA DE BOTONS</text>
+              </svg>
+              <figcaption class="article-caption">
+                <span>Esquema de trikitixa (acordió diatònic d'una fila de botons) i pandereta</span>
+                <span>(Kepa Junkera - 2007)</span>
+              </figcaption>
+            </figure>
+
+            <p class="article-para" id="para-1">
+              <span class="para-num" data-para-label>[§1]</span><span class="dropcap">L</span>a trikitixa és com anomenen els bascos un petit acordió que, juntament amb alguna pandereta, ha servit i serveix per fer música popular a les festes i als balls dels pobles. La tradició de fer aquest tipus de música s'estava perdent, però des de fa poc temps alguns experts l'estan ensenyant perquè no s'oblidi i, curiosament, els principals alumnes són els nens petits.
+            </p>
+
+            <p class="article-para" id="para-2">
+              <span class="para-num" data-para-label>[§2]</span>Kepa Junkera ja és un autèntic professional de la trikitixa. Estudiant al conservatori de música de Bilbao, es reuneix habitualment amb dos amics més i participa amb el seu instrument en festes populars, balls, casaments i tota mena de celebracions, tocant sempre melodies tradicionals. Ara, a més, a Galdácano i Durango, a Biscaia, fa classes a nens petits entusiasmats per aprendre cançons populars.
+            </p>
+
+            <p class="article-para" id="para-3">
+              <span class="para-num" data-para-label>[§3]</span>«La trikitixa realment és un acordió diatònic molt senzill que es creu que van portar a Euskadi els mariners a principi de segle», explica en Kepa, «i com que només funciona amb una fila de botons, resultava molt fàcil per aprendre i interpretar cançons».
+            </p>
+
+            <p class="article-para" id="para-4">
+              <span class="para-num" data-para-label>[§4]</span>Saber tocar aquest instrument està molt ben considerat, i els pares de prop dels 50 alumnes que té el jove mestre es van entusiasmar amb la possibilitat que els seus fills n'aprenguessin per poder transmetre la tradició. Totes les tardes en Kepa els fa classes.
+            </p>
+
+            <p class="article-para" id="para-5">
+              <span class="para-num" data-para-label>[§5]</span>Oláiz Zabala té 11 anys i és de Berliz; a ella, que és una de les més grans de la classe, li agrada tocar i aprendre simplement perquè el so és molt bonic. Vol ser com en Kepa, que als 14 anys va aprendre tot sol i que porta fetes fins ara més de 130 actuacions. «Per a ells aprendre és com jugar», comenta el jove professor. «És com si anessin a practicar pilota o alguna cosa així. Ho porten dins i no pensen que són en una classe; es limiten a divertir-se».
+            </p>
+
+            <p class="article-para" id="para-6">
+              <span class="para-num" data-para-label>[§6]</span>El que saben, perquè els ho han explicat, és que estan recuperant un instrument i amb ell unes cançons populars. S'ha passat que només el toquin els molt grans a que l'aprenguin els nens. Allò que es considerava un instrument de vells acaba d'agafar el relleu.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Interactive Questions Panel -->
+      <section id="questions-panel" class="section-open" aria-label="Preguntes de comprensió lectora">
+        <span class="section-label">Observo i contesto · Activitats</span>
+        <div class="questions-header">
+          <h2 id="questions-heading">Qüestionari de comprensió (14 preguntes)</h2>
+          <span class="metric-label" id="active-mode-label">Mode pràctica</span>
+        </div>
+        <div id="questions-list" class="questions-list"></div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Fitxa núm. 88 · Text font: article «Tradiciones» d'Enrique Calduch (1986), fotos de Renzo Palanca.</span>
+      <span>Drecera docent: Alt+D per obrir o amagar el panell de configuració.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const DEFAULT_SYNTAX_BANK = [
+      `[L] Com anomenen els bascos aquest petit acordió i quin altre instrument l'acompanya sovint? | *Trikitixa, acompanyat d'alguna pandereta | Trikitixa, acompanyat d'una guitarra acústica | Txistu, acompanyat d'un tamboril | Acordió cromàtic, acompanyat d'unes castanyoles :: §1 — El text indica que l'anomenen «trikitixa» i que es toca juntament amb alguna pandereta.`,
+      `[L] Quin tipus de música s'interpreta amb aquest instrument i en quins actes hi participa en Kepa Junkera? | Música clàssica en auditoris i teatres | *Melodies tradicionals i música popular en festes, balls, casaments i tota mena de celebracions | Cançons modernes de rock en festivals | Música coral en cerimònies religioses :: §1 §2 — S'utilitza per fer música popular i melodies tradicionals en festes, balls, casaments i tota mena de celebracions.`,
+      `[L] On estudia música en Kepa Junkera i amb quants amics es reuneix habitualment? | Al conservatori de Sant Sebastià, amb tres amics més | A l'escola de Durango, en solitari | *Al conservatori de música de Bilbao, amb dos amics més | Al conservatori de Vitòria, amb cinc companys :: §2 — Estudia al conservatori de música de Bilbao i es reuneix habitualment amb dos amics més.`,
+      `[L] En quines dues localitats de Biscaia fa classes en Kepa Junkera als nens petits? | A Bilbao i a Berliz | *A Galdácano i a Durango | A Durango i a Sant Sebastià | A Galdácano i a Bilbao :: §2 — Fa classes a nens petits a Galdácano i Durango, a Biscaia.`,
+      `[L] Qui es creu que va portar aquest acordió a Euskadi i en quina època? | Els pastors del Pirineu a finals del segle XIX | *Els mariners a principi de segle | Els comerciants francesos a mitjan segle XX | Els estudiants del conservatori l'any 1986 :: §3 — En Kepa explica que es creu que el van portar els mariners a principi de segle.`,
+      `[L] Quantes files de botons té la trikitixa segons l'explicació d'en Kepa? | Dues files de botons paral·leles | Tres files de botons cromàtics | *Només una fila de botons | Quatre files de tecles i botons :: §3 — Només funciona amb una fila de botons, fet que facilitava aprendre cançons.`,
+      `[L] Quants alumnes té aproximadament en Kepa Junkera i quan els fa classe? | Uns 25 alumnes, els dissabtes al matí | *Prop de 50 alumnes, totes les tardes | Més de 130 alumnes, dos cops per setmana | Uns 15 alumnes, cada matí :: §4 — Els pares de prop de 50 alumnes es van entusiasmar, i en Kepa fa classes totes les tardes.`,
+      `[L] Quants anys té l'Oláiz Zabala, d'on és i per què li agrada tocar? | Té 14 anys, és de Durango i vol tocar en casaments | Té 11 anys, és de Bilbao i li ho demanen els pares | *Té 11 anys, és de Berliz i li agrada perquè el so és molt bonic | Té 10 anys, és de Galdácano i vol ser professora :: §5 — L'Oláiz Zabala té 11 anys, és de Berliz i toca simplement perquè el so és molt bonic.`,
+      `[L] A quina edat va aprendre a tocar tot sol en Kepa Junkera i quantes actuacions porta fetes? | Als 11 anys i porta prop de 50 actuacions | *Als 14 anys i porta fetes més de 130 actuacions | Als 16 anys i porta unes 100 actuacions | Als 12 anys i porta més de 200 actuacions :: §5 — En Kepa va aprendre tot sol als 14 anys i porta fetes fins ara més de 130 actuacions.`,
+      `[L] Qui va escriure el text de l'article i qui en va fer les fotografies? | Text de Renzo Palanca i fotos d'Enrique Calduch (1986) | Text de Kepa Junkera i fotos d'Oláiz Zabala (2007) | *Text d'Enrique Calduch (1986) i fotos de Renzo Palanca | Text d'Enrique Calduch (2007) i fotos de Kepa Junkera :: El peu de crèdits atribueix el text a Enrique Calduch (1986) i les fotos a Renzo Palanca.`,
+      `[I] Quina diferència temporal es dedueix entre la redacció de l'article i la fotografia que l'acompanya a la fitxa? | La foto és anterior al text perquè en Kepa encara era estudiant | *El text es va escriure el 1986, mentre que la fotografia de Kepa Junkera és del 2007, vint-i-un anys posterior | Tots dos materials es van publicar simultàniament el 1986 | El text es va escriure el 2007 recordant l'any 1986 :: Contrastant els crèdits (1986) amb el peu de foto «(Kepa Junkera - 2007)», s'infereix que la imatge és posterior a l'article.`,
+      `[I] Per què l'article conclou que aquest instrument «acaba d'agafar el relleu»? | Perquè els mariners han portat acordions nous de l'estranger | Perquè ara només es toca dins dels conservatoris professionals | *Perquè una tradició que s'estava perdent i semblava reservada a la gent gran ara passa als nens petits | Perquè en Kepa Junkera ha deixat d'actuar en festes populars :: §1 §4 §6 — S'ha passat que només el toquin els molt grans a que l'aprenguin els nens per transmetre la tradició.`,
+      `[I] A partir del que explica en Kepa Junkera, per què els alumnes no senten que són en una classe convencional? | Perquè no fan servir instruments durant les sessions | Perquè només es reuneixen en dies de festa major | *Perquè la senzillesa d'una sola fila de botons i l'enfocament lúdic fan que ho visquin com un joc, igual que practicar pilota | Perquè cadascú assaja sol a casa seva :: §3 §5 — La facilitat tècnica de l'acordió i l'actitud de joc («es limiten a divertir-se») expliquen aquesta sensació.`,
+      `[I] Què es pot inferir sobre l'edat de la majoria d'alumnes del grup de Kepa Junkera a partir de la informació sobre l'Oláiz Zabala? | Que gairebé tots tenen més de 14 anys | *Que la majoria tenen 11 anys o menys, ja que el text destaca que ella, amb 11 anys, és una de les més grans de la classe | Que tots els alumnes del grup tenen exactament 11 anys | Que la meitat del grup són adults molt grans de Berliz :: §1 §5 — Si l'Oláiz té 11 anys i és «una de les més grans de la classe», la resta són nens més petits o com a màxim d'11 anys.`
+    ].join(`\n`);
+
+    const appState = {
+      questions: [],
+      answers: {},
+      checked: {},
+      filter: `all`,
+      zoom: 1,
+      docExpanded: false,
+      teacherOpen: false,
+      highlightedPara: null,
+      teacherConfig: {
+        showTags: true,
+        instantCheck: false,
+        allowLocate: true,
+        showParaNums: true
+      },
+      rawSyntax: DEFAULT_SYNTAX_BANK
+    };
+
+    function parseSyntaxBank(rawText) {
+      const lines = rawText.split(`\n`);
+      const parsed = [];
+      const errors = [];
+
+      for (let i = 0; i < lines.length; i++) {
+        const rawLine = lines[i].trim();
+        if (!rawLine) continue;
+
+        const match = rawLine.match(/^\[(L|I)\]\s*(.+)$/i);
+        if (!match) {
+          errors.push(`Línia ${i + 1}: ha de començar per [L] o [I].`);
+          continue;
+        }
+
+        const type = match[1].toUpperCase();
+        let body = match[2].trim();
+        let justification = ``;
+        let paraRef = null;
+
+        const justIndex = body.indexOf(`::`);
+        if (justIndex !== -1) {
+          justification = body.slice(justIndex + 2).trim();
+          body = body.slice(0, justIndex).trim();
+          const paraMatch = justification.match(/§([1-6])/);
+          if (paraMatch) {
+            paraRef = parseInt(paraMatch[1], 10);
+          }
+        }
+
+        const parts = body.split(`|`).map(function (p) { return p.trim(); }).filter(function (p) { return p.length > 0; });
+        if (parts.length === 0) {
+          errors.push(`Línia ${i + 1}: falta l'enunciat de la pregunta.`);
+          continue;
+        }
+
+        const prompt = parts[0];
+        if (parts.length === 1) {
+          parsed.push({
+            id: `q_${parsed.length + 1}`,
+            type: type,
+            mode: `open`,
+            prompt: prompt,
+            options: [],
+            correctIndex: -1,
+            justification: justification,
+            paraRef: paraRef
+          });
+        } else {
+          const options = [];
+          let correctIndex = -1;
+          for (let j = 1; j < parts.length; j++) {
+            let optText = parts[j];
+            if (optText.startsWith(`*`)) {
+              if (correctIndex === -1) {
+                correctIndex = options.length;
+              }
+              optText = optText.slice(1).trim();
+            }
+            options.push(optText);
+          }
+          if (correctIndex === -1) {
+            errors.push(`Línia ${i + 1}: marca l'opció correcta amb * al davant.`);
+            correctIndex = 0;
+          }
+          parsed.push({
+            id: `q_${parsed.length + 1}`,
+            type: type,
+            mode: `choice`,
+            prompt: prompt,
+            options: options,
+            correctIndex: correctIndex,
+            justification: justification,
+            paraRef: paraRef
+          });
+        }
+      }
+
+      return { questions: parsed, errors: errors };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          answers: appState.answers,
+          checked: appState.checked,
+          filter: appState.filter,
+          zoom: appState.zoom,
+          docExpanded: appState.docExpanded,
+          teacherConfig: appState.teacherConfig,
+          rawSyntax: appState.rawSyntax
+        });
+      } catch (e) {
+        // Ignore persistence error cleanly
+      }
+    }
+
+    function applyZoomUI() {
+      const pct = Math.round(appState.zoom * 100);
+      document.documentElement.style.setProperty(`--doc-zoom`, String(appState.zoom));
+      const readout = document.getElementById(`zoom-readout`);
+      if (readout) readout.textContent = `${pct}%`;
+    }
+
+    function adjustZoom(delta) {
+      const next = Math.min(1.6, Math.max(0.85, Math.round((appState.zoom + delta) * 10) / 10));
+      appState.zoom = next;
+      applyZoomUI();
+      persistState();
+    }
+
+    function resetZoom() {
+      appState.zoom = 1;
+      applyZoomUI();
+      persistState();
+    }
+
+    function applyDocExpandUI() {
+      const grid = document.getElementById(`workspace-grid`);
+      const btn = document.getElementById(`btn-expand-doc`);
+      if (grid) {
+        grid.classList.toggle(`is-doc-expanded`, appState.docExpanded);
+      }
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, appState.docExpanded ? `true` : `false`);
+        btn.classList.toggle(`btn--active`, appState.docExpanded);
+        btn.innerHTML = appState.docExpanded
+          ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg> Redueix a dues columnes`
+          : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg> Amplia el document`;
+      }
+    }
+
+    function toggleDocExpand() {
+      appState.docExpanded = !appState.docExpanded;
+      applyDocExpandUI();
+      persistState();
+    }
+
+    function applyParaNumsUI() {
+      const labels = document.querySelectorAll(`[data-para-label]`);
+      labels.forEach(function (el) {
+        el.hidden = !appState.teacherConfig.showParaNums;
+      });
+    }
+
+    function locateInText(paraNum) {
+      const paras = document.querySelectorAll(`.article-para`);
+      paras.forEach(function (p) {
+        p.classList.remove(`is-highlighted`);
+      });
+
+      const target = document.getElementById(`para-${paraNum}`);
+      if (target) {
+        target.classList.add(`is-highlighted`);
+        appState.highlightedPara = paraNum;
+        target.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+      const clearBtn = document.getElementById(`btn-clear-hl`);
+      if (clearBtn) clearBtn.hidden = false;
+    }
+
+    function clearHighlights() {
+      const paras = document.querySelectorAll(`.article-para`);
+      paras.forEach(function (p) {
+        p.classList.remove(`is-highlighted`);
+      });
+      appState.highlightedPara = null;
+      const clearBtn = document.getElementById(`btn-clear-hl`);
+      if (clearBtn) clearBtn.hidden = true;
+    }
+
+    function setFilter(nextFilter) {
+      appState.filter = nextFilter;
+      const allBtn = document.getElementById(`filter-all`);
+      const lBtn = document.getElementById(`filter-L`);
+      const iBtn = document.getElementById(`filter-I`);
+      if (allBtn) allBtn.classList.toggle(`btn--active`, nextFilter === `all`);
+      if (lBtn) lBtn.classList.toggle(`btn--active`, nextFilter === `L`);
+      if (iBtn) iBtn.classList.toggle(`btn--active`, nextFilter === `I`);
+      renderQuestions();
+      persistState();
+    }
+
+    function selectOption(qId, optIdx) {
+      appState.answers[qId] = optIdx;
+      if (appState.teacherConfig.instantCheck) {
+        appState.checked[qId] = true;
+      } else {
+        delete appState.checked[qId];
+      }
+      renderQuestions();
+      updateMetrics();
+      persistState();
+    }
+
+    function updateOpenAnswer(qId, val) {
+      appState.answers[qId] = val;
+      if (!val.trim()) {
+        delete appState.checked[qId];
+      }
+      updateMetrics();
+      persistState();
+    }
+
+    function checkSingleQuestion(qId) {
+      appState.checked[qId] = true;
+      renderQuestions();
+      updateMetrics();
+      persistState();
+    }
+
+    function checkAllQuestions() {
+      appState.questions.forEach(function (q) {
+        if (q.mode === `choice` && typeof appState.answers[q.id] === `number`) {
+          appState.checked[q.id] = true;
+        } else if (q.mode === `open` && typeof appState.answers[q.id] === `string` && appState.answers[q.id].trim().length > 0) {
+          appState.checked[q.id] = true;
+        } else if (q.mode === `choice`) {
+          appState.checked[q.id] = true;
+        }
+      });
+      renderQuestions();
+      updateMetrics();
+      persistState();
+    }
+
+    function resetStudentWork(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica un altre cop per reiniciar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reinicia les respostes`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reinicia les respostes`;
+      }
+      appState.answers = {};
+      appState.checked = {};
+      clearHighlights();
+      renderQuestions();
+      updateMetrics();
+      persistState();
+    }
+
+    function updateMetrics() {
+      const total = appState.questions.length;
+      const locTotal = appState.questions.filter(function (q) { return q.type === `L`; }).length;
+      const infTotal = appState.questions.filter(function (q) { return q.type === `I`; }).length;
+
+      let answeredCount = 0;
+      let checkedChoiceTotal = 0;
+      let correctTotal = 0;
+      let locCorrect = 0;
+      let infCorrect = 0;
+
+      appState.questions.forEach(function (q) {
+        const ans = appState.answers[q.id];
+        const hasAns = (q.mode === `choice` && typeof ans === `number`) ||
+                       (q.mode === `open` && typeof ans === `string` && ans.trim().length > 0);
+        if (hasAns) answeredCount++;
+
+        if (q.mode === `choice` && appState.checked[q.id]) {
+          checkedChoiceTotal++;
+          if (ans === q.correctIndex) {
+            correctTotal++;
+            if (q.type === `L`) locCorrect++;
+            if (q.type === `I`) infCorrect++;
+          }
+        }
+      });
+
+      const pctProgress = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+      const elProgress = document.getElementById(`stat-progress`);
+      const elFill = document.getElementById(`progress-fill`);
+      const elScore = document.getElementById(`stat-score`);
+      const elAcc = document.getElementById(`stat-accuracy`);
+      const elLoc = document.getElementById(`stat-loc`);
+      const elInf = document.getElementById(`stat-inf`);
+      const elMastheadCounts = document.getElementById(`masthead-counts`);
+      const elFilterAll = document.getElementById(`filter-all`);
+      const elFilterL = document.getElementById(`filter-L`);
+      const elFilterI = document.getElementById(`filter-I`);
+
+      if (elProgress) elProgress.textContent = `${answeredCount} / ${total}`;
+      if (elFill) elFill.style.width = `${pctProgress}%`;
+      if (elScore) elScore.textContent = `${correctTotal} / ${total}`;
+
+      if (elAcc) {
+        if (checkedChoiceTotal === 0) {
+          elAcc.textContent = `Sense comprovar`;
+        } else {
+          const pctOk = Math.round((correctTotal / checkedChoiceTotal) * 100);
+          elAcc.textContent = `${pctOk}% d'encert (${checkedChoiceTotal} comprovades)`;
+        }
+      }
+
+      if (elLoc) elLoc.textContent = `${locCorrect} / ${locTotal}`;
+      if (elInf) elInf.textContent = `${infCorrect} / ${infTotal}`;
+
+      if (elMastheadCounts) {
+        elMastheadCounts.textContent = `${locTotal} [L] localització · ${infTotal} [I] inferència`;
+      }
+      if (elFilterAll) elFilterAll.textContent = `Totes (${total})`;
+      if (elFilterL) elFilterL.textContent = `Localització [L] (${locTotal})`;
+      if (elFilterI) elFilterI.textContent = `Inferència [I] (${infTotal})`;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-list`);
+      const heading = document.getElementById(`questions-heading`);
+      const modeLabel = document.getElementById(`active-mode-label`);
+      if (!container) return;
+
+      const visible = appState.questions.filter(function (q) {
+        if (appState.filter === `all`) return true;
+        return q.type === appState.filter;
+      });
+
+      if (heading) {
+        heading.textContent = `Qüestionari de comprensió (${visible.length} ${visible.length === 1 ? `pregunta` : `preguntes`})`;
+      }
+      if (modeLabel) {
+        modeLabel.textContent = appState.teacherConfig.instantCheck ? `Correcció immediata` : `Mode pràctica`;
+      }
+
+      if (visible.length === 0) {
+        container.innerHTML = `<div class="empty-state"><strong>No hi ha preguntes en aquest filtre.</strong><p>Selecciona «Totes» o afegeix preguntes amb sintaxi [L] o [I] al panell docent.</p></div>`;
+        return;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`, `E`, `F`];
+      let html = ``;
+
+      visible.forEach(function (q) {
+        const globalIdx = appState.questions.indexOf(q) + 1;
+        const userAns = appState.answers[q.id];
+        const isChecked = Boolean(appState.checked[q.id]);
+
+        const typeBadge = appState.teacherConfig.showTags
+          ? `<span class="q-tag ${q.type === `I` ? `q-tag--inf` : ``}">[${q.type}] ${q.type === `L` ? `Localització directa` : `Inferència indirecta`}</span>`
+          : ``;
+
+        let innerHtml = ``;
+        if (q.mode === `choice`) {
+          innerHtml += `<div class="options-grid" role="group" aria-label="Opcions de resposta per a la pregunta ${globalIdx}">`;
+          q.options.forEach(function (optText, idx) {
+            let cls = `option-btn`;
+            if (isChecked) {
+              if (idx === q.correctIndex) {
+                cls += ` is-correct`;
+              } else if (userAns === idx) {
+                cls += ` is-incorrect`;
+              }
+            } else if (userAns === idx) {
+              cls += ` is-selected`;
+            }
+            const letter = letters[idx] || String(idx + 1);
+            innerHtml += `
+              <button type="button" class="${cls}" onclick="selectOption('${q.id}', ${idx})">
+                <span class="option-letter">${letter})</span>
+                <span>${escapeHtml(optText)}</span>
+              </button>`;
+          });
+          innerHtml += `</div>`;
+        } else {
+          const val = typeof userAns === `string` ? userAns : ``;
+          innerHtml += `
+            <div class="open-answer-wrap">
+              <label class="open-label" for="open-${q.id}">La teva resposta:</label>
+              <textarea id="open-${q.id}" class="open-input" oninput="updateOpenAnswer('${q.id}', this.value)">${escapeHtml(val)}</textarea>
+            </div>`;
+        }
+
+        let actionsHtml = `<div class="q-actions">`;
+        if (!appState.teacherConfig.instantCheck || q.mode === `open`) {
+          actionsHtml += `
+            <button type="button" class="btn btn--compact" onclick="checkSingleQuestion('${q.id}')">
+              ${q.mode === `open` ? `Mostra la resposta guia` : `Comprova`}
+            </button>`;
+        }
+        if (appState.teacherConfig.allowLocate && q.paraRef) {
+          actionsHtml += `
+            <button type="button" class="btn btn--ghost btn--compact" onclick="locateInText(${q.paraRef})">
+              Localitza al text (§${q.paraRef})
+            </button>`;
+        }
+        actionsHtml += `</div>`;
+
+        let feedbackHtml = ``;
+        if (isChecked) {
+          if (q.mode === `choice`) {
+            if (typeof userAns !== `number`) {
+              feedbackHtml = `<div class="q-feedback q-feedback--err" role="status"><strong>Sense respondre.</strong> La resposta correcta és l'opció ${letters[q.correctIndex]}. ${escapeHtml(q.justification)}</div>`;
+            } else if (userAns === q.correctIndex) {
+              feedbackHtml = `<div class="q-feedback q-feedback--ok" role="status"><strong>Correcte.</strong> ${escapeHtml(q.justification)}</div>`;
+            } else {
+              feedbackHtml = `<div class="q-feedback q-feedback--err" role="status"><strong>Incorrecte.</strong> La resposta correcta és l'opció ${letters[q.correctIndex]}. ${escapeHtml(q.justification)}</div>`;
+            }
+          } else {
+            feedbackHtml = `<div class="q-feedback q-feedback--guide" role="status"><strong>Resposta guia:</strong> ${escapeHtml(q.justification || `Comprova la teva resposta amb el text.`)}</div>`;
+          }
+        }
+
+        html += `
+          <article class="q-card" id="card-${q.id}">
+            <div class="q-meta">
+              <div class="q-num-wrap">
+                <span class="q-num">Pregunta ${globalIdx}</span>
+                ${typeBadge}
+              </div>
+            </div>
+            <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+            ${innerHtml}
+            ${actionsHtml}
+            ${feedbackHtml}
+          </article>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function toggleTeacherPanel() {
+      appState.teacherOpen = !appState.teacherOpen;
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (panel) panel.hidden = !appState.teacherOpen;
+      if (btn) {
+        btn.setAttribute(`aria-expanded`, appState.teacherOpen ? `true` : `false`);
+        btn.classList.toggle(`btn--active`, appState.teacherOpen);
+      }
+      if (appState.teacherOpen && panel) {
+        panel.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function syncTeacherControlsUI() {
+      const cTags = document.getElementById(`cfg-show-tags`);
+      const cInstant = document.getElementById(`cfg-instant-check`);
+      const cLocate = document.getElementById(`cfg-allow-locate`);
+      const cPara = document.getElementById(`cfg-show-para-nums`);
+      const editor = document.getElementById(`teacher-syntax-editor`);
+
+      if (cTags) cTags.checked = appState.teacherConfig.showTags;
+      if (cInstant) cInstant.checked = appState.teacherConfig.instantCheck;
+      if (cLocate) cLocate.checked = appState.teacherConfig.allowLocate;
+      if (cPara) cPara.checked = appState.teacherConfig.showParaNums;
+      if (editor) editor.value = appState.rawSyntax;
+    }
+
+    function updateTeacherOption(key, value) {
+      appState.teacherConfig[key] = Boolean(value);
+      applyParaNumsUI();
+      renderQuestions();
+      persistState();
+    }
+
+    function applyTeacherSyntax() {
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      const status = document.getElementById(`teacher-syntax-status`);
+      if (!editor) return;
+
+      const result = parseSyntaxBank(editor.value);
+      if (result.questions.length === 0) {
+        if (status) {
+          status.className = `teacher-status teacher-status--error`;
+          status.textContent = result.errors.length > 0
+            ? result.errors[0]
+            : `No s'ha detectat cap pregunta vàlida amb prefix [L] o [I].`;
+        }
+        return;
+      }
+
+      appState.rawSyntax = editor.value;
+      appState.questions = result.questions;
+      appState.answers = {};
+      appState.checked = {};
+
+      const locCount = result.questions.filter(function (q) { return q.type === `L`; }).length;
+      const infCount = result.questions.filter(function (q) { return q.type === `I`; }).length;
+
+      if (status) {
+        if (result.errors.length > 0) {
+          status.className = `teacher-status teacher-status--error`;
+          status.textContent = `Aplicades ${locCount} [L] i ${infCount} [I], amb ${result.errors.length} avís(os): ${result.errors[0]}`;
+        } else {
+          status.className = `teacher-status`;
+          status.textContent = `Aplicat correctament: ${locCount} [L] localització directa · ${infCount} [I] inferència indirecta.`;
+        }
+      }
+
+      renderQuestions();
+      updateMetrics();
+      persistState();
+    }
+
+    function restoreDefaultQuestions(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma la restauració`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Restaura les 14 preguntes originals`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Restaura les 14 preguntes originals`;
+      }
+
+      appState.rawSyntax = DEFAULT_SYNTAX_BANK;
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      if (editor) editor.value = DEFAULT_SYNTAX_BANK;
+      applyTeacherSyntax();
+    }
+
+    function exportSummary() {
+      const letters = [`A`, `B`, `C`, `D`, `E`, `F`];
+      const lines = [
+        `FITXA DE LECTURA NÚM. 88 — TRADICIONS (LA TRIKITIXA)`,
+        `===================================================`,
+        ``
+      ];
+
+      let correct = 0;
+      let choiceTotal = 0;
+
+      appState.questions.forEach(function (q, i) {
+        const ans = appState.answers[q.id];
+        lines.push(`${i + 1}. [${q.type}] ${q.prompt}`);
+        if (q.mode === `choice`) {
+          choiceTotal++;
+          const chosenText = typeof ans === `number` ? `${letters[ans]}) ${q.options[ans]}` : `(Sense resposta)`;
+          const ok = ans === q.correctIndex;
+          if (ok) correct++;
+          lines.push(`   Resposta marcada: ${chosenText} -> ${ok ? `CORRECTA` : `INCORRECTA`}`);
+          lines.push(`   Solució: ${letters[q.correctIndex]}) ${q.options[q.correctIndex]}`);
+        } else {
+          lines.push(`   Resposta oberta: ${ans ? ans : `(Sense resposta)`}`);
+          if (q.justification) lines.push(`   Guia: ${q.justification}`);
+        }
+        lines.push(``);
+      });
+
+      lines.push(`RESUM: ${correct} encerts de ${choiceTotal} preguntes d'opció múltiple.`);
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fitxa-88-resultats.txt`
+        });
+      }
+    }
+
+    document.addEventListener(`keydown`, function (e) {
+      if (e.altKey && (e.key === `d` || e.key === `D`)) {
+        e.preventDefault();
+        toggleTeacherPanel();
+      }
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (saved.checked && typeof saved.checked === `object`) appState.checked = saved.checked;
+            if (typeof saved.filter === `string`) appState.filter = saved.filter;
+            if (typeof saved.zoom === `number`) appState.zoom = saved.zoom;
+            if (typeof saved.docExpanded === `boolean`) appState.docExpanded = saved.docExpanded;
+            if (saved.teacherConfig && typeof saved.teacherConfig === `object`) {
+              appState.teacherConfig = Object.assign({}, appState.teacherConfig, saved.teacherConfig);
+            }
+            if (typeof saved.rawSyntax === `string` && saved.rawSyntax.trim().length > 0) {
+              appState.rawSyntax = saved.rawSyntax;
+            }
+          }
+        } catch (e) {
+          // Proceed with defaults
+        }
+      }
+
+      const parsed = parseSyntaxBank(appState.rawSyntax);
+      appState.questions = parsed.questions.length > 0 ? parsed.questions : parseSyntaxBank(DEFAULT_SYNTAX_BANK).questions;
+
+      syncTeacherControlsUI();
+      applyZoomUI();
+      applyDocExpandUI();
+      applyParaNumsUI();
+      setFilter(appState.filter);
+      updateMetrics();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
