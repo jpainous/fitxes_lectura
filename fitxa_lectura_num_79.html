@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>Fitxa de lectura núm. 79 — Ruta Madrid, París i Amsterdam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-paper: #fdf9f3;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --featured-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --btn-secondary-border: #c4b29e;
+      --error-container: #fbe9e9;
+      --error-border: #e5b2b2;
+      --warning-container: #f9efd9;
+      --warning-border: #dfc184;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9e3d1c;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --brass-light: #d8c3b0;
+      --brass-mid: #b5893e;
+      --shadow-tint: rgb(38 27 21 / 0.04);
+      --shadow-tint-raised: rgb(38 27 21 / 0.08);
+      --backdrop-tint: rgb(38 27 21 / 0.56);
+      --focus-ring-tint: rgb(184 74 36 / 0.22);
+      --soft-shadow: 0 4px 18px var(--shadow-tint);
+      --soft-shadow-raised: 0 8px 28px var(--shadow-tint-raised);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--brass-light), var(--brass-mid), var(--brass-light));
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(2rem, 1.5rem + 1.8vw, 2.85rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.7rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Document zoom variable */
+      --doc-scale: 1;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero & Header */
+    .hero-block {
+      padding-top: var(--space-sm);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .kicker-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .kicker-secondary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      margin: var(--space-sm) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      font-size: var(--body-size);
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Arch Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-md) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .arch-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.85rem, 1.4rem + 1.2vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .arch-caption {
+      margin-top: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Action Bar */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-paper);
+      color: var(--on-surface);
+      border-color: var(--btn-secondary-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border-color: transparent;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .btn-teacher {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--emerald-border);
+    }
+    .btn-teacher:hover:not(:disabled) {
+      background-color: var(--surface-paper);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .btn-danger-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--featured-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge-neutral {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge-error {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--error-container);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Hidden Teacher Config Panel */
+    .teacher-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .teacher-panel[hidden] {
+      display: none;
+    }
+
+    .teacher-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .teacher-box {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .teacher-box-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .toggle-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toggle-text strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    .toggle-text span {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .syntax-guide {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    .syntax-guide code {
+      background: var(--surface-paper);
+      padding: 1px 6px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .teacher-textarea {
+      width: 100%;
+      min-height: 240px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      line-height: 1.5;
+      font-size: 0.875rem;
+      resize: vertical;
+    }
+
+    .teacher-textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--focus-ring-tint);
+      border-color: var(--primary);
+    }
+
+    .inline-status {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .inline-status.is-ok {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+    }
+    .inline-status.is-error {
+      background: var(--error-container);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+    .inline-status.is-warn {
+      background: var(--warning-container);
+      color: var(--on-surface);
+      border: 1px solid var(--warning-border);
+    }
+
+    .question-Visibility-list {
+      margin-top: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-xs);
+    }
+
+    .q-toggle-chip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 6px 10px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.8125rem;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .q-toggle-chip input {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Main Split Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Document Column */
+    .doc-panel {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow);
+      overflow: hidden;
+      position: sticky;
+      top: var(--space-md);
+    }
+
+    .doc-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .doc-zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      min-width: 48px;
+      text-align: center;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .doc-scroll-area {
+      max-height: 76vh;
+      overflow-y: auto;
+      padding: var(--space-lg);
+    }
+
+    .brochure-content {
+      font-size: calc(0.9375rem * var(--doc-scale));
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .brochure-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .brochure-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: calc(1.5rem * var(--doc-scale));
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
+
+    .brochure-duration {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: calc(0.875rem * var(--doc-scale));
+      color: var(--on-primary);
+      background: var(--primary);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      letter-spacing: 0.08em;
+    }
+
+    .brochure-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .day-block {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .day-block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .day-heading {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: calc(0.875rem * var(--doc-scale));
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .day-text {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .map-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .map-caption {
+      font-family: var(--font-label);
+      font-size: calc(0.75rem * var(--doc-scale));
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .route-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .brochure-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .brochure-box-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: calc(0.8125rem * var(--doc-scale));
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .includes-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 4px;
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-table th,
+    .price-table td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .price-table th {
+      font-family: var(--font-label);
+      font-size: calc(0.75rem * var(--doc-scale));
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+    }
+
+    .price-table td:last-child,
+    .price-table th:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .discounts-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 4px;
+      font-size: calc(0.875rem * var(--doc-scale));
+      color: var(--on-surface-variant);
+    }
+
+    /* Fullscreen Expandable Modal */
+    .doc-modal[hidden] {
+      display: none;
+    }
+
+    .doc-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: var(--backdrop-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+
+    .doc-modal-sheet {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow-raised);
+      width: min(1060px, 100%);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .doc-modal-body {
+      overflow-y: auto;
+      padding: var(--space-xl);
+    }
+
+    /* Questions Column */
+    .questions-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-pill:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .filter-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .question-card {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .question-card.is-correct {
+      box-shadow: inset 4px 0 0 var(--tertiary), var(--soft-shadow);
+    }
+
+    .question-card.is-incorrect {
+      box-shadow: inset 4px 0 0 var(--error), var(--soft-shadow);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .question-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .question-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .question-prompt {
+      margin: 0 0 var(--space-md);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.4;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+
+    .option-btn.is-correct-answer {
+      background: var(--tertiary-container);
+      box-shadow: inset 0 0 0 2px var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+
+    .option-btn.is-wrong-answer {
+      background: var(--error-container);
+      box-shadow: inset 0 0 0 2px var(--error);
+      color: var(--error);
+    }
+
+    .option-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      min-width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.is-selected .option-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .option-btn.is-correct-answer .option-letter {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    .option-btn.is-wrong-answer .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .feedback-box.is-incorrect {
+      background: var(--error-container);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    .footer-note {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container & Responsive Queries */
+    .doc-container-wrap {
+      container-type: inline-size;
+    }
+
+    @container (max-width: 520px) {
+      .brochure-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .doc-panel {
+        position: static;
+      }
+      .doc-scroll-area {
+        max-height: 520px;
+      }
+      .teacher-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .brochure-columns {
+        grid-template-columns: 1fr;
+      }
+      .doc-modal-body {
+        padding: var(--space-md);
+      }
+      .question-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero & Summary -->
+    <header class="hero-block">
+      <div class="kicker-row">
+        <span class="kicker-label">Fitxa de lectura núm. 79 · Comprensió lectora</span>
+        <span class="kicker-secondary">Fullet de viatge · 9 dies</span>
+      </div>
+      <h1 class="title">Ruta Madrid, <em>París</em> i Amsterdam</h1>
+      <p class="hero-subtitle">
+        Observa amb atenció el fullet turístic —itinerari per dies, hotels, trasllats, excursions, preus, suplements i descomptes— i respon les preguntes de localització directa i d’inferència indirecta.
+      </p>
+      <div class="ornament-rule" aria-hidden="true"><span>◆</span></div>
+
+      <section class="kpi-grid" aria-label="Resum de progrés">
+        <article class="arch-card">
+          <div class="arch-label">Progrés</div>
+          <div class="arch-value" id="kpi-progress">0 / 14</div>
+          <div class="arch-caption" id="kpi-progress-sub">Preguntes respostes</div>
+        </article>
+        <article class="arch-card is-featured">
+          <div class="arch-label">Puntuació</div>
+          <div class="arch-value" id="kpi-score">0 / 14</div>
+          <div class="arch-caption" id="kpi-score-sub">Encerts confirmats</div>
+        </article>
+        <article class="arch-card">
+          <div class="arch-label">Localització [L]</div>
+          <div class="arch-value" id="kpi-l-score">0 / 10</div>
+          <div class="arch-caption">Informació explícita</div>
+        </article>
+        <article class="arch-card">
+          <div class="arch-label">Inferència [I]</div>
+          <div class="arch-value" id="kpi-i-score">0 / 4</div>
+          <div class="arch-caption">Deducció i càlcul</div>
+        </article>
+      </section>
+    </header>
+
+    <!-- Main Action Toolbar -->
+    <section class="toolbar-row" aria-label="Accions de la fitxa">
+      <div class="toolbar-group">
+        <button type="button" class="btn btn-primary" id="btn-check-all" onclick="checkAllQuestions()">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span>Comprova totes les respostes</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-reset-all" onclick="handleResetStudentWork(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>Reinicia la fitxa</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-export-csv" onclick="exportResultsCsv()">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span>Exporta resum</span>
+        </button>
+      </div>
+      <div class="toolbar-group">
+        <span class="badge-neutral" id="mode-indicator">Mode: Comprovació immediata</span>
+        <button type="button" class="btn btn-teacher" id="btn-toggle-teacher" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+          <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+          <span>Configuració docent</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Hidden Teacher Configuration Panel -->
+    <section class="teacher-panel" id="teacher-panel" hidden aria-label="Panell de configuració docent">
+      <div class="teacher-header">
+        <div>
+          <span class="kicker-label">Àrea docent</span>
+          <h2 class="section-heading">Configuració docent i editor amb sintaxi [L] / [I]</h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleTeacherPanel()">
+          <i data-lucide="x" aria-hidden="true"></i>
+          <span>Amaga el panell</span>
+        </button>
+      </div>
+
+      <div class="teacher-grid">
+        <div class="teacher-box">
+          <h3 class="teacher-box-title">Opcions de visualització i correcció</h3>
+          <div class="toggle-list">
+            <label class="toggle-item" for="cfg-show-tags">
+              <input type="checkbox" id="cfg-show-tags" onchange="updateTeacherToggles()">
+              <span class="toggle-text">
+                <strong>Mostra etiquetes [L] i [I] a l’alumnat</strong>
+                <span>Permet ocultar els indicadors de localització i inferència en proves avaluatives.</span>
+              </span>
+            </label>
+            <label class="toggle-item" for="cfg-immediate">
+              <input type="checkbox" id="cfg-immediate" onchange="updateTeacherToggles()">
+              <span class="toggle-text">
+                <strong>Comprovació immediata en respondre</strong>
+                <span>Si es desactiva, l’alumnat respon tot el qüestionari i corregeix al final.</span>
+              </span>
+            </label>
+            <label class="toggle-item" for="cfg-explanations">
+              <input type="checkbox" id="cfg-explanations" onchange="updateTeacherToggles()">
+              <span class="toggle-text">
+                <strong>Mostra evidència del document en corregir</strong>
+                <span>Ensenya la justificació o càlcul després de comprovar cada pregunta.</span>
+              </span>
+            </label>
+          </div>
+
+          <h3 class="teacher-box-title" style="margin-top: var(--space-md);">Activació ràpida de preguntes</h3>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="setQuestionGroupEnabled('all', true)">Activa totes</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="setQuestionGroupEnabled('L', true)">Només [L]</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="setQuestionGroupEnabled('I', true)">Només [I]</button>
+          </div>
+          <div class="question-Visibility-list" id="teacher-q-toggles"></div>
+        </div>
+
+        <div class="teacher-box">
+          <h3 class="teacher-box-title">Editor de preguntes amb sintaxi [L] / [I]</h3>
+          <div class="syntax-guide">
+            Cada bloc comença amb <code>[L]</code> (localització directa) o <code>[I]</code> (inferència indirecta) seguit de l’enunciat.
+            A les línies següents, escriu <code>* Opció correcta</code>, <code>- Opció incorrecta</code> i opcionalment <code>&gt; Explicació o evidència</code>. Separa cada pregunta amb una línia en blanc.
+          </div>
+          <label class="field-label" for="teacher-syntax-editor">Banc de preguntes (sintaxi [L] / [I])</label>
+          <textarea class="teacher-textarea" id="teacher-syntax-editor" spellcheck="false"></textarea>
+          <div class="toolbar-group" style="margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-primary btn-sm" onclick="applySyntaxEditor()">
+              <i data-lucide="check-circle-2" aria-hidden="true"></i>
+              <span>Aplica la sintaxi [L] / [I]</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="appendSyntaxTemplate('L')">+ Exemple [L]</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="appendSyntaxTemplate('I')">+ Exemple [I]</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-restore-defaults" onclick="handleRestoreDefaults(this)">Restaura les 14 originals</button>
+          </div>
+          <div class="inline-status is-ok" id="teacher-syntax-status" role="status">
+            14 preguntes actives: 10 [L] · 4 [I]
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Split Workspace: Expandable Document + Interactive Questions -->
+    <main class="workspace-grid">
+      <!-- Expandable Reading Document -->
+      <section class="doc-panel doc-container-wrap" aria-label="Document principal ampliable">
+        <div class="doc-controls-bar">
+          <span class="kicker-label">Document de lectura</span>
+          <div class="doc-zoom-controls">
+            <button type="button" class="btn btn-secondary btn-sm" aria-label="Redueix la mida del text" onclick="changeDocZoom(-0.1)">
+              <i data-lucide="zoom-out" aria-hidden="true"></i>
+            </button>
+            <span class="zoom-readout" id="doc-zoom-label">100%</span>
+            <button type="button" class="btn btn-secondary btn-sm" aria-label="Amplia la mida del text" onclick="changeDocZoom(0.1)">
+              <i data-lucide="zoom-in" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openDocModal()">
+              <i data-lucide="maximize-2" aria-hidden="true"></i>
+              <span>Amplia</span>
+            </button>
+          </div>
+        </div>
+        <div class="doc-scroll-area">
+          <div id="brochure-inline-host"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Questions Column -->
+      <section class="questions-column" aria-label="Qüestionari de comprensió lectora">
+        <div class="filter-bar">
+          <div class="filter-pills" id="student-filter-pills" role="tablist" aria-label="Filtra les preguntes">
+            <button type="button" class="filter-pill is-active" data-filter="all" onclick="setStudentFilter('all')">Totes</button>
+            <button type="button" class="filter-pill" data-filter="L" id="filter-pill-l" onclick="setStudentFilter('L')">Localització [L]</button>
+            <button type="button" class="filter-pill" data-filter="I" id="filter-pill-i" onclick="setStudentFilter('I')">Inferència [I]</button>
+            <button type="button" class="filter-pill" data-filter="pending" onclick="setStudentFilter('pending')">Pendents</button>
+          </div>
+          <span class="kicker-secondary" id="visible-count-label">14 preguntes</span>
+        </div>
+
+        <div id="student-status-banner" class="inline-status is-ok" hidden role="status"></div>
+        <div class="questions-list" id="questions-container"></div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      <span>Fitxa de lectura interactiva núm. 79 · Adaptació en català sobre el fullet «Ruta Madrid, París i Amsterdam».</span>
+      <span id="persistence-note">Progrés desat automàticament a la sessió.</span>
+    </footer>
+  </div>
+
+  <!-- Expandable Fullscreen Document Modal -->
+  <div class="doc-modal" id="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+    <div class="doc-modal-sheet">
+      <div class="doc-controls-bar">
+        <span class="kicker-label" id="doc-modal-title">Vista ampliada — Ruta Madrid, París i Amsterdam</span>
+        <div class="doc-zoom-controls">
+          <button type="button" class="btn btn-secondary btn-sm" aria-label="Redueix la mida del text en vista ampliada" onclick="changeDocZoom(-0.1)">
+            <i data-lucide="zoom-out" aria-hidden="true"></i>
+          </button>
+          <span class="zoom-readout" id="modal-zoom-label">100%</span>
+          <button type="button" class="btn btn-secondary btn-sm" aria-label="Amplia la mida del text en vista ampliada" onclick="changeDocZoom(0.1)">
+            <i data-lucide="zoom-in" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-close-modal" onclick="closeDocModal()">
+            <i data-lucide="x" aria-hidden="true"></i>
+            <span>Tanca</span>
+          </button>
+        </div>
+      </div>
+      <div class="doc-modal-body">
+        <div id="brochure-modal-host"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reusable Brochure Template Source (cloned cleanly into inline and modal hosts) -->
+  <template id="brochure-template">
+    <article class="brochure-content">
+      <div class="brochure-header">
+        <h2 class="brochure-title">RUTA MADRID, PARÍS I AMSTERDAM</h2>
+        <span class="brochure-duration">9 DIES</span>
+      </div>
+
+      <div class="brochure-columns">
+        <div>
+          <div class="day-block">
+            <h3 class="day-heading">1. MADRID</h3>
+            <p class="day-text">Arribada a l’aeroport de Madrid i trasllat a l’hotel <strong>Praga o Velada 4*</strong>. Allotjament. A la tarda, visita panoràmica completa de la ciutat. A la nit, trasllat a l’àrea de la Plaza Mayor, una de les zones de més bon ambient. Podreu gaudir als mesones del Viejo Madrid. Retorn a l’hotel.</p>
+          </div>
+          <div class="day-block">
+            <h3 class="day-heading">2. MADRID – TOLEDO – MADRID</h3>
+            <p class="day-text">Esmorzar. Al matí farem una excursió a la històrica ciutat de <strong>TOLEDO</strong>, protegida pel riu Tajo. Els seus carrers medievals ens parlen d’històries de cristians, jueus i musulmans. Tarda lliure. A la nit gaudirem d’un tablao flamenc.</p>
+          </div>
+          <div class="day-block">
+            <h3 class="day-heading">3. MADRID – SAN SEBASTIÁN – BORDEUS</h3>
+            <p class="day-text">Esmorzar. Sortirem des de Madrid per recórrer Castella i el País Basc. A <strong>SAN SEBASTIÁN</strong> tindrem temps lliure per passejar per la platja de la Concha i prendre algun vi al seu nucli antic. Continuarem cap a França per arribar a <strong>BORDEUS</strong>. Allotjament a l’hotel <strong>Mercure Meriadeck, 3*</strong>.</p>
+          </div>
+          <div class="day-block">
+            <h3 class="day-heading">4. BORDEUS – CHAMBORD – PARÍS</h3>
+            <p class="day-text">Esmorzar. Terres de vins i conyac ens porten a la regió del Loira. Pararem a <strong>CHAMBORD</strong> per apreciar el castell més espectacular de la Vall del Loira. Continuarem cap a <strong>PARÍS</strong>. Allotjament a l’hotel <strong>Novotel o Adagio City, 3*</strong>.</p>
+          </div>
+          <div class="day-block">
+            <h3 class="day-heading">5. PARÍS</h3>
+            <p class="day-text">Esmorzar. Trasllat a <strong>VERSALLES</strong>, amb temps lliure per visitar el seu immens palau i els seus bells jardins. Retorn a París i visita panoràmica de la ciutat per apreciar l’essència d’aquesta ciutat monumental. Resta del dia lliure. A la nit, trasllat al barri bohemi de Montmartre per recórrer-lo i passar moments agradables. Retorn a l’hotel.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="day-block">
+            <h3 class="day-heading">6. PARÍS</h3>
+            <p class="day-text">Esmorzar. Dia lliure per continuar gaudint de la ciutat. Podreu visitar el Museu del Louvre, pujar a la Torre Eiffel i fer un passeig en vaixell pel riu Sena. A la nit podreu presenciar algun dels espectaculars xous que la ciutat ofereix, com el <strong>Lido</strong> o el <strong>Moulin Rouge</strong>.</p>
+          </div>
+          <div class="day-block">
+            <h3 class="day-heading">7. PARÍS – BRUGES – PURMEREND</h3>
+            <p class="day-text">Esmorzar. Sortirem cap a Calais per creuar en ferri el Canal de la Mànega i arribar a Bèlgica. Coneixerem <strong>BRUGES</strong>, encantadora ciutat medieval, flamenca i romàntica. Continuarem cap a Holanda per arribar al pintoresc poble de <strong>VOLENDAM</strong>, a les proximitats d’Amsterdam. Allotjament a l’hotel <strong>Golf, 3*</strong>.</p>
+          </div>
+          <div class="day-block">
+            <h3 class="day-heading">8. AMSTERDAM</h3>
+            <p class="day-text">Esmorzar. Visita panoràmica de la ciutat d’<strong>Amsterdam</strong> per apreciar els edificis que envolten els seus estrets canals, la plaça del Dam, el Palau Reial i el seu actiu «barri roig». Finalment es veurà la tècnica utilitzada en la <strong>talla de diamants</strong>, una activitat ancestral a la ciutat. Tarda lliure.</p>
+          </div>
+          <div class="day-block">
+            <h3 class="day-heading">9. AMSTERDAM</h3>
+            <p class="day-text">Esmorzar. Temps lliure. Fi del viatge.</p>
+          </div>
+
+          <div class="map-card">
+            <p class="map-caption">Mapa esquemàtic de l’itinerari europeu</p>
+            <svg class="route-svg" viewBox="0 0 380 285" role="img" aria-label="Mapa esquemàtic de la ruta de Madrid a París i Amsterdam">
+              <rect x="0" y="0" width="380" height="285" rx="8" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <!-- Coastline / land backdrop subtle silhouette -->
+              <path d="M24,258 L20,210 L42,188 L112,185 L125,132 L118,98 L168,78 L215,52 L262,38 L360,30 L360,268 Z" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <!-- Route lines -->
+              <path d="M78,236 L72,254 M78,236 L112,190 L132,148 L152,116 L186,98 M186,98 L165,104 M186,98 L214,68 L244,44 L240,56" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-dasharray="4 3"/>
+
+              <!-- Context cities -->
+              <circle cx="305" cy="48" r="2.5" fill="var(--data-context)"/>
+              <text x="311" y="51" font-size="9" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif">Hamburg</text>
+              <circle cx="294" cy="64" r="2.5" fill="var(--data-context)"/>
+              <text x="300" y="67" font-size="9" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif">Bremen</text>
+              <circle cx="332" cy="76" r="2.5" fill="var(--data-context)"/>
+              <text x="338" y="79" font-size="9" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif">Berlín</text>
+
+              <!-- Tour cities -->
+              <!-- Volendam (Pernocta) -->
+              <circle cx="244" cy="44" r="4.5" fill="var(--primary)"/>
+              <text x="244" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif">Volendam</text>
+
+              <!-- Amsterdam -->
+              <circle cx="240" cy="57" r="4" fill="var(--surface-paper)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="248" y="62" font-size="10" font-weight="700" fill="var(--primary)" font-family="Plus Jakarta Sans, sans-serif">Amsterdam</text>
+
+              <!-- Bruges (No Pernocta) -->
+              <circle cx="214" cy="68" r="4" fill="var(--surface-paper)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="206" y="66" text-anchor="end" font-size="9.5" font-weight="600" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif">Bruges</text>
+
+              <!-- París (Pernocta) -->
+              <circle cx="186" cy="98" r="4.8" fill="var(--primary)"/>
+              <text x="195" y="99" font-size="10.5" font-weight="700" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif">París</text>
+
+              <!-- Versalles (No Pernocta) -->
+              <circle cx="165" cy="104" r="3.5" fill="var(--surface-paper)" stroke="var(--primary)" stroke-width="1.8"/>
+              <text x="158" y="106" text-anchor="end" font-size="9" font-weight="600" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif">Versalles</text>
+
+              <!-- Chambord (No Pernocta) -->
+              <circle cx="152" cy="118" r="4" fill="var(--surface-paper)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="160" y="122" font-size="9.5" font-weight="600" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif">Chambord</text>
+
+              <!-- Bordeus (Pernocta) -->
+              <circle cx="132" cy="148" r="4.5" fill="var(--primary)"/>
+              <text x="140" y="151" font-size="10" font-weight="700" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif">Bordeus</text>
+
+              <!-- San Sebastián (No Pernocta) -->
+              <circle cx="112" cy="190" r="4" fill="var(--surface-paper)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="120" y="193" font-size="9.5" font-weight="600" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif">San Sebastián</text>
+
+              <!-- Madrid (Començament + Pernocta) -->
+              <polygon points="78,229 85,236 78,243 71,236" fill="var(--tertiary)"/>
+              <text x="89" y="239" font-size="10.5" font-weight="700" fill="var(--tertiary)" font-family="Plus Jakarta Sans, sans-serif">Madrid (Inici)</text>
+
+              <!-- Toledo (No Pernocta) -->
+              <circle cx="72" cy="254" r="4" fill="var(--surface-paper)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="80" y="257" font-size="9.5" font-weight="600" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif">Toledo</text>
+
+              <!-- Legend -->
+              <rect x="200" y="196" width="166" height="75" rx="6" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <polygon points="214,210 219,215 214,220 209,215" fill="var(--tertiary)"/>
+              <text x="226" y="218" font-size="9.5" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif">Començament del tour</text>
+              <circle cx="214" cy="234" r="4" fill="var(--primary)"/>
+              <text x="226" y="237" font-size="9.5" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif">Pernocta</text>
+              <circle cx="214" cy="253" r="4" fill="var(--surface-paper)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="226" y="256" font-size="9.5" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif">No pernocta</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="brochure-columns">
+        <div class="brochure-box">
+          <h3 class="brochure-box-title">El viatge inclou</h3>
+          <ul class="includes-list">
+            <li>Allotjament en hotels de turista superior i primera estàndard.</li>
+            <li>Impostos d’allotjament.</li>
+            <li>Esmorzar diàriament.</li>
+            <li>Trasllat aeroport/hotel, a l’inici del tour.</li>
+            <li>Recorregut en autobús de turisme, segons itinerari.</li>
+            <li>Guia acompanyant.</li>
+            <li>Visites panoràmiques segons es detallen.</li>
+            <li>Trasllat diürn a Versalles i nocturns a Madrid i París.</li>
+            <li>Gestió d’1 maleta per persona.</li>
+            <li>Assegurança bàsica i petita bossa de viatge.</li>
+          </ul>
+        </div>
+
+        <div class="brochure-box">
+          <h3 class="brochure-box-title">Preus per persona i descomptes</h3>
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>Modalitat</th>
+                <th>Import</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Habitació doble, temporada mitjana</td>
+                <td>1.130 €</td>
+              </tr>
+              <tr>
+                <td>Habitació doble, temporada alta</td>
+                <td>1.175 €</td>
+              </tr>
+              <tr>
+                <td>Suplement 9 àpats</td>
+                <td>607 €</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul class="discounts-list">
+            <li><strong>Descompte tercera persona</strong> en habitació triple: <strong>15%</strong></li>
+            <li><strong>Descompte 1 menor de 3 a 8 anys</strong> en pla familiar: <strong>50%</strong></li>
+            <li><strong>Descompte 1 menor de 9 a 15 anys</strong> en pla familiar: <strong>25%</strong></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <api-shim></api-shim>
+
+  <script>
+    const DEFAULT_QUESTIONS = [
+      {
+        id: `q1`,
+        type: `L`,
+        prompt: `Quants dies dura en total aquest viatge organitzat?`,
+        options: [`7 dies`, `9 dies`, `10 dies`, `12 dies`],
+        correctIndex: 1,
+        explanation: `Evidència: A la capçalera del fullet s’hi indica «9 DIES» i l’itinerari descriu etapes del dia 1 al dia 9.`,
+        enabled: true
+      },
+      {
+        id: `q2`,
+        type: `L`,
+        prompt: `A quina ciutat comença l’itinerari del tour?`,
+        options: [`Barcelona`, `Madrid`, `París`, `Amsterdam`],
+        correctIndex: 1,
+        explanation: `Evidència: El dia 1 s’inicia amb l’arribada a l’aeroport de Madrid («1. MADRID») i el mapa marca Madrid com a «Començament del tour».`,
+        enabled: true
+      },
+      {
+        id: `q3`,
+        type: `L`,
+        prompt: `A quin hotel s’allotgen els viatgers quan arriben a Bordeus el tercer dia?`,
+        options: [`Hotel Praga o Velada 4*`, `Hotel Mercure Meriadeck, 3*`, `Hotel Novotel o Adagio City, 3*`, `Hotel Golf, 3*`],
+        correctIndex: 1,
+        explanation: `Evidència: Al dia 3 (Madrid – San Sebastián – Bordeus) s’hi especifica «Allotjament a l’hotel Mercure Meriadeck, 3*».`,
+        enabled: true
+      },
+      {
+        id: `q4`,
+        type: `L`,
+        prompt: `Quin castell de la Vall del Loira es visita el quart dia del viatge?`,
+        options: [`Versalles`, `Chambord`, `Montmartre`, `Toledo`],
+        correctIndex: 1,
+        explanation: `Evidència: Al dia 4 s’hi indica «Pararem a CHAMBORD per apreciar el castell més espectacular de la Vall del Loira».`,
+        enabled: true
+      },
+      {
+        id: `q5`,
+        type: `L`,
+        prompt: `Quins dos espectacles nocturns de París s’esmenten com a opció per a la nit del sisè dia?`,
+        options: [`Tablao flamenc i Museu del Louvre`, `Lido o Moulin Rouge`, `Palau de Versalles i riu Sena`, `Plaza Mayor i Montmartre`],
+        correctIndex: 1,
+        explanation: `Evidència: Al dia 6 (París) s’hi llegeix «podreu presenciar algun dels espectaculars xous que la ciutat ofereix, com el Lido o el Moulin Rouge».`,
+        enabled: true
+      },
+      {
+        id: `q6`,
+        type: `L`,
+        prompt: `Quin pintoresc poble d’Holanda, situat a les proximitats d’Amsterdam, apareix descrit al text del dia 7?`,
+        options: [`Calais`, `Volendam`, `Bruges`, `Chambord`],
+        correctIndex: 1,
+        explanation: `Evidència: Al dia 7 el text diu «Continuarem cap a Holanda per arribar al pintoresc poble de VOLENDAM, a les proximitats d’Amsterdam».`,
+        enabled: true
+      },
+      {
+        id: `q7`,
+        type: `L`,
+        prompt: `Quina activitat artesanal ancestral es podrà veure el vuitè dia a Amsterdam?`,
+        options: [`Fabricació de rellotges`, `Talla de diamants`, `Ceràmica medieval`, `Elaboració de conyac`],
+        correctIndex: 1,
+        explanation: `Evidència: Al dia 8 (Amsterdam) s’hi indica «Finalment es veurà la tècnica utilitzada en la talla de diamants, una activitat ancestral a la ciutat».`,
+        enabled: true
+      },
+      {
+        id: `q8`,
+        type: `L`,
+        prompt: `Quin és el preu per persona en habitació doble durant la temporada alta?`,
+        options: [`1.130 €`, `1.175 €`, `607 €`, `1.737 €`],
+        correctIndex: 1,
+        explanation: `Evidència: A la taula «Preus per persona i descomptes», l’habitació doble en temporada alta costa 1.175 €.`,
+        enabled: true
+      },
+      {
+        id: `q9`,
+        type: `L`,
+        prompt: `Quin import té el suplement opcional de 9 àpats?`,
+        options: [`15 €`, `25 €`, `607 €`, `1.130 €`],
+        correctIndex: 2,
+        explanation: `Evidència: A la taula de preus apareix «Suplement 9 àpats: 607 €».`,
+        enabled: true
+      },
+      {
+        id: `q10`,
+        type: `L`,
+        prompt: `Quantes maletes per persona inclou la gestió d’equipatge del viatge?`,
+        options: [`1 maleta per persona`, `2 maletes per persona`, `Sense límit de maletes`, `Només equipatge de mà`],
+        correctIndex: 0,
+        explanation: `Evidència: A l’apartat «El viatge inclou» hi consta «Gestió d’1 maleta per persona».`,
+        enabled: true
+      },
+      {
+        id: `q11`,
+        type: `I`,
+        prompt: `Segons l’apartat «El viatge inclou» i les tarifes, quants àpats principals (dinars o sopars) té garantits sense pagar cap suplement un viatger que contracti només el paquet bàsic?`,
+        options: [
+          `Cap dinar ni sopar; només inclou l’esmorzar diari`,
+          `Inclou 9 dinars, però els sopars van a part`,
+          `Inclou tots els dinars i sopars dels 9 dies`,
+          `Inclou el sopar de Madrid i els esmorzars de París`
+        ],
+        correctIndex: 0,
+        explanation: `Inferència: El paquet bàsic només especifica «Esmorzar diàriament», mentre que els 9 àpats principals s’ofereixen com a suplement opcional de 607 €. Per tant, sense suplement no inclou cap dinar ni sopar.`,
+        enabled: true
+      },
+      {
+        id: `q12`,
+        type: `I`,
+        prompt: `Quant haurà de pagar en total una parella (2 adults en habitació doble) que viatgi en temporada mitjana i afegeixi el suplement de 9 àpats per a tots dos?`,
+        options: [`1.737 €`, `2.867 €`, `3.474 €`, `3.564 €`],
+        correctIndex: 2,
+        explanation: `Càlcul: Els preus són per persona. En temporada mitjana, cada adult paga 1.130 € + 607 € = 1.737 €. Per a 2 adults: 2 × 1.737 € = 3.474 € (1.130 × 2 + 607 × 2 = 2.260 + 1.214).`,
+        enabled: true
+      },
+      {
+        id: `q13`,
+        type: `I`,
+        prompt: `Una família formada per 2 adults i 1 menor de 6 anys vol viatjar en temporada alta amb el pla familiar (sense suplement d’àpats). Quin import pagaran tots tres junts?`,
+        options: [`2.643,75 €`, `2.937,50 €`, `3.525,00 €`, `2.825,00 €`],
+        correctIndex: 1,
+        explanation: `Càlcul: En temporada alta el preu base és 1.175 €. Dos adults paguen 2 × 1.175 € = 2.350 €. Un menor de 6 anys (franja de 3 a 8 anys) té un 50% de descompte: 1.175 € × 0,50 = 587,50 €. Total: 2.350 € + 587,50 € = 2.937,50 €.`,
+        enabled: true
+      },
+      {
+        id: `q14`,
+        type: `I`,
+        prompt: `Si comparem els allotjaments i trasllats descrits al llarg dels 9 dies, quina d’aquestes afirmacions es dedueix correctament del fullet?`,
+        options: [
+          `Només l’hotel de Madrid és de 4 estrelles; la resta d’hotels especificats són de 3 estrelles`,
+          `Tots els hotels del recorregut són de 4 estrelles excepte el de Bordeus`,
+          `Els hotels de París i Bordeus tenen més estrelles que el de Madrid`,
+          `El trasllat final de tornada a l’aeroport d’Amsterdam està inclòs el dia 9`
+        ],
+        correctIndex: 0,
+        explanation: `Inferència: A Madrid l’allotjament és de 4* (Praga o Velada 4*), mentre que a Bordeus (Mercure Meriadeck 3*), París (Novotel o Adagio City 3*) i Volendam/Purmerend (Golf 3*) tots són de 3*. A més, només s’inclou el trasllat aeroport/hotel «a l’inici del tour».`,
+        enabled: true
+      }
+    ];
+
+    let appState = {
+      questions: cloneQuestions(DEFAULT_QUESTIONS),
+      answers: {},
+      checked: {},
+      config: {
+        showTags: true,
+        immediateCheck: true,
+        showExplanations: true
+      },
+      filter: `all`,
+      docScale: 1
+    };
+
+    function cloneQuestions(list) {
+      return list.map(function (q) {
+        return {
+          id: q.id,
+          type: q.type,
+          prompt: q.prompt,
+          options: q.options.slice(),
+          correctIndex: q.correctIndex,
+          explanation: q.explanation,
+          enabled: q.enabled !== false
+        };
+      });
+    }
+
+    function serializeQuestionsToSyntax(questions) {
+      return questions.map(function (q) {
+        const lines = [`[` + q.type + `] ` + q.prompt];
+        q.options.forEach(function (opt, idx) {
+          lines.push((idx === q.correctIndex ? `* ` : `- `) + opt);
+        });
+        if (q.explanation && q.explanation.trim()) {
+          lines.push(`> ` + q.explanation.trim());
+        }
+        return lines.join(`\n`);
+      }).join(`\n\n`);
+    }
+
+    function parseQuestionsFromSyntax(rawText) {
+      const blocks = rawText.trim().split(/\n\s*\n+/);
+      const parsed = [];
+      const errors = [];
+
+      blocks.forEach(function (block, blockIdx) {
+        const lines = block.split(`\n`).map(function (l) { return l.trim(); }).filter(Boolean);
+        if (lines.length === 0) return;
+
+        const headerMatch = lines[0].match(/^\[(L|I)\]\s+(.+)$/i);
+        if (!headerMatch) {
+          errors.push(`Bloc ` + (blockIdx + 1) + `: ha de començar amb [L] o [I] seguit de l’enunciat.`);
+          return;
+        }
+
+        const qType = headerMatch[1].toUpperCase();
+        const prompt = headerMatch[2].trim();
+        const options = [];
+        let correctIndex = -1;
+        const explanationParts = [];
+
+        for (let i = 1; i < lines.length; i++) {
+          const line = lines[i];
+          if (line.startsWith(`*`)) {
+            const text = line.slice(1).trim();
+            if (!text) continue;
+            if (correctIndex !== -1) {
+              errors.push(`Pregunta ` + (blockIdx + 1) + `: només hi pot haver una opció correcta marcada amb *.`);
+              return;
+            }
+            correctIndex = options.length;
+            options.push(text);
+          } else if (line.startsWith(`-`)) {
+            const text = line.slice(1).trim();
+            if (text) options.push(text);
+          } else if (line.startsWith(`>`)) {
+            const text = line.slice(1).trim();
+            if (text) explanationParts.push(text);
+          } else {
+            errors.push(`Pregunta ` + (blockIdx + 1) + `: la línia «` + line + `» ha de començar amb *, - o >.`);
+            return;
+          }
+        }
+
+        if (options.length < 2) {
+          errors.push(`Pregunta ` + (blockIdx + 1) + `: calen com a mínim 2 opcions de resposta.`);
+          return;
+        }
+        if (correctIndex === -1) {
+          errors.push(`Pregunta ` + (blockIdx + 1) + `: falta marcar l’opció correcta amb *.`);
+          return;
+        }
+
+        parsed.push({
+          id: `q` + (blockIdx + 1),
+          type: qType,
+          prompt: prompt,
+          options: options,
+          correctIndex: correctIndex,
+          explanation: explanationParts.join(` `),
+          enabled: true
+        });
+      });
+
+      return { questions: parsed, errors: errors };
+    }
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState({
+          questions: appState.questions,
+          answers: appState.answers,
+          checked: appState.checked,
+          config: appState.config,
+          filter: appState.filter,
+          docScale: appState.docScale
+        }).catch(function () {});
+      }
+    }
+
+    function mountBrochureTemplates() {
+      const tpl = document.getElementById(`brochure-template`);
+      const inlineHost = document.getElementById(`brochure-inline-host`);
+      const modalHost = document.getElementById(`brochure-modal-host`);
+      if (!tpl) return;
+
+      if (inlineHost && inlineHost.children.length === 0) {
+        inlineHost.appendChild(tpl.content.cloneNode(true));
+      }
+      if (modalHost && modalHost.children.length === 0) {
+        modalHost.appendChild(tpl.content.cloneNode(true));
+      }
+    }
+
+    function applyDocZoom() {
+      const clamped = Math.max(0.8, Math.min(1.5, Math.round(appState.docScale * 10) / 10));
+      appState.docScale = clamped;
+      document.documentElement.style.setProperty(`--doc-scale`, String(clamped));
+      const pct = Math.round(clamped * 100) + `%`;
+      const lbl1 = document.getElementById(`doc-zoom-label`);
+      const lbl2 = document.getElementById(`modal-zoom-label`);
+      if (lbl1) lbl1.textContent = pct;
+      if (lbl2) lbl2.textContent = pct;
+    }
+
+    function changeDocZoom(delta) {
+      appState.docScale = appState.docScale + delta;
+      applyDocZoom();
+      saveState();
+    }
+
+    function openDocModal() {
+      const modal = document.getElementById(`doc-modal`);
+      if (!modal) return;
+      modal.hidden = false;
+      const closeBtn = document.getElementById(`btn-close-modal`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeDocModal() {
+      const modal = document.getElementById(`doc-modal`);
+      if (!modal) return;
+      modal.hidden = true;
+    }
+
+    function toggleTeacherPanel() {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (!panel) return;
+      const isHidden = panel.hidden;
+      panel.hidden = !isHidden;
+      if (btn) btn.setAttribute(`aria-expanded`, isHidden ? `true` : `false`);
+      if (isHidden) {
+        syncTeacherEditorFromState();
+      }
+    }
+
+    function syncTeacherEditorFromState() {
+      const cfgTags = document.getElementById(`cfg-show-tags`);
+      const cfgImmediate = document.getElementById(`cfg-immediate`);
+      const cfgExpl = document.getElementById(`cfg-explanations`);
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      if (cfgTags) cfgTags.checked = appState.config.showTags;
+      if (cfgImmediate) cfgImmediate.checked = appState.config.immediateCheck;
+      if (cfgExpl) cfgExpl.checked = appState.config.showExplanations;
+      if (editor) editor.value = serializeQuestionsToSyntax(appState.questions);
+      renderTeacherQuestionToggles();
+      updateSyntaxStatusBanner(true, buildCountSummary());
+    }
+
+    function buildCountSummary() {
+      const active = appState.questions.filter(function (q) { return q.enabled !== false; });
+      const lCount = active.filter(function (q) { return q.type === `L`; }).length;
+      const iCount = active.filter(function (q) { return q.type === `I`; }).length;
+      return active.length + ` preguntes actives de ` + appState.questions.length + ` totals: ` + lCount + ` [L] · ` + iCount + ` [I]`;
+    }
+
+    function updateSyntaxStatusBanner(isOk, text) {
+      const el = document.getElementById(`teacher-syntax-status`);
+      if (!el) return;
+      el.className = `inline-status ` + (isOk ? `is-ok` : `is-error`);
+      el.textContent = text;
+    }
+
+    function updateTeacherToggles() {
+      const cfgTags = document.getElementById(`cfg-show-tags`);
+      const cfgImmediate = document.getElementById(`cfg-immediate`);
+      const cfgExpl = document.getElementById(`cfg-explanations`);
+      if (cfgTags) appState.config.showTags = cfgTags.checked;
+      if (cfgImmediate) appState.config.immediateCheck = cfgImmediate.checked;
+      if (cfgExpl) appState.config.showExplanations = cfgExpl.checked;
+
+      if (!appState.config.showTags && (appState.filter === `L` || appState.filter === `I`)) {
+        appState.filter = `all`;
+      }
+      renderAll();
+      saveState();
+    }
+
+    function renderTeacherQuestionToggles() {
+      const container = document.getElementById(`teacher-q-toggles`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      appState.questions.forEach(function (q, idx) {
+        const label = document.createElement(`label`);
+        label.className = `q-toggle-chip`;
+
+        const cb = document.createElement(`input`);
+        cb.type = `checkbox`;
+        cb.checked = q.enabled !== false;
+        cb.onchange = function () {
+          appState.questions[idx].enabled = cb.checked;
+          updateSyntaxStatusBanner(true, buildCountSummary());
+          renderAll();
+          saveState();
+        };
+
+        const span = document.createElement(`span`);
+        span.textContent = `#` + (idx + 1) + ` [` + q.type + `]`;
+
+        label.appendChild(cb);
+        label.appendChild(span);
+        container.appendChild(label);
+      });
+    }
+
+    function setQuestionGroupEnabled(group, keepOthersOff) {
+      appState.questions.forEach(function (q) {
+        if (group === `all`) {
+          q.enabled = true;
+        } else {
+          q.enabled = keepOthersOff ? (q.type === group) : true;
+        }
+      });
+      renderTeacherQuestionToggles();
+      updateSyntaxStatusBanner(true, buildCountSummary());
+      renderAll();
+      saveState();
+    }
+
+    function applySyntaxEditor() {
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      if (!editor) return;
+      const result = parseQuestionsFromSyntax(editor.value);
+      if (result.errors.length > 0) {
+        updateSyntaxStatusBanner(false, result.errors[0]);
+        return;
+      }
+      if (result.questions.length === 0) {
+        updateSyntaxStatusBanner(false, `No s’ha detectat cap pregunta vàlida amb sintaxi [L] o [I].`);
+        return;
+      }
+
+      appState.questions = result.questions;
+      appState.answers = {};
+      appState.checked = {};
+      renderTeacherQuestionToggles();
+      updateSyntaxStatusBanner(true, `Canvis aplicats! ` + buildCountSummary());
+      renderAll();
+      saveState();
+    }
+
+    function appendSyntaxTemplate(type) {
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      if (!editor) return;
+      const sample = type === `L`
+        ? `\n\n[L] En quina ciutat està prevista la visita al Palau Reial el dia 8?\n* Amsterdam\n- Brussel·les\n- Bordeus\n> Evidència: Al dia 8 es descriu la visita panoràmica d’Amsterdam i el Palau Reial.`
+        : `\n\n[I] Quin descompte percentual s’aplicaria a un infant d’11 anys en pla familiar?\n* 25%\n- 50%\n- 15%\n> Inferència: Els 11 anys corresponen al tram «de 9 a 15 anys», amb un descompte del 25%.`;
+      editor.value = editor.value.trim() + sample;
+      editor.scrollTop = editor.scrollHeight;
+    }
+
+    function handleRestoreDefaults(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica de nou per restaurar`;
+        btn.classList.add(`btn-danger-armed`);
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Restaura les 14 originals`;
+            btn.classList.remove(`btn-danger-armed`);
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Restaura les 14 originals`;
+      btn.classList.remove(`btn-danger-armed`);
+
+      appState.questions = cloneQuestions(DEFAULT_QUESTIONS);
+      appState.answers = {};
+      appState.checked = {};
+      syncTeacherEditorFromState();
+      updateSyntaxStatusBanner(true, `S’han restaurat les 14 preguntes originals (10 [L] · 4 [I]).`);
+      renderAll();
+      saveState();
+    }
+
+    function handleResetStudentWork(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Confirma el reinici`;
+        btn.classList.add(`btn-danger-armed`);
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `Reinicia la fitxa`;
+            btn.classList.remove(`btn-danger-armed`);
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Reinicia la fitxa`;
+      btn.classList.remove(`btn-danger-armed`);
+
+      appState.answers = {};
+      appState.checked = {};
+      hideStudentBanner();
+      renderAll();
+      saveState();
+    }
+
+    function setStudentFilter(filter) {
+      appState.filter = filter;
+      renderAll();
+      saveState();
+    }
+
+    function selectOption(qId, optIdx) {
+      appState.answers[qId] = optIdx;
+      if (appState.config.immediateCheck) {
+        appState.checked[qId] = true;
+      }
+      hideStudentBanner();
+      renderAll();
+      saveState();
+    }
+
+    function checkAllQuestions() {
+      const active = getActiveQuestions();
+      let answeredCount = 0;
+      active.forEach(function (q) {
+        if (typeof appState.answers[q.id] === `number`) {
+          appState.checked[q.id] = true;
+          answeredCount++;
+        }
+      });
+
+      if (answeredCount === 0) {
+        showStudentBanner(`Encara no has seleccionat cap resposta. Tria una opció a les preguntes per comprovar-les.`, `warn`);
+      } else if (answeredCount < active.length) {
+        showStudentBanner(`S’han comprovat ` + answeredCount + ` de ` + active.length + ` preguntes actives. Completa les pendents per obtenir la nota final.`, `warn`);
+      } else {
+        const correctCount = active.filter(function (q) {
+          return appState.answers[q.id] === q.correctIndex;
+        }).length;
+        showStudentBanner(`Fitxa completada: ` + correctCount + ` encerts de ` + active.length + ` preguntes.`, `ok`);
+      }
+
+      renderAll();
+      saveState();
+    }
+
+    function showStudentBanner(message, level) {
+      const banner = document.getElementById(`student-status-banner`);
+      if (!banner) return;
+      banner.hidden = false;
+      banner.className = `inline-status ` + (level === `ok` ? `is-ok` : level === `error` ? `is-error` : `is-warn`);
+      banner.textContent = message;
+    }
+
+    function hideStudentBanner() {
+      const banner = document.getElementById(`student-status-banner`);
+      if (banner) banner.hidden = true;
+    }
+
+    function getActiveQuestions() {
+      return appState.questions.filter(function (q) { return q.enabled !== false; });
+    }
+
+    function updateKPIs() {
+      const active = getActiveQuestions();
+      const total = active.length;
+      const answered = active.filter(function (q) { return typeof appState.answers[q.id] === `number`; }).length;
+      const checkedCorrect = active.filter(function (q) {
+        return appState.checked[q.id] && appState.answers[q.id] === q.correctIndex;
+      }).length;
+
+      const lActive = active.filter(function (q) { return q.type === `L`; });
+      const iActive = active.filter(function (q) { return q.type === `I`; });
+      const lCorrect = lActive.filter(function (q) {
+        return appState.checked[q.id] && appState.answers[q.id] === q.correctIndex;
+      }).length;
+      const iCorrect = iActive.filter(function (q) {
+        return appState.checked[q.id] && appState.answers[q.id] === q.correctIndex;
+      }).length;
+
+      const kpiProg = document.getElementById(`kpi-progress`);
+      const kpiScore = document.getElementById(`kpi-score`);
+      const kpiL = document.getElementById(`kpi-l-score`);
+      const kpiI = document.getElementById(`kpi-i-score`);
+      const modeLbl = document.getElementById(`mode-indicator`);
+
+      if (kpiProg) kpiProg.textContent = answered + ` / ` + total;
+      if (kpiScore) kpiScore.textContent = checkedCorrect + ` / ` + total;
+      if (kpiL) kpiL.textContent = lCorrect + ` / ` + lActive.length;
+      if (kpiI) kpiI.textContent = iCorrect + ` / ` + iActive.length;
+      if (modeLbl) {
+        modeLbl.textContent = appState.config.immediateCheck
+          ? `Mode: Comprovació immediata`
+          : `Mode: Avaluació final`;
+      }
+    }
+
+    function renderFilterBar() {
+      const active = getActiveQuestions();
+      const lCount = active.filter(function (q) { return q.type === `L`; }).length;
+      const iCount = active.filter(function (q) { return q.type === `I`; }).length;
+      const pendingCount = active.filter(function (q) { return !appState.checked[q.id]; }).length;
+
+      const pills = document.querySelectorAll(`.filter-pill`);
+      pills.forEach(function (pill) {
+        const key = pill.dataset.filter;
+        pill.classList.toggle(`is-active`, key === appState.filter);
+        if (key === `all`) pill.textContent = `Totes (` + active.length + `)`;
+        if (key === `L`) {
+          pill.textContent = `Localització [L] (` + lCount + `)`;
+          pill.hidden = !appState.config.showTags;
+        }
+        if (key === `I`) {
+          pill.textContent = `Inferència [I] (` + iCount + `)`;
+          pill.hidden = !appState.config.showTags;
+        }
+        if (key === `pending`) pill.textContent = `Pendents (` + pendingCount + `)`;
+      });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      const countLbl = document.getElementById(`visible-count-label`);
+      if (!container) return;
+
+      const active = getActiveQuestions();
+      const visible = active.filter(function (q) {
+        if (appState.filter === `L`) return q.type === `L`;
+        if (appState.filter === `I`) return q.type === `I`;
+        if (appState.filter === `pending`) return !appState.checked[q.id];
+        return true;
+      });
+
+      if (countLbl) {
+        countLbl.textContent = visible.length + (visible.length === 1 ? ` pregunta` : ` preguntes`);
+      }
+
+      container.innerHTML = ``;
+
+      if (visible.length === 0) {
+        const empty = document.createElement(`div`);
+        empty.className = `empty-state`;
+        empty.innerHTML = `<strong>No hi ha preguntes per mostrar en aquest filtre.</strong><br>Canvia el filtre o activa més preguntes des de la configuració docent.`;
+        container.appendChild(empty);
+        return;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`, `E`, `F`];
+
+      visible.forEach(function (q) {
+        const activeIdx = active.indexOf(q) + 1;
+        const selectedIdx = appState.answers[q.id];
+        const isChecked = Boolean(appState.checked[q.id]);
+        const isCorrect = isChecked && selectedIdx === q.correctIndex;
+        const isIncorrect = isChecked && selectedIdx !== q.correctIndex;
+
+        const card = document.createElement(`article`);
+        card.className = `question-card` + (isCorrect ? ` is-correct` : isIncorrect ? ` is-incorrect` : ``);
+
+        const meta = document.createElement(`div`);
+        meta.className = `question-meta`;
+
+        const metaLeft = document.createElement(`div`);
+        metaLeft.className = `question-meta-left`;
+
+        const numSpan = document.createElement(`span`);
+        numSpan.className = `question-num`;
+        numSpan.textContent = `Pregunta ` + String(activeIdx).padStart(2, `0`);
+        metaLeft.appendChild(numSpan);
+
+        if (appState.config.showTags) {
+          const typeBadge = document.createElement(`span`);
+          typeBadge.className = q.type === `L` ? `badge-emerald` : `badge-terracotta`;
+          typeBadge.textContent = q.type === `L` ? `[L] Localització directa` : `[I] Inferència indirecta`;
+          metaLeft.appendChild(typeBadge);
+        }
+
+        const statusBadge = document.createElement(`span`);
+        if (isCorrect) {
+          statusBadge.className = `badge-emerald`;
+          statusBadge.textContent = `Correcta`;
+        } else if (isIncorrect) {
+          statusBadge.className = `badge-error`;
+          statusBadge.textContent = `Revisa-ho`;
+        } else if (typeof selectedIdx === `number`) {
+          statusBadge.className = `badge-terracotta`;
+          statusBadge.textContent = `Seleccionada`;
+        } else {
+          statusBadge.className = `badge-neutral`;
+          statusBadge.textContent = `Pendent`;
+        }
+
+        meta.appendChild(metaLeft);
+        meta.appendChild(statusBadge);
+        card.appendChild(meta);
+
+        const promptEl = document.createElement(`p`);
+        promptEl.className = `question-prompt`;
+        promptEl.textContent = q.prompt;
+        card.appendChild(promptEl);
+
+        const optGrid = document.createElement(`div`);
+        optGrid.className = `options-grid`;
+        optGrid.setAttribute(`role`, `radiogroup`);
+        optGrid.setAttribute(`aria-label`, `Opcions de la pregunta ` + activeIdx);
+
+        q.options.forEach(function (optText, oIdx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+          btn.setAttribute(`role`, `radio`);
+          btn.setAttribute(`aria-checked`, selectedIdx === oIdx ? `true` : `false`);
+
+          if (isChecked) {
+            if (oIdx === q.correctIndex) {
+              btn.classList.add(`is-correct-answer`);
+            } else if (selectedIdx === oIdx) {
+              btn.classList.add(`is-wrong-answer`);
+            }
+          } else if (selectedIdx === oIdx) {
+            btn.classList.add(`is-selected`);
+          }
+
+          btn.onclick = function () {
+            selectOption(q.id, oIdx);
+          };
+
+          const letterSpan = document.createElement(`span`);
+          letterSpan.className = `option-letter`;
+          letterSpan.textContent = letters[oIdx] || String(oIdx + 1);
+
+          const textSpan = document.createElement(`span`);
+          textSpan.textContent = optText;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          optGrid.appendChild(btn);
+        });
+
+        card.appendChild(optGrid);
+
+        if (isChecked) {
+          const fb = document.createElement(`div`);
+          fb.className = `feedback-box ` + (isCorrect ? `is-correct` : `is-incorrect`);
+          const lead = isCorrect
+            ? `Resposta correcta.`
+            : `Resposta incorrecta. L’opció correcta és «` + q.options[q.correctIndex] + `».`;
+          if (appState.config.showExplanations && q.explanation) {
+            fb.innerHTML = `<strong>` + escapeHtml(lead) + `</strong> ` + escapeHtml(q.explanation);
+          } else {
+            fb.innerHTML = `<strong>` + escapeHtml(lead) + `</strong>`;
+          }
+          card.appendChild(fb);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function exportResultsCsv() {
+      const active = getActiveQuestions();
+      const rows = [`Num,Tipus,Enunciat,Resposta_alumne,Resposta_correcta,Estat`];
+      active.forEach(function (q, idx) {
+        const selIdx = appState.answers[q.id];
+        const userAns = typeof selIdx === `number` ? q.options[selIdx] : `Sense resposta`;
+        const corrAns = q.options[q.correctIndex];
+        const stateLabel = !appState.checked[q.id]
+          ? `Sense comprovar`
+          : selIdx === q.correctIndex ? `Correcta` : `Incorrecta`;
+        rows.push([
+          idx + 1,
+          q.type,
+          csvCell(q.prompt),
+          csvCell(userAns),
+          csvCell(corrAns),
+          stateLabel
+        ].join(`,`));
+      });
+
+      const csvContent = rows.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `fitxa_79_ruta_madrid_paris_amsterdam.csv`
+        });
+        showStudentBanner(`S’ha exportat el resum en format CSV.`, `ok`);
+      } else {
+        showStudentBanner(`L’exportació de fitxers no està disponible en aquest entorn.`, `warn`);
+      }
+    }
+
+    function csvCell(text) {
+      return `"` + String(text).replace(/"/g, `""`) + `"`;
+    }
+
+    function renderAll() {
+      applyDocZoom();
+      updateKPIs();
+      renderFilterBar();
+      renderQuestions();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    document.addEventListener(`keydown`, function (ev) {
+      if (ev.key === `Escape`) {
+        closeDocModal();
+      }
+    });
+
+    async function initApp() {
+      mountBrochureTemplates();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.questions) && saved.questions.length > 0) {
+              appState.questions = saved.questions;
+            }
+            if (saved.answers && typeof saved.answers === `object`) {
+              appState.answers = saved.answers;
+            }
+            if (saved.checked && typeof saved.checked === `object`) {
+              appState.checked = saved.checked;
+            }
+            if (saved.config && typeof saved.config === `object`) {
+              appState.config = Object.assign(appState.config, saved.config);
+            }
+            if (typeof saved.filter === `string`) {
+              appState.filter = saved.filter;
+            }
+            if (typeof saved.docScale === `number`) {
+              appState.docScale = saved.docScale;
+            }
+          }
+        } catch (e) {
+          // Ignore malformed persisted state and proceed with defaults
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

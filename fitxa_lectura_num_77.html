@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Fitxa de lectura núm. 77 · Evolució de les matriculacions (març 1999–2008)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing palette & surfaces */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-button: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --chip-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fdeceb;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Shared semantic & interaction tokens */
+      --positive: #2b6e52;
+      --positive-bg: #eaf4ef;
+      --warning: #9a6700;
+      --warning-bg: #fef6e0;
+      --focus: #1f4e5f;
+      --highlight-pulse: rgba(242, 183, 5, 0.28);
+      --selected-bg: #edf4f6;
+      --neutral-tint: rgba(23, 24, 26, 0.04);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Dynamic reading scale */
+      --doc-scale: 1;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header */
+    .dossier-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 72ch;
+      line-height: 1.45;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-button);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-secondary[aria-expanded="true"],
+    .btn-secondary.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn-danger-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .btn-icon-sm {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 var(--space-sm);
+    }
+
+    /* Hidden Teacher Panel */
+    .teacher-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: 1px solid var(--outline-variant);
+      border-left: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .teacher-panel[hidden] {
+      display: none;
+    }
+    .teacher-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .teacher-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .teacher-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+    }
+    .tag-chip {
+      background-color: var(--chip-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      letter-spacing: 0.04em;
+    }
+    .teacher-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .field-select {
+      min-height: 44px;
+      padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-button);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .checkbox-card {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-button);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .checkbox-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .syntax-guide {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+    }
+    .syntax-guide code {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+    .teacher-textarea {
+      width: 100%;
+      min-height: 240px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-button);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .teacher-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .teacher-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .teacher-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .teacher-status.is-error {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .teacher-status.is-success {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Main Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .workspace-grid.is-expanded {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Left Column: Expandable Source Document */
+    .doc-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+    }
+    .doc-toolbar-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+    }
+    .doc-zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 3.5rem;
+      text-align: center;
+      color: var(--secondary);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .doc-sheet {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      font-size: calc(var(--body-size) * var(--doc-scale));
+    }
+    .doc-sheet-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .doc-sheet-kicker {
+      font-family: var(--font-label);
+      font-size: calc(var(--label-size) * var(--doc-scale));
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .doc-sheet-date {
+      font-family: var(--font-label);
+      font-size: calc(var(--label-size) * var(--doc-scale));
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* Evidence Highlight Animation */
+    .evidence-block {
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-long) var(--ease-out),
+                  box-shadow var(--dur-long) var(--ease-out);
+      scroll-margin-top: var(--space-lg);
+    }
+    .evidence-block.is-highlighted {
+      background-color: var(--highlight-pulse);
+      box-shadow: 0 0 0 6px var(--highlight-pulse);
+    }
+
+    /* Infographic Top: Evolution Chart + Units Table */
+    .infographic-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .subpanel-box {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .subpanel-title {
+      font-family: var(--font-headline);
+      font-size: calc(1.05rem * var(--doc-scale));
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .subpanel-subtitle {
+      font-family: var(--font-label);
+      font-size: calc(0.75rem * var(--doc-scale));
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .chart-wrap {
+      width: 100%;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .chart-bar-group {
+      cursor: pointer;
+    }
+    .chart-bar-group:focus-visible {
+      outline: none;
+    }
+    .chart-bar-rect {
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .chart-bar-group:hover .chart-bar-rect,
+    .chart-bar-group.is-selected .chart-bar-rect {
+      opacity: 0.82;
+    }
+    .chart-readout {
+      font-family: var(--font-label);
+      font-size: calc(0.75rem * var(--doc-scale));
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    /* Data Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      font-size: calc(0.875rem * var(--doc-scale));
+    }
+    .data-table th {
+      font-family: var(--font-label);
+      font-size: calc(0.72rem * var(--doc-scale));
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: 0.35rem 0.5rem;
+      border-bottom: var(--section-rule);
+    }
+    .data-table th.num,
+    .data-table td.num {
+      text-align: right;
+    }
+    .data-table td {
+      padding: 0.35rem 0.5rem;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .data-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .data-table tbody tr:hover,
+    .data-table tbody tr.is-selected {
+      background-color: var(--selected-bg);
+    }
+    .data-table tbody tr.is-peak td {
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .data-table tbody tr.is-drop td {
+      font-weight: 700;
+      color: var(--error);
+    }
+
+    /* Infographic Middle: Particulars, CCAA, Brands */
+    .infographic-mid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-highlight-card {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kpi-big-num {
+      font-family: var(--font-headline);
+      font-size: calc(2rem * var(--doc-scale));
+      font-weight: 600;
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-delta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: calc(0.8125rem * var(--doc-scale));
+      font-weight: 600;
+      color: var(--error);
+      background: var(--error-bg);
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--rounded);
+      width: fit-content;
+    }
+
+    .rank-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .rank-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-xs) var(--space-sm);
+      align-items: center;
+      font-size: calc(0.85rem * var(--doc-scale));
+    }
+    .rank-name {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .rank-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--data-4);
+    }
+    .rank-bar-track {
+      grid-column: 1 / -1;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .rank-bar-fill {
+      height: 100%;
+      background: var(--data-4);
+    }
+
+    /* News Article */
+    .news-article {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .news-headline {
+      font-family: var(--font-headline);
+      font-size: calc(1.5rem * var(--doc-scale));
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .news-bullets {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: calc(0.95rem * var(--doc-scale));
+    }
+    .news-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-width: 65ch;
+    }
+    .news-body p {
+      margin: 0;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+    .doc-source-note {
+      font-family: var(--font-label);
+      font-size: calc(0.75rem * var(--doc-scale));
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+      margin: 0;
+    }
+
+    /* Right Column: Interactive Comprehension Quiz */
+    .quiz-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-summary-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-kpi-item {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .quiz-kpi-label {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .quiz-kpi-val {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+      width: 0%;
+    }
+    .quiz-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-mode-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .question-card.is-correct {
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+    .question-card.is-incorrect {
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.2rem 0.45rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+    .type-badge {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: 0.18rem 0.45rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+    .type-badge.is-l {
+      background: var(--selected-bg);
+      color: var(--secondary);
+    }
+    .type-badge.is-i {
+      background: var(--chip-bg);
+      color: var(--tertiary);
+    }
+    .question-prompt {
+      font-weight: 600;
+      font-size: 0.96875rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+      flex: 1;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6rem 0.85rem;
+      text-align: left;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .option-btn.is-selected {
+      background-color: var(--selected-bg);
+      box-shadow: inset 0 0 0 2px var(--secondary);
+      font-weight: 600;
+    }
+    .option-btn.is-correct-answer {
+      background-color: var(--positive-bg);
+      box-shadow: inset 0 0 0 2px var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .option-btn.is-wrong-choice {
+      background-color: var(--error-bg);
+      box-shadow: inset 0 0 0 2px var(--error);
+      color: var(--error);
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 1.35rem;
+      height: 1.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .option-btn.is-selected .option-letter {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-correct-answer .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong-choice .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .question-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .question-feedback.is-positive {
+      background: var(--positive-bg);
+      color: var(--on-surface);
+    }
+    .question-feedback.is-negative {
+      background: var(--error-bg);
+      color: var(--on-surface);
+    }
+    .question-feedback.is-pending {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .feedback-text {
+      flex: 1;
+      min-width: 180px;
+    }
+    .feedback-text strong {
+      color: var(--on-surface);
+    }
+
+    .quiz-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Container & Responsive Breakpoints */
+    .doc-column { container-type: inline-size; }
+    @container (max-width: 660px) {
+      .infographic-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .figure-card,
+      .question-card,
+      .quiz-summary-card,
+      .teacher-panel {
+        padding: var(--space-md);
+      }
+      .infographic-top {
+        grid-template-columns: 1fr;
+      }
+      .doc-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .doc-zoom-controls {
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Dossier Header -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Fitxa 77</span>
+          <span class="dossier-meta">Comprensió lectora · Premsa i dades · Sector de l'automòbil</span>
+        </div>
+        <div class="dossier-bar-actions">
+          <span class="dossier-meta" id="header-progress-meta">0 / 14 respostes</span>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="btn-toggle-teacher"
+            aria-expanded="false"
+            aria-controls="teacher-panel"
+            onclick="toggleTeacherPanel()"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+            </svg>
+            Configuració docent
+          </button>
+        </div>
+      </div>
+      <h1 class="title">Evolució de les matriculacions de vehicles al març (1999–2008)</h1>
+      <p class="standfirst">Consulta el gràfic evolutiu, les taules d'unitats venudes i la notícia sobre el sector de l'automòbil per respondre les 10 qüestions de localització directa i les 4 d'inferència indirecta.</p>
+    </header>
+
+    <!-- Hidden Teacher Configuration Panel -->
+    <section class="teacher-panel" id="teacher-panel" hidden aria-label="Panell de configuració docent">
+      <div class="teacher-panel-head">
+        <div class="teacher-title-group">
+          <h2 class="teacher-title">Configuració docent · Sintaxi [L] / [I]</h2>
+          <span class="tag-chip" id="teacher-count-badge">10 [L] · 4 [I]</span>
+        </div>
+        <button type="button" class="btn btn-ghost" onclick="toggleTeacherPanel()">Tanca el panell</button>
+      </div>
+
+      <div class="teacher-controls-grid">
+        <div class="field-group">
+          <label class="field-label" for="cfg-correction-mode">Mode de correcció</label>
+          <select id="cfg-correction-mode" class="field-select" onchange="updateTeacherConfig()">
+            <option value="immediate">Correcció immediata (resposta a resposta)</option>
+            <option value="exam">Mode avaluació (correcció al final)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="cfg-filter-type">Tipologia de preguntes visible</label>
+          <select id="cfg-filter-type" class="field-select" onchange="updateTeacherConfig()">
+            <option value="all">Totes (10 [L] + 4 [I])</option>
+            <option value="L">Només [L] · Localització directa</option>
+            <option value="I">Només [I] · Inferència indirecta</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Etiquetes cognitives</span>
+          <label class="checkbox-card" for="cfg-show-tags">
+            <input type="checkbox" id="cfg-show-tags" onchange="updateTeacherConfig()">
+            Mostra [L] / [I] a l'alumnat
+          </label>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Ordre del qüestionari</span>
+          <label class="checkbox-card" for="cfg-shuffle">
+            <input type="checkbox" id="cfg-shuffle" onchange="updateTeacherConfig()">
+            Mescla les preguntes
+          </label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="teacher-syntax-editor">Editor de preguntes en sintaxi [L] / [I]</label>
+        <div class="syntax-guide">
+          <span><code>[L] Pregunta...</code> Localització directa</span>
+          <span><code>[I] Pregunta...</code> Inferència indirecta</span>
+          <span><code>* Opció</code> Resposta correcta</span>
+          <span><code>- Opció</code> Opció incorrecta</span>
+          <span><code>@ id-zona | Explicació</code> Evidència i comentari</span>
+        </div>
+        <textarea
+          id="teacher-syntax-editor"
+          class="teacher-textarea"
+          spellcheck="false"
+          oninput="previewSyntaxParse()"
+        ></textarea>
+      </div>
+
+      <div class="teacher-actions-bar">
+        <div class="teacher-btn-group">
+          <button type="button" class="btn btn-primary" onclick="applyTeacherSyntax()">Aplica canvis</button>
+          <button type="button" class="btn btn-secondary" onclick="insertSampleQuestion('L')">+ Exemple [L]</button>
+          <button type="button" class="btn btn-secondary" onclick="insertSampleQuestion('I')">+ Exemple [I]</button>
+          <button type="button" class="btn btn-secondary" id="btn-restore-defaults" onclick="restoreDefaultQuestions(this)">Restaura les 14 originals</button>
+          <button type="button" class="btn btn-secondary" onclick="exportResultsCsv()">Exporta resultats (CSV)</button>
+        </div>
+        <div class="teacher-status" id="teacher-status" aria-live="polite">
+          10 [L] i 4 [I] carregades correctament.
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Workspace -->
+    <main class="workspace-grid" id="workspace-grid">
+      <!-- Left Column: Expandable Source Document -->
+      <section class="doc-column" aria-label="Document principal de lectura">
+        <div class="doc-toolbar">
+          <span class="doc-toolbar-label">Document principal · Fitxa 77</span>
+          <div class="doc-zoom-controls">
+            <button type="button" class="btn btn-ghost btn-icon-sm" onclick="adjustDocScale(-0.1)" aria-label="Redueix la mida del document">A−</button>
+            <span class="zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="btn btn-ghost btn-icon-sm" onclick="adjustDocScale(0.1)" aria-label="Augmenta la mida del document">A+</button>
+            <button type="button" class="btn btn-ghost" onclick="resetDocScale()" aria-label="Restableix el zoom al 100%">100%</button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="btn-expand-doc"
+              aria-pressed="false"
+              onclick="toggleExpandDoc()"
+            >
+              Amplia el document
+            </button>
+          </div>
+        </div>
+
+        <article class="figure-card doc-sheet" id="doc-sheet">
+          <div class="doc-sheet-banner">
+            <span class="doc-sheet-kicker">Dossier de premsa i estadística · Automoció</span>
+            <span class="doc-sheet-date">Dades de març · Sèrie 1999–2008</span>
+          </div>
+
+          <!-- Top: Evolution Chart + Units Table -->
+          <div class="infographic-top">
+            <div class="subpanel-box evidence-block" id="sec-chart">
+              <div>
+                <h2 class="subpanel-title">Evolució de les matriculacions al mes de març</h2>
+                <span class="subpanel-subtitle">Variació interanual en percentatge (%) · 1999–2008</span>
+              </div>
+              <div class="chart-wrap">
+                <svg class="chart-svg" id="evolution-svg" viewBox="0 0 540 230" role="img" aria-label="Gràfic de barres de variació percentual de les matriculacions al mes de març entre 1999 i 2008"></svg>
+                <div class="chart-readout" id="chart-readout">
+                  <span>Selecciona o passa per sobre d'un any per inspeccionar-ne les dades.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="subpanel-box evidence-block" id="sec-table">
+              <div>
+                <h2 class="subpanel-title">Unitats venudes al març</h2>
+                <span class="subpanel-subtitle">Sèrie històrica 1999–2008</span>
+              </div>
+              <table class="data-table" id="units-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Any</th>
+                    <th scope="col" class="num">Unitats venudes</th>
+                    <th scope="col" class="num">Var. (%)</th>
+                  </tr>
+                </thead>
+                <tbody id="units-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Middle: Particulars, Autonomous Communities, Brands -->
+          <div class="infographic-mid">
+            <div class="kpi-highlight-card evidence-block" id="sec-particulars">
+              <div>
+                <span class="subpanel-subtitle">Mes de març del 2008</span>
+                <h2 class="subpanel-title">Unitats venudes a particulars</h2>
+              </div>
+              <div class="kpi-big-num">57.881</div>
+              <div class="kpi-delta-badge">Variació 2007–2008: −34,3%</div>
+            </div>
+
+            <div class="subpanel-box evidence-block" id="sec-ccaa">
+              <div>
+                <h2 class="subpanel-title">Les comunitats que més baixen (%)</h2>
+                <span class="subpanel-subtitle">Totes superen el descens del 30%</span>
+              </div>
+              <ul class="rank-list" id="ccaa-rank-list"></ul>
+            </div>
+
+            <div class="subpanel-box evidence-block" id="sec-brands">
+              <div>
+                <h2 class="subpanel-title">Les marques que més baixen</h2>
+                <span class="subpanel-subtitle">Variació percentual al març del 2008</span>
+              </div>
+              <ul class="rank-list" id="brands-rank-list"></ul>
+            </div>
+          </div>
+
+          <!-- Bottom: News Article -->
+          <div class="news-article">
+            <div class="evidence-block" id="sec-news-lead">
+              <h2 class="news-headline">La caiguda de les vendes de cotxes arriba al 28% al març</h2>
+              <ul class="news-bullets" style="margin-top: var(--space-sm);">
+                <li>Múrcia, les Balears, Madrid i Catalunya registren caigudes superiors al 30%.</li>
+                <li>El concessionari tarda ara una mitjana de 80 dies a vendre un turisme.</li>
+              </ul>
+            </div>
+
+            <div class="news-body">
+              <p class="evidence-block" id="sec-news-p1">
+                Les previsions més pessimistes respecte a les vendes de cotxes al març s'han quedat curtes. Els gairebé 125.000 vehicles matriculats durant el mes passat suposen un daltabaix del 28% respecte al març del 2007 —el més gran des del 1993—, fet que ha encès les llums d'alarma al sector.
+              </p>
+              <p class="evidence-block" id="sec-news-p2">
+                L'únic matís de les xifres és l'«efecte estacional» derivat de l'avançament de la Setmana Santa al mes de març. Tanmateix, la Federació de Concessionaris (Faconauto) va indicar que únicament és imputable als tres dies laborables menys un descens del 10% que pot «explicar parcialment, encara que no justificar» la caiguda vertiginosa del mercat.
+              </p>
+              <p class="evidence-block" id="sec-news-p3">
+                Les explicacions del secretari d'Economia, David Vegara, que el desplom és «conjuntural» no van convèncer tanmateix el president de l'Associació de Fabricants (Anfac), Juan Antonio Fernández Sevilla, que va reclamar un nou pla Prever. Després d'una caiguda del 15,3% en el primer trimestre, els importadors preveuen un descens del 6% al 8% el 2008.
+              </p>
+              <p class="evidence-block" id="sec-news-p4">
+                Només sis marques de les 30 principals es van salvar el mes passat del desplom. Entre aquestes destaca, pel volum d'unitats, Mercedes, que va registrar un 11% més de matriculacions (4.864) el mes passat i va pujar un 8,76% al llarg dels tres primers mesos. Juntament amb aquesta, Nissan, Smart, BMW, Mini i Honda registren augments.
+              </p>
+            </div>
+
+            <p class="doc-source-note">
+              Font del document: Fitxa de lectura núm. 77 · Evolució de les matriculacions al mes de març (1999–2008) i crònica econòmica del sector de l'automòbil.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Right Column: Interactive Questions -->
+      <section class="quiz-column" aria-label="Qüestionari de comprensió lectora">
+        <div class="quiz-summary-card">
+          <div class="quiz-summary-top">
+            <span class="doc-toolbar-label" id="quiz-heading-label">Qüestionari · 14 preguntes</span>
+            <button
+              type="button"
+              class="btn btn-ghost"
+              id="btn-reset-answers"
+              onclick="resetStudentAnswers(this)"
+            >
+              Reinicia respostes
+            </button>
+          </div>
+
+          <div class="quiz-kpi-grid">
+            <div class="quiz-kpi-item">
+              <span class="quiz-kpi-label">Contestades</span>
+              <span class="quiz-kpi-val" id="kpi-answered">0 / 14</span>
+            </div>
+            <div class="quiz-kpi-item">
+              <span class="quiz-kpi-label">Encerts</span>
+              <span class="quiz-kpi-val" id="kpi-score">—</span>
+            </div>
+            <div class="quiz-kpi-item">
+              <span class="quiz-kpi-label">Localització [L]</span>
+              <span class="quiz-kpi-val" id="kpi-l-score">0 / 10</span>
+            </div>
+            <div class="quiz-kpi-item">
+              <span class="quiz-kpi-label">Inferència [I]</span>
+              <span class="quiz-kpi-val" id="kpi-i-score">0 / 4</span>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="quiz-progress-fill"></div>
+          </div>
+
+          <p class="quiz-mode-note" id="quiz-mode-note">
+            Mode de correcció immediata actiu: selecciona una opció per comprovar-la i localitzar-ne la prova al document.
+          </p>
+        </div>
+
+        <div class="questions-list" id="questions-list"></div>
+
+        <div class="quiz-footer-actions" id="quiz-footer-actions">
+          <span class="quiz-mode-note" id="quiz-footer-note">Respon totes les preguntes per completar la fitxa.</span>
+          <div class="teacher-btn-group">
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="btn-submit-exam"
+              onclick="submitExam()"
+              hidden
+            >
+              Finalitza i corregeix
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // Source Data (100% grounded in Ficha de lectura núm. 77)
+    // =========================================================================
+    const MARCH_SERIES = [
+      { year: 1999, units: 156783, pct: 33.0, label: `+33%` },
+      { year: 2000, units: 155225, pct: -1.0, label: `-1,0%` },
+      { year: 2001, units: 156819, pct: 1.0, label: `+1,0%` },
+      { year: 2002, units: 133672, pct: -14.8, label: `-14,8%` },
+      { year: 2003, units: 127218, pct: -4.8, label: `-4,8%` },
+      { year: 2004, units: 163070, pct: 28.2, label: `+28,2%` },
+      { year: 2005, units: 160117, pct: -1.8, label: `-1,8%` },
+      { year: 2006, units: 174091, pct: 8.7, label: `+8,7%` },
+      { year: 2007, units: 173778, pct: -0.2, label: `-0,2%` },
+      { year: 2008, units: 124670, pct: -28.3, label: `-28,3%` }
+    ];
+
+    const CCAA_DROPS = [
+      { name: `Múrcia`, pct: -46.4 },
+      { name: `Balears`, pct: -34.2 },
+      { name: `Madrid`, pct: -32.7 },
+      { name: `Catalunya`, pct: -31.3 },
+      { name: `Canàries`, pct: -30.7 },
+      { name: `Castella-la Manxa`, pct: -30.2 },
+      { name: `País Basc`, pct: -30.1 }
+    ];
+
+    const BRAND_DROPS = [
+      { name: `Renault`, pct: -41.68 },
+      { name: `Opel`, pct: -36.32 },
+      { name: `Citroën`, pct: -32.52 },
+      { name: `Volkswagen`, pct: -32.41 }
+    ];
+
+    const DEFAULT_SYNTAX_TEXT = `[L] Quines comunitats autònomes registren caigudes superiors al 30% en el gràfic del març del 2008?
+* Múrcia, Balears, Madrid, Catalunya, Canàries, Castella-la Manxa i País Basc
+- Només Múrcia, Balears, Madrid i Catalunya
+- Múrcia, Andalusia, Madrid, Catalunya, València, Galícia i País Basc
+- Balears, Madrid, Catalunya, Navarra, Aragó, Canàries i Múrcia
+@ sec-ccaa | Al quadre «Les comunitats que més baixen (%)» hi apareixen totes set per sobre del 30%.
+
+[L] D'entre les marques que més baixen, quina registra el descens més acusat?
+* Renault (-41,68%)
+- Opel (-36,32%)
+- Citroën (-32,52%)
+- Volkswagen (-32,41%)
+@ sec-brands | Renault encapçala el rànquing de caigudes amb un -41,68%.
+
+[L] Quants vehicles es van vendre al mes de març de l'any 2005?
+* 160.117 unitats
+- 163.070 unitats
+- 174.091 unitats
+- 124.670 unitats
+@ sec-table | La fila de l'any 2005 a la taula «Unitats venudes» marca exactament 160.117 unitats.
+
+[L] Quina mesura reclama el president de l'Associació de Fabricants (Anfac), Juan Antonio Fernández Sevilla?
+* Un nou pla Prever
+- Avançar la Setmana Santa al mes d'abril
+- Reduir l'IVA dels turismes particulars
+- Allargar el termini de venda dels concessionaris fins a 100 dies
+@ sec-news-p3 | Al tercer paràgraf s'indica que Fernández Sevilla va reclamar un nou pla Prever.
+
+[L] Quina marca destaca pel volum d'unitats entre les sis que es van salvar del desplom el mes passat?
+* Mercedes (4.864 matriculacions, +11%)
+- Nissan
+- BMW
+- Honda
+@ sec-news-p4 | L'últim paràgraf destaca Mercedes pel volum d'unitats, amb 4.864 matriculacions (+11%).
+
+[L] Quants dies tarda ara de mitjana un concessionari a vendre un turisme?
+* 80 dies
+- 30 dies
+- 60 dies
+- 125 dies
+@ sec-news-lead | El segon subtítol destacat de la notícia assenyala una mitjana de 80 dies.
+
+[L] Quantes unitats es van vendre a particulars el març del 2008 i quina variació representen respecte al 2007?
+* 57.881 unitats (-34,3%)
+- 124.670 unitats (-28,3%)
+- 173.778 unitats (-0,2%)
+- 4.864 unitats (+8,76%)
+@ sec-particulars | El requadre d'unitats venudes a particulars registra 57.881 unitats i una variació del -34,3%.
+
+[L] Quin percentatge del descens atribueix Faconauto al fet d'haver-hi tres dies laborables menys?
+* Un 10%
+- Un 28%
+- Un 15,3%
+- Entre un 6% i un 8%
+@ sec-news-p2 | Segons Faconauto, només és imputable als tres dies laborables menys un descens del 10%.
+
+[L] Quina previsió de descens per a tot l'any 2008 fan els importadors després de la caiguda del 15,3% al primer trimestre?
+* Del 6% al 8%
+- Del 10% al 15,3%
+- Del 28% al 34,3%
+- De l'11% al 15%
+@ sec-news-p3 | Al final del tercer paràgraf s'indica que els importadors preveuen un descens del 6% al 8% el 2008.
+
+[L] Quines altres cinc marques, a banda de Mercedes, van registrar augments de matriculacions el mes passat?
+* Nissan, Smart, BMW, Mini i Honda
+- Renault, Opel, Citroën, Volkswagen i Mini
+- Nissan, Seat, BMW, Audi i Honda
+- Smart, BMW, Opel, Honda i Renault
+@ sec-news-p4 | La frase final de la notícia cita Nissan, Smart, BMW, Mini i Honda com les altres marques en positiu.
+
+[I] Observant la sèrie històrica 1999–2008, en quin any es va assolir el màxim de vendes al març i quina diferència hi ha amb el març del 2008?
+* El 2006 (174.091 unitats), amb 49.421 unitats més que el 2008
+- El 2007 (173.778 unitats), amb 49.108 unitats més que el 2008
+- El 2004 (163.070 unitats), amb 38.400 unitats més que el 2008
+- El 1999 (156.783 unitats), amb 32.113 unitats més que el 2008
+@ sec-table | El màxim és el 2006 (174.091); si en restem les 124.670 del 2008 obtenim 49.421 unitats de diferència.
+
+[I] Si el mercat total va caure un 28,3% al març del 2008 però les vendes a particulars van baixar un 34,3%, què podem deduir de la resta de compradors (empreses o flotes)?
+* Que la seva caiguda va ser inferior al 28,3%, fet que va esmorteir parcialment la davallada dels particulars
+- Que les empreses van caure encara més que els particulars, per sobre del 34,3%
+- Que totes les matriculacions del mes de març corresponien exclusivament a particulars
+- Que les vendes a empreses van créixer un 34,3% respecte al març del 2007
+@ sec-particulars | Com que la mitjana total (-28,3%) és menys negativa que la dels particulars (-34,3%), l'altre segment va caure menys.
+
+[I] Per què el president d'Anfac no accepta que el secretari d'Economia qualifiqui el desplom de «conjuntural»?
+* Perquè descomptant el 10% dels festius de Setmana Santa encara queda un 18% de caiguda sense justificació estacional
+- Perquè Anfac considera que la Setmana Santa va fer augmentar les vendes un 10%
+- Perquè les matriculacions del primer trimestre havien pujat un 15,3%
+- Perquè totes les marques principals van perdre vendes sense cap excepció
+@ sec-news-p2 | Entre el -28% global i el -10% estacional de Faconauto hi ha una caiguda de fons que Anfac vol afrontar amb un nou pla Prever.
+
+[I] Comparant les 57.881 unitats venudes a particulars amb el total del març del 2008 (124.670 unitats), quina proporció aproximada del mercat representen els particulars?
+* Una mica menys de la meitat del total (al voltant del 46%)
+- Més de tres quartes parts del total (prop del 78%)
+- Tot just una desena part del total (prop del 10%)
+- Exactament dues terceres parts del total (el 66%)
+@ sec-table | Dividint 57.881 entre 124.670 s'obté aproximadament un 46,4%, poc per sota de la meitat del mercat.`;
+
+    // =========================================================================
+    // Application State
+    // =========================================================================
+    let appState = {
+      syntaxText: DEFAULT_SYNTAX_TEXT,
+      questions: [],
+      answers: {},
+      correctionMode: `immediate`,
+      filterType: `all`,
+      showTags: false,
+      shuffle: false,
+      shuffledIds: [],
+      examSubmitted: false,
+      docScale: 1,
+      docExpanded: false,
+      selectedYear: 2008
+    };
+
+    // =========================================================================
+    // [L] / [I] Parser
+    // =========================================================================
+    function parseSyntaxQuestions(rawText) {
+      const lines = (rawText || ``).split(/\r?\n/);
+      const parsed = [];
+      const errors = [];
+      let current = null;
+
+      function finalizeCurrent() {
+        if (!current) return;
+        if (current.options.length < 2) {
+          errors.push(`La pregunta «${current.prompt.slice(0, 36)}…» necessita almenys 2 opcions.`);
+        }
+        if (current.correctIndex === -1 && current.options.length > 0) {
+          current.correctIndex = 0;
+          errors.push(`La pregunta «${current.prompt.slice(0, 36)}…» no tenia cap opció marcada amb «*»; s'ha assignat la primera.`);
+        }
+        parsed.push(current);
+        current = null;
+      }
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) {
+          finalizeCurrent();
+          continue;
+        }
+        const tagMatch = line.match(/^\[(L|I)\]\s+(.+)$/i);
+        if (tagMatch) {
+          finalizeCurrent();
+          const type = tagMatch[1].toUpperCase();
+          current = {
+            id: `q_${parsed.length + 1}_${type}`,
+            type: type,
+            prompt: tagMatch[2].trim(),
+            options: [],
+            correctIndex: -1,
+            zone: `sec-news-p1`,
+            explanation: ``
+          };
+          continue;
+        }
+        if (!current) {
+          errors.push(`Línia ${i + 1} fora de bloc: ha de començar per [L] o [I].`);
+          continue;
+        }
+        if (line.startsWith(`*`)) {
+          const optText = line.slice(1).trim();
+          if (optText) {
+            current.correctIndex = current.options.length;
+            current.options.push(optText);
+          }
+          continue;
+        }
+        if (line.startsWith(`-`)) {
+          const optText = line.slice(1).trim();
+          if (optText) {
+            current.options.push(optText);
+          }
+          continue;
+        }
+        if (line.startsWith(`@`)) {
+          const meta = line.slice(1).trim();
+          const parts = meta.split(`|`);
+          if (parts.length >= 2) {
+            current.zone = parts[0].trim() || `sec-news-p1`;
+            current.explanation = parts.slice(1).join(`|`).trim();
+          } else {
+            current.explanation = meta;
+          }
+          continue;
+        }
+        // Fallback: treat plain text line inside block as option if options already started or append to prompt
+        if (current.options.length === 0) {
+          current.prompt += ` ` + line;
+        } else {
+          current.options.push(line);
+        }
+      }
+      finalizeCurrent();
+
+      return { questions: parsed, errors: errors };
+    }
+
+    // =========================================================================
+    // Document Visual Rendering (Interactive Chart, Table, Rankings)
+    // =========================================================================
+    function renderDocumentVisuals() {
+      renderEvolutionChart();
+      renderUnitsTable();
+      renderRankings();
+      applyDocScaleAndLayout();
+    }
+
+    function renderEvolutionChart() {
+      const svg = document.getElementById(`evolution-svg`);
+      if (!svg) return;
+
+      const W = 540;
+      const H = 225;
+      const padLeft = 42;
+      const padRight = 12;
+      const padTop = 22;
+      const padBottom = 34;
+      const plotW = W - padLeft - padRight;
+      const plotH = H - padTop - padBottom;
+
+      const minVal = -35;
+      const maxVal = 38;
+      const range = maxVal - minVal;
+
+      function yPos(val) {
+        return padTop + ((maxVal - val) / range) * plotH;
+      }
+
+      const zeroY = yPos(0);
+      const gridTicks = [30, 15, 0, -15, -30];
+      let html = ``;
+
+      // Grid lines & Y-axis labels
+      gridTicks.forEach(function (tick) {
+        const y = yPos(tick).toFixed(1);
+        const isZero = tick === 0;
+        const strokeColor = isZero ? `var(--outline)` : `var(--outline-variant)`;
+        const strokeW = isZero ? `1.5` : `1`;
+        const dash = isZero ? `` : `stroke-dasharray="3 3"`;
+        html += `<line x1="${padLeft}" y1="${y}" x2="${W - padRight}" y2="${y}" stroke="${strokeColor}" stroke-width="${strokeW}" ${dash} />`;
+        html += `<text x="${padLeft - 6}" y="${Number(y) + 4}" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">${tick > 0 ? `+` + tick : tick}%</text>`;
+      });
+
+      const step = plotW / MARCH_SERIES.length;
+      const barW = Math.min(30, step * 0.62);
+
+      MARCH_SERIES.forEach(function (item, idx) {
+        const cx = padLeft + idx * step + step / 2;
+        const x = (cx - barW / 2).toFixed(1);
+        const valY = yPos(item.pct);
+        const y = item.pct >= 0 ? valY : zeroY;
+        const h = Math.max(3, Math.abs(valY - zeroY));
+        const isSelected = appState.selectedYear === item.year;
+        const fill = item.pct >= 0 ? `var(--data-1)` : `var(--data-4)`;
+        const stroke = isSelected ? `var(--primary-container)` : `none`;
+        const strokeW = isSelected ? `2.5` : `0`;
+        const labelY = item.pct >= 0 ? (valY - 6).toFixed(1) : (valY + 13).toFixed(1);
+        const yearLabelY = H - 10;
+
+        html += `
+          <g class="chart-bar-group ${isSelected ? `is-selected` : ``}"
+             tabindex="0"
+             role="button"
+             aria-label="Any ${item.year}: ${item.label}, ${item.units.toLocaleString(`ca-ES`)} unitats"
+             onclick="selectYear(${item.year})"
+             onkeydown="handleChartKey(event, ${item.year})">
+            <rect x="${(cx - step / 2).toFixed(1)}" y="${padTop}" width="${step.toFixed(1)}" height="${plotH}" fill="transparent" />
+            <rect class="chart-bar-rect" x="${x}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}" />
+            <text x="${cx.toFixed(1)}" y="${labelY}" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="${item.pct >= 0 ? `var(--secondary)` : `var(--error)`}">${item.label.replace(`%`, ``)}</text>
+            <text x="${cx.toFixed(1)}" y="${yearLabelY}" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="${isSelected ? `700` : `500`}" fill="${isSelected ? `var(--on-surface)` : `var(--on-surface-variant)`}">${String(item.year).slice(-2)}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = html;
+      updateChartReadout();
+    }
+
+    function updateChartReadout() {
+      const readout = document.getElementById(`chart-readout`);
+      if (!readout) return;
+      const found = MARCH_SERIES.find(function (d) { return d.year === appState.selectedYear; });
+      if (!found) {
+        readout.innerHTML = `<span>Clica qualsevol barra o fila per inspeccionar-ne les dades.</span>`;
+        return;
+      }
+      readout.innerHTML = `
+        <span><strong>Març ${found.year}:</strong> ${found.units.toLocaleString(`ca-ES`)} unitats venudes</span>
+        <span>Variació interanual: <strong>${found.label}</strong></span>
+      `;
+    }
+
+    function renderUnitsTable() {
+      const tbody = document.getElementById(`units-table-body`);
+      if (!tbody) return;
+      tbody.innerHTML = MARCH_SERIES.map(function (row) {
+        const classes = [];
+        if (appState.selectedYear === row.year) classes.push(`is-selected`);
+        if (row.year === 2006) classes.push(`is-peak`);
+        if (row.year === 2008) classes.push(`is-drop`);
+        return `
+          <tr class="${classes.join(` `)}" onclick="selectYear(${row.year})">
+            <td>${row.year}</td>
+            <td class="num">${row.units.toLocaleString(`ca-ES`)}</td>
+            <td class="num">${row.label}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function renderRankings() {
+      const ccaaEl = document.getElementById(`ccaa-rank-list`);
+      if (ccaaEl) {
+        const maxDrop = 50;
+        ccaaEl.innerHTML = CCAA_DROPS.map(function (item) {
+          const widthPct = Math.min(100, (Math.abs(item.pct) / maxDrop) * 100).toFixed(1);
+          const pctStr = item.pct.toFixed(1).replace(`.`, `,`) + `%`;
+          return `
+            <li class="rank-item">
+              <span class="rank-name">${item.name}</span>
+              <span class="rank-val">${pctStr}</span>
+              <div class="rank-bar-track" aria-hidden="true">
+                <div class="rank-bar-fill" style="width: ${widthPct}%"></div>
+              </div>
+            </li>
+          `;
+        }).join(``);
+      }
+
+      const brandsEl = document.getElementById(`brands-rank-list`);
+      if (brandsEl) {
+        const maxBrand = 45;
+        brandsEl.innerHTML = BRAND_DROPS.map(function (item) {
+          const widthPct = Math.min(100, (Math.abs(item.pct) / maxBrand) * 100).toFixed(1);
+          const pctStr = item.pct.toFixed(2).replace(`.`, `,`) + `%`;
+          return `
+            <li class="rank-item">
+              <span class="rank-name">${item.name}</span>
+              <span class="rank-val">${pctStr}</span>
+              <div class="rank-bar-track" aria-hidden="true">
+                <div class="rank-bar-fill" style="width: ${widthPct}%"></div>
+              </div>
+            </li>
+          `;
+        }).join(``);
+      }
+    }
+
+    function selectYear(year) {
+      appState.selectedYear = year;
+      renderEvolutionChart();
+      renderUnitsTable();
+      persistState();
+    }
+
+    function handleChartKey(evt, year) {
+      if (evt.key === `Enter` || evt.key === ` `) {
+        evt.preventDefault();
+        selectYear(year);
+      }
+    }
+
+    // =========================================================================
+    // Expandable Document & Zoom Controls
+    // =========================================================================
+    function applyDocScaleAndLayout() {
+      document.documentElement.style.setProperty(`--doc-scale`, String(appState.docScale));
+      const zoomEl = document.getElementById(`zoom-readout`);
+      if (zoomEl) {
+        zoomEl.textContent = Math.round(appState.docScale * 100) + `%`;
+      }
+      const grid = document.getElementById(`workspace-grid`);
+      const btn = document.getElementById(`btn-expand-doc`);
+      if (grid) {
+        grid.classList.toggle(`is-expanded`, Boolean(appState.docExpanded));
+      }
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, appState.docExpanded ? `true` : `false`);
+        btn.classList.toggle(`is-active`, Boolean(appState.docExpanded));
+        btn.textContent = appState.docExpanded ? `Vista dividida` : `Amplia el document`;
+      }
+    }
+
+    function adjustDocScale(delta) {
+      const next = Math.min(1.4, Math.max(0.85, Math.round((appState.docScale + delta) * 100) / 100));
+      appState.docScale = next;
+      applyDocScaleAndLayout();
+      persistState();
+    }
+
+    function resetDocScale() {
+      appState.docScale = 1;
+      applyDocScaleAndLayout();
+      persistState();
+    }
+
+    function toggleExpandDoc() {
+      appState.docExpanded = !appState.docExpanded;
+      applyDocScaleAndLayout();
+      persistState();
+    }
+
+    function locateEvidence(zoneId) {
+      const blocks = document.querySelectorAll(`.evidence-block`);
+      blocks.forEach(function (b) { b.classList.remove(`is-highlighted`); });
+      const target = document.getElementById(zoneId) || document.getElementById(`sec-news-p1`);
+      if (!target) return;
+      target.scrollIntoView({ behavior: `smooth`, block: `center` });
+      target.classList.add(`is-highlighted`);
+      setTimeout(function () {
+        target.classList.remove(`is-highlighted`);
+      }, 2600);
+    }
+
+    // =========================================================================
+    // Quiz Rendering & Student Interaction
+    // =========================================================================
+    function getVisibleQuestions() {
+      let list = appState.questions.slice();
+      if (appState.shuffle && appState.shuffledIds.length > 0) {
+        const orderMap = {};
+        appState.shuffledIds.forEach(function (id, idx) { orderMap[id] = idx; });
+        list.sort(function (a, b) {
+          const ia = orderMap[a.id] !== undefined ? orderMap[a.id] : 9999;
+          const ib = orderMap[b.id] !== undefined ? orderMap[b.id] : 9999;
+          return ia - ib;
+        });
+      }
+      if (appState.filterType === `L` || appState.filterType === `I`) {
+        list = list.filter(function (q) { return q.type === appState.filterType; });
+      }
+      return list;
+    }
+
+    function renderQuiz() {
+      const visible = getVisibleQuestions();
+      const container = document.getElementById(`questions-list`);
+      const footerActions = document.getElementById(`quiz-footer-actions`);
+      const submitBtn = document.getElementById(`btn-submit-exam`);
+      const modeNote = document.getElementById(`quiz-mode-note`);
+      const footerNote = document.getElementById(`quiz-footer-note`);
+      const headingLabel = document.getElementById(`quiz-heading-label`);
+
+      if (headingLabel) {
+        headingLabel.textContent = `Qüestionari · ${visible.length} preguntes`;
+      }
+
+      if (modeNote) {
+        if (appState.correctionMode === `immediate`) {
+          modeNote.textContent = `Mode de correcció immediata: selecciona una opció per comprovar-la i localitzar-ne la prova al document.`;
+        } else if (appState.examSubmitted) {
+          modeNote.textContent = `Avaluació corregida: revisa els encerts i localitza les proves al document.`;
+        } else {
+          modeNote.textContent = `Mode avaluació actiu: respon totes les preguntes i prem «Finalitza i corregeix» al final.`;
+        }
+      }
+
+      if (submitBtn) {
+        const showSubmit = appState.correctionMode === `exam` && !appState.examSubmitted && visible.length > 0;
+        submitBtn.hidden = !showSubmit;
+      }
+
+      if (!container) return;
+      if (visible.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p><strong>No hi ha cap pregunta activa amb el filtre actual.</strong></p>
+            <p>Obre la configuració docent per ajustar el filtre o afegir preguntes en sintaxi [L] / [I].</p>
+            <button type="button" class="btn btn-secondary" onclick="toggleTeacherPanel()">Obre la configuració docent</button>
+          </div>
+        `;
+        updateQuizMetrics(visible);
+        return;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`, `E`, `F`];
+      const revealFeedback = function (q) {
+        const chosen = appState.answers[q.id];
+        if (chosen === undefined) return false;
+        if (appState.correctionMode === `immediate`) return true;
+        return appState.examSubmitted;
+      };
+
+      container.innerHTML = visible.map(function (q, idx) {
+        const numStr = String(idx + 1).padStart(2, `0`);
+        const chosen = appState.answers[q.id];
+        const showResult = revealFeedback(q);
+        const isCorrect = showResult && chosen === q.correctIndex;
+        const isIncorrect = showResult && chosen !== q.correctIndex;
+
+        let cardClass = `question-card`;
+        if (isCorrect) cardClass += ` is-correct`;
+        if (isIncorrect) cardClass += ` is-incorrect`;
+
+        const tagHtml = appState.showTags
+          ? `<span class="type-badge ${q.type === `L` ? `is-l` : `is-i`}">${q.type === `L` ? `[L] Localització` : `[I] Inferència`}</span>`
+          : ``;
+
+        const optionsHtml = q.options.map(function (opt, oIdx) {
+          let optClass = `option-btn`;
+          if (chosen === oIdx) optClass += ` is-selected`;
+          if (showResult) {
+            if (oIdx === q.correctIndex) {
+              optClass += ` is-correct-answer`;
+            } else if (chosen === oIdx && oIdx !== q.correctIndex) {
+              optClass += ` is-wrong-choice`;
+            }
+          }
+          const disabledAttr = (appState.correctionMode === `exam` && appState.examSubmitted) ? `disabled` : ``;
+          return `
+            <button
+              type="button"
+              class="${optClass}"
+              ${disabledAttr}
+              onclick="selectAnswer('${q.id}', ${oIdx})"
+              aria-pressed="${chosen === oIdx ? `true` : `false`}"
+            >
+              <span class="option-letter">${letters[oIdx] || (oIdx + 1)}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (showResult) {
+          const fbClass = isCorrect ? `is-positive` : `is-negative`;
+          const statusLabel = isCorrect ? `Correcte.` : `Resposta incorrecta.`;
+          const expText = q.explanation ? escapeHtml(q.explanation) : `Comprova l'evidència al document.`;
+          feedbackHtml = `
+            <div class="question-feedback ${fbClass}">
+              <div class="feedback-text"><strong>${statusLabel}</strong> ${expText}</div>
+              <button type="button" class="btn btn-ghost" onclick="locateEvidence('${q.zone}')">Localitza al document</button>
+            </div>
+          `;
+        } else if (appState.correctionMode === `exam` && chosen !== undefined) {
+          feedbackHtml = `
+            <div class="question-feedback is-pending">
+              <div class="feedback-text">Resposta marcada. Es corregirà en finalitzar l'avaluació.</div>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="${cardClass}" id="card_${q.id}">
+            <div class="question-header">
+              <span class="index-num">${numStr}</span>
+              <p class="question-prompt">${escapeHtml(q.prompt)}</p>
+              ${tagHtml}
+            </div>
+            <div class="options-list">
+              ${optionsHtml}
+            </div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join(``);
+
+      if (footerActions && footerNote) {
+        const answeredCount = visible.filter(function (q) { return appState.answers[q.id] !== undefined; }).length;
+        if (answeredCount === visible.length) {
+          footerNote.textContent = appState.correctionMode === `exam` && !appState.examSubmitted
+            ? `Totes les preguntes contestades. Ja pots finalitzar i corregir.`
+            : `Has completat totes les preguntes visibles (${answeredCount} / ${visible.length}).`;
+        } else {
+          footerNote.textContent = `Falten ${visible.length - answeredCount} preguntes per respondre.`;
+        }
+      }
+
+      updateQuizMetrics(visible);
+    }
+
+    function updateQuizMetrics(visible) {
+      const total = visible.length;
+      let answered = 0;
+      let correct = 0;
+      let lTotal = 0;
+      let lCorrect = 0;
+      let lAnswered = 0;
+      let iTotal = 0;
+      let iCorrect = 0;
+      let iAnswered = 0;
+
+      visible.forEach(function (q) {
+        const hasAns = appState.answers[q.id] !== undefined;
+        const isRight = hasAns && appState.answers[q.id] === q.correctIndex;
+        if (hasAns) answered++;
+        if (isRight) correct++;
+        if (q.type === `L`) {
+          lTotal++;
+          if (hasAns) lAnswered++;
+          if (isRight) lCorrect++;
+        } else {
+          iTotal++;
+          if (hasAns) iAnswered++;
+          if (isRight) iCorrect++;
+        }
+      });
+
+      const showScores = appState.correctionMode === `immediate` || appState.examSubmitted;
+
+      const headerMeta = document.getElementById(`header-progress-meta`);
+      if (headerMeta) headerMeta.textContent = `${answered} / ${total} respostes`;
+
+      const kpiAns = document.getElementById(`kpi-answered`);
+      if (kpiAns) kpiAns.textContent = `${answered} / ${total}`;
+
+      const kpiScore = document.getElementById(`kpi-score`);
+      if (kpiScore) {
+        kpiScore.textContent = showScores ? (answered > 0 ? `${correct} / ${answered}` : `0 / ${total}`) : `Pendent`;
+      }
+
+      const kpiL = document.getElementById(`kpi-l-score`);
+      if (kpiL) {
+        kpiL.textContent = showScores ? `${lCorrect} / ${lTotal}` : `${lAnswered} / ${lTotal}`;
+      }
+
+      const kpiI = document.getElementById(`kpi-i-score`);
+      if (kpiI) {
+        kpiI.textContent = showScores ? `${iCorrect} / ${iTotal}` : `${iAnswered} / ${iTotal}`;
+      }
+
+      const fill = document.getElementById(`quiz-progress-fill`);
+      if (fill) {
+        const pct = total > 0 ? (answered / total) * 100 : 0;
+        fill.style.width = `${pct.toFixed(1)}%`;
+      }
+    }
+
+    function selectAnswer(qId, optionIndex) {
+      if (appState.correctionMode === `exam` && appState.examSubmitted) return;
+      appState.answers[qId] = optionIndex;
+      renderQuiz();
+      persistState();
+    }
+
+    function submitExam() {
+      appState.examSubmitted = true;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetStudentAnswers(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `Clica de nou per reiniciar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.textContent = `Reinicia respostes`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.classList.remove(`btn-danger-armed`);
+        btn.textContent = `Reinicia respostes`;
+      }
+      appState.answers = {};
+      appState.examSubmitted = false;
+      renderQuiz();
+      persistState();
+    }
+
+    // =========================================================================
+    // Hidden Teacher Panel Controls & [L] / [I] Syntax Actions
+    // =========================================================================
+    function toggleTeacherPanel() {
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`btn-toggle-teacher`);
+      if (!panel || !btn) return;
+      const isHidden = panel.hasAttribute(`hidden`);
+      if (isHidden) {
+        panel.removeAttribute(`hidden`);
+        btn.setAttribute(`aria-expanded`, `true`);
+        btn.classList.add(`is-active`);
+      } else {
+        panel.setAttribute(`hidden`, ``);
+        btn.setAttribute(`aria-expanded`, `false`);
+        btn.classList.remove(`is-active`);
+      }
+    }
+
+    function syncTeacherInputsFromState() {
+      const modeSel = document.getElementById(`cfg-correction-mode`);
+      const filterSel = document.getElementById(`cfg-filter-type`);
+      const tagsChk = document.getElementById(`cfg-show-tags`);
+      const shuffleChk = document.getElementById(`cfg-shuffle`);
+      const editor = document.getElementById(`teacher-syntax-editor`);
+
+      if (modeSel) modeSel.value = appState.correctionMode;
+      if (filterSel) filterSel.value = appState.filterType;
+      if (tagsChk) tagsChk.checked = Boolean(appState.showTags);
+      if (shuffleChk) shuffleChk.checked = Boolean(appState.shuffle);
+      if (editor) editor.value = appState.syntaxText;
+
+      updateTeacherBadges(appState.questions, []);
+    }
+
+    function updateTeacherConfig() {
+      const modeSel = document.getElementById(`cfg-correction-mode`);
+      const filterSel = document.getElementById(`cfg-filter-type`);
+      const tagsChk = document.getElementById(`cfg-show-tags`);
+      const shuffleChk = document.getElementById(`cfg-shuffle`);
+
+      if (modeSel) appState.correctionMode = modeSel.value;
+      if (filterSel) appState.filterType = filterSel.value;
+      if (tagsChk) appState.showTags = tagsChk.checked;
+      if (shuffleChk) {
+        const wasShuffled = appState.shuffle;
+        appState.shuffle = shuffleChk.checked;
+        if (appState.shuffle && (!wasShuffled || appState.shuffledIds.length === 0)) {
+          appState.shuffledIds = shuffleArray(appState.questions.map(function (q) { return q.id; }));
+        }
+      }
+      if (appState.correctionMode === `immediate`) {
+        appState.examSubmitted = false;
+      }
+
+      renderQuiz();
+      persistState();
+    }
+
+    function previewSyntaxParse() {
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      if (!editor) return;
+      const result = parseSyntaxQuestions(editor.value);
+      updateTeacherBadges(result.questions, result.errors, true);
+    }
+
+    function updateTeacherBadges(qList, errors, isDraft) {
+      const lCount = qList.filter(function (q) { return q.type === `L`; }).length;
+      const iCount = qList.filter(function (q) { return q.type === `I`; }).length;
+      const badge = document.getElementById(`teacher-count-badge`);
+      if (badge) badge.textContent = `${lCount} [L] · ${iCount} [I]`;
+
+      const status = document.getElementById(`teacher-status`);
+      if (!status) return;
+      status.classList.remove(`is-error`, `is-success`);
+      if (errors && errors.length > 0) {
+        status.classList.add(`is-error`);
+        status.textContent = `Avisos de sintaxi: ${errors[0]}`;
+      } else if (isDraft) {
+        status.textContent = `Esborrany detectat: ${lCount} [L] i ${iCount} [I]. Prem «Aplica canvis» per desar.`;
+      } else {
+        status.classList.add(`is-success`);
+        status.textContent = `${lCount} [L] i ${iCount} [I] actives al qüestionari.`;
+      }
+    }
+
+    function applyTeacherSyntax() {
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      if (!editor) return;
+      const result = parseSyntaxQuestions(editor.value);
+      if (result.questions.length === 0) {
+        updateTeacherBadges([], [`No s'ha detectat cap bloc vàlid amb [L] o [I].`]);
+        return;
+      }
+      appState.syntaxText = editor.value;
+      appState.questions = result.questions;
+      appState.answers = {};
+      appState.examSubmitted = false;
+      if (appState.shuffle) {
+        appState.shuffledIds = shuffleArray(appState.questions.map(function (q) { return q.id; }));
+      }
+      updateTeacherBadges(result.questions, result.errors, false);
+      renderQuiz();
+      persistState();
+    }
+
+    function insertSampleQuestion(type) {
+      const editor = document.getElementById(`teacher-syntax-editor`);
+      if (!editor) return;
+      const sample = type === `L`
+        ? `\n\n[L] Quin organisme ha publicat la dada dels tres dies laborables menys?\n* Faconauto (Federació de Concessionaris)\n- Anfac\n- Ministeri d'Economia\n@ sec-news-p2 | El segon paràgraf atribueix aquesta dada a Faconauto.`
+        : `\n\n[I] Per què l'any 2004 mostra un augment tan elevat (+28,2%) en relació amb el 2003?\n* Perquè venia d'un mínim relatiu el 2003 (127.218 u.) i va pujar fins a 163.070 unitats\n- Perquè el 2004 es van vendre menys cotxes que el 2003\n- Perquè la Setmana Santa va caure al gener\n@ sec-table | El salt de 127.218 a 163.070 unitats representa un increment de 35.852 vehicles (+28,2%).`;
+      editor.value = editor.value.trimEnd() + sample;
+      previewSyntaxParse();
+    }
+
+    function restoreDefaultQuestions(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `Confirma restauració`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.textContent = `Restaura les 14 originals`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.classList.remove(`btn-danger-armed`);
+        btn.textContent = `Restaura les 14 originals`;
+      }
+      appState.syntaxText = DEFAULT_SYNTAX_TEXT;
+      appState.questions = parseSyntaxQuestions(DEFAULT_SYNTAX_TEXT).questions;
+      appState.answers = {};
+      appState.examSubmitted = false;
+      appState.filterType = `all`;
+      if (appState.shuffle) {
+        appState.shuffledIds = shuffleArray(appState.questions.map(function (q) { return q.id; }));
+      }
+      syncTeacherInputsFromState();
+      renderQuiz();
+      persistState();
+    }
+
+    function exportResultsCsv() {
+      const visible = getVisibleQuestions();
+      const rows = [[`Num`, `Tipus`, `Pregunta`, `Opcio_marcada`, `Opcio_correcta`, `Estat`]];
+      visible.forEach(function (q, idx) {
+        const chosen = appState.answers[q.id];
+        const chosenTxt = chosen !== undefined ? (q.options[chosen] || ``) : `Sense resposta`;
+        const rightTxt = q.options[q.correctIndex] || ``;
+        const statusTxt = chosen === undefined ? `Pendent` : (chosen === q.correctIndex ? `Correcte` : `Incorrecte`);
+        rows.push([
+          String(idx + 1),
+          q.type,
+          csvCell(q.prompt),
+          csvCell(chosenTxt),
+          csvCell(rightTxt),
+          statusTxt
+        ]);
+      });
+      const csvContent = rows.map(function (r) { return r.join(`,`); }).join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `fitxa77_resultats.csv`
+        });
+      }
+    }
+
+    // =========================================================================
+    // Utilities & State Persistence (Gemini Notebook Shim API)
+    // =========================================================================
+    function csvCell(str) {
+      return `"` + String(str || ``).replace(/"/g, `""`) + `"`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          syntaxText: appState.syntaxText,
+          answers: appState.answers,
+          correctionMode: appState.correctionMode,
+          filterType: appState.filterType,
+          showTags: appState.showTags,
+          shuffle: appState.shuffle,
+          shuffledIds: appState.shuffledIds,
+          examSubmitted: appState.examSubmitted,
+          docScale: appState.docScale,
+          docExpanded: appState.docExpanded,
+          selectedYear: appState.selectedYear
+        });
+      } catch (e) {
+        // Ignore persistence error safely
+      }
+    }
+
+    async function initApp() {
+      let saved = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          saved = await window.notebookAppApi.getAppState();
+        } catch (e) {
+          saved = null;
+        }
+      }
+
+      if (saved && typeof saved === `object`) {
+        if (typeof saved.syntaxText === `string` && saved.syntaxText.trim()) {
+          appState.syntaxText = saved.syntaxText;
+        }
+        if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+        if (saved.correctionMode === `immediate` || saved.correctionMode === `exam`) appState.correctionMode = saved.correctionMode;
+        if (saved.filterType === `all` || saved.filterType === `L` || saved.filterType === `I`) appState.filterType = saved.filterType;
+        if (typeof saved.showTags === `boolean`) appState.showTags = saved.showTags;
+        if (typeof saved.shuffle === `boolean`) appState.shuffle = saved.shuffle;
+        if (Array.isArray(saved.shuffledIds)) appState.shuffledIds = saved.shuffledIds;
+        if (typeof saved.examSubmitted === `boolean`) appState.examSubmitted = saved.examSubmitted;
+        if (typeof saved.docScale === `number` && saved.docScale >= 0.85 && saved.docScale <= 1.4) appState.docScale = saved.docScale;
+        if (typeof saved.docExpanded === `boolean`) appState.docExpanded = saved.docExpanded;
+        if (typeof saved.selectedYear === `number`) appState.selectedYear = saved.selectedYear;
+      }
+
+      appState.questions = parseSyntaxQuestions(appState.syntaxText).questions;
+      if (appState.questions.length === 0) {
+        appState.syntaxText = DEFAULT_SYNTAX_TEXT;
+        appState.questions = parseSyntaxQuestions(DEFAULT_SYNTAX_TEXT).questions;
+      }
+
+      syncTeacherInputsFromState();
+      renderDocumentVisuals();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

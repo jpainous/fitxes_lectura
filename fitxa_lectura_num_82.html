@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Fitxa de lectura núm. 82 · La trampa del sur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+      --surface-paper: #fcfaf5;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --error-container: #fbe8e7;
+      --on-error-container: #7c1f1d;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-sm: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --shadow-modal: 0 24px 60px rgb(42 48 43 / 0.24);
+      --backdrop-scrim: rgb(42 48 43 / 0.68);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-strong: 1.5px solid var(--outline);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* Semantic */
+      --positive: #2d6a42;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Document zoom variable */
+      --doc-scale: 1;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Header & Intro */
+    .worksheet-header {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .page-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .page-lede {
+      margin: var(--space-xs) 0 0;
+      max-width: 66ch;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Canopy progress strip (almanac rhythm bar) */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .season-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded-sm);
+      border: 0;
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .season-cell:hover {
+      transform: translateY(-1px);
+      background: var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .season-cell.is-answered {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .season-cell.is-correct {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+    .season-cell.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      font-weight: 600;
+    }
+
+    /* Main two-column workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6.2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Document column & viewer */
+    .document-panel {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+    .doc-toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .doc-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 48px;
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-tertiary {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-compact {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* Authentic expandable press document (NO school header) */
+    .doc-viewport {
+      background: var(--surface-paper);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      overflow-y: auto;
+      max-height: 760px;
+      container-type: inline-size;
+    }
+    .doc-sheet {
+      font-size: calc(1rem * var(--doc-scale));
+      line-height: 1.65;
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .doc-article-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 470px) {
+      .doc-article-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .doc-headline {
+      font-family: var(--font-headline);
+      font-size: 1.9em;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--on-surface);
+    }
+    .doc-paragraph {
+      margin: 0 0 var(--space-md);
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      border-left: 3px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .doc-paragraph.is-highlighted {
+      background: var(--tertiary-container);
+      border-left-color: var(--tertiary);
+    }
+    .doc-byline {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.95em;
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0;
+      text-align: right;
+    }
+
+    /* Campaign poster block ("¿PAJARITOS FRITOS? NO GRACIAS") */
+    .doc-poster {
+      background: var(--surface-container-low);
+      border: 2px solid var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+      text-align: center;
+    }
+    .doc-poster.is-highlighted {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .poster-svg {
+      width: 100%;
+      max-width: 170px;
+      height: auto;
+      color: var(--primary);
+    }
+    .poster-question {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15em;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .poster-answer {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95em;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background: var(--error);
+      color: var(--on-error);
+      margin: 0;
+    }
+    .doc-source-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Summary & controls column */
+    .questions-column {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .summary-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .summary-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-primary-container);
+      margin: 0 0 var(--space-xs);
+    }
+    .summary-score {
+      font-family: var(--font-headline);
+      font-size: clamp(1.6rem, 1.3rem + 0.8vw, 2.2rem);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .summary-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+    }
+    .metric-item {
+      display: grid;
+      gap: 2px;
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-primary-container);
+      opacity: 0.85;
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .inline-status {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-primary-container);
+      margin: var(--space-sm) 0 0;
+      min-height: 1.2em;
+    }
+
+    /* Filter pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .filter-pill {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: transparent;
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .question-card:hover {
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .question-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .q-type-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+    }
+    .q-type-badge.is-direct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .q-type-badge.is-inference {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .q-type-badge.is-hidden {
+      display: none;
+    }
+
+    .question-prompt {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: var(--body-size);
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .option-btn.is-selected {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      box-shadow: inset 0 0 0 2px var(--tertiary);
+    }
+    .option-btn.is-selected .option-letter {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .question-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .evidence-btn {
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .evidence-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .feedback-box.is-visible {
+      display: block;
+    }
+    .feedback-box.is-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Footer & Discreet Hidden Teacher Trigger */
+    .worksheet-footer {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--secondary);
+      font-size: 0.875rem;
+    }
+    .teacher-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: transparent;
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .teacher-trigger:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Hidden Teacher Configuration Panel */
+    .teacher-panel {
+      display: none;
+      background: var(--surface-container-low);
+      border: var(--border-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      gap: var(--space-lg);
+    }
+    .teacher-panel.is-open {
+      display: grid;
+    }
+    .teacher-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+    .teacher-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+    }
+    .teacher-settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--space-sm);
+    }
+    .checkbox-field {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-paper);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .checkbox-field input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .syntax-guide {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .syntax-code {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      background: var(--surface-paper);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      display: inline-block;
+      color: var(--on-surface);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .teacher-textarea {
+      width: 100%;
+      min-height: 320px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-strong);
+      background: var(--surface-paper);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      resize: vertical;
+      color: var(--on-surface);
+    }
+    .parse-feedback {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .parse-feedback.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .teacher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Expanded Document Lightbox Overlay */
+    .doc-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--backdrop-scrim);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+    }
+    .doc-lightbox.is-open {
+      display: flex;
+    }
+    .doc-lightbox-card {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-modal);
+      width: 100%;
+      max-width: 960px;
+      max-height: 92vh;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      overflow: hidden;
+    }
+    .doc-lightbox-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: var(--border-soft);
+    }
+    .doc-lightbox-body {
+      padding: var(--space-xl);
+      overflow-y: auto;
+      background: var(--surface-paper);
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .doc-viewport {
+        max-height: none;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .card, .question-card, .teacher-panel {
+        padding: var(--space-md);
+      }
+      .doc-lightbox {
+        padding: var(--space-sm);
+      }
+      .doc-lightbox-body {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="worksheet-header">
+      <p class="kicker">Fitxa de lectura núm. 82 · Comprensió lectora interactiva</p>
+      <div class="title-row">
+        <div>
+          <h1 class="page-title">La trampa del sur</h1>
+          <p class="page-lede">
+            Llegeix el document principal amb atenció i respon les 14 preguntes sobre el text de José F. Bejarano: 10 de localització directa i 4 d’inferència indirecta.
+          </p>
+        </div>
+      </div>
+
+      <nav class="season-strip" aria-label="Navegació ràpida per preguntes">
+        <span class="season-label" id="strip-summary-label">Progrés · 0 de 14 respostes</span>
+        <div class="season-cells" id="progress-cells"></div>
+      </nav>
+    </header>
+
+    <main class="workspace-grid">
+      <!-- Document principal ampliable (sense capçalera del centre educatiu) -->
+      <section class="document-panel" aria-label="Document principal de lectura">
+        <div class="doc-toolbar">
+          <span class="doc-tag">Document núm. 82 · Text original</span>
+          <div class="doc-toolbar-group">
+            <button type="button" class="btn btn-secondary btn-compact" onclick="adjustDocZoom(-0.1)" aria-label="Reduir mida del text del document">
+              A−
+            </button>
+            <span class="zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="adjustDocZoom(0.1)" aria-label="Augmentar mida del text del document">
+              A+
+            </button>
+            <button type="button" class="btn btn-tertiary btn-compact" onclick="clearParagraphHighlight()" id="clear-highlight-btn" hidden>
+              Treure ressaltat
+            </button>
+            <button type="button" class="btn btn-primary btn-compact" onclick="openDocLightbox()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+              </svg>
+              Ampliar document
+            </button>
+          </div>
+        </div>
+
+        <div class="doc-viewport" id="inline-doc-viewport">
+          <article class="doc-sheet" id="inline-doc-sheet">
+            <div class="doc-article-grid">
+              <div>
+                <h2 class="doc-headline">La trampa del sur</h2>
+                <p class="doc-paragraph" data-para="1">
+                  La odisea de cruzar media Europa en busca de las zonas cálidas del sur la viven las aves migratorias, todos los años con los primeros fríos del invierno. Millones de avecillas menudas bajan por la península para encontrar alimentos y temperaturas más suaves. Millones de avecillas que encuentran la muerte en las redes y trampas puestas en las cercanías de los arroyos, a donde acuden a beber.
+                </p>
+                <p class="doc-paragraph" data-para="2">
+                  En esta época del año, la alimentación de las aves insectívoras se complementa con las semillas de los matorrales, debido a la escasez de mosquitos e insectos, propios de la temporada veraniega. Pero hasta esta acción tan simple de comerse las semillas de los matorrales se convierte en un elemento fundamental para conservación de la naturaleza: se dispersan las semillas y crece nueva vegetación en lugares donde la desertización por falta de raíces que retengan el manto fértil de la tierra avanza inexorablemente.
+                </p>
+                <p class="doc-paragraph" data-para="3">
+                  El sur, que es para las aves migratorias una fuente de calor y vida, se convierte así en la trampa mortal. Lo mismo sucede en otros «sures», donde también se les abate a millones: Italia, Chipre y España levantan una barrera muchas veces infranqueable en su lucha por la vida.
+                </p>
+                <p class="doc-byline">José F. Bejarano</p>
+              </div>
+
+              <aside class="doc-poster" data-para="poster" aria-label="Cartell de sensibilització">
+                <svg class="poster-svg" viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="90" cy="75" r="58" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4" opacity="0.35"/>
+                  <ellipse cx="90" cy="112" rx="54" ry="12" stroke="currentColor" stroke-width="2.5"/>
+                  <path d="M58 78c6-18 22-28 40-26 12 1 22 9 25 20l14-4-8 12c-4 14-18 24-36 24-18 0-30-10-35-26Z" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                  <circle cx="111" cy="67" r="2.8" fill="currentColor"/>
+                  <path d="M84 104v10M98 104v10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M40 32c14 6 24 14 32 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="52" cy="40" r="3" fill="currentColor"/>
+                  <circle cx="62" cy="48" r="2.5" fill="currentColor"/>
+                  <line x1="36" y1="126" x2="144" y2="24" stroke="var(--error)" stroke-width="4.5" stroke-linecap="round"/>
+                </svg>
+                <p class="poster-question">¿PAJARITOS FRITOS?</p>
+                <p class="poster-answer">NO GRACIAS</p>
+              </aside>
+            </div>
+            <p class="doc-source-note">
+              <span>Font: Fitxa de lectura núm. 82 · Article de José F. Bejarano</span>
+              <span>Text original conservat íntegrament</span>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Columna dreta: Resum + Filtres + Preguntes -->
+      <section class="questions-column" aria-label="Qüestionari de comprensió lectora">
+        <div class="card is-leaf-highlight" id="summary-card">
+          <div class="summary-header">
+            <div>
+              <p class="summary-kicker">Resultat i seguiment</p>
+              <p class="summary-score" id="score-headline">0 / 14 encerts</p>
+            </div>
+            <span class="doc-tag" id="mode-status-badge">Correcció immediata</span>
+          </div>
+
+          <div class="summary-metrics">
+            <div class="metric-item">
+              <span class="metric-label">Localització directa [L]</span>
+              <span class="metric-value" id="metric-direct">0 / 10</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Inferència indirecta [I]</span>
+              <span class="metric-value" id="metric-inference">0 / 4</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Completades</span>
+              <span class="metric-value" id="metric-answered">0 / 14</span>
+            </div>
+          </div>
+
+          <div class="summary-actions">
+            <button type="button" class="btn btn-primary" onclick="gradeAllQuestions()">
+              Comprovar totes les respostes
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-btn" onclick="handleResetWorksheet(this)">
+              Reiniciar fitxa
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="exportStudentSummary()">
+              Exportar resum
+            </button>
+          </div>
+          <p class="inline-status" id="summary-feedback-msg" role="status"></p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar preguntes per tipus">
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true" onclick="setQuestionFilter('all')">
+            Totes (<span id="count-all">14</span>)
+          </button>
+          <button type="button" class="filter-pill" data-filter="L" aria-pressed="false" onclick="setQuestionFilter('L')">
+            Localització directa (<span id="count-l">10</span>)
+          </button>
+          <button type="button" class="filter-pill" data-filter="I" aria-pressed="false" onclick="setQuestionFilter('I')">
+            Inferència indirecta (<span id="count-i">4</span>)
+          </button>
+        </div>
+
+        <div class="questions-list" id="questions-list"></div>
+      </section>
+    </main>
+
+    <!-- Peu de pàgina amb accés discret al panell docent -->
+    <footer class="worksheet-footer">
+      <span>Recurs interactiu de comprensió lectora en català · Fitxa 82</span>
+      <button type="button" class="teacher-trigger" id="teacher-toggle-btn" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Configuració docent
+      </button>
+    </footer>
+
+    <!-- Panell de configuració docent amagat per defecte amb sintaxi [L] / [I] -->
+    <aside class="teacher-panel" id="teacher-panel" aria-label="Panell de configuració docent">
+      <div class="teacher-header">
+        <div>
+          <p class="kicker">Àrea reservada al professorat</p>
+          <h2 class="teacher-title">Configuració docent i editor [L] / [I]</h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-compact" onclick="toggleTeacherPanel()">
+          Amagar panell
+        </button>
+      </div>
+
+      <div class="teacher-settings-grid">
+        <label class="checkbox-field">
+          <input type="checkbox" id="cfg-show-tags" onchange="updateTeacherSettings()">
+          <span>Mostrar etiquetes [L] i [I] a l’alumnat</span>
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" id="cfg-immediate" onchange="updateTeacherSettings()">
+          <span>Correcció immediata en respondre</span>
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" id="cfg-explanations" onchange="updateTeacherSettings()">
+          <span>Mostrar explicació textual en corregir</span>
+        </label>
+      </div>
+
+      <div class="syntax-guide">
+        <strong>Sintaxi del banc de preguntes <span class="syntax-code">[L] / [I]</span>:</strong>
+        <span>
+          Cada bloc de pregunta s’inicia amb <span class="syntax-code">[L]</span> (localització directa) o <span class="syntax-code">[I]</span> (inferència indirecta) seguit de l’enunciat.
+          Marca l’opció correcta amb un asterisc <span class="syntax-code">* Opció correcta</span>, escriu la resta d’opcions en línies normals, i afegeix opcionalment una justificació amb <span class="syntax-code">&gt; Explicació</span> (i opcionalment <span class="syntax-code">@1</span>, <span class="syntax-code">@2</span>, <span class="syntax-code">@3</span> o <span class="syntax-code">@poster</span> per vincular el paràgraf). Separa les preguntes amb una línia en blanc.
+        </span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="teacher-syntax-editor">
+          Editor de preguntes en sintaxi [L] / [I]
+        </label>
+        <textarea class="teacher-textarea" id="teacher-syntax-editor" oninput="previewTeacherSyntax()" spellcheck="false"></textarea>
+      </div>
+
+      <div class="parse-feedback" id="teacher-parse-status" role="status">
+        14 preguntes vàlides detectades (10 [L] · 4 [I]).
+      </div>
+
+      <div class="teacher-actions">
+        <button type="button" class="btn btn-primary" onclick="applyTeacherQuestions()">
+          Aplicar canvis al qüestionari
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="insertTemplateBlock('L')">
+          + Afegir plantilla [L]
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="insertTemplateBlock('I')">
+          + Afegir plantilla [I]
+        </button>
+        <button type="button" class="btn btn-tertiary" id="restore-defaults-btn" onclick="handleRestoreDefaults(this)">
+          Restaurar 14 preguntes originals
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal / Lightbox d'ampliació del document principal -->
+  <div class="doc-lightbox" id="doc-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" onclick="handleLightboxBackdrop(event)">
+    <div class="doc-lightbox-card">
+      <div class="doc-lightbox-bar">
+        <div>
+          <span class="doc-tag" id="lightbox-title">Vista ampliada · La trampa del sur</span>
+        </div>
+        <div class="doc-toolbar-group">
+          <button type="button" class="btn btn-secondary btn-compact" onclick="adjustDocZoom(-0.1)" aria-label="Reduir mida del text">A−</button>
+          <span class="zoom-readout" id="lightbox-zoom-readout">100%</span>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="adjustDocZoom(0.1)" aria-label="Augmentar mida del text">A+</button>
+          <button type="button" class="btn btn-primary btn-compact" id="close-lightbox-btn" onclick="closeDocLightbox()">
+            Tancar ampliació
+          </button>
+        </div>
+      </div>
+      <div class="doc-lightbox-body">
+        <div class="doc-sheet" id="lightbox-doc-sheet"></div>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const DEFAULT_QUESTIONS_SYNTAX = `[L] Quin és el títol de l’article i qui n’és l’autor?
+* «La trampa del sur», de José F. Bejarano.
+«¿Pajaritos fritos?», de José F. Bejarano.
+«La odisea de Europa», d’un autor anònim.
+«Conservació de la natura», de José F. Bejarano.
+> L’encapçalament del text indica el títol «La trampa del sur» i al final hi apareix la signatura de José F. Bejarano.
+@1
+
+[L] Quin missatge de sensibilització destaca al cartell que acompanya l’article?
+* «¿PAJARITOS FRITOS? NO GRACIAS».
+«PROHIBIDES LES XARXES ALS RIEROLS».
+«SALVEM LES AUS MIGRATÒRIES».
+«RESPECTEM ELS MATOLLARS».
+> Al cartell visual al costat del text s’hi llegeix clarament el lema «¿PAJARITOS FRITOS? NO GRACIAS».
+@poster
+
+[L] En quina època de l’any viuen les aus migratòries l’odissea de creuar mitja Europa?
+* A l’hivern, amb els primers freds.
+A l’estiu, quan escasseja la pluja.
+A la primavera, quan comencen a florir els matollars.
+A la tardor, abans de les pluges fortes.
+> El primer paràgraf especifica que hi viatgen «todos los años con los primeros fríos del invierno».
+@1
+
+[L] Per quins dos motius baixen milions d’ocellets menuts per la península?
+* Per trobar aliments i temperatures més suaus.
+Per fugir dels depredadors i construir nius nous.
+Per buscar rierols cabalosos i refugis subterranis.
+Per alimentar-se exclusivament de mosquits d’hivern.
+> El text afirma literalment que baixen «para encontrar alimentos y temperaturas más suaves».
+@1
+
+[L] On estan col·locades les xarxes i trampes on moren milions d’ocellets?
+* A les rodalies dels rierols, on acudeixen a beure.
+Als cims de les serralades més altes.
+Als camps de conreu allunyats de l’aigua.
+A les costes marines durant la travessia.
+> Al primer paràgraf s’explica que moren «en las redes y trampas puestas en las cercanías de los arroyos, a donde acuden a beber».
+@1
+
+[L] Amb què complementen la seva alimentació les aus insectívores en aquesta època de l’any?
+* Amb les llavors dels matollars.
+Amb petits peixos i amfibis dels rierols.
+Amb fruits dels arbres de ribera.
+Amb arrels tendres del mantell fèrtil.
+> El segon paràgraf assenyala que «la alimentación de las aves insectívoras se complementa con las semillas de los matorrales».
+@2
+
+[L] Per què han de completar la seva dieta amb aquest aliment a l’hivern?
+* Per l’escassetat de mosquits i insectes, propis de l’estiu.
+Perquè les llavors aporten més calor corporal que els insectes.
+Perquè els insectes d’hivern són tòxics per a les aus menudes.
+Perquè els rierols arrosseguen totes les larves riu avall.
+> Segons el segon paràgraf, això passa «debido a la escasez de mosquitos e insectos, propios de la temporada veraniega».
+@2
+
+[L] Quin paper fonamental per a la conservació de la natura té el fet que les aus mengin aquestes llavors?
+* Dispersen les llavors i així creix nova vegetació.
+Eviten que els matollars envaeixin els rierols.
+Atrauen grans eixams de mosquits cap a les zones càlides.
+Enforteixen directament les arrels dels arbres adults.
+> Al segon paràgraf s’explica que «se dispersan las semillas y crece nueva vegetación».
+@2
+
+[L] Per què avança inexorablement la desertització en aquests indrets, segons el text?
+* Per falta d’arrels que retinguin el mantell fèrtil de la terra.
+Per l’excés d’ocells que es mengen totes les plantes joves.
+Per la contaminació de les aigües dels rierols.
+Per la manca de fred intens durant tot l’hivern.
+> El text afirma que la desertització avança «por falta de raíces que retengan el manto fértil de la tierra».
+@2
+
+[L] Quins tres països es citen al text com a exemple d’on s’abaten milions d’aus migratòries?
+* Itàlia, Xipre i Espanya.
+Espanya, Portugal i França.
+Itàlia, Grècia i Espanya.
+Xipre, França i Itàlia.
+> L’últim paràgraf esmenta explícitament «Italia, Chipre y España» com a països que aixequen una barrera sovint infranquejable.
+@3
+
+[I] Per què l’autor titula l’article «La trampa del sur» i qualifica el sud de «trampa mortal»?
+* Per la contradicció entre el que les aus busquen (calor, aliment i vida) i el que hi troben (xarxes i mort).
+Perquè el clima del sud resulta en realitat massa fred per a la supervivència de les aus.
+Perquè les aus perden l’orientació en arribar als rierols del sud i no saben tornar.
+Perquè les llavors dels matollars resulten perilloses per a les aus insectívores.
+> Inferència: L’expressió destaca el contrast tràgic entre la promesa de refugi («fuente de calor y vida») i la realitat de les trampes mortals.
+@3
+
+[I] Quina relació té el lema «¿PAJARITOS FRITOS? NO GRACIAS» amb el contingut de l’article?
+* Denuncia la demanda gastronòmica i el consum d’ocellets que motiva les captures amb xarxes i trampes.
+Proposa una alternativa culinària per aprofitar només les aus caçades legalment.
+Adverteix que cuinar ocells d’hivern és perjudicial perquè mengen massa llavors.
+Explica per què les temperatures altes del sud perjudiquen les aus petites.
+> Inferència: El cartell rebutja el consum humà («pajaritos fritos») que impulsa la captura massiva descrita per José F. Bejarano.
+@poster
+
+[I] Quina conseqüència ecològica a mitjà termini tindria la desaparició massiva d’aquestes aus al sud d’Europa?
+* Es reduiria la dispersió de llavors, creixeria menys vegetació i s’acceleraria la desertització del sòl.
+Hi hauria més vegetació perquè ningú no es menjaria les llavors dels matollars.
+Els rierols s’omplirien de més aigua en no haver-hi aus que hi vagin a beure.
+Augmentaria la fertilitat del sòl perquè hi hauria menys arrels consumint nutrients.
+> Inferència: Sense les aus que escampen les llavors dels matollars, falten plantes noves i arrels que subjectin el mantell fèrtil contra la desertització.
+@2
+
+[I] Quina és la intenció comunicativa principal de José F. Bejarano amb aquest text?
+* Sensibilitzar sobre el paper ecològic de les aus migratòries i denunciar-ne la caça indiscriminada.
+Ensenyar quins punts dels rierols són més adequats per observar ocells a l’hivern.
+Descriure totes les espècies d’insectes que viuen al sud d’Europa a l’estiu.
+Justificar la caça d’ocells com a mètode per protegir els conreus de llavors.
+> Inferència: El vocabulari crític («trampa mortal», «barrera muchas veces infranqueable») i la defensa de la natura evidencien una intenció de denúncia i conscienciació.
+@3`;
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+    let appState = {
+      syntaxText: DEFAULT_QUESTIONS_SYNTAX,
+      questions: [],
+      answers: {},
+      checked: {},
+      filter: 'all',
+      docZoom: 1,
+      activeHighlight: null,
+      settings: {
+        showTags: true,
+        immediateCheck: true,
+        showExplanations: true
+      },
+      teacherOpen: false
+    };
+
+    function parseQuestionsSyntax(rawText) {
+      const text = (rawText || '').replace(/\r\n/g, '\n').trim();
+      if (!text) {
+        return { questions: [], errors: [`L’editor és buit. Afegeix almenys un bloc amb [L] o [I].`] };
+      }
+
+      const blocks = text.split(/\n\s*\n+/);
+      const parsed = [];
+      const errors = [];
+
+      for (let i = 0; i < blocks.length; i++) {
+        const lines = blocks[i].split('\n').map(function(l) { return l.trim(); }).filter(Boolean);
+        if (lines.length === 0) continue;
+
+        const headerMatch = lines[0].match(/^\[(L|I)\]\s+(.+)$/i);
+        if (!headerMatch) {
+          errors.push(`Bloc ${i + 1}: la primera línia ha de començar per [L] o [I] seguit de l’enunciat.`);
+          continue;
+        }
+
+        const type = headerMatch[1].toUpperCase();
+        const prompt = headerMatch[2].trim();
+        const options = [];
+        let correctIndex = -1;
+        let explanation = '';
+        let paraRef = '';
+
+        for (let j = 1; j < lines.length; j++) {
+          const line = lines[j];
+          if (line.startsWith('>')) {
+            explanation = line.slice(1).trim();
+          } else if (line.startsWith('@')) {
+            paraRef = line.slice(1).trim();
+          } else if (line.startsWith('*')) {
+            const optText = line.slice(1).trim();
+            if (optText) {
+              if (correctIndex === -1) {
+                correctIndex = options.length;
+              }
+              options.push(optText);
+            }
+          } else {
+            options.push(line);
+          }
+        }
+
+        if (options.length < 2) {
+          errors.push(`Pregunta ${i + 1} («${prompt.slice(0, 32)}…»): calen almenys 2 opcions de resposta.`);
+          continue;
+        }
+        if (correctIndex === -1) {
+          errors.push(`Pregunta ${i + 1} («${prompt.slice(0, 32)}…»): falta marcar la resposta correcta amb «*».`);
+          continue;
+        }
+
+        parsed.push({
+          id: `q_${parsed.length + 1}`,
+          num: parsed.length + 1,
+          type: type,
+          prompt: prompt,
+          options: options,
+          correctIndex: correctIndex,
+          explanation: explanation,
+          paraRef: paraRef
+        });
+      }
+
+      return { questions: parsed, errors: errors };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            syntaxText: appState.syntaxText,
+            answers: appState.answers,
+            checked: appState.checked,
+            filter: appState.filter,
+            docZoom: appState.docZoom,
+            settings: appState.settings
+          });
+        } catch (err) {
+          // Ignore persistence errors silently in standalone mode
+        }
+      }
+    }
+
+    function renderProgressStrip() {
+      const container = document.getElementById('progress-cells');
+      const label = document.getElementById('strip-summary-label');
+      if (!container) return;
+
+      const total = appState.questions.length;
+      let answeredCount = 0;
+      let cellsHtml = '';
+
+      for (let i = 0; i < total; i++) {
+        const q = appState.questions[i];
+        const hasAnswer = typeof appState.answers[q.id] === 'number';
+        const isChecked = !!appState.checked[q.id];
+        if (hasAnswer) answeredCount++;
+
+        let stateClass = '';
+        if (isChecked && hasAnswer) {
+          stateClass = appState.answers[q.id] === q.correctIndex ? 'is-correct' : 'is-wrong';
+        } else if (hasAnswer) {
+          stateClass = 'is-answered';
+        }
+
+        const padded = q.num < 10 ? `0${q.num}` : `${q.num}`;
+        cellsHtml += `<button type="button" class="season-cell ${stateClass}" onclick="jumpToQuestion('${q.id}')" title="Anar a la pregunta ${q.num}" aria-label="Pregunta ${q.num}">${padded}</button>`;
+      }
+
+      container.innerHTML = cellsHtml;
+      if (label) {
+        label.textContent = `Progrés · ${answeredCount} de ${total} respostes`;
+      }
+    }
+
+    function renderSummaryCard() {
+      const total = appState.questions.length;
+      let totalL = 0;
+      let totalI = 0;
+      let correctAll = 0;
+      let correctL = 0;
+      let correctI = 0;
+      let answered = 0;
+
+      for (let i = 0; i < total; i++) {
+        const q = appState.questions[i];
+        if (q.type === 'L') totalL++;
+        if (q.type === 'I') totalI++;
+
+        const ans = appState.answers[q.id];
+        if (typeof ans === 'number') answered++;
+
+        if (appState.checked[q.id] && ans === q.correctIndex) {
+          correctAll++;
+          if (q.type === 'L') correctL++;
+          if (q.type === 'I') correctI++;
+        }
+      }
+
+      const scoreEl = document.getElementById('score-headline');
+      const lEl = document.getElementById('metric-direct');
+      const iEl = document.getElementById('metric-inference');
+      const ansEl = document.getElementById('metric-answered');
+      const modeBadge = document.getElementById('mode-status-badge');
+
+      if (scoreEl) scoreEl.textContent = `${correctAll} / ${total} encerts`;
+      if (lEl) lEl.textContent = `${correctL} / ${totalL}`;
+      if (iEl) iEl.textContent = `${correctI} / ${totalI}`;
+      if (ansEl) ansEl.textContent = `${answered} / ${total}`;
+      if (modeBadge) {
+        modeBadge.textContent = appState.settings.immediateCheck
+          ? 'Correcció immediata'
+          : 'Mode avaluació';
+      }
+
+      const countAll = document.getElementById('count-all');
+      const countL = document.getElementById('count-l');
+      const countI = document.getElementById('count-i');
+      if (countAll) countAll.textContent = String(total);
+      if (countL) countL.textContent = String(totalL);
+      if (countI) countI.textContent = String(totalI);
+    }
+
+    function renderQuestions() {
+      const listEl = document.getElementById('questions-list');
+      if (!listEl) return;
+
+      const filtered = appState.questions.filter(function(q) {
+        if (appState.filter === 'all') return true;
+        return q.type === appState.filter;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">
+          <p><strong>No hi ha preguntes visibles amb aquest filtre.</strong></p>
+          <p>Canvia el filtre superior o afegeix preguntes al panell de configuració docent.</p>
+          <button type="button" class="btn btn-primary" onclick="setQuestionFilter('all')">Mostrar totes les preguntes</button>
+        </div>`;
+        return;
+      }
+
+      let html = '';
+      for (let i = 0; i < filtered.length; i++) {
+        const q = filtered[i];
+        const selectedIdx = appState.answers[q.id];
+        const isChecked = !!appState.checked[q.id];
+        const isCorrect = isChecked && selectedIdx === q.correctIndex;
+        const padded = q.num < 10 ? `0${q.num}` : `${q.num}`;
+
+        const badgeClass = appState.settings.showTags
+          ? (q.type === 'L' ? 'is-direct' : 'is-inference')
+          : 'is-hidden';
+        const badgeText = q.type === 'L' ? '[L] Localització directa' : '[I] Inferència indirecta';
+
+        let optionsHtml = '';
+        for (let k = 0; k < q.options.length; k++) {
+          let optClass = '';
+          if (isChecked) {
+            if (k === q.correctIndex) {
+              optClass = 'is-correct';
+            } else if (k === selectedIdx && k !== q.correctIndex) {
+              optClass = 'is-wrong';
+            }
+          } else if (k === selectedIdx) {
+            optClass = 'is-selected';
+          }
+
+          const letter = LETTERS[k] || String(k + 1);
+          optionsHtml += `<button type="button" class="option-btn ${optClass}" onclick="selectOption('${q.id}', ${k})" aria-pressed="${k === selectedIdx ? 'true' : 'false'}">
+            <span class="option-letter">${letter}</span>
+            <span>${escapeHtml(q.options[k])}</span>
+          </button>`;
+        }
+
+        let feedbackHtml = '';
+        if (isChecked && typeof selectedIdx === 'number') {
+          const fbClass = isCorrect ? 'is-visible is-correct' : 'is-visible is-wrong';
+          const statusTitle = isCorrect
+            ? 'Correcte!'
+            : `Incorrecte. La resposta correcta és la ${LETTERS[q.correctIndex]}.`;
+          const explText = (appState.settings.showExplanations && q.explanation)
+            ? ` ${escapeHtml(q.explanation)}`
+            : '';
+          feedbackHtml = `<div class="feedback-box ${fbClass}">
+            <strong>${statusTitle}</strong>${explText}
+          </div>`;
+        } else if (isChecked && typeof selectedIdx !== 'number') {
+          feedbackHtml = `<div class="feedback-box is-visible is-wrong">
+            <strong>Sense resposta.</strong> Selecciona una opció per comprovar aquesta pregunta.
+          </div>`;
+        }
+
+        const evidenceBtnHtml = q.paraRef
+          ? `<button type="button" class="evidence-btn" onclick="highlightDocumentPassage('${escapeHtml(q.paraRef)}')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              Localitzar al text
+            </button>`
+          : '<span></span>';
+
+        const checkOneBtnHtml = (!appState.settings.immediateCheck && !isChecked)
+          ? `<button type="button" class="btn btn-secondary btn-compact" onclick="checkSingleQuestion('${q.id}')">Comprovar</button>`
+          : '';
+
+        html += `<article class="question-card" id="card_${q.id}">
+          <div class="question-top">
+            <div class="question-meta">
+              <span class="q-num">Pregunta ${padded}</span>
+              <span class="q-type-badge ${badgeClass}">${badgeText}</span>
+            </div>
+            ${evidenceBtnHtml}
+          </div>
+          <h3 class="question-prompt">${escapeHtml(q.prompt)}</h3>
+          <div class="options-grid" role="group" aria-label="Opcions per a la pregunta ${q.num}">
+            ${optionsHtml}
+          </div>
+          ${feedbackHtml}
+          ${checkOneBtnHtml ? `<div class="question-footer">${checkOneBtnHtml}</div>` : ''}
+        </article>`;
+      }
+
+      listEl.innerHTML = html;
+    }
+
+    function renderAll() {
+      renderProgressStrip();
+      renderSummaryCard();
+      renderQuestions();
+      applyDocZoom();
+    }
+
+    function selectOption(qId, optIndex) {
+      appState.answers[qId] = optIndex;
+      if (appState.settings.immediateCheck) {
+        appState.checked[qId] = true;
+      } else {
+        delete appState.checked[qId];
+      }
+      const msg = document.getElementById('summary-feedback-msg');
+      if (msg) msg.textContent = '';
+      renderAll();
+      persistState();
+    }
+
+    function checkSingleQuestion(qId) {
+      appState.checked[qId] = true;
+      renderAll();
+      persistState();
+    }
+
+    function gradeAllQuestions() {
+      for (let i = 0; i < appState.questions.length; i++) {
+        const q = appState.questions[i];
+        appState.checked[q.id] = true;
+      }
+      renderAll();
+      persistState();
+
+      const msg = document.getElementById('summary-feedback-msg');
+      if (msg) {
+        let answered = 0;
+        let correct = 0;
+        for (let i = 0; i < appState.questions.length; i++) {
+          const q = appState.questions[i];
+          if (typeof appState.answers[q.id] === 'number') {
+            answered++;
+            if (appState.answers[q.id] === q.correctIndex) correct++;
+          }
+        }
+        msg.textContent = `Qüestionari comprovat: ${correct} encerts sobre ${appState.questions.length} preguntes (${answered} respostes marcades).`;
+      }
+    }
+
+    function handleResetWorksheet(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Clica de nou per confirmar';
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Reiniciar fitxa';
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reiniciar fitxa';
+      appState.answers = {};
+      appState.checked = {};
+      clearParagraphHighlight();
+      const msg = document.getElementById('summary-feedback-msg');
+      if (msg) msg.textContent = 'Fitxa reiniciada. Ja pots tornar a començar.';
+      renderAll();
+      persistState();
+    }
+
+    function setQuestionFilter(filterKey) {
+      appState.filter = filterKey;
+      const pills = document.querySelectorAll('.filter-pill');
+      for (let i = 0; i < pills.length; i++) {
+        const p = pills[i];
+        p.setAttribute('aria-pressed', p.dataset.filter === filterKey ? 'true' : 'false');
+      }
+      renderQuestions();
+      persistState();
+    }
+
+    function jumpToQuestion(qId) {
+      if (appState.filter !== 'all') {
+        setQuestionFilter('all');
+      }
+      const target = document.getElementById(`card_${qId}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function adjustDocZoom(delta) {
+      const next = Math.min(1.5, Math.max(0.85, Math.round((appState.docZoom + delta) * 10) / 10));
+      appState.docZoom = next;
+      applyDocZoom();
+      persistState();
+    }
+
+    function applyDocZoom() {
+      document.documentElement.style.setProperty('--doc-scale', String(appState.docZoom));
+      const pct = `${Math.round(appState.docZoom * 100)}%`;
+      const r1 = document.getElementById('zoom-readout');
+      const r2 = document.getElementById('lightbox-zoom-readout');
+      if (r1) r1.textContent = pct;
+      if (r2) r2.textContent = pct;
+    }
+
+    function highlightDocumentPassage(paraKey) {
+      appState.activeHighlight = paraKey;
+      const nodes = document.querySelectorAll('[data-para]');
+      let firstMatch = null;
+      for (let i = 0; i < nodes.length; i++) {
+        const el = nodes[i];
+        const matches = el.getAttribute('data-para') === paraKey;
+        el.classList.toggle('is-highlighted', matches);
+        if (matches && !firstMatch) firstMatch = el;
+      }
+      const clearBtn = document.getElementById('clear-highlight-btn');
+      if (clearBtn) clearBtn.hidden = false;
+      if (firstMatch) {
+        firstMatch.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function clearParagraphHighlight() {
+      appState.activeHighlight = null;
+      const nodes = document.querySelectorAll('[data-para]');
+      for (let i = 0; i < nodes.length; i++) {
+        nodes[i].classList.remove('is-highlighted');
+      }
+      const clearBtn = document.getElementById('clear-highlight-btn');
+      if (clearBtn) clearBtn.hidden = true;
+    }
+
+    function openDocLightbox() {
+      const inlineSheet = document.getElementById('inline-doc-sheet');
+      const lightboxSheet = document.getElementById('lightbox-doc-sheet');
+      const lightbox = document.getElementById('doc-lightbox');
+      const closeBtn = document.getElementById('close-lightbox-btn');
+      if (!inlineSheet || !lightboxSheet || !lightbox) return;
+
+      lightboxSheet.innerHTML = inlineSheet.innerHTML;
+      lightbox.classList.add('is-open');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeDocLightbox() {
+      const lightbox = document.getElementById('doc-lightbox');
+      if (lightbox) lightbox.classList.remove('is-open');
+    }
+
+    function handleLightboxBackdrop(event) {
+      if (event && event.target && event.target.id === 'doc-lightbox') {
+        closeDocLightbox();
+      }
+    }
+
+    function exportStudentSummary() {
+      const lines = [
+        'FITXA DE LECTURA NÚM. 82 · LA TRAMPA DEL SUR',
+        '=============================================',
+        ''
+      ];
+      let correct = 0;
+      for (let i = 0; i < appState.questions.length; i++) {
+        const q = appState.questions[i];
+        const ans = appState.answers[q.id];
+        const ansText = typeof ans === 'number' ? q.options[ans] : '(sense resposta)';
+        const ok = ans === q.correctIndex;
+        if (ok) correct++;
+        lines.push(`${q.num}. [${q.type}] ${q.prompt}`);
+        lines.push(`   Resposta marcada: ${ansText} -> ${typeof ans === 'number' ? (ok ? 'CORRECTA' : 'INCORRECTA') : 'PENDENT'}`);
+      }
+      lines.push('');
+      lines.push(`Total encerts: ${correct} / ${appState.questions.length}`);
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'fitxa_82_resum.txt'
+        });
+      }
+      const msg = document.getElementById('summary-feedback-msg');
+      if (msg) msg.textContent = 'Resum de respostes preparat per descarregar (fitxa_82_resum.txt).';
+    }
+
+    /* Hidden Teacher Panel logic */
+    function toggleTeacherPanel() {
+      const panel = document.getElementById('teacher-panel');
+      const btn = document.getElementById('teacher-toggle-btn');
+      if (!panel || !btn) return;
+
+      appState.teacherOpen = !appState.teacherOpen;
+      panel.classList.toggle('is-open', appState.teacherOpen);
+      btn.setAttribute('aria-expanded', appState.teacherOpen ? 'true' : 'false');
+
+      if (appState.teacherOpen) {
+        syncTeacherControls();
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function syncTeacherControls() {
+      const chkTags = document.getElementById('cfg-show-tags');
+      const chkImm = document.getElementById('cfg-immediate');
+      const chkExpl = document.getElementById('cfg-explanations');
+      const editor = document.getElementById('teacher-syntax-editor');
+
+      if (chkTags) chkTags.checked = !!appState.settings.showTags;
+      if (chkImm) chkImm.checked = !!appState.settings.immediateCheck;
+      if (chkExpl) chkExpl.checked = !!appState.settings.showExplanations;
+      if (editor) editor.value = appState.syntaxText;
+      previewTeacherSyntax();
+    }
+
+    function updateTeacherSettings() {
+      const chkTags = document.getElementById('cfg-show-tags');
+      const chkImm = document.getElementById('cfg-immediate');
+      const chkExpl = document.getElementById('cfg-explanations');
+
+      if (chkTags) appState.settings.showTags = chkTags.checked;
+      if (chkImm) appState.settings.immediateCheck = chkImm.checked;
+      if (chkExpl) appState.settings.showExplanations = chkExpl.checked;
+
+      renderAll();
+      persistState();
+    }
+
+    function previewTeacherSyntax() {
+      const editor = document.getElementById('teacher-syntax-editor');
+      const status = document.getElementById('teacher-parse-status');
+      if (!editor || !status) return;
+
+      const res = parseQuestionsSyntax(editor.value);
+      if (res.errors.length > 0) {
+        status.classList.add('is-error');
+        status.textContent = `Revisa la sintaxi: ${res.errors[0]} (${res.questions.length} preguntes vàlides).`;
+      } else {
+        const countL = res.questions.filter(function(q) { return q.type === 'L'; }).length;
+        const countI = res.questions.filter(function(q) { return q.type === 'I'; }).length;
+        status.classList.remove('is-error');
+        status.textContent = `${res.questions.length} preguntes vàlides detectades (${countL} [L] de localització · ${countI} [I] d’inferència).`;
+      }
+    }
+
+    function applyTeacherQuestions() {
+      const editor = document.getElementById('teacher-syntax-editor');
+      const status = document.getElementById('teacher-parse-status');
+      if (!editor || !status) return;
+
+      const res = parseQuestionsSyntax(editor.value);
+      if (res.errors.length > 0 || res.questions.length === 0) {
+        status.classList.add('is-error');
+        status.textContent = res.errors[0] || `No s’ha pogut aplicar: no hi ha cap pregunta vàlida.`;
+        return;
+      }
+
+      appState.syntaxText = editor.value.trim();
+      appState.questions = res.questions;
+      appState.answers = {};
+      appState.checked = {};
+      status.classList.remove('is-error');
+      status.textContent = `Canvis aplicats correctament: ${res.questions.length} preguntes actives al qüestionari.`;
+      renderAll();
+      persistState();
+    }
+
+    function insertTemplateBlock(type) {
+      const editor = document.getElementById('teacher-syntax-editor');
+      if (!editor) return;
+      const sample = type === 'L'
+        ? `[L] Nova pregunta de localització directa sobre el text?\n* Opció correcta\nOpció distractiva 1\nOpció distractiva 2\nOpció distractiva 3\n> Justificació breu de la resposta.\n@1`
+        : `[I] Nova pregunta d’inferència indirecta sobre el text?\n* Opció correcta deduïda del text\nOpció distractiva 1\nOpció distractiva 2\nOpció distractiva 3\n> Explicació de la inferència.\n@2`;
+      editor.value = editor.value.trim() ? `${editor.value.trim()}\n\n${sample}` : sample;
+      previewTeacherSyntax();
+      editor.scrollTop = editor.scrollHeight;
+    }
+
+    function handleRestoreDefaults(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Confirma la restauració';
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Restaurar 14 preguntes originals';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Restaurar 14 preguntes originals';
+
+      appState.syntaxText = DEFAULT_QUESTIONS_SYNTAX;
+      appState.questions = parseQuestionsSyntax(DEFAULT_QUESTIONS_SYNTAX).questions;
+      appState.answers = {};
+      appState.checked = {};
+      syncTeacherControls();
+      renderAll();
+      persistState();
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeDocLightbox();
+      }
+      if (event.altKey && (event.key === 'd' || event.key === 'D')) {
+        event.preventDefault();
+        toggleTeacherPanel();
+      }
+    });
+
+    async function initApp() {
+      let saved = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          saved = await window.notebookAppApi.getAppState();
+        } catch (err) {
+          saved = null;
+        }
+      }
+
+      if (saved && typeof saved === 'object') {
+        if (typeof saved.syntaxText === 'string' && saved.syntaxText.trim()) {
+          const check = parseQuestionsSyntax(saved.syntaxText);
+          if (check.questions.length > 0 && check.errors.length === 0) {
+            appState.syntaxText = saved.syntaxText;
+          }
+        }
+        if (saved.answers && typeof saved.answers === 'object') {
+          appState.answers = saved.answers;
+        }
+        if (saved.checked && typeof saved.checked === 'object') {
+          appState.checked = saved.checked;
+        }
+        if (saved.filter === 'all' || saved.filter === 'L' || saved.filter === 'I') {
+          appState.filter = saved.filter;
+        }
+        if (typeof saved.docZoom === 'number' && saved.docZoom >= 0.85 && saved.docZoom <= 1.5) {
+          appState.docZoom = saved.docZoom;
+        }
+        if (saved.settings && typeof saved.settings === 'object') {
+          appState.settings.showTags = saved.settings.showTags !== undefined ? !!saved.settings.showTags : true;
+          appState.settings.immediateCheck = saved.settings.immediateCheck !== undefined ? !!saved.settings.immediateCheck : true;
+          appState.settings.showExplanations = saved.settings.showExplanations !== undefined ? !!saved.settings.showExplanations : true;
+        }
+      }
+
+      const parsed = parseQuestionsSyntax(appState.syntaxText);
+      appState.questions = parsed.questions.length > 0
+        ? parsed.questions
+        : parseQuestionsSyntax(DEFAULT_QUESTIONS_SYNTAX).questions;
+
+      const pills = document.querySelectorAll('.filter-pill');
+      for (let i = 0; i < pills.length; i++) {
+        pills[i].setAttribute('aria-pressed', pills[i].dataset.filter === appState.filter ? 'true' : 'false');
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

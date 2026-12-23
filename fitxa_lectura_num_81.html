@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Fitxa de lectura comprensiva núm. 81 · La isla de la Bruma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-button: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fdeceb;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-container: #e8f3ee;
+      --warning: #785008;
+      --warning-container: #f7ecd2;
+      --focus: #1f4e5f;
+      --backdrop: rgba(23, 24, 26, 0.72);
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .header-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .header-copy {
+      max-width: 65ch;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Status summary strip */
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-button);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .text-input:hover, .select-input:hover {
+      border-color: var(--outline);
+    }
+    .metric-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-fill--gold {
+      background: var(--data-2);
+    }
+
+    /* Two-column asymmetric main layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Sticky document column on desktop */
+    .doc-column {
+      position: sticky;
+      top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-button);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-compact {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .btn-zoom-group {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .btn-zoom[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Library Catalog Card Frame */
+    .doc-viewport {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow: auto;
+      max-height: 78vh;
+    }
+    .catalog-card {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      transform-origin: top left;
+      transition: transform var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+    .catalog-card[data-zoom="100"] { font-size: 1rem; }
+    .catalog-card[data-zoom="125"] { font-size: 1.18rem; }
+    .catalog-card[data-zoom="150"] { font-size: 1.35rem; }
+
+    .catalog-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+    @container (max-width: 399px) {
+      .catalog-top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .catalog-block-title {
+      font-family: var(--font-label);
+      font-size: 0.78em;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .catalog-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88em;
+    }
+    .catalog-table th,
+    .catalog-table td {
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm) var(--space-xs) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .catalog-table th {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      width: 38%;
+    }
+    .catalog-table td {
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .catalog-table td.mono-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .catalog-blank {
+      display: inline-block;
+      min-width: 5.5rem;
+      border-bottom: 1px dashed var(--on-surface-variant);
+      color: var(--on-surface-variant);
+      font-style: italic;
+      font-size: 0.85em;
+    }
+
+    /* Miniature library emblem SVG */
+    .catalog-emblem {
+      width: 92px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--secondary);
+    }
+    .catalog-emblem-caption {
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      text-align: center;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .catalog-section {
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .catalog-section.is-highlighted {
+      background: var(--tertiary-container);
+      box-shadow: inset 3px 0 0 var(--tertiary);
+    }
+
+    .catalog-argument {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 0.98em;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .catalog-list {
+      list-style: none;
+      margin: var(--space-xs) 0 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.88em;
+    }
+    .catalog-list li {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .catalog-list-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+      min-width: 1.6em;
+    }
+    .catalog-series-name {
+      font-weight: 600;
+      font-size: 0.88em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .catalog-perforation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px dashed var(--outline-variant);
+      padding-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.72em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Questions Column */
+    .questions-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-button);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .question-card.is-correct {
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+    .question-card.is-incorrect {
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .question-index-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .type-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      letter-spacing: 0.04em;
+    }
+    .type-badge--L {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .type-badge--I {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+    }
+    .is-hidden {
+      display: none !important;
+    }
+
+    .question-prompt {
+      margin: 0;
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    /* Options Grid */
+    .options-group {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-label:hover {
+      background: var(--surface-container);
+    }
+    .option-label input[type="radio"] {
+      margin-top: 0.25rem;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .option-label.is-selected {
+      background: var(--secondary-container);
+      box-shadow: inset 0 0 0 1.5px var(--secondary);
+    }
+    .option-label.is-correct-choice {
+      background: var(--positive-container);
+      box-shadow: inset 0 0 0 1.5px var(--positive);
+    }
+    .option-label.is-wrong-choice {
+      background: var(--error-container);
+      box-shadow: inset 0 0 0 1.5px var(--error);
+    }
+
+    /* Feedback panel inside question */
+    .question-feedback {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+    }
+    .question-feedback--ok {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .question-feedback--ko {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Action Bar & Results Summary */
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: var(--section-rule);
+    }
+
+    .results-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .result-stat {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Hidden Teacher Panel */
+    .teacher-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .teacher-toggles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .toggle-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .toggle-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .syntax-textarea {
+      width: 100%;
+      min-height: 240px;
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      border: 1px solid var(--outline-button);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      resize: vertical;
+    }
+    .syntax-guide {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.875rem;
+    }
+    .syntax-code {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      margin: var(--space-xs) 0;
+    }
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .inline-status--ok {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .inline-status--err {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .answer-key-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      font-size: 0.875rem;
+    }
+    .answer-key-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container-high);
+    }
+    .answer-key-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    /* Expanded Document Lightbox */
+    .doc-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+    }
+    .doc-modal-shell {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      max-width: 860px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1.5px solid var(--outline);
+    }
+    .doc-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    .doc-modal-body {
+      padding: var(--space-lg);
+      overflow-y: auto;
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .doc-column {
+        position: static;
+      }
+      .doc-viewport {
+        max-height: none;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .catalog-card {
+        padding: var(--space-md);
+      }
+      .question-card {
+        padding: var(--space-md);
+      }
+      .doc-modal-backdrop {
+        padding: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Header -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Fitxa de lectura · Núm. 81</span>
+          <span class="dossier-meta">Comprensió lectora · Fitxa catalogràfica de biblioteca</span>
+        </div>
+        <span class="dossier-meta" id="header-mode-label">10 [L] + 4 [I] · 14 qüestions</span>
+      </div>
+
+      <div class="header-main">
+        <div class="header-copy">
+          <h1 class="title">Lectura comprensiva: «La isla de la Bruma»</h1>
+          <p class="standfirst">
+            Observa atentament la fitxa catalogràfica del llibre de María Puncel i respon les preguntes de localització directa [L] i inferència indirecta [I].
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Status Strip -->
+    <section class="status-strip" aria-label="Estat del qüestionari">
+      <div class="field-group">
+        <label class="field-label" for="student-name">Nom de l'alumne/a</label>
+        <input
+          type="text"
+          id="student-name"
+          class="text-input"
+          placeholder="Escriu el teu nom i cognoms"
+          oninput="handleStudentNameChange(this.value)"
+        >
+      </div>
+      <div class="metric-tile">
+        <span class="field-label">Progrés completat</span>
+        <span class="metric-value" id="progress-counter">0 / 14</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-bar"></div>
+        </div>
+      </div>
+      <div class="metric-tile">
+        <span class="field-label">Puntuació global</span>
+        <span class="metric-value" id="score-counter">— / 14</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill progress-fill--gold" id="score-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Asymmetric Workspace -->
+    <main class="workspace-grid">
+      <!-- Left: Expandable Primary Document -->
+      <section class="doc-column" aria-labelledby="doc-heading">
+        <div class="section-head">
+          <div class="section-title-group">
+            <h2 class="section-heading" id="doc-heading">Document principal</h2>
+          </div>
+          <div class="btn-zoom-group" role="group" aria-label="Controls d'ampliació del document">
+            <button type="button" class="btn btn-secondary btn-compact btn-zoom" data-zoom-btn="100" aria-pressed="true" onclick="setDocumentZoom('100')">100%</button>
+            <button type="button" class="btn btn-secondary btn-compact btn-zoom" data-zoom-btn="125" aria-pressed="false" onclick="setDocumentZoom('125')">125%</button>
+            <button type="button" class="btn btn-secondary btn-compact btn-zoom" data-zoom-btn="150" aria-pressed="false" onclick="setDocumentZoom('150')">150%</button>
+            <button type="button" class="btn btn-primary btn-compact" onclick="openExpandedModal()" aria-label="Amplia el document a pantalla completa">
+              <i data-lucide="maximize-2" aria-hidden="true" width="16" height="16"></i>
+              <span>Amplia</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="doc-viewport">
+          <article class="catalog-card" id="catalog-card-main" data-zoom="100" aria-label="Fitxa catalogràfica de biblioteca del llibre La isla de la Bruma">
+            <!-- Rendered cleanly by JS so both main view and lightbox share exact identical authentic document -->
+          </article>
+        </div>
+      </section>
+
+      <!-- Right: Comprehension Questions -->
+      <section class="questions-column" aria-labelledby="questions-heading">
+        <div class="section-head">
+          <div class="section-title-group">
+            <h2 class="section-heading" id="questions-heading">Observo i contesto</h2>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filtra per tipus de pregunta">
+            <button type="button" class="filter-pill" data-filter-btn="all" aria-pressed="true" onclick="setQuestionFilter('all')">Totes (<span id="count-all">14</span>)</button>
+            <button type="button" class="filter-pill" data-filter-btn="L" aria-pressed="false" onclick="setQuestionFilter('L')">[L] Directa (<span id="count-L">10</span>)</button>
+            <button type="button" class="filter-pill" data-filter-btn="I" aria-pressed="false" onclick="setQuestionFilter('I')">[I] Inferència (<span id="count-I">4</span>)</button>
+          </div>
+        </div>
+
+        <div class="questions-list" id="questions-container">
+          <!-- Questions rendered by JavaScript -->
+        </div>
+
+        <div class="actions-bar">
+          <button type="button" class="btn btn-primary" onclick="checkAllAnswers()">
+            <i data-lucide="check-circle-2" aria-hidden="true" width="18" height="18"></i>
+            <span>Comprova les respostes</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="exportStudentResults()">
+            <i data-lucide="download" aria-hidden="true" width="18" height="18"></i>
+            <span>Exporta resultats</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="reset-btn" onclick="handleResetClick(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="18" height="18"></i>
+            <span>Reinicia la fitxa</span>
+          </button>
+        </div>
+
+        <div id="action-feedback" class="inline-status is-hidden" role="status" aria-live="polite"></div>
+
+        <!-- Results Breakdown -->
+        <section class="results-panel is-hidden" id="results-panel" aria-labelledby="results-heading">
+          <h3 class="section-heading" id="results-heading">Resum de comprensió lectora</h3>
+          <div class="results-grid">
+            <div class="result-stat">
+              <span class="field-label">Localització directa [L]</span>
+              <span class="metric-value" id="res-L-score">0 / 10</span>
+            </div>
+            <div class="result-stat">
+              <span class="field-label">Inferència indirecta [I]</span>
+              <span class="metric-value" id="res-I-score">0 / 4</span>
+            </div>
+            <div class="result-stat">
+              <span class="field-label">Valoració global</span>
+              <span class="metric-value" id="res-total-pct">0%</span>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- Hidden Teacher Configuration Panel -->
+    <section class="teacher-panel is-hidden" id="teacher-panel" aria-labelledby="teacher-heading">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="dossier-pill">Espai docent</span>
+          <h2 class="section-heading" id="teacher-heading">Configuració docent amb sintaxi [L] / [I]</h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-compact" onclick="toggleTeacherPanel(false)">
+          <i data-lucide="x" aria-hidden="true" width="16" height="16"></i>
+          <span>Tanca el panell</span>
+        </button>
+      </div>
+
+      <div class="teacher-toggles">
+        <label class="toggle-card" for="cfg-show-badges">
+          <input type="checkbox" id="cfg-show-badges" checked onchange="updateTeacherToggles()">
+          <span>Mostra les etiquetes <strong>[L]</strong> i <strong>[I]</strong> a l'alumnat</span>
+        </label>
+        <label class="toggle-card" for="cfg-immediate-check">
+          <input type="checkbox" id="cfg-immediate-check" onchange="updateTeacherToggles()">
+          <span>Correcció immediata en contestar cada pregunta</span>
+        </label>
+        <label class="toggle-card" for="cfg-show-key">
+          <input type="checkbox" id="cfg-show-key" onchange="updateTeacherToggles()">
+          <span>Mostra el solucionari complet sota l'editor</span>
+        </label>
+      </div>
+
+      <div class="syntax-guide">
+        <strong>Sintaxi de configuració de preguntes [L] / [I]:</strong>
+        <p style="margin: var(--space-xs) 0;">
+          Cada línia defineix una pregunta. Comença amb <code class="syntax-code">[L]</code> (localització directa) o <code class="syntax-code">[I]</code> (inferència indirecta) i separa els camps amb <code class="syntax-code">|</code>:
+        </p>
+        <ul style="margin: var(--space-xs) 0; padding-left: var(--space-lg);">
+          <li><strong>Resposta breu:</strong> <code class="syntax-code">[L] Pregunta? | Resposta exacta (alternativa 1 ;; alternativa 2)</code></li>
+          <li><strong>Opció múltiple:</strong> <code class="syntax-code">[I] Pregunta? | Resposta correcta | Distractor 1; Distractor 2; Distractor 3</code></li>
+          <li><strong>Àrea del document (opcional 4t camp):</strong> afegeix <code class="syntax-code">| dades</code>, <code class="syntax-code">| argument</code> o <code class="syntax-code">| altres</code> per destacar la zona en corregir.</li>
+        </ul>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="teacher-script-editor">Editor de qüestionari en sintaxi [L] / [I]</label>
+        <textarea
+          id="teacher-script-editor"
+          class="syntax-textarea"
+          spellcheck="false"
+          oninput="validateTeacherScript()"
+        ></textarea>
+        <div id="script-status" class="inline-status inline-status--ok" aria-live="polite"></div>
+      </div>
+
+      <div class="actions-bar" style="border-top: 0; padding-top: 0;">
+        <button type="button" class="btn btn-primary" onclick="applyTeacherScript()">
+          <i data-lucide="save" aria-hidden="true" width="16" height="16"></i>
+          <span>Aplica la configuració</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="appendTemplateLine('L')">+ Exemple [L]</button>
+        <button type="button" class="btn btn-secondary" onclick="appendTemplateLine('I')">+ Exemple [I]</button>
+        <button type="button" class="btn btn-secondary" id="restore-defaults-btn" onclick="restoreDefaultQuestions(this)">Restaura les 14 originals</button>
+      </div>
+
+      <div id="teacher-answer-key" class="is-hidden">
+        <h3 class="section-heading" style="margin-bottom: var(--space-sm);">Solucionari de la fitxa</h3>
+        <table class="answer-key-table">
+          <thead>
+            <tr>
+              <th>Núm.</th>
+              <th>Tipus</th>
+              <th>Pregunta</th>
+              <th>Resposta correcta</th>
+            </tr>
+          </thead>
+          <tbody id="answer-key-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <span>Font del document: Fitxa de lectura núm. 81 · Dades catalogràfiques de <em>La isla de la Bruma</em> (María Puncel, Editorial Altea, Madrid, 1986).</span>
+      <button
+        type="button"
+        class="btn btn-secondary btn-compact"
+        id="teacher-toggle-btn"
+        aria-expanded="false"
+        aria-controls="teacher-panel"
+        onclick="toggleTeacherPanel()"
+        title="Obre o tanca el panell docent (drecera: Alt+D)"
+      >
+        <i data-lucide="sliders-horizontal" aria-hidden="true" width="15" height="15"></i>
+        <span>Configuració docent [L]/[I]</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Expanded Document Lightbox -->
+  <div class="doc-modal-backdrop is-hidden" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="modal-doc-title" onclick="handleBackdropClick(event)">
+    <div class="doc-modal-shell">
+      <div class="doc-modal-header">
+        <div>
+          <span class="dossier-pill">Vista ampliada</span>
+          <strong id="modal-doc-title" style="margin-left: var(--space-sm);">Fitxa catalogràfica núm. 81 · La isla de la Bruma</strong>
+        </div>
+        <button type="button" class="btn btn-secondary btn-compact" id="modal-close-btn" onclick="closeExpandedModal()">
+          <i data-lucide="x" aria-hidden="true" width="16" height="16"></i>
+          <span>Tanca (Esc)</span>
+        </button>
+      </div>
+      <div class="doc-modal-body">
+        <article class="catalog-card" id="catalog-card-modal" data-zoom="125"></article>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DEFAULT_QUESTIONS_SCRIPT = `[L] Quina signatura té aquest exemplar al catàleg de la biblioteca? | 82-33 PUN isl ;; 82 33 PUN isl | dades
+[L] Quin és el codi d'exemplar i l'ISBN del llibre? | Exemplar 002119A · ISBN 84-372-1936-1 | Exemplar 002119A · ISBN 84-372-1986-1; Exemplar 82-33 · ISBN 002119A; Exemplar 002191A · ISBN 84-372-1936-1 | dades
+[L] Qui és l'autora del llibre «La isla de la Bruma»? | Puncel, María ;; María Puncel ;; Maria Puncel | dades
+[L] En quina editorial, ciutat i any es va publicar aquesta edició? | Editorial Altea, Madrid, l'any 1986 | Editorial Altea, Barcelona, l'any 1986; Editorial Benjamín, Madrid, l'any 1986; Editorial Altea, Madrid, l'any 1988 | dades
+[L] Quin tipus d'exemplar consta a la fitxa i què apareix al camp «Ubicación»? | Tipus NORMAL i el camp «Ubicación» està en blanc | Tipus INFANTIL i ubicació a la sala de lectura; Tipus NORMAL i ubicació a «Altea Benjamín»; Tipus ESPECIAL i el camp «Ubicación» està en blanc | dades
+[L] Quins personatges viatgen dins del misteriós vaixell que capturen el pirata Duratesta i la seva tripulació? | Set nans deformes i un mag | Set pirates i un mag; Set mariners mercants i un capità; Un mag i una tripulació de gegants | argument
+[L] Quins recursos abunden a l'illa de la Bruma segons l'argument? | Amagatalls, aliment i aigua | Or, joies i pedres precioses; Vaixells mercants, coves i mapes; Arbres fruiters, fusta i plata | argument
+[L] On amaguen exactament els pirates el seu tresor dins de l'illa? | En una profunda caverna ;; una profunda caverna ;; profunda caverna ;; caverna | argument
+[L] Què descobreixen els pirates quan baixen a contemplar els seus tresors al cap d'unes hores? | Que els tresors han desaparegut sota el mar | Que el mag se'ls ha endut amb una barca; Que els set nans els han enterrat a la platja; Que la caverna s'ha tancat amb una roca | argument
+[L] Quins altres quatre títols de la mateixa autora figuren a la col·lecció «Altea Benjamín Lecturas»? | El cuadrado y sus cosas, El círculo y sus cosas, El rectángulo y sus cosas i El triángulo y sus cosas | El cuadrado y sus cosas, El rombo y sus cosas, El triángulo y sus cosas i La esfera; La isla de la Bruma, El círculo y sus cosas, El triángulo y sus cosas i El cubo; El cuadrado mágico, El círculo perfecto, El rectángulo azul i El triángulo | altres
+[I] Per què podem deduir que l'oferta del mag al pirata Duratesta va ser en realitat una trampa intel·ligent? | Perquè en portar-los a una illa que apareix, desapareix i navega a la deriva, aconsegueix que els pirates quedin atrapats per sempre lluny dels vaixells mercants | Perquè el mag volia robar el tresor dels pirates per repartir-lo amb els set nans; Perquè l'illa no tenia ni aliment ni aigua per sobreviure; Perquè el vaixell dels nans era molt més ràpid que el dels pirates | argument
+[I] Quina temàtica o fil conductor podem deduir que comparteixen els altres quatre llibres de María Puncel citats a la fitxa? | La geometria i les figures planes bàsiques explicades per a infants | Les aventures de pirates i illes misterioses; La història de l'art i l'arquitectura de Madrid; Els animals fantàstics i els mags | altres
+[I] Si anessis a aquesta biblioteca a buscar el llibre físic només amb aquesta fitxa, quin problema pràctic hi trobaries? | La fitxa té el camp «Ubicación» buit, de manera que caldria localitzar-lo guiant-se únicament per la signatura (82-33 PUN isl) | La fitxa no indica ni el títol ni l'autora del llibre; El llibre és un exemplar restringit que no es pot consultar; L'ISBN no correspon a cap editorial | dades
+[I] Quina conseqüència moral suggereix el desenllaç de l'argument sobre la cobdícia del pirata Duratesta? | La seva ambició per amagar i contemplar el tresor l'acaba privant tant de les riqueses com de la llibertat per tornar a atacar altres vaixells | El pirata aprèn a navegar de nit per tornar a terra ferma amb el seu or; Els vaixells mercants rescaten els pirates quan l'illa s'enfonsa; El mag perd els seus poders després d'amagar el tresor | argument`;
+
+    let appState = {
+      studentName: ``,
+      answers: {},
+      checked: false,
+      zoomLevel: `100`,
+      filterType: `all`,
+      teacherOpen: false,
+      teacherConfig: {
+        showBadges: true,
+        immediateCheck: false,
+        showAnswerKey: false,
+        customScript: DEFAULT_QUESTIONS_SCRIPT
+      }
+    };
+
+    let parsedQuestions = [];
+    let activeHighlightSection = ``;
+
+    function normalizeText(str) {
+      return String(str || ``)
+        .toLowerCase()
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``)
+        .replace(/[.,;:«»"'()\-]/g, ` `)
+        .replace(/\s+/g, ` `)
+        .trim();
+    }
+
+    function deterministicShuffle(arr, seed) {
+      const copy = arr.slice();
+      let s = seed + 17;
+      for (let i = copy.length - 1; i > 0; i--) {
+        s = (s * 9301 + 49297) % 233280;
+        const j = s % (i + 1);
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function parseScriptToQuestions(scriptText) {
+      const lines = String(scriptText || ``).split(/\r?\n/);
+      const list = [];
+      const errors = [];
+
+      lines.forEach((rawLine, idx) => {
+        const line = rawLine.trim();
+        if (!line) return;
+
+        const match = line.match(/^\[(L|I)\]\s+(.+)$/i);
+        if (!match) {
+          errors.push(`Línia ${idx + 1}: ha de començar per [L] o [I].`);
+          return;
+        }
+        const qType = match[1].toUpperCase();
+        const rest = match[2];
+        const parts = rest.split(`|`).map((p) => p.trim());
+        if (parts.length < 2 || !parts[0] || !parts[1]) {
+          errors.push(`Línia ${idx + 1}: cal indicar "Enunciat | Resposta".`);
+          return;
+        }
+
+        const prompt = parts[0];
+        const rawAnswer = parts[1];
+        const distractorsPart = parts[2] || ``;
+        let area = parts[3] || ``;
+        let mode = `text`;
+        let options = [];
+
+        if (distractorsPart) {
+          const distractors = distractorsPart.split(`;`).map((d) => d.trim()).filter(Boolean);
+          if (distractors.length > 0) {
+            mode = `mc`;
+            const allOpts = [rawAnswer].concat(distractors);
+            options = deterministicShuffle(allOpts, idx + prompt.length);
+          } else if ([`dades`, `argument`, `altres`].includes(distractorsPart.toLowerCase())) {
+            area = distractorsPart.toLowerCase();
+          }
+        }
+
+        const acceptedAnswers = rawAnswer.split(`;;`).map((a) => a.trim()).filter(Boolean);
+        const displayAnswer = acceptedAnswers[0] || rawAnswer;
+
+        if (![`dades`, `argument`, `altres`].includes(area)) {
+          area = `argument`;
+        }
+
+        list.push({
+          id: `q_${idx + 1}`,
+          num: list.length + 1,
+          type: qType,
+          prompt: prompt,
+          mode: mode,
+          options: options,
+          correctAnswer: displayAnswer,
+          acceptedAnswers: acceptedAnswers,
+          area: area
+        });
+      });
+
+      return { questions: list, errors: errors };
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function buildCatalogCardMarkup() {
+      const hlDades = activeHighlightSection === `dades` ? ` is-highlighted` : ``;
+      const hlArg = activeHighlightSection === `argument` ? ` is-highlighted` : ``;
+      const hlAltres = activeHighlightSection === `altres` ? ` is-highlighted` : ``;
+
+      return `
+        <div class="catalog-top-grid">
+          <section class="catalog-section${hlDades}" data-doc-section="dades">
+            <h3 class="catalog-block-title">Datos del ejemplar</h3>
+            <table class="catalog-table">
+              <tbody>
+                <tr><th scope="row">Signatura</th><td class="mono-val">82-33 PUN isl</td></tr>
+                <tr><th scope="row">Ejemplar</th><td class="mono-val">002119A</td></tr>
+                <tr><th scope="row">ISBN</th><td class="mono-val">84-372-1936-1</td></tr>
+                <tr><th scope="row">Título</th><td><strong>La isla de la Bruma</strong></td></tr>
+                <tr><th scope="row">Autor</th><td>Puncel, María</td></tr>
+                <tr><th scope="row">Editorial</th><td>Altea</td></tr>
+                <tr><th scope="row">Ciudad Pub.</th><td>Madrid</td></tr>
+                <tr><th scope="row">Año Pub.</th><td class="mono-val">1986</td></tr>
+                <tr><th scope="row">Tipo ejemplar</th><td class="mono-val">NORMAL</td></tr>
+                <tr><th scope="row">Ubicación</th><td><span class="catalog-blank" aria-label="Camp sense dades">(en blanc)</span></td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <aside class="catalog-emblem" aria-hidden="true">
+            <svg width="56" height="68" viewBox="0 0 56 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="48" height="60" rx="3" stroke="currentColor" stroke-width="2" fill="none"/>
+              <line x1="12" y1="4" x2="12" y2="64" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M20 42C24 38 29 38 33 42C37 46 42 46 46 42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M23 36C25 27 31 23 34 23C37 23 43 27 45 36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="34" cy="16" r="3" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span class="catalog-emblem-caption">Reg. 002119A</span>
+          </aside>
+        </div>
+
+        <section class="catalog-section${hlArg}" data-doc-section="argument">
+          <h3 class="catalog-block-title">Argumento</h3>
+          <p class="catalog-argument">
+            Una isla, la de la Bruma, aparece y desaparece en medio del mar... El feroz pirata Duratesta y su tripulación capturan un misterioso barco donde viajan siete enanos deformes y un mago. A cambio de la vida y la embarcación, el mago ofrece a Duratesta un seguro escondite para él y su tesoro: la isla de la Bruma, donde abundan los escondrijos, el alimento y el agua. Los piratas esconden el tesoro en una profunda caverna de la isla, y tras unas horas, cuando bajan a gozar de la vista de sus tesoros, se encuentran con que éstos han desaparecido bajo el mar; la isla navega a la deriva y será la eterna nave en la que los piratas navegarán por los mares; nunca más podrán atacar a los pacíficos barcos mercantes que surcan los mares.
+          </p>
+        </section>
+
+        <section class="catalog-section${hlAltres}" data-doc-section="altres">
+          <h3 class="catalog-block-title">Otros títulos del autor</h3>
+          <div class="catalog-series-name">Altea Benjamín Lecturas</div>
+          <ul class="catalog-list">
+            <li><span class="catalog-list-num">15</span><span>El cuadrado y sus cosas.</span></li>
+            <li><span class="catalog-list-num">16</span><span>El círculo y sus cosas.</span></li>
+            <li><span class="catalog-list-num">17</span><span>El rectángulo y sus cosas.</span></li>
+            <li><span class="catalog-list-num">18</span><span>El triángulo y sus cosas.</span></li>
+          </ul>
+        </section>
+
+        <div class="catalog-perforation">
+          <span>FITXA CATALOGRÀFICA · DOC. 81</span>
+          <span>82-33 PUN isl</span>
+        </div>
+      `;
+    }
+
+    function renderCatalogCards() {
+      const markup = buildCatalogCardMarkup();
+      const mainCard = document.getElementById(`catalog-card-main`);
+      const modalCard = document.getElementById(`catalog-card-modal`);
+      if (mainCard) {
+        mainCard.innerHTML = markup;
+        mainCard.setAttribute(`data-zoom`, appState.zoomLevel);
+      }
+      if (modalCard) {
+        modalCard.innerHTML = markup;
+      }
+    }
+
+    function isQuestionCorrect(q, userVal) {
+      if (!userVal || !String(userVal).trim()) return false;
+      if (q.mode === `mc`) {
+        return String(userVal).trim() === q.correctAnswer;
+      }
+      const normUser = normalizeText(userVal);
+      if (!normUser) return false;
+      return q.acceptedAnswers.some((acc) => {
+        const normAcc = normalizeText(acc);
+        return normUser === normAcc || (normAcc.length >= 6 && normUser.includes(normAcc));
+      });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      const filtered = parsedQuestions.filter((q) => {
+        if (appState.filterType === `all`) return true;
+        return q.type === appState.filterType;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="question-card">
+            <p class="question-prompt">No hi ha cap pregunta visible amb el filtre actual.</p>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="setQuestionFilter('all')">Mostra totes les preguntes</button>
+          </div>
+        `;
+        return;
+      }
+
+      const showBadges = appState.teacherConfig.showBadges;
+      const shouldGradeQuestion = (qId) => {
+        if (appState.checked) return true;
+        if (appState.teacherConfig.immediateCheck && appState.answers[qId]) return true;
+        return false;
+      };
+
+      const html = filtered.map((q) => {
+        const idxStr = String(q.num).padStart(2, `0`);
+        const userAnswer = appState.answers[q.id] || ``;
+        const graded = shouldGradeQuestion(q.id);
+        const correct = graded ? isQuestionCorrect(q, userAnswer) : false;
+
+        let cardClass = `question-card`;
+        if (graded) {
+          cardClass += correct ? ` is-correct` : ` is-incorrect`;
+        }
+
+        const badgeLabel = q.type === `L` ? `[L] Localització directa` : `[I] Inferència indirecta`;
+        const badgeClass = q.type === `L` ? `type-badge type-badge--L` : `type-badge type-badge--I`;
+        const badgeHtml = showBadges ? `<span class="${badgeClass}">${badgeLabel}</span>` : ``;
+
+        let inputMarkup = ``;
+        if (q.mode === `mc`) {
+          const optsHtml = q.options.map((opt, oIdx) => {
+            const optId = `${q.id}_opt_${oIdx}`;
+            const isSelected = userAnswer === opt;
+            let optClass = `option-label`;
+            if (graded) {
+              if (opt === q.correctAnswer) {
+                optClass += ` is-correct-choice`;
+              } else if (isSelected && opt !== q.correctAnswer) {
+                optClass += ` is-wrong-choice`;
+              }
+            } else if (isSelected) {
+              optClass += ` is-selected`;
+            }
+
+            return `
+              <label class="${optClass}" for="${optId}">
+                <input
+                  type="radio"
+                  name="${q.id}"
+                  id="${optId}"
+                  value="${escapeHtml(opt)}"
+                  ${isSelected ? `checked` : ``}
+                  onchange="handleAnswerChange('${q.id}', this.value)"
+                >
+                <span>${escapeHtml(opt)}</span>
+              </label>
+            `;
+          }).join(``);
+
+          inputMarkup = `<fieldset class="options-group" aria-label="Opcions de resposta per a la pregunta ${q.num}">${optsHtml}</fieldset>`;
+        } else {
+          const inputId = `${q.id}_text`;
+          inputMarkup = `
+            <div class="field-group">
+              <label class="field-label" for="${inputId}">Resposta breu</label>
+              <input
+                type="text"
+                id="${inputId}"
+                class="text-input"
+                value="${escapeHtml(userAnswer)}"
+                placeholder="Escriu la teva resposta a partir de la fitxa"
+                oninput="handleAnswerChange('${q.id}', this.value)"
+              >
+            </div>
+          `;
+        }
+
+        let feedbackMarkup = ``;
+        if (graded) {
+          const fbClass = correct ? `question-feedback question-feedback--ok` : `question-feedback question-feedback--ko`;
+          const fbText = correct
+            ? `Correcte! Has interpretat bé la dada de la fitxa.`
+            : `Revisa la fitxa. Resposta esperada: ${escapeHtml(q.correctAnswer)}`;
+          feedbackMarkup = `
+            <div class="${fbClass}">
+              <span>${fbText}</span>
+              <button type="button" class="btn btn-secondary btn-compact" onclick="highlightDocSection('${q.area}')">
+                Localitza al document
+              </button>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="${cardClass}" id="card_${q.id}">
+            <div class="question-header">
+              <div class="question-index-row">
+                <span class="index-num">${idxStr}</span>
+                ${badgeHtml}
+              </div>
+            </div>
+            <p class="question-prompt">${escapeHtml(q.prompt)}</p>
+            ${inputMarkup}
+            ${feedbackMarkup}
+          </article>
+        `;
+      }).join(``);
+
+      container.innerHTML = html;
+    }
+
+    function updateMetricsAndCounts() {
+      const total = parsedQuestions.length;
+      const countL = parsedQuestions.filter((q) => q.type === `L`).length;
+      const countI = parsedQuestions.filter((q) => q.type === `I`).length;
+
+      const elAll = document.getElementById(`count-all`);
+      const elL = document.getElementById(`count-L`);
+      const elI = document.getElementById(`count-I`);
+      const headerLabel = document.getElementById(`header-mode-label`);
+      if (elAll) elAll.textContent = String(total);
+      if (elL) elL.textContent = String(countL);
+      if (elI) elI.textContent = String(countI);
+      if (headerLabel) headerLabel.textContent = `${countL} [L] + ${countI} [I] · ${total} qüestions`;
+
+      let answered = 0;
+      let correctTotal = 0;
+      let correctL = 0;
+      let correctI = 0;
+
+      parsedQuestions.forEach((q) => {
+        const val = appState.answers[q.id];
+        if (val && String(val).trim() !== ``) {
+          answered += 1;
+        }
+        if (isQuestionCorrect(q, val)) {
+          correctTotal += 1;
+          if (q.type === `L`) correctL += 1;
+          if (q.type === `I`) correctI += 1;
+        }
+      });
+
+      const progCounter = document.getElementById(`progress-counter`);
+      const progBar = document.getElementById(`progress-bar`);
+      const scoreCounter = document.getElementById(`score-counter`);
+      const scoreBar = document.getElementById(`score-bar`);
+
+      if (progCounter) progCounter.textContent = `${answered} / ${total}`;
+      if (progBar) progBar.style.width = total > 0 ? `${Math.round((answered / total) * 100)}%` : `0%`;
+
+      const showScore = appState.checked || appState.teacherConfig.immediateCheck;
+      if (scoreCounter) scoreCounter.textContent = showScore ? `${correctTotal} / ${total}` : `— / ${total}`;
+      if (scoreBar) scoreBar.style.width = showScore && total > 0 ? `${Math.round((correctTotal / total) * 100)}%` : `0%`;
+
+      const resultsPanel = document.getElementById(`results-panel`);
+      if (resultsPanel) {
+        if (appState.checked) {
+          resultsPanel.classList.remove(`is-hidden`);
+          const resL = document.getElementById(`res-L-score`);
+          const resI = document.getElementById(`res-I-score`);
+          const resPct = document.getElementById(`res-total-pct`);
+          if (resL) resL.textContent = `${correctL} / ${countL}`;
+          if (resI) resI.textContent = `${correctI} / ${countI}`;
+          if (resPct) resPct.textContent = total > 0 ? `${Math.round((correctTotal / total) * 100)}%` : `0%`;
+        } else {
+          resultsPanel.classList.add(`is-hidden`);
+        }
+      }
+    }
+
+    function renderAnswerKey() {
+      const wrap = document.getElementById(`teacher-answer-key`);
+      const tbody = document.getElementById(`answer-key-body`);
+      if (!wrap || !tbody) return;
+
+      if (!appState.teacherConfig.showAnswerKey) {
+        wrap.classList.add(`is-hidden`);
+        return;
+      }
+      wrap.classList.remove(`is-hidden`);
+      tbody.innerHTML = parsedQuestions.map((q) => {
+        return `
+          <tr>
+            <td style="font-family: var(--font-label);">${String(q.num).padStart(2, `0`)}</td>
+            <td><span class="type-badge type-badge--${q.type}">[${q.type}]</span></td>
+            <td>${escapeHtml(q.prompt)}</td>
+            <td><strong>${escapeHtml(q.correctAnswer)}</strong></td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback if host rejects transient write
+        }
+      }
+    }
+
+    function handleStudentNameChange(val) {
+      appState.studentName = val;
+      persistState();
+    }
+
+    function handleAnswerChange(qId, val) {
+      appState.answers[qId] = val;
+      if (appState.teacherConfig.immediateCheck || appState.checked) {
+        renderQuestions();
+      } else {
+        // Update selected class cleanly without losing text input cursor focus
+        const q = parsedQuestions.find((item) => item.id === qId);
+        if (q && q.mode === `mc`) {
+          const card = document.getElementById(`card_${qId}`);
+          if (card) {
+            const labels = card.querySelectorAll(`.option-label`);
+            labels.forEach((lbl) => {
+              const radio = lbl.querySelector(`input[type="radio"]`);
+              if (radio && radio.checked) {
+                lbl.classList.add(`is-selected`);
+              } else {
+                lbl.classList.remove(`is-selected`);
+              }
+            });
+          }
+        }
+      }
+      updateMetricsAndCounts();
+      persistState();
+    }
+
+    function setDocumentZoom(level) {
+      appState.zoomLevel = String(level);
+      const btns = document.querySelectorAll(`[data-zoom-btn]`);
+      btns.forEach((btn) => {
+        btn.setAttribute(`aria-pressed`, btn.getAttribute(`data-zoom-btn`) === appState.zoomLevel ? `true` : `false`);
+      });
+      const mainCard = document.getElementById(`catalog-card-main`);
+      if (mainCard) mainCard.setAttribute(`data-zoom`, appState.zoomLevel);
+      persistState();
+    }
+
+    function openExpandedModal() {
+      const modal = document.getElementById(`doc-modal`);
+      if (!modal) return;
+      renderCatalogCards();
+      modal.classList.remove(`is-hidden`);
+      const closeBtn = document.getElementById(`modal-close-btn`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeExpandedModal() {
+      const modal = document.getElementById(`doc-modal`);
+      if (!modal) return;
+      modal.classList.add(`is-hidden`);
+    }
+
+    function handleBackdropClick(evt) {
+      if (evt && evt.target && evt.target.id === `doc-modal`) {
+        closeExpandedModal();
+      }
+    }
+
+    function highlightDocSection(area) {
+      activeHighlightSection = area;
+      renderCatalogCards();
+      const target = document.querySelector(`#catalog-card-main [data-doc-section="${area}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function setQuestionFilter(filterType) {
+      appState.filterType = filterType;
+      const pills = document.querySelectorAll(`[data-filter-btn]`);
+      pills.forEach((pill) => {
+        pill.setAttribute(`aria-pressed`, pill.getAttribute(`data-filter-btn`) === filterType ? `true` : `false`);
+      });
+      renderQuestions();
+      persistState();
+    }
+
+    function checkAllAnswers() {
+      appState.checked = true;
+      renderQuestions();
+      updateMetricsAndCounts();
+      const msg = document.getElementById(`action-feedback`);
+      if (msg) {
+        msg.textContent = `Qüestionari corregit! Pots consultar el resum de resultats o prémer «Localitza al document» a cada pregunta.`;
+        msg.className = `inline-status inline-status--ok`;
+      }
+      persistState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Confirma el reinici`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Reinicia la fitxa`;
+
+      appState.answers = {};
+      appState.checked = false;
+      activeHighlightSection = ``;
+      const msg = document.getElementById(`action-feedback`);
+      if (msg) msg.className = `inline-status is-hidden`;
+      renderCatalogCards();
+      renderQuestions();
+      updateMetricsAndCounts();
+      persistState();
+    }
+
+    function exportStudentResults() {
+      const name = appState.studentName.trim() || `Alumne/a sense nom`;
+      const lines = [
+        `FITXA DE LECTURA COMPRENSIVA NÚM. 81 — LA ISLA DE LA BRUMA`,
+        `Alumne/a: ${name}`,
+        `Data: ${new Date().toLocaleDateString('ca-ES')}`,
+        ``
+      ];
+      let ok = 0;
+      parsedQuestions.forEach((q) => {
+        const ans = appState.answers[q.id] || `(sense resposta)`;
+        const isOk = isQuestionCorrect(q, ans);
+        if (isOk) ok += 1;
+        lines.push(`${String(q.num).padStart(2, `0`)}. [${q.type}] ${q.prompt}`);
+        lines.push(`    Resposta: ${ans} | ${isOk ? `CORRECTE` : `REVISAR (esperada: ${q.correctAnswer})`}`);
+      });
+      lines.push(``);
+      lines.push(`Puntuació total: ${ok} / ${parsedQuestions.length}`);
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fitxa-81-resultats.txt`
+        });
+      }
+      const msg = document.getElementById(`action-feedback`);
+      if (msg) {
+        msg.textContent = `Fitxer fitxa-81-resultats.txt preparat per descarregar.`;
+        msg.className = `inline-status inline-status--ok`;
+      }
+    }
+
+    function toggleTeacherPanel(forceState) {
+      const next = typeof forceState === `boolean` ? forceState : !appState.teacherOpen;
+      appState.teacherOpen = next;
+      const panel = document.getElementById(`teacher-panel`);
+      const btn = document.getElementById(`teacher-toggle-btn`);
+      if (panel) {
+        if (next) {
+          panel.classList.remove(`is-hidden`);
+          panel.scrollIntoView({ behavior: `smooth`, block: `start` });
+        } else {
+          panel.classList.add(`is-hidden`);
+        }
+      }
+      if (btn) btn.setAttribute(`aria-expanded`, next ? `true` : `false`);
+      persistState();
+    }
+
+    function updateTeacherToggles() {
+      const elBadges = document.getElementById(`cfg-show-badges`);
+      const elImmediate = document.getElementById(`cfg-immediate-check`);
+      const elKey = document.getElementById(`cfg-show-key`);
+
+      if (elBadges) appState.teacherConfig.showBadges = elBadges.checked;
+      if (elImmediate) appState.teacherConfig.immediateCheck = elImmediate.checked;
+      if (elKey) appState.teacherConfig.showAnswerKey = elKey.checked;
+
+      renderQuestions();
+      updateMetricsAndCounts();
+      renderAnswerKey();
+      persistState();
+    }
+
+    function validateTeacherScript() {
+      const editor = document.getElementById(`teacher-script-editor`);
+      const status = document.getElementById(`script-status`);
+      if (!editor || !status) return { questions: [], errors: [] };
+
+      const result = parseScriptToQuestions(editor.value);
+      const countL = result.questions.filter((q) => q.type === `L`).length;
+      const countI = result.questions.filter((q) => q.type === `I`).length;
+
+      if (result.errors.length > 0) {
+        status.className = `inline-status inline-status--err`;
+        status.textContent = `${result.errors[0]} (${result.questions.length} preguntes vàlides detectades)`;
+      } else {
+        status.className = `inline-status inline-status--ok`;
+        status.textContent = `Sintaxi correcta: ${countL} de localització directa [L] i ${countI} d'inferència indirecta [I].`;
+      }
+      return result;
+    }
+
+    function applyTeacherScript() {
+      const editor = document.getElementById(`teacher-script-editor`);
+      const status = document.getElementById(`script-status`);
+      if (!editor) return;
+
+      const result = validateTeacherScript();
+      if (result.errors.length > 0 || result.questions.length === 0) {
+        if (status) {
+          status.className = `inline-status inline-status--err`;
+          status.textContent = result.errors[0] || `Cal definir almenys una pregunta vàlida amb sintaxi [L] o [I].`;
+        }
+        return;
+      }
+
+      appState.teacherConfig.customScript = editor.value;
+      parsedQuestions = result.questions;
+      appState.checked = false;
+      renderQuestions();
+      updateMetricsAndCounts();
+      renderAnswerKey();
+      persistState();
+
+      if (status) {
+        status.className = `inline-status inline-status--ok`;
+        status.textContent = `Configuració aplicada: s'han carregat ${parsedQuestions.length} preguntes a la fitxa.`;
+      }
+    }
+
+    function appendTemplateLine(typeCode) {
+      const editor = document.getElementById(`teacher-script-editor`);
+      if (!editor) return;
+      const sample = typeCode === `L`
+        ? `[L] En quina ciutat es va imprimir el llibre? | Madrid | Barcelona; València; Sevilla | dades`
+        : `[I] Per què l'autora podria haver triat el títol «La isla de la Bruma»? | Per transmetre misteri i dificultat per localitzar l'illa | Perquè hi plovia molt; Perquè estava a prop de Madrid; Perquè era un desert | argument`;
+      editor.value = editor.value.trim() + `\n` + sample;
+      validateTeacherScript();
+    }
+
+    function restoreDefaultQuestions(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma restauració`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Restaura les 14 originals`;
+
+      const editor = document.getElementById(`teacher-script-editor`);
+      if (editor) editor.value = DEFAULT_QUESTIONS_SCRIPT;
+      appState.teacherConfig.customScript = DEFAULT_QUESTIONS_SCRIPT;
+      const parsed = parseScriptToQuestions(DEFAULT_QUESTIONS_SCRIPT);
+      parsedQuestions = parsed.questions;
+      appState.answers = {};
+      appState.checked = false;
+      validateTeacherScript();
+      renderQuestions();
+      updateMetricsAndCounts();
+      renderAnswerKey();
+      persistState();
+    }
+
+    function syncControlsFromState() {
+      const nameInput = document.getElementById(`student-name`);
+      if (nameInput) nameInput.value = appState.studentName || ``;
+
+      const elBadges = document.getElementById(`cfg-show-badges`);
+      const elImmediate = document.getElementById(`cfg-immediate-check`);
+      const elKey = document.getElementById(`cfg-show-key`);
+      const editor = document.getElementById(`teacher-script-editor`);
+
+      if (elBadges) elBadges.checked = Boolean(appState.teacherConfig.showBadges);
+      if (elImmediate) elImmediate.checked = Boolean(appState.teacherConfig.immediateCheck);
+      if (elKey) elKey.checked = Boolean(appState.teacherConfig.showAnswerKey);
+      if (editor) editor.value = appState.teacherConfig.customScript || DEFAULT_QUESTIONS_SCRIPT;
+
+      const btns = document.querySelectorAll(`[data-zoom-btn]`);
+      btns.forEach((btn) => {
+        btn.setAttribute(`aria-pressed`, btn.getAttribute(`data-zoom-btn`) === appState.zoomLevel ? `true` : `false`);
+      });
+
+      const pills = document.querySelectorAll(`[data-filter-btn]`);
+      pills.forEach((pill) => {
+        pill.setAttribute(`aria-pressed`, pill.getAttribute(`data-filter-btn`) === appState.filterType ? `true` : `false`);
+      });
+
+      const panel = document.getElementById(`teacher-panel`);
+      const toggleBtn = document.getElementById(`teacher-toggle-btn`);
+      if (panel) {
+        if (appState.teacherOpen) {
+          panel.classList.remove(`is-hidden`);
+        } else {
+          panel.classList.add(`is-hidden`);
+        }
+      }
+      if (toggleBtn) toggleBtn.setAttribute(`aria-expanded`, appState.teacherOpen ? `true` : `false`);
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            if (saved.teacherConfig && typeof saved.teacherConfig === `object`) {
+              appState.teacherConfig = Object.assign({}, appState.teacherConfig, saved.teacherConfig);
+            }
+            if (saved.answers && typeof saved.answers === `object`) {
+              appState.answers = saved.answers;
+            }
+          }
+        } catch (err) {
+          // Proceed with defaults if storage read fails
+        }
+      }
+
+      const parsed = parseScriptToQuestions(appState.teacherConfig.customScript || DEFAULT_QUESTIONS_SCRIPT);
+      parsedQuestions = parsed.questions.length > 0
+        ? parsed.questions
+        : parseScriptToQuestions(DEFAULT_QUESTIONS_SCRIPT).questions;
+
+      syncControlsFromState();
+      validateTeacherScript();
+      renderCatalogCards();
+      renderQuestions();
+      updateMetricsAndCounts();
+      renderAnswerKey();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      document.addEventListener(`keydown`, (evt) => {
+        if (evt.key === `Escape`) {
+          closeExpandedModal();
+        }
+        if (evt.altKey && (evt.key === `d` || evt.key === `D`)) {
+          evt.preventDefault();
+          toggleTeacherPanel();
+        }
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

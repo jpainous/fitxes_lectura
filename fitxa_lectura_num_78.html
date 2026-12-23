@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Fitxa de lectura núm. 78 — L'horòscop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e3eef2;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fbeae8;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared tokens */
+      --positive: #2b6e52;
+      --positive-container: #e6f2ec;
+      --warning: #785008;
+      --warning-container: #f5e6c4;
+      --focus: #1f4e5f;
+      --backdrop-scrim: rgba(23, 24, 26, 0.72);
+
+      /* Focused Tool type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Dynamic zoom scale for reading document */
+      --doc-scale: 1;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier Header */
+    .dossier-header {
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      margin: var(--space-xs) 0 0 0;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      max-width: 65ch;
+      line-height: 1.45;
+    }
+
+    /* Status & Summary Bar */
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .metric-sub {
+      margin-top: var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .status-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--button-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .btn-compact {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+    }
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Main Split Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Expandable Source Document Panel */
+    .doc-panel {
+      position: sticky;
+      top: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+    }
+    .doc-toolbar-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .doc-toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 3.25rem;
+      text-align: center;
+      color: var(--on-surface);
+    }
+    .doc-viewport {
+      max-height: 76vh;
+      overflow: auto;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+    }
+    .doc-canvas {
+      width: 100%;
+    }
+
+    /* Horoscope Sheet Design inside the Document Viewer */
+    .horoscope-sheet {
+      border: var(--section-rule);
+      background: var(--background);
+      padding: var(--space-md);
+    }
+    .horoscope-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--section-rule);
+      margin-bottom: var(--space-md);
+    }
+    .horoscope-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: calc(1.5rem * var(--doc-scale));
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    .horoscope-subtitle {
+      font-family: var(--font-label);
+      font-size: calc(0.75rem * var(--doc-scale));
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .zodiac-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .zodiac-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .zodiac-card:hover {
+      background: var(--surface-container);
+    }
+    .zodiac-card.is-marked {
+      background: var(--tertiary-container);
+      box-shadow: inset 0 0 0 2px var(--tertiary);
+    }
+    .zodiac-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+    .zodiac-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .zodiac-glyph {
+      width: calc(22px * var(--doc-scale));
+      height: calc(22px * var(--doc-scale));
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .zodiac-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: calc(1rem * var(--doc-scale));
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .zodiac-dates {
+      font-family: var(--font-label);
+      font-size: calc(0.7rem * var(--doc-scale));
+      font-weight: 600;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .zodiac-text {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: calc(0.84rem * var(--doc-scale));
+      line-height: 1.48;
+      color: var(--on-surface);
+    }
+    .horoscope-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--section-rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .horoscope-author {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .doc-tip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border-top: 1px solid var(--outline-variant);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Questions Section */
+    .questions-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .section-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .section-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .filter-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .question-card.is-correct {
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+    .question-card.is-incorrect {
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .question-index {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+    .skill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.125rem var(--space-sm);
+      border-radius: var(--badge-radius);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .skill-badge-L {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .skill-badge-I {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+    }
+    .question-prompt {
+      margin: 0 0 var(--space-md) 0;
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-label:hover {
+      background: var(--surface-container);
+    }
+    .option-label input[type="radio"] {
+      margin-top: 0.2rem;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .option-label.is-selected {
+      background: var(--secondary-container);
+      box-shadow: inset 0 0 0 1.5px var(--secondary);
+    }
+    .option-label.is-option-correct {
+      background: var(--positive-container);
+      box-shadow: inset 0 0 0 1.5px var(--positive);
+    }
+    .option-label.is-option-wrong {
+      background: var(--error-container);
+      box-shadow: inset 0 0 0 1.5px var(--error);
+    }
+    .open-answer-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .text-input, .textarea-input {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--button-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+    .text-input:focus, .textarea-input:focus {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 1px;
+    }
+    .feedback-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+    .feedback-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .feedback-wrong {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .feedback-info {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Results Breakdown Card */
+    .results-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .inline-notice {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Hidden Teacher Configuration Panel */
+    .teacher-footer {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .footer-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .teacher-panel {
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .teacher-panel[hidden] {
+      display: none;
+    }
+    .teacher-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .teacher-toggles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .toggle-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .syntax-guide {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.875rem;
+    }
+    .syntax-code {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin: var(--space-xs) 0 0 0;
+    }
+    .teacher-editor-area {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      min-height: 260px;
+      resize: vertical;
+    }
+    .teacher-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .teacher-status-ok {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .teacher-status-err {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .teacher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Fullscreen Expanded Document Lightbox */
+    .doc-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--backdrop-scrim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .doc-modal[hidden] {
+      display: none;
+    }
+    .doc-modal-shell {
+      width: min(1180px, 100%);
+      max-height: 92vh;
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .doc-modal-body {
+      overflow: auto;
+      padding: var(--space-lg);
+    }
+    .doc-modal-body .zodiac-text {
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+    .doc-modal-body .zodiac-name {
+      font-size: 1.15rem;
+    }
+
+    /* Responsive adaptations */
+    @container (max-width: 680px) {
+      .zodiac-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .doc-container-wrap {
+      container-type: inline-size;
+    }
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .doc-panel {
+        position: static;
+      }
+      .doc-viewport {
+        max-height: 58vh;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .zodiac-grid {
+        grid-template-columns: 1fr;
+      }
+      .question-card {
+        padding: var(--space-md);
+      }
+      .status-actions {
+        justify-content: flex-start;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Fitxa de lectura · Núm. 78</span>
+          <span class="dossier-meta">Comprensió lectora · Horòscop</span>
+        </div>
+        <span class="dossier-meta" id="header-progress-meta">10 Localització [L] · 4 Inferència [I]</span>
+      </div>
+      <h1 class="title">L'horòscop i els signes del zodíac</h1>
+      <p class="standfirst">Observa amb atenció la pàgina de l'horòscop, amplia el document si ho necessites i respon les preguntes de localització directa i d'inferència.</p>
+    </header>
+
+    <section class="status-strip" aria-label="Estat de la fitxa">
+      <div class="figure-card">
+        <div class="metric-label">Respostes marcades</div>
+        <div class="metric-value" id="metric-answered">0 / 14</div>
+        <div class="metric-sub" id="metric-mode-label">Mode: comprovació manual</div>
+      </div>
+      <div class="figure-card">
+        <div class="metric-label">Encerts totals</div>
+        <div class="metric-value" id="metric-score">—</div>
+        <div class="metric-sub" id="metric-breakdown">Prem «Comprovar respostes» en acabar</div>
+      </div>
+      <div class="figure-card status-actions">
+        <button type="button" class="btn btn-primary" id="btn-check-all" onclick="checkAllAnswers()">
+          <i data-lucide="check" aria-hidden="true"></i>
+          <span>Comprovar respostes</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-reset-all" onclick="resetAllAnswers(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>Reiniciar fitxa</span>
+        </button>
+      </div>
+    </section>
+
+    <main class="workspace-grid">
+      <!-- Left column: Expandable Main Reading Document -->
+      <section class="doc-panel doc-container-wrap" aria-label="Document principal de lectura">
+        <div class="doc-toolbar">
+          <div class="doc-toolbar-title">
+            <span class="dossier-pill">Document base</span>
+            <span class="dossier-meta">Fitxa 78</span>
+          </div>
+          <div class="doc-toolbar-controls">
+            <button type="button" class="btn btn-secondary btn-compact" onclick="adjustZoom(-0.15)" aria-label="Reduir mida del text">
+              <i data-lucide="zoom-out" aria-hidden="true"></i>
+            </button>
+            <span class="zoom-readout" id="zoom-readout">100%</span>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="adjustZoom(0.15)" aria-label="Augmentar mida del text">
+              <i data-lucide="zoom-in" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-ghost btn-compact" onclick="resetZoom()">100%</button>
+            <button type="button" class="btn btn-primary btn-compact" onclick="openExpandedModal()">
+              <i data-lucide="maximize-2" aria-hidden="true"></i>
+              <span>Ampliar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="doc-viewport" id="doc-viewport">
+          <div class="doc-canvas" id="doc-canvas">
+            <article class="horoscope-sheet" id="horoscope-inline-root"></article>
+          </div>
+        </div>
+
+        <div class="doc-tip-bar">
+          <span>Pots clicar qualsevol signe per marcar-lo mentre llegeixes.</span>
+          <button type="button" class="btn btn-ghost btn-compact" id="btn-clear-marks" onclick="clearSignMarks()">Netejar marques</button>
+        </div>
+      </section>
+
+      <!-- Right column: Interactive Questions -->
+      <section class="questions-section" aria-label="Activitats de comprensió lectora">
+        <div class="section-header-bar">
+          <h2 class="section-heading">Observo i contesto</h2>
+          <div class="filter-row" role="group" aria-label="Filtra per tipus de pregunta">
+            <button type="button" class="filter-btn is-active" data-filter="ALL" onclick="setQuestionFilter('ALL')">Totes (14)</button>
+            <button type="button" class="filter-btn" data-filter="L" onclick="setQuestionFilter('L')">Localització [L] (10)</button>
+            <button type="button" class="filter-btn" data-filter="I" onclick="setQuestionFilter('I')">Inferència [I] (4)</button>
+          </div>
+        </div>
+
+        <div class="question-list" id="question-list"></div>
+
+        <section class="results-panel" id="results-panel" aria-live="polite">
+          <div class="section-header-bar">
+            <h3 class="section-heading">Resum de comprensió</h3>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="exportStudentResults()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>Exportar resultats</span>
+            </button>
+          </div>
+          <div class="results-grid">
+            <div class="figure-card">
+              <div class="metric-label">Localització directa [L]</div>
+              <div class="metric-value" id="res-L-score">—</div>
+              <div class="metric-sub" id="res-L-sub">Dades explícites al text</div>
+            </div>
+            <div class="figure-card">
+              <div class="metric-label">Inferència indirecta [I]</div>
+              <div class="metric-value" id="res-I-score">—</div>
+              <div class="metric-sub" id="res-I-sub">Deducció i relació d'idees</div>
+            </div>
+          </div>
+          <div class="inline-notice" id="results-message">Respon les preguntes seleccionant una opció i prem «Comprovar respostes» per veure la correcció comentada.</div>
+        </section>
+      </section>
+    </main>
+
+    <!-- Discreet Footer & Hidden Teacher Configuration Panel -->
+    <footer class="teacher-footer">
+      <span class="footer-note">Material adaptat a partir de la Fitxa de lectura núm. 78 (Horòscop de Catarcos).</span>
+      <button type="button" class="btn btn-ghost btn-compact" id="btn-toggle-teacher" aria-expanded="false" aria-controls="teacher-panel" onclick="toggleTeacherPanel()">
+        <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+        <span>Configuració docent</span>
+      </button>
+    </footer>
+
+    <section class="teacher-panel" id="teacher-panel" hidden aria-label="Panell de configuració docent">
+      <div class="teacher-header">
+        <div>
+          <span class="dossier-pill">Espai docent</span>
+          <h2 class="section-heading" style="margin-top: var(--space-xs);">Configuració i edició amb sintaxi [L] / [I]</h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-compact" onclick="toggleTeacherPanel()">
+          <i data-lucide="x" aria-hidden="true"></i>
+          <span>Tancar panell</span>
+        </button>
+      </div>
+
+      <div class="teacher-toggles">
+        <label class="toggle-item">
+          <input type="checkbox" id="cfg-show-badges" onchange="updateTeacherSetting('showBadges', this.checked)">
+          <span>Mostrar etiquetes [L] i [I] a l'alumnat</span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="cfg-instant" onchange="updateTeacherSetting('instantFeedback', this.checked)">
+          <span>Correcció immediata en respondre</span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="cfg-show-explanations" onchange="updateTeacherSetting('showExplanations', this.checked)">
+          <span>Mostrar justificació en corregir</span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="cfg-shuffle-options" onchange="updateTeacherSetting('shuffleOptions', this.checked)">
+          <span>Barrejar l'ordre de les opcions</span>
+        </label>
+      </div>
+
+      <div class="syntax-guide">
+        <strong>Sintaxi del banc de preguntes ([L] = Localització directa · [I] = Inferència indirecta):</strong>
+        <pre class="syntax-code">[L] Enunciat de la pregunta | Opció 1 | Opció 2* | Opció 3 | Justificació opcional
+[I] Enunciat d'inferència | Opció A* | Opció B | Opció C | Justificació opcional
+[L] Pregunta de resposta oberta || Model de resposta per a autocorrecció</pre>
+        <p style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant);">Marca amb un asterisc (<code>*</code>) l'opció correcta. Si una línia no té opcions amb <code>|</code>, es mostrarà com a pregunta oberta.</p>
+      </div>
+
+      <div>
+        <label class="field-label" for="teacher-syntax-editor">Editor de preguntes (una línia per pregunta)</label>
+        <textarea id="teacher-syntax-editor" class="textarea-input teacher-editor-area" oninput="previewTeacherSyntax()"></textarea>
+      </div>
+
+      <div class="teacher-status teacher-status-ok" id="teacher-syntax-status" aria-live="polite">
+        Sintaxi vàlida: 10 preguntes [L] i 4 preguntes [I].
+      </div>
+
+      <div class="teacher-actions">
+        <button type="button" class="btn btn-primary" onclick="applyTeacherSyntax()">Aplicar canvis al qüestionari</button>
+        <button type="button" class="btn btn-secondary" id="btn-restore-default" onclick="restoreDefaultQuestions(this)">Restablir les 14 preguntes originals</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Expanded Fullscreen Modal for the Horoscope Document -->
+  <div class="doc-modal" id="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+    <div class="doc-modal-shell">
+      <div class="doc-toolbar">
+        <div class="doc-toolbar-title">
+          <span class="dossier-pill">Vista ampliada</span>
+          <span class="dossier-meta" id="doc-modal-title">Fitxa 78 · Horòscop complet</span>
+        </div>
+        <div class="doc-toolbar-controls">
+          <button type="button" class="btn btn-primary btn-compact" onclick="closeExpandedModal()">
+            <i data-lucide="x" aria-hidden="true"></i>
+            <span>Tancar ampliació</span>
+          </button>
+        </div>
+      </div>
+      <div class="doc-modal-body">
+        <article class="horoscope-sheet" id="horoscope-modal-root"></article>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const ZODIAC_DATA = [
+      {
+        id: `aries`,
+        name: `Àries`,
+        dates: `21/3 al 19/4`,
+        text: `Dia de calma. Aprofita el descans per gaudir de la vida familiar i acostar-te a la teva parella. Alimenta el romanticisme de la relació i torna a despertar la passió perduda. Sopar a la llum de les espelmes.`,
+        svg: `<svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 20V8a4 4 0 0 0-8 0c0 1.5.8 2.8 2 3.5"/><path d="M12 8a4 4 0 0 1 8 0c0 1.5-.8 2.8-2 3.5"/></svg>`
+      },
+      {
+        id: `lleo`,
+        name: `Lleó`,
+        dates: `23/7 al 22/8`,
+        text: `Trobada amorosa llargament esperada. Concretes una cita amb la persona dels teus somnis. No deixis passar aquesta oportunitat de demostrar-li el que sents. Avui tot pot passar. La sort et somriu i té la seva cara.`,
+        svg: `<svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="14" r="3"/><path d="M9.5 12.5C10.5 7 15 5 17 8c1.5 2.2-1 6-1 9a2 2 0 0 0 4 0"/></svg>`
+      },
+      {
+        id: `sagitari`,
+        name: `Sagitari`,
+        dates: `22/11 al 21/12`,
+        text: `Dia d'harmonia i pau interior. Fas un balanç de la teva vida i arribes a la conclusió que tot marxa d'acord amb el que havies planejat. Els petits inconvenients adquireixen la seva justa dimensió. Relaxa't i gaudeix.`,
+        svg: `<svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 19L19 5"/><path d="M12 5h7v7"/><path d="M7 11l6 6"/></svg>`
+      },
+      {
+        id: `taure`,
+        name: `Taure`,
+        dates: `20/4 al 20/5`,
+        text: `Trobada no desitjada. Et tornes a creuar amb algú que havies allunyat de la teva vida en circumstàncies problemàtiques. Mantén la calma i recorda els motius que et van portar a decidir aquesta distància. Empassa'm, terra.`,
+        svg: `<svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="14" r="5"/><path d="M6 5c0 3 2.5 4.5 6 4.5s6-1.5 6-4.5"/></svg>`
+      },
+      {
+        id: `verge`,
+        name: `Verge`,
+        dates: `23/8 al 23/9`,
+        text: `Acosta't més als teus éssers estimats. Les persones que t'envolten intenten arribar a tu sense aconseguir-ho. Dedica una part de la teva vida a cultivar les relacions familiars i a renovar el vincle afectiu amb aquells que t'aprecien. La teva família espera.`,
+        svg: `<svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6v11"/><path d="M5 10c0-3 4-3 4 0v7"/><path d="M9 10c0-3 4-3 4 0v7"/><path d="M13 10c0-3 4-3 4 0v4c0 3-2 5-4 6"/><path d="M17 13c2 0 3 1.5 2 4l-3 3"/></svg>`
+      },
+      {
+        id: `capricorn`,
+        name: `Capricorn`,
+        dates: `22/12 al 19/1`,
+        text: `Dia d'arranjaments domèstics. Càlcul de despeses, remodelacions, mudances i petites tasques domèstiques esdevindran les teves prioritats. Aprofita aquestes hores de tranquil·litat per endreçar la teva llar i gaudir-ne.`,
+        svg: `<svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6l3 10 3-7c1-2.5 4-2 4 1v6a3 3 0 1 0 3-3c-1.5 0-3 1-3 3"/></svg>`
+      },
+      {
+        id: `bessons`,
+        name: `Bessons`,
+        dates: `21/5 al 21/6`,
+        text: `Ves amb compte en fer activitats que requereixin esforç físic. Dolors musculars i problemes menors poden presentar-se en qualsevol moment. Has de controlar la teva dieta i tornar a fer exercici periòdicament. No corris tant.`,
+        svg: `<svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 5c4 1.5 8 1.5 12 0"/><path d="M6 19c4-1.5 8-1.5 12 0"/><path d="M9 6v12"/><path d="M15 6v12"/></svg>`
+      },
+      {
+        id: `balanca`,
+        name: `Balança`,
+        dates: `24/9 al 23/10`,
+        text: `Inicies projectes llargament desenvolupats. Deixes la teoria i passes a la pràctica amb l'energia i la fe necessàries. Pensa que tot sacrifici té la seva recompensa. Ja podràs gaudir del que sembres amb tant d'esforç.`,
+        svg: `<svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 18h16"/><path d="M4 14h4a4 4 0 0 1 8 0h4"/></svg>`
+      },
+      {
+        id: `aquari`,
+        name: `Aquari`,
+        dates: `20/1 al 18/2`,
+        text: `Dia d'espectacles. Cinema, teatre i recitals captaran la teva atenció. Gaudeix de l'art i comparteix amb els teus éssers estimats aquestes manifestacions artístiques que tant de plaer et brinden. Cinema i crispetes, una opció espectacular.`,
+        svg: `<svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10l3-3 3 3 3-3 3 3 4-3"/><path d="M4 16l3-3 3 3 3-3 3 3 4-3"/></svg>`
+      },
+      {
+        id: `cranc`,
+        name: `Cranc`,
+        dates: `22/6 al 22/7`,
+        text: `Conflictes de parella. Sorgeixen petits detalls que havies passat per alt. La convivència pot no ser com l'havies imaginada. Planteja la situació amb delicadesa i mira d'arribar a un acord que beneficiï totes dues parts.`,
+        svg: `<svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7.5" cy="9.5" r="2.5"/><path d="M8 7c4-1 8 0 11 2"/><circle cx="16.5" cy="14.5" r="2.5"/><path d="M16 17c-4 1-8 0-11-2"/></svg>`
+      },
+      {
+        id: `escorpi`,
+        name: `Escorpí`,
+        dates: `24/10 al 21/11`,
+        text: `Dia de gran creativitat i energia. Reprens una obra que havies abandonat per manca de perspectives. Aquesta nova mirada et permet albirar possibilitats impensades poc temps enrere.`,
+        svg: `<svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7v9"/><path d="M4 10c0-3 4-3 4 0v6"/><path d="M8 10c0-3 4-3 4 0v6"/><path d="M12 10c0-3 4-3 4 0v6c0 2 1.5 3 3 2l1.5-1.5"/><path d="M19 15l2 1.5-1.5 2"/></svg>`
+      },
+      {
+        id: `peixos`,
+        name: `Peixos`,
+        dates: `19/2 al 20/3`,
+        text: `Un amic et sorprendrà amb una confessió. Es revelen secrets llargament guardats. Comprens que poques coses són tan importants com una gran amistat. És el teu torn de donar ajuda.`,
+        svg: `<svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 5c3.5 4 3.5 10 0 14"/><path d="M18 5c-3.5 4-3.5 10 0 14"/><path d="M5 12h14"/></svg>`
+      }
+    ];
+
+    const DEFAULT_SYNTAX = [
+      `[L] Si una persona ha nascut el 12 de desembre, a quin signe del zodíac pertany? | Capricorn | Sagitari* | Escorpí | Aquari | Sagitari abraça del 22/11 al 21/12; per tant, el 12 de desembre hi queda inclòs.`,
+      `[L] Quines dates corresponen a les persones del signe Taure? | Del 21/3 al 19/4 | Del 20/4 al 20/5* | Del 21/5 al 21/6 | Del 23/7 al 22/8 | A la fitxa apareix Taure amb el període del 20/4 al 20/5.`,
+      `[L] Qui és l'autor de les prediccions d'aquest horòscop? | Catarcos* | Nemo | Horaci | Mercuri | Al peu del document original figura la signatura de Catarcos.`,
+      `[L] Quin signe del zodíac acaba el dia 23 d'octubre? | Verge | Escorpí | Balança* | Bessons | Balança comprèn des del 24/9 fins al 23/10.`,
+      `[L] Què es recomana fer a la predicció del signe d'Àries? | Anar al cinema i menjar crispetes | Gaudir de la vida familiar, acostar-te a la parella i sopar a la llum de les espelmes* | Controlar la dieta i fer exercici | Endreçar la llar i calcular despeses | El text d'Àries proposa descansar, cuidar el romanticisme i fer un sopar a la llum de les espelmes.`,
+      `[L] A quin signe se li aconsella vigilar els dolors musculars i controlar la dieta? | Bessons* | Cranc | Capricorn | Taure | Bessons adverteix de dolors musculars i recomana controlar la dieta i fer exercici periòdicament.`,
+      `[L] Quin signe té com a prioritat els arranjaments domèstics, el càlcul de despeses i les mudances? | Verge | Aquari | Capricorn* | Balança | Capricorn descriu un dia dedicat a tasques domèstiques, càlcul de despeses, remodelacions i mudances.`,
+      `[L] Quines manifestacions artístiques s'esmenten a la predicció d'Aquari? | Pintura, escultura i dansa | Cinema, teatre i recitals* | Música simfònica i òpera | Fotografia i arquitectura | Aquari indica que «cinema, teatre i recitals captaran la teva atenció».`,
+      `[L] Què rep la persona del signe Peixos per part d'un amic? | Una invitació a una festa | Una confessió que revela secrets guardats durant molt de temps* | Un consell sobre feina | Una proposta de viatge | A Peixos s'hi llegeix: «Un amic et sorprendrà amb una confessió. Es revelen secrets llargament guardats.»`,
+      `[L] Què reprèn el signe d'Escorpí en aquest dia de creativitat i energia? | Una conversa pendent amb la família | Una obra que havia abandonat per manca de perspectives* | Una rutina esportiva exigent | Un projecte domèstic ajornat | Escorpí explica: «Reprens una obra que havies abandonat per manca de perspectives.»`,
+      `[I] Quina expressió de la predicció de Taure indica una situació molt incòmoda de la qual algú voldria desaparèixer? | «Mantén la calma» | «Empassa'm, terra»* | «La sort et somriu» | «No corris tant» | L'expressió «Empassa'm, terra» expressa vergonya o incomoditat extrema davant una trobada no desitjada.`,
+      `[I] Comparant els signes d'Àries i de Cranc, quina diferència hi ha en la seva vida de parella? | Tots dos viuen conflictes greus de convivència | Àries gaudeix de calma i romanticisme, mentre que Cranc ha d'afrontar petits conflictes amb delicadesa* | Cranc fa un sopar romàntic i Àries evita la parella | Cap dels dos signes tracta sobre la parella | Àries convida a despertar la passió amb calma, mentre que Cranc assenyala conflictes de convivència que demanen un acord.`,
+      `[I] Si una persona ha nascut el 19 de gener i una altra el 20 de gener, què podem deduir sobre el seu horòscop? | Totes dues pertanyen al mateix signe | La del 19 de gener és Capricorn (arranjaments domèstics) i la del 20 de gener és Aquari (dia d'espectacles)* | La del 19 de gener és Aquari i la del 20 de gener és Peixos | Cap de les dues apareix al text | Capricorn arriba fins al 19/1 i Aquari comença el 20/1, amb prediccions ben diferents.`,
+      `[I] Quin tret comparteixen les prediccions de Balança i d'Escorpí respecte als projectes o creacions? | Tots dos recomanen abandonar les metes i descansar | Tots dos impulsen a reprendre o posar en pràctica amb energia allò que feia temps que es preparava o s'havia deixat* | Tots dos adverteixen d'un retrobament problemàtic | Tots dos tracten exclusivament de la llar i la família | Balança passa de la teoria a la pràctica i Escorpí reprèn amb energia una obra abandonada.`
+    ].join('\n');
+
+    let appState = {
+      syntaxText: DEFAULT_SYNTAX,
+      questions: [],
+      answers: {},
+      openAnswers: {},
+      checked: false,
+      activeFilter: 'ALL',
+      zoom: 1,
+      markedSigns: [],
+      settings: {
+        showBadges: true,
+        instantFeedback: false,
+        showExplanations: true,
+        shuffleOptions: false
+      }
+    };
+
+    function parseSyntax(rawText) {
+      const lines = rawText.split('\n');
+      const parsed = [];
+      const errors = [];
+
+      lines.forEach(function (rawLine, idx) {
+        const line = rawLine.trim();
+        if (!line) return;
+
+        const match = line.match(/^\[(L|I)\]\s+(.+)$/i);
+        if (!match) {
+          errors.push(`Línia ${idx + 1}: ha de començar per [L] o [I].`);
+          return;
+        }
+
+        const type = match[1].toUpperCase();
+        const body = match[2];
+
+        if (body.indexOf('||') !== -1 && body.indexOf('|') === body.indexOf('||')) {
+          const openParts = body.split('||');
+          const prompt = openParts[0].trim();
+          const modelAnswer = openParts.slice(1).join('||').trim();
+          if (!prompt) {
+            errors.push(`Línia ${idx + 1}: falta l'enunciat de la pregunta.`);
+            return;
+          }
+          parsed.push({
+            id: `q_${idx + 1}`,
+            type: type,
+            kind: 'open',
+            prompt: prompt,
+            options: [],
+            correctIndex: -1,
+            explanation: modelAnswer
+          });
+          return;
+        }
+
+        if (body.indexOf('|') === -1) {
+          parsed.push({
+            id: `q_${idx + 1}`,
+            type: type,
+            kind: 'open',
+            prompt: body.trim(),
+            options: [],
+            correctIndex: -1,
+            explanation: ''
+          });
+          return;
+        }
+
+        const parts = body.split('|').map(function (p) { return p.trim(); });
+        const prompt = parts[0];
+        if (!prompt) {
+          errors.push(`Línia ${idx + 1}: falta l'enunciat abans de "|".`);
+          return;
+        }
+
+        const rest = parts.slice(1).filter(function (p) { return p.length > 0; });
+        if (rest.length < 2) {
+          errors.push(`Línia ${idx + 1}: afegeix com a mínim 2 opcions separades per "|".`);
+          return;
+        }
+
+        let explanation = '';
+        let optionCandidates = rest.slice();
+        const lastHasStar = optionCandidates[optionCandidates.length - 1].indexOf('*') !== -1;
+        const starCountBeforeLast = optionCandidates.slice(0, -1).filter(function (o) { return o.indexOf('*') !== -1; }).length;
+        if (optionCandidates.length >= 3 && !lastHasStar && starCountBeforeLast === 1) {
+          explanation = optionCandidates.pop();
+        }
+
+        let correctIndex = -1;
+        const options = optionCandidates.map(function (opt, oIdx) {
+          if (opt.endsWith('*')) {
+            correctIndex = oIdx;
+            return opt.slice(0, -1).trim();
+          }
+          if (opt.indexOf('*') !== -1) {
+            correctIndex = oIdx;
+            return opt.replace(/\*/g, '').trim();
+          }
+          return opt;
+        });
+
+        if (correctIndex === -1) {
+          errors.push(`Línia ${idx + 1}: marca l'opció correcta amb un asterisc (*).`);
+          return;
+        }
+
+        parsed.push({
+          id: `q_${idx + 1}`,
+          type: type,
+          kind: 'mc',
+          prompt: prompt,
+          options: options,
+          correctIndex: correctIndex,
+          explanation: explanation
+        });
+      });
+
+      return { parsed: parsed, errors: errors };
+    }
+
+    function getOptionOrder(question) {
+      const indices = question.options.map(function (_, i) { return i; });
+      if (!appState.settings.shuffleOptions) return indices;
+      let seed = 0;
+      for (let i = 0; i < question.id.length; i++) {
+        seed = (seed * 31 + question.id.charCodeAt(i)) % 997;
+      }
+      for (let i = indices.length - 1; i > 0; i--) {
+        seed = (seed * 37 + 17) % 997;
+        const j = seed % (i + 1);
+        const tmp = indices[i];
+        indices[i] = indices[j];
+        indices[j] = tmp;
+      }
+      return indices;
+    }
+
+    function renderHoroscopeTo(containerId) {
+      const root = document.getElementById(containerId);
+      if (!root) return;
+
+      const cardsHtml = ZODIAC_DATA.map(function (sign) {
+        const isMarked = appState.markedSigns.indexOf(sign.id) !== -1;
+        return `
+          <div class="zodiac-card ${isMarked ? 'is-marked' : ''}" role="button" tabindex="0" aria-pressed="${isMarked ? 'true' : 'false'}" onclick="toggleSignMark('${sign.id}')" onkeydown="handleSignKey(event, '${sign.id}')">
+            <div class="zodiac-card-head">
+              <div class="zodiac-name-wrap">
+                ${sign.svg}
+                <span class="zodiac-name">${sign.name}</span>
+              </div>
+              <span class="zodiac-dates">${sign.dates}</span>
+            </div>
+            <p class="zodiac-text">${sign.text}</p>
+          </div>
+        `;
+      }).join('');
+
+      root.innerHTML = `
+        <div class="horoscope-header">
+          <h2 class="horoscope-title">Horòscop</h2>
+          <span class="horoscope-subtitle">Signes del zodíac · Dates i prediccions</span>
+        </div>
+        <div class="zodiac-grid">
+          ${cardsHtml}
+        </div>
+        <div class="horoscope-footer">
+          <span>Previsions astrològiques: <span class="horoscope-author">Catarcos</span></span>
+          <span>12 signes · Lectura de referència</span>
+        </div>
+      `;
+    }
+
+    function renderAllHoroscopes() {
+      renderHoroscopeTo('horoscope-inline-root');
+      renderHoroscopeTo('horoscope-modal-root');
+    }
+
+    function handleSignKey(ev, signId) {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        toggleSignMark(signId);
+      }
+    }
+
+    function toggleSignMark(signId) {
+      const idx = appState.markedSigns.indexOf(signId);
+      if (idx === -1) {
+        appState.markedSigns.push(signId);
+      } else {
+        appState.markedSigns.splice(idx, 1);
+      }
+      renderAllHoroscopes();
+      persistState();
+    }
+
+    function clearSignMarks() {
+      appState.markedSigns = [];
+      renderAllHoroscopes();
+      persistState();
+    }
+
+    function applyZoomStyle() {
+      document.documentElement.style.setProperty('--doc-scale', String(appState.zoom));
+      const readout = document.getElementById('zoom-readout');
+      if (readout) {
+        readout.textContent = `${Math.round(appState.zoom * 100)}%`;
+      }
+    }
+
+    function adjustZoom(delta) {
+      const next = Math.min(1.5, Math.max(0.85, Math.round((appState.zoom + delta) * 100) / 100));
+      appState.zoom = next;
+      applyZoomStyle();
+      persistState();
+    }
+
+    function resetZoom() {
+      appState.zoom = 1;
+      applyZoomStyle();
+      persistState();
+    }
+
+    function openExpandedModal() {
+      const modal = document.getElementById('doc-modal');
+      if (!modal) return;
+      modal.hidden = false;
+      renderHoroscopeTo('horoscope-modal-root');
+    }
+
+    function closeExpandedModal() {
+      const modal = document.getElementById('doc-modal');
+      if (!modal) return;
+      modal.hidden = true;
+    }
+
+    function setQuestionFilter(filterType) {
+      appState.activeFilter = filterType;
+      renderFilterButtons();
+      renderQuestions();
+      persistState();
+    }
+
+    function renderFilterButtons() {
+      const countL = appState.questions.filter(function (q) { return q.type === 'L'; }).length;
+      const countI = appState.questions.filter(function (q) { return q.type === 'I'; }).length;
+      const total = appState.questions.length;
+
+      const filterRow = document.querySelector('.filter-row');
+      if (filterRow) {
+        filterRow.hidden = !appState.settings.showBadges;
+      }
+      if (!appState.settings.showBadges && appState.activeFilter !== 'ALL') {
+        appState.activeFilter = 'ALL';
+      }
+
+      const btns = document.querySelectorAll('.filter-btn');
+      btns.forEach(function (btn) {
+        const f = btn.getAttribute('data-filter');
+        if (f === 'ALL') btn.textContent = `Totes (${total})`;
+        if (f === 'L') btn.textContent = `Localització [L] (${countL})`;
+        if (f === 'I') btn.textContent = `Inferència [I] (${countI})`;
+        btn.classList.toggle('is-active', f === appState.activeFilter);
+      });
+
+      const headerMeta = document.getElementById('header-progress-meta');
+      if (headerMeta) {
+        headerMeta.textContent = appState.settings.showBadges
+          ? `${countL} Localització [L] · ${countI} Inferència [I]`
+          : `${total} preguntes de comprensió`;
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('question-list');
+      if (!container) return;
+
+      const visible = appState.questions.filter(function (q) {
+        if (appState.activeFilter === 'ALL') return true;
+        return q.type === appState.activeFilter;
+      });
+
+      if (visible.length === 0) {
+        container.innerHTML = `<div class="figure-card"><p style="margin:0;color:var(--on-surface-variant);">No hi ha cap pregunta en aquesta categoria. Canvia el filtre o afegeix preguntes al panell docent.</p></div>`;
+        updateMetrics();
+        return;
+      }
+
+      const html = visible.map(function (q) {
+        const globalNum = appState.questions.indexOf(q) + 1;
+        const paddedNum = globalNum < 10 ? `0${globalNum}` : `${globalNum}`;
+        const userAns = appState.answers[q.id];
+        const hasAnswered = typeof userAns === 'number';
+        const showEval = q.kind === 'mc' && (appState.checked || (appState.settings.instantFeedback && hasAnswered));
+        const isCorrect = showEval && userAns === q.correctIndex;
+        const isWrong = showEval && hasAnswered && userAns !== q.correctIndex;
+
+        let cardClass = 'question-card';
+        if (isCorrect) cardClass += ' is-correct';
+        if (isWrong) cardClass += ' is-incorrect';
+
+        const badgeHtml = appState.settings.showBadges
+          ? `<span class="skill-badge ${q.type === 'L' ? 'skill-badge-L' : 'skill-badge-I'}">${q.type === 'L' ? '[L] Localització' : '[I] Inferència'}</span>`
+          : '';
+
+        let bodyHtml = '';
+        if (q.kind === 'mc') {
+          const order = getOptionOrder(q);
+          const optionsHtml = order.map(function (origIdx) {
+            const optText = q.options[origIdx];
+            const selected = userAns === origIdx;
+            let optClass = 'option-label';
+            if (selected) optClass += ' is-selected';
+            if (showEval) {
+              if (origIdx === q.correctIndex) optClass += ' is-option-correct';
+              else if (selected && origIdx !== q.correctIndex) optClass += ' is-option-wrong';
+            }
+            return `
+              <label class="${optClass}">
+                <input type="radio" name="radio_${q.id}" value="${origIdx}" ${selected ? 'checked' : ''} onchange="selectOption('${q.id}', ${origIdx})">
+                <span>${optText}</span>
+              </label>
+            `;
+          }).join('');
+          bodyHtml = `<div class="options-list" role="radiogroup" aria-label="Opcions per a la pregunta ${paddedNum}">${optionsHtml}</div>`;
+        } else {
+          const openVal = appState.openAnswers[q.id] || '';
+          bodyHtml = `
+            <div class="open-answer-wrap">
+              <label class="field-label" for="open_${q.id}">La teva resposta</label>
+              <textarea id="open_${q.id}" class="textarea-input" rows="2" oninput="updateOpenAnswer('${q.id}', this.value)">${escapeHtml(openVal)}</textarea>
+            </div>
+          `;
+        }
+
+        let feedbackHtml = '';
+        if (showEval) {
+          if (isCorrect) {
+            const expl = (appState.settings.showExplanations && q.explanation) ? ` ${q.explanation}` : '';
+            feedbackHtml = `<div class="feedback-box feedback-correct"><strong>Correcte.</strong>${expl}</div>`;
+          } else if (isWrong) {
+            const expl = (appState.settings.showExplanations && q.explanation) ? ` ${q.explanation}` : '';
+            feedbackHtml = `<div class="feedback-box feedback-wrong"><strong>Revisa el text.</strong> La resposta correcta és «${q.options[q.correctIndex]}».${expl}</div>`;
+          } else if (appState.checked && !hasAnswered) {
+            feedbackHtml = `<div class="feedback-box feedback-info">Encara no has marcat cap opció. Resposta correcta: «${q.options[q.correctIndex]}».</div>`;
+          }
+        } else if (q.kind === 'open' && appState.checked && q.explanation) {
+          feedbackHtml = `<div class="feedback-box feedback-info"><strong>Model de resposta:</strong> ${escapeHtml(q.explanation)}</div>`;
+        }
+
+        return `
+          <article class="${cardClass}" id="card_${q.id}">
+            <div class="question-meta">
+              <span class="question-index">PREGUNTA ${paddedNum}</span>
+              ${badgeHtml}
+            </div>
+            <p class="question-prompt">${escapeHtml(q.prompt)}</p>
+            ${bodyHtml}
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = html;
+      updateMetrics();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function selectOption(questionId, optionIndex) {
+      appState.answers[questionId] = optionIndex;
+      renderQuestions();
+      persistState();
+    }
+
+    function updateOpenAnswer(questionId, val) {
+      appState.openAnswers[questionId] = val;
+      updateMetrics();
+      persistState();
+    }
+
+    function checkAllAnswers() {
+      appState.checked = true;
+      renderQuestions();
+      persistState();
+    }
+
+    function resetAllAnswers(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.remove('btn-secondary');
+        btn.classList.add('btn-danger-armed');
+        const span = btn.querySelector('span');
+        if (span) span.textContent = 'Clica un altre cop per reiniciar';
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            btn.classList.add('btn-secondary');
+            if (span) span.textContent = 'Reiniciar fitxa';
+          }
+        }, 4000);
+        return;
+      }
+
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.classList.remove('btn-danger-armed');
+        btn.classList.add('btn-secondary');
+        const span = btn.querySelector('span');
+        if (span) span.textContent = 'Reiniciar fitxa';
+      }
+
+      appState.answers = {};
+      appState.openAnswers = {};
+      appState.checked = false;
+      renderQuestions();
+      persistState();
+    }
+
+    function updateMetrics() {
+      const total = appState.questions.length;
+      let answeredCount = 0;
+      let mcTotal = 0;
+      let mcCorrect = 0;
+      let countL = 0;
+      let correctL = 0;
+      let countI = 0;
+      let correctI = 0;
+
+      appState.questions.forEach(function (q) {
+        const hasMc = q.kind === 'mc' && typeof appState.answers[q.id] === 'number';
+        const hasOpen = q.kind === 'open' && (appState.openAnswers[q.id] || '').trim().length > 0;
+        if (hasMc || hasOpen) answeredCount++;
+
+        if (q.kind === 'mc') {
+          mcTotal++;
+          const showItemScore = appState.checked || (appState.settings.instantFeedback && hasMc);
+          const isOk = showItemScore && appState.answers[q.id] === q.correctIndex;
+          if (isOk) mcCorrect++;
+
+          if (q.type === 'L') {
+            countL++;
+            if (isOk) correctL++;
+          } else {
+            countI++;
+            if (isOk) correctI++;
+          }
+        }
+      });
+
+      const elAnswered = document.getElementById('metric-answered');
+      if (elAnswered) elAnswered.textContent = `${answeredCount} / ${total}`;
+
+      const elMode = document.getElementById('metric-mode-label');
+      if (elMode) {
+        elMode.textContent = appState.settings.instantFeedback
+          ? 'Mode: correcció immediata'
+          : 'Mode: comprovació manual';
+      }
+
+      const elScore = document.getElementById('metric-score');
+      const elBreak = document.getElementById('metric-breakdown');
+      const elLScore = document.getElementById('res-L-score');
+      const elIScore = document.getElementById('res-I-score');
+      const elMsg = document.getElementById('results-message');
+
+      const hasAnyResult = appState.checked || (appState.settings.instantFeedback && answeredCount > 0);
+      if (hasAnyResult) {
+        if (elScore) elScore.textContent = `${mcCorrect} / ${mcTotal}`;
+        if (elBreak) {
+          const pct = mcTotal > 0 ? Math.round((mcCorrect / mcTotal) * 100) : 0;
+          elBreak.textContent = `${pct}% d'encerts en preguntes tancades`;
+        }
+        if (elLScore) elLScore.textContent = `${correctL} / ${countL}`;
+        if (elIScore) elIScore.textContent = `${correctI} / ${countI}`;
+        if (elMsg) {
+          if (mcTotal > 0 && mcCorrect === mcTotal) {
+            elMsg.textContent = 'Excel·lent! Has encertat totes les preguntes de localització i d\'inferència.';
+          } else if (appState.checked) {
+            elMsg.textContent = `Correcció completada: ${correctL} de ${countL} en localització directa [L] i ${correctI} de ${countI} en inferència [I].`;
+          } else {
+            elMsg.textContent = 'Mode immediat actiu: les respostes es corregeixen a mesura que les selecciones.';
+          }
+        }
+      } else {
+        if (elScore) elScore.textContent = '—';
+        if (elBreak) elBreak.textContent = 'Prem «Comprovar respostes» en acabar';
+        if (elLScore) elLScore.textContent = `— / ${countL}`;
+        if (elIScore) elIScore.textContent = `— / ${countI}`;
+        if (elMsg) {
+          elMsg.textContent = 'Respon les preguntes seleccionant una opció i prem «Comprovar respostes» per veure la correcció comentada.';
+        }
+      }
+    }
+
+    function toggleTeacherPanel() {
+      const panel = document.getElementById('teacher-panel');
+      const btn = document.getElementById('btn-toggle-teacher');
+      if (!panel || !btn) return;
+      const isHidden = panel.hidden;
+      panel.hidden = !isHidden;
+      btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      if (isHidden) {
+        syncTeacherControls();
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function syncTeacherControls() {
+      const chkBadges = document.getElementById('cfg-show-badges');
+      const chkInstant = document.getElementById('cfg-instant');
+      const chkExpl = document.getElementById('cfg-show-explanations');
+      const chkShuffle = document.getElementById('cfg-shuffle-options');
+      const editor = document.getElementById('teacher-syntax-editor');
+
+      if (chkBadges) chkBadges.checked = appState.settings.showBadges;
+      if (chkInstant) chkInstant.checked = appState.settings.instantFeedback;
+      if (chkExpl) chkExpl.checked = appState.settings.showExplanations;
+      if (chkShuffle) chkShuffle.checked = appState.settings.shuffleOptions;
+      if (editor) editor.value = appState.syntaxText;
+      previewTeacherSyntax();
+    }
+
+    function updateTeacherSetting(key, val) {
+      appState.settings[key] = Boolean(val);
+      renderFilterButtons();
+      renderQuestions();
+      persistState();
+    }
+
+    function previewTeacherSyntax() {
+      const editor = document.getElementById('teacher-syntax-editor');
+      const status = document.getElementById('teacher-syntax-status');
+      if (!editor || !status) return;
+
+      const result = parseSyntax(editor.value);
+      if (result.errors.length > 0) {
+        status.className = 'teacher-status teacher-status-err';
+        status.textContent = result.errors[0];
+        return;
+      }
+
+      const countL = result.parsed.filter(function (q) { return q.type === 'L'; }).length;
+      const countI = result.parsed.filter(function (q) { return q.type === 'I'; }).length;
+      status.className = 'teacher-status teacher-status-ok';
+      status.textContent = `Sintaxi vàlida: ${countL} preguntes [L] i ${countI} preguntes [I].`;
+    }
+
+    function applyTeacherSyntax() {
+      const editor = document.getElementById('teacher-syntax-editor');
+      const status = document.getElementById('teacher-syntax-status');
+      if (!editor || !status) return;
+
+      const result = parseSyntax(editor.value);
+      if (result.errors.length > 0 || result.parsed.length === 0) {
+        status.className = 'teacher-status teacher-status-err';
+        status.textContent = result.errors[0] || 'Afegeix com a mínim una pregunta vàlida abans d\'aplicar.';
+        return;
+      }
+
+      appState.syntaxText = editor.value;
+      appState.questions = result.parsed;
+      appState.answers = {};
+      appState.openAnswers = {};
+      appState.checked = false;
+      renderFilterButtons();
+      renderQuestions();
+      persistState();
+
+      status.className = 'teacher-status teacher-status-ok';
+      status.textContent = `Aplicat correctament: ${result.parsed.length} preguntes actives al qüestionari.`;
+    }
+
+    function restoreDefaultQuestions(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.remove('btn-secondary');
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = 'Clica de nou per restablir les 14 originals';
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            btn.classList.add('btn-secondary');
+            btn.textContent = 'Restablir les 14 preguntes originals';
+          }
+        }, 4000);
+        return;
+      }
+
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.classList.remove('btn-danger-armed');
+        btn.classList.add('btn-secondary');
+        btn.textContent = 'Restablir les 14 preguntes originals';
+      }
+
+      appState.syntaxText = DEFAULT_SYNTAX;
+      appState.questions = parseSyntax(DEFAULT_SYNTAX).parsed;
+      appState.answers = {};
+      appState.openAnswers = {};
+      appState.checked = false;
+      syncTeacherControls();
+      renderFilterButtons();
+      renderQuestions();
+      persistState();
+    }
+
+    function exportStudentResults() {
+      const lines = [
+        `FITXA DE LECTURA NÚM. 78 — L'HORÒSCOP`,
+        `========================================`,
+        ``
+      ];
+
+      let mcCorrect = 0;
+      let mcTotal = 0;
+
+      appState.questions.forEach(function (q, idx) {
+        const num = idx + 1;
+        lines.push(`${num}. [${q.type}] ${q.prompt}`);
+        if (q.kind === 'mc') {
+          mcTotal++;
+          const sel = appState.answers[q.id];
+          const chosenText = typeof sel === 'number' ? q.options[sel] : '(sense resposta)';
+          const isOk = sel === q.correctIndex;
+          if (isOk) mcCorrect++;
+          lines.push(`   Resposta marcada: ${chosenText}`);
+          lines.push(`   Estat: ${isOk ? 'Correcta' : `Incorrecta (correcta: ${q.options[q.correctIndex]})`}`);
+        } else {
+          const openText = (appState.openAnswers[q.id] || '').trim() || '(sense resposta)';
+          lines.push(`   Resposta escrita: ${openText}`);
+        }
+        lines.push(``);
+      });
+
+      lines.push(`Puntuació total: ${mcCorrect} / ${mcTotal}`);
+      const content = lines.join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'fitxa-78-horoscop-resultats.txt'
+        });
+      }
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          syntaxText: appState.syntaxText,
+          answers: appState.answers,
+          openAnswers: appState.openAnswers,
+          checked: appState.checked,
+          activeFilter: appState.activeFilter,
+          zoom: appState.zoom,
+          markedSigns: appState.markedSigns,
+          settings: appState.settings
+        });
+      } catch (e) {
+        // Ignore persistence errors in non-host environments
+      }
+    }
+
+    async function initApp() {
+      appState.questions = parseSyntax(DEFAULT_SYNTAX).parsed;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.syntaxText === 'string') {
+              const check = parseSyntax(saved.syntaxText);
+              if (check.errors.length === 0 && check.parsed.length > 0) {
+                appState.syntaxText = saved.syntaxText;
+                appState.questions = check.parsed;
+              }
+            }
+            if (saved.answers && typeof saved.answers === 'object') appState.answers = saved.answers;
+            if (saved.openAnswers && typeof saved.openAnswers === 'object') appState.openAnswers = saved.openAnswers;
+            if (typeof saved.checked === 'boolean') appState.checked = saved.checked;
+            if (typeof saved.activeFilter === 'string') appState.activeFilter = saved.activeFilter;
+            if (typeof saved.zoom === 'number') appState.zoom = Math.min(1.5, Math.max(0.85, saved.zoom));
+            if (Array.isArray(saved.markedSigns)) appState.markedSigns = saved.markedSigns;
+            if (saved.settings && typeof saved.settings === 'object') {
+              appState.settings = {
+                showBadges: saved.settings.showBadges !== undefined ? Boolean(saved.settings.showBadges) : true,
+                instantFeedback: Boolean(saved.settings.instantFeedback),
+                showExplanations: saved.settings.showExplanations !== undefined ? Boolean(saved.settings.showExplanations) : true,
+                shuffleOptions: Boolean(saved.settings.shuffleOptions)
+              };
+            }
+          }
+        } catch (e) {
+          // Use defaults if loading fails
+        }
+      }
+
+      applyZoomStyle();
+      renderAllHoroscopes();
+      renderFilterButtons();
+      renderQuestions();
+      syncTeacherControls();
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') {
+          closeExpandedModal();
+        }
+      });
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
